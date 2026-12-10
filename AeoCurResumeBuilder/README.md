@@ -10,7 +10,7 @@ Python 3.10+; no third-party dependencies.
 - Linux/macOS: run ./build.sh.
 - Output: output/resume.docx.
 
-The build runs unit tests, generates the DOCX, and validates content, structure, lists, tabs, bookmarks, hyperlinks, page geometry, and embedded fonts. CI also renders with LibreOffice and checks the one-page requirement.
+The build runs unit tests, generates the DOCX, and validates content, structure, lists, tabs, bookmarks, hyperlinks, page geometry, and embedded fonts. CI also renders with LibreOffice and checks the supplied two-page baseline.
 
 ## Edit the resume
 

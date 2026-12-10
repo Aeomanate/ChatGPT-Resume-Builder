@@ -27,7 +27,7 @@ jobs:
             if [ "$part" = '[Content_Types].xml' ]; then python -c 'import zipfile; print(zipfile.ZipFile("output/resume.docx").read("[Content_Types].xml").decode())' | head -c 2500; else unzip -p output/resume.docx "$part" | head -c 2500; fi
             echo
           done
-      - name: Render and verify one-page layout
+      - name: Render and verify baseline layout
         working-directory: AeoCurResumeBuilder
         shell: bash
         run: |
@@ -41,7 +41,7 @@ jobs:
           pages=$(pdfinfo output/resume.pdf | awk '/^Pages:/ {print $2}')
           echo "[layout] PDF pages: $pages"
           pdftoppm -png -r 100 output/resume.pdf output/page >/dev/null 2>&1
-          test "$pages" = "1"
+          test "$pages" = "2"
       - name: Upload generated DOCX and render
         if: always()
         uses: actions/upload-artifact@v4

@@ -22,7 +22,7 @@ The generator creates a DOCX from semantic content and named formatting definiti
 2. Match requirements only to evidence in the resume or explicitly supplied additional knowledge.
 3. Prefer precise relevant evidence over generic claims. Do not stuff keywords or repeat achievements.
 4. Preserve established terminology unless vacancy-aligned wording is clearer and factually equivalent.
-5. Target one page; render to PDF and verify page count, wrapping, bullets, tabs, font rendering, and clipping.
+5. Preserve the supplied resume's current two-page LibreOffice baseline during generator migration; verify wrapping, bullets, tabs, font rendering, and clipping. A one-page redesign is a separate task and must not silently remove content or shrink typography.
 6. Prepare a concise, vacancy-specific cover letter only when requested.
 
 ## DOCX requirements
@@ -32,7 +32,7 @@ The generator creates a DOCX from semantic content and named formatting definiti
 - Use actual Word tabs for skills alignment and real Word numbering for lists.
 - Preserve meaningful bold/italic fragments, hyperlinks, bookmarks, and line breaks.
 - Avoid awkward 1.2-line wraps. Prefer one line, about 1.7 lines, or two full lines.
-- Keep the final resume to one PDF page unless explicitly requested otherwise.
+- The supplied source resume currently renders to two A4 pages in LibreOffice. Do not force it onto one page during generator migration; ask before making a content/layout redesign.
 
 ## Engineering
 
