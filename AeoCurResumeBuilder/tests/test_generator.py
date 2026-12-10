@@ -41,8 +41,14 @@ class ResumeGeneratorTests(unittest.TestCase):
             layout = table.find("./w:tblPr/w:tblLayout", ns)
             width = table.find("./w:tblPr/w:tblW", ns)
             self.assertIsNotNone(layout)
-            self.assertEqual(layout.get(f"{{{W}}}type"), "autofit")
-            self.assertEqual(width.get(f"{{{W}}}type"), "pct")
+            self.assertEqual(layout.get(f"{{{W}}}type"), "fixed")
+            self.assertEqual(width.get(f"{{{W}}}type"), "dxa")
+            grid = table.find("./w:tblGrid", ns)
+            columns = [int(node.get(f"{{{W}}}w")) for node in grid.findall("./w:gridCol", ns)]
+            expected_widths = skill_column_widths(skills, fmt.data,
+                {face: DEFINITIONS / "assets" / "fonts" / filename for face, filename in fmt.data["fonts"].items()})
+            self.assertEqual(columns, list(expected_widths))
+            self.assertLess(columns[0], columns[1])
             rows = table.findall("./w:tr", ns)
             self.assertEqual(len(rows), len(skills))
             self.assertTrue(all(len(row.findall("./w:tc", ns)) == 2 for row in rows))
