@@ -15,7 +15,7 @@ def build(output: Path,content_path: Path=DEFINITIONS/"content.json") -> dict:
     formatting=FormattingSet.load(DEFINITIONS/"formatting.json")
     document=ResumeDocument.load(content_path,formatting.data)
     parts,_=build_parts(document,formatting.data)
-    fonts={name:DEFINITIONS/"assets"/"fonts"/filename for name,filename in formatting.data["fonts"].items()}
+    fonts={filename:DEFINITIONS/"assets"/"fonts"/filename for filename in formatting.data["fonts"].values()}
     for path in fonts.values():
         if not path.is_file(): raise FileNotFoundError(f"Embedded font missing: {path}")
     result=build_package(parts,fonts,output)
