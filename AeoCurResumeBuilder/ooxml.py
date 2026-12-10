@@ -82,12 +82,12 @@ def build_document(doc: Any,fmt: dict[str,Any],link_ids: dict[str,str],num_ids: 
     return xml(root)
 
 def build_numbering(groups: list[str],fmt: dict[str,Any]) -> bytes:
-    root=ET.Element(q("numbering")); spec=fmt["numbering"]; abstract=el(root,"abstractNum",{"abstractNumId":0})
+    root=ET.Element(q("numbering")); spec=fmt["numbering"]; abstract=el(root,"abstractNum",{"abstractNumId":1})
     el(abstract,"multiLevelType",{"val":"singleLevel"}); lvl=el(abstract,"lvl",{"ilvl":0})
     el(lvl,"start",{"val":1}); el(lvl,"numFmt",{"val":spec["format"]}); el(lvl,"lvlText",{"val":spec["text"]}); el(lvl,"lvlJc",{"val":"left"})
     ppr=el(lvl,"pPr"); tabs=el(ppr,"tabs"); el(tabs,"tab",{"val":"num","pos":spec["left"]}); el(ppr,"ind",{"left":spec["left"],"hanging":spec["hanging"]})
     run_props(el(lvl,"rPr"),{"font":spec["font"]},spec["font"])
-    for index,_ in enumerate(groups,1): el(el(root,"num",{"numId":index}),"abstractNumId",{"val":0})
+    for index,_ in enumerate(groups,1): el(el(root,"num",{"numId":index}),"abstractNumId",{"val":1})
     return xml(root)
 
 def build_settings(fmt: dict[str,Any]) -> bytes:
