@@ -1,0 +1,19 @@
+[_rels/.rels]
+rId1 | officeDocument | word/document.xml | Internal
+[word/_rels/document.xml.rels]
+rId1 | theme | theme/theme1.xml | Internal
+rId2 | settings | settings.xml | Internal
+rId3 | fontTable | fontTable.xml | Internal
+rId4 | numbering | numbering.xml | Internal
+rId11 | hyperlink | http://github.com/Aeomanate | External
+rId10 | hyperlink | http://github.com/Aeomanate | External
+rId9 | hyperlink | http://t.me/oleksiy_zyuz | External
+rId5 | styles | styles.xml | Internal
+rId6 | hyperlink | mailto:oleksiy.zyuz@gmail.com | External
+rId7 | hyperlink | http://linkedin.com/in/oleksiy-zyuz | External
+rId8 | hyperlink | http://linkedin.com/in/oleksiy-zyuz | External
+[word/_rels/fontTable.xml.rels]
+rId1 | font | fonts/NunitoSans-regular.ttf | Internal
+rId2 | font | fonts/NunitoSans-bold.ttf | Internal
+rId3 | font | fonts/NunitoSans-italic.ttf | Internal
+rId4 | font | fonts/NunitoSans-boldItalic.ttf | Internal

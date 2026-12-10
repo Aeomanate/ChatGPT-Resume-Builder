@@ -1,0 +1,23 @@
+{
+  "original_sha1": "30c6fd0603fef980fb3512d8ea361fa9b7b8cea9",
+  "generated_sha1": "30c6fd0603fef980fb3512d8ea361fa9b7b8cea9",
+  "binary_cmp_identical": true,
+  "zip_entry_order_identical": true,
+  "zip_metadata_identical": true,
+  "all_xml_and_relationship_parts_identical": true,
+  "document_xml_identical_paragraph_and_run_properties": true,
+  "styles_xml_identical": true,
+  "numbering_xml_identical": true,
+  "relationships_identical": true,
+  "embedded_fonts_identical": true,
+  "extracted_text_identical": true,
+  "paragraph_sequence_identical": true,
+  "paragraph_count": 52,
+  "actual_word_list_paragraphs_original": 30,
+  "actual_word_list_paragraphs_generated": 30,
+  "tab_elements_original": 9,
+  "tab_elements_generated": 9,
+  "zip_entries": 14,
+  "all_entry_payloads_identical": true,
+  "differing_entries": []
+}

@@ -1,0 +1,283 @@
+{
+  "body_children": [
+    [
+      "p",
+      13
+    ],
+    [
+      "p",
+      3
+    ],
+    [
+      "p",
+      12
+    ],
+    [
+      "p",
+      4
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      3
+    ],
+    [
+      "p",
+      4
+    ],
+    [
+      "p",
+      3
+    ],
+    [
+      "p",
+      3
+    ],
+    [
+      "p",
+      3
+    ],
+    [
+      "p",
+      3
+    ],
+    [
+      "p",
+      3
+    ],
+    [
+      "p",
+      3
+    ],
+    [
+      "p",
+      3
+    ],
+    [
+      "p",
+      5
+    ],
+    [
+      "p",
+      10
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      8
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      3
+    ],
+    [
+      "p",
+      7
+    ],
+    [
+      "p",
+      3
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      7
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      7
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      2
+    ],
+    [
+      "p",
+      4
+    ],
+    [
+      "p",
+      3
+    ],
+    [
+      "sectPr",
+      3
+    ]
+  ],
+  "paragraph_count": 52,
+  "table_count": 0,
+  "drawing_count": 0,
+  "pict_count": 0,
+  "sectPr": "<ns0:sectPr xmlns:ns0=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><ns0:pgSz ns0:h=\"16838\" ns0:w=\"11906\" ns0:orient=\"portrait\" /><ns0:pgMar ns0:bottom=\"975\" ns0:top=\"566.9291338582677\" ns0:left=\"566.9291338582677\" ns0:right=\"540\" ns0:header=\"720\" ns0:footer=\"720\" /><ns0:pgNumType ns0:start=\"1\" /></ns0:sectPr>",
+  "xml_part_stats": {
+    "word/numbering.xml": {
+      "bytes": 12488,
+      "root": "numbering",
+      "element_count": 466,
+      "relationships": 0
+    },
+    "word/settings.xml": {
+      "bytes": 2152,
+      "root": "settings",
+      "element_count": 6,
+      "relationships": 0
+    },
+    "word/fontTable.xml": {
+      "bytes": 2140,
+      "root": "fonts",
+      "element_count": 7,
+      "relationships": 0
+    },
+    "word/_rels/fontTable.xml.rels": {
+      "bytes": 727,
+      "root": "Relationships",
+      "element_count": 5,
+      "relationships": 4
+    },
+    "word/styles.xml": {
+      "bytes": 5571,
+      "root": "styles",
+      "element_count": 135,
+      "relationships": 0
+    },
+    "word/document.xml": {
+      "bytes": 69640,
+      "root": "document",
+      "element_count": 1649,
+      "relationships": 0
+    },
+    "word/_rels/document.xml.rels": {
+      "bytes": 1843,
+      "root": "Relationships",
+      "element_count": 12,
+      "relationships": 11
+    },
+    "_rels/.rels": {
+      "bytes": 298,
+      "root": "Relationships",
+      "element_count": 2,
+      "relationships": 1
+    },
+    "word/theme/theme1.xml": {
+      "bytes": 7643,
+      "root": "theme",
+      "element_count": 226,
+      "relationships": 0
+    },
+    "[Content_Types].xml": {
+      "bytes": 1235,
+      "root": "Types",
+      "element_count": 11,
+      "relationships": 0
+    }
+  }
+}
