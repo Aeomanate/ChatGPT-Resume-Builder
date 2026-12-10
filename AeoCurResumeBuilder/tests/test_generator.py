@@ -19,5 +19,6 @@ class ResumeGeneratorTests(unittest.TestCase):
             self.assertEqual(checks["tab_elements"],9)
             self.assertEqual(checks["line_breaks"],5)
             self.assertEqual(checks["bookmarks"],5)
+            self.assertEqual(checks["hyperlinks"],6)
             self.assertEqual(checks["embedded_font_files"],4)
 if __name__=="__main__": unittest.main()

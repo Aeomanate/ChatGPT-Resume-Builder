@@ -73,7 +73,8 @@
         },
         {
           "text": "oleksiy.zyuz@gmail.com",
-          "style": "link"
+          "style": "link",
+          "link": "mailto:oleksiy.zyuz@gmail.com"
         },
         {
           "text": " |",
