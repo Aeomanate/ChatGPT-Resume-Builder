@@ -1,64 +1,56 @@
-#!/usr/bin/env python3
-"""Verify package identity and OOXML structure against the canonical DOCX."""
+"""Requirement-focused DOCX validation; binary identity is not a requirement."""
 from __future__ import annotations
-import argparse, hashlib, json, subprocess, zipfile
+import argparse
+import zipfile
 from pathlib import Path
 import xml.etree.ElementTree as ET
-
-W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-def sha1(path: Path) -> str: return hashlib.sha1(path.read_bytes()).hexdigest()
-def paragraph_text(p: ET.Element) -> str:
-    chunks = []
-    for node in p.iter():
-        if node.tag == W + "t": chunks.append(node.text or "")
-        elif node.tag == W + "tab": chunks.append("\t")
-        elif node.tag == W + "br": chunks.append("\n")
-    return "".join(chunks)
-def main(original: Path, generated: Path, report: Path) -> None:
-    with zipfile.ZipFile(original) as a, zipfile.ZipFile(generated) as b:
-        ai, bi = a.infolist(), b.infolist()
-        assert [x.filename for x in ai] == [x.filename for x in bi], "ZIP entry names/order differ"
-        names = [x.filename for x in ai]
-        payload_equal = {name: a.read(name) == b.read(name) for name in names}
-        metadata_fields = ("date_time", "compress_type", "compress_size", "file_size", "flag_bits", "create_system", "create_version", "extract_version", "external_attr", "internal_attr", "extra", "comment", "CRC")
-        metadata_equal = all(all(getattr(x, field) == getattr(y, field) for field in metadata_fields) for x, y in zip(ai, bi)) and a.comment == b.comment
-        doc_a = ET.fromstring(a.read("word/document.xml")); doc_b = ET.fromstring(b.read("word/document.xml"))
-        paras_a = [paragraph_text(p) for p in doc_a.iter(W + "p")]
-        paras_b = [paragraph_text(p) for p in doc_b.iter(W + "p")]
-        list_a = sum(1 for p in doc_a.iter(W + "p") if p.find("./" + W + "pPr/" + W + "numPr") is not None)
-        list_b = sum(1 for p in doc_b.iter(W + "p") if p.find("./" + W + "pPr/" + W + "numPr") is not None)
-        tabs_a = sum(1 for p in doc_a.iter(W + "tab")); tabs_b = sum(1 for p in doc_b.iter(W + "tab"))
-        all_xml = all(payload_equal[n] for n in names if n.endswith((".xml", ".rels")))
-        all_resources = all(payload_equal[n] for n in names if n.startswith("word/fonts/"))
-    cmp_result = subprocess.run(["cmp", "-s", str(original), str(generated)]).returncode == 0
-    report.parent.mkdir(parents=True, exist_ok=True)
-    checks = {
-        "original_sha1": sha1(original), "generated_sha1": sha1(generated),
-        "binary_cmp_identical": cmp_result,
-        "zip_entry_order_identical": True,
-        "zip_metadata_identical": metadata_equal,
-        "all_xml_and_relationship_parts_identical": all_xml,
-        "document_xml_identical_paragraph_and_run_properties": payload_equal["word/document.xml"],
-        "styles_xml_identical": payload_equal["word/styles.xml"],
-        "numbering_xml_identical": payload_equal["word/numbering.xml"],
-        "relationships_identical": all(payload_equal[n] for n in names if n.endswith(".rels")),
-        "embedded_fonts_identical": all_resources,
-        "extracted_text_identical": paras_a == paras_b,
-        "paragraph_sequence_identical": paras_a == paras_b,
-        "paragraph_count": len(paras_a),
-        "actual_word_list_paragraphs_original": list_a,
-        "actual_word_list_paragraphs_generated": list_b,
-        "tab_elements_original": tabs_a, "tab_elements_generated": tabs_b,
-        "zip_entries": len(names),
-        "all_entry_payloads_identical": all(payload_equal.values()),
-        "differing_entries": [name for name, equal in payload_equal.items() if not equal],
-    }
-    report.write_text(json.dumps(checks, indent=2) + "\n", encoding="utf-8")
-    for key, value in checks.items(): print(f"{key}: {value}")
-    if not (cmp_result and all(checks[k] for k in ("zip_metadata_identical", "all_xml_and_relationship_parts_identical", "document_xml_identical_paragraph_and_run_properties", "styles_xml_identical", "numbering_xml_identical", "relationships_identical", "embedded_fonts_identical", "extracted_text_identical", "all_entry_payloads_identical"))):
-        raise SystemExit("FAIL: byte identity verification did not pass")
-
-if __name__ == "__main__":
-    p = argparse.ArgumentParser()
-    p.add_argument("original", type=Path); p.add_argument("generated", type=Path); p.add_argument("--report", type=Path, default=Path("verification.json"))
-    args = p.parse_args(); main(args.original, args.generated, args.report)
+from formatting import FormattingSet
+from resume_content import ResumeDocument
+W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+REQUIRED={"[Content_Types].xml","_rels/.rels","word/document.xml","word/styles.xml","word/numbering.xml","word/settings.xml","word/fontTable.xml","word/_rels/document.xml.rels","word/_rels/fontTable.xml.rels"}
+def paragraph_text(paragraph: ET.Element) -> str:
+    out=[]
+    for node in paragraph.iter():
+        if node.tag==W+"t": out.append(node.text or "")
+        elif node.tag==W+"tab": out.append("\t")
+        elif node.tag==W+"br": out.append("\n")
+    return "".join(out)
+def validate_docx(path: Path,content_path: Path,formatting_path: Path) -> dict:
+    fmt=FormattingSet.load(formatting_path)
+    doc=ResumeDocument.load(content_path,fmt.data)
+    with zipfile.ZipFile(path) as archive:
+        bad=archive.testzip()
+        if bad: raise ValueError(f"Corrupt ZIP member: {bad}")
+        names=set(archive.namelist()); missing=REQUIRED-names
+        if missing: raise ValueError(f"Missing DOCX parts: {sorted(missing)}")
+        for name in names:
+            if name.endswith((".xml",".rels")): ET.fromstring(archive.read(name))
+        root=ET.fromstring(archive.read("word/document.xml"))
+        paragraphs=list(root.iter(W+"p"))
+        if [paragraph_text(p) for p in paragraphs]!=doc.plain_text(): raise ValueError("Paragraph content/order differs from content.json")
+        lists=sum(p.find("./"+W+"pPr/"+W+"numPr") is not None for p in paragraphs)
+        expected_lists=sum("list" in p.data for p in doc.paragraphs)
+        if lists!=expected_lists: raise ValueError(f"Word list count mismatch: {lists} != {expected_lists}")
+        tabs=sum(1 for _ in root.iter(W+"tab")); expected_tabs=sum(x.get("type")=="tab" for p in doc.paragraphs for x in p.data["runs"])
+        breaks=sum(1 for _ in root.iter(W+"br")); expected_breaks=sum(x.get("type")=="break" for p in doc.paragraphs for x in p.data["runs"])
+        bookmarks=sum(1 for _ in root.iter(W+"bookmarkStart")); expected_bookmarks=sum(len(p.data.get("bookmarks",[])) for p in doc.paragraphs)
+        links=sum(1 for _ in root.iter(W+"hyperlink")); expected_links=sum(bool(x.get("link")) for p in doc.paragraphs for x in p.data["runs"])
+        if (tabs,breaks,bookmarks,links)!=(expected_tabs,expected_breaks,expected_bookmarks,expected_links): raise ValueError("Inline element counts differ from semantic content")
+        fonts=[n for n in names if n.startswith("word/fonts/") and n.endswith(".ttf")]
+        if len(fonts)!=4: raise ValueError(f"Expected four embedded font faces, found {len(fonts)}")
+        styles=ET.fromstring(archive.read("word/styles.xml"))
+        style_ids={s.get(W+"styleId") for s in styles.findall(W+"style")}
+        for p in doc.paragraphs:
+            expected="P"+"".join(part.capitalize() for part in p.data["style"].split("_"))
+            if expected not in style_ids: raise ValueError(f"Missing paragraph style: {expected}")
+        section=root.find("./"+W+"body/"+W+"sectPr")
+        if section is None or section.find(W+"pgSz") is None or section.find(W+"pgMar") is None: raise ValueError("Page geometry or margins missing")
+    return {"valid_zip":True,"package_parts":len(names),"paragraphs":len(paragraphs),"word_list_paragraphs":lists,"tab_elements":tabs,"line_breaks":breaks,"bookmarks":bookmarks,"hyperlinks":links,"embedded_font_files":len(fonts),"page_geometry":"present","content_matches":True}
+def main() -> None:
+    root=Path(__file__).resolve().parent
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("docx",nargs="?",type=Path,default=root/"output"/"resume.docx")
+    args=parser.parse_args()
+    result=validate_docx(args.docx,root/"definitions"/"content.json",root/"definitions"/"formatting.json")
+    for key,value in result.items(): print(f"[verify] {key}: {value}")
+if __name__=="__main__": main()

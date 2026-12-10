@@ -1,1037 +1,999 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "paragraphs": [
     {
       "id": "p00",
       "kind": "identity",
+      "style": "identity",
+      "bookmarks": [
+        "_j8mmd9evmdsi"
+      ],
       "runs": [
         {
-          "ref": 0,
-          "text": "OLEKSIY ZYUZ"
+          "text": "OLEKSIY ZYUZ",
+          "style": "name"
         },
         {
-          "ref": 1,
-          "text": " "
+          "text": " ",
+          "style": "identity_bold"
         },
         {
-          "ref": 2,
-          "text": "—"
+          "text": "—",
+          "style": "identity_default"
         },
         {
-          "ref": 3,
-          "text": " "
+          "text": " ",
+          "style": "identity_bold"
         },
         {
-          "ref": 4,
-          "text": "English: "
+          "text": "English: ",
+          "style": "identity_bold_small"
         },
         {
-          "ref": 5,
-          "text": "Upper-Intermediate (B2) | "
+          "text": "Upper-Intermediate (B2) | ",
+          "style": "identity_small"
         },
         {
-          "ref": 6,
-          "text": "Location"
+          "text": "Location",
+          "style": "identity_bold_small"
         },
         {
-          "ref": 7,
-          "text": ": "
+          "text": ": ",
+          "style": "identity_small"
         },
         {
-          "ref": 8,
-          "text": "Ukraine, Odesa | CET; UTC+2 | "
+          "text": "Ukraine, Odesa | CET; UTC+2 | ",
+          "style": "identity_small"
         },
         {
-          "ref": 9,
-          "text": "Remote-only"
+          "text": "Remote-only",
+          "style": "identity_bold_small"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p01",
       "kind": "headline",
+      "style": "headline",
       "runs": [
         {
-          "ref": 10,
-          "text": "Senior AI-Native Engineer"
+          "text": "Senior AI-Native Engineer",
+          "style": "body_italic"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p02",
       "kind": "contacts",
+      "style": "contacts",
       "runs": [
         {
-          "ref": 11,
-          "text": "Contacts: "
+          "text": "Contacts: ",
+          "style": "body"
         },
         {
-          "ref": 12,
-          "text": "oleksiy.zyuz@gmail.com"
+          "text": "oleksiy.zyuz@gmail.com",
+          "style": "link"
         },
         {
-          "ref": 13,
-          "text": " |"
+          "text": " |",
+          "style": "body"
         },
         {
-          "ref": 14,
-          "text": " "
+          "text": " ",
+          "style": "body",
+          "link": "http://linkedin.com/in/oleksiy-zyuz"
         },
         {
-          "ref": 15,
-          "text": "linkedin.com/in/oleksiy-zyuz"
+          "text": "linkedin.com/in/oleksiy-zyuz",
+          "style": "link",
+          "link": "http://linkedin.com/in/oleksiy-zyuz"
         },
         {
-          "ref": 16,
-          "text": " | "
+          "text": " | ",
+          "style": "body"
         },
         {
-          "ref": 17,
-          "text": "t.me/oleksiy_zyuz"
+          "text": "t.me/oleksiy_zyuz",
+          "style": "link",
+          "link": "http://t.me/oleksiy_zyuz"
         },
         {
-          "ref": 18,
-          "text": " |"
+          "text": " |",
+          "style": "identity_default"
         },
         {
-          "ref": 19,
-          "text": " "
+          "text": " ",
+          "style": "body",
+          "link": "http://github.com/Aeomanate"
         },
         {
-          "ref": 20,
-          "text": "github.com/Aeomanate"
+          "text": "github.com/Aeomanate",
+          "style": "link",
+          "link": "http://github.com/Aeomanate"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p03",
       "kind": "section_heading",
+      "style": "section_heading",
+      "bookmarks": [
+        "_a01qkeif9bql"
+      ],
       "runs": [
         {
-          "ref": 21,
-          "text": "SUMMARY"
+          "text": "SUMMARY",
+          "style": "section_title"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p04",
       "kind": "summary",
+      "style": "summary",
       "runs": [
         {
-          "ref": 22,
-          "text": "C++ Software Engineer with 4+ years of commercial experience in game development, Windows services, and automation in Python. I enjoy investigating difficult problems, building reliable systems, and turning frequent practical ideas into improvements that help users and teams. "
+          "text": "C++ Software Engineer with 4+ years of commercial experience in game development, Windows services, and automation in Python. I enjoy investigating difficult problems, building reliable systems, and turning frequent practical ideas into improvements that help users and teams. ",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p05",
       "kind": "summary",
+      "style": "summary",
       "runs": [
         {
-          "ref": 23,
-          "text": "I take initiative in architecture, debugging, testing, and AI-assisted engineering. I use AI to accelerate research and repetitive work, then verify results myself. I value open team communication and discuss the costs and priorities of improvements with managers before committing extra time. "
+          "text": "I take initiative in architecture, debugging, testing, and AI-assisted engineering. I use AI to accelerate research and repetitive work, then verify results myself. I value open team communication and discuss the costs and priorities of improvements with managers before committing extra time. ",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p06",
       "kind": "section_heading",
+      "style": "section_heading_spaced",
+      "bookmarks": [
+        "_1ulefi2tk9nr"
+      ],
       "runs": [
         {
-          "ref": 24,
-          "text": "SKILLS"
+          "text": "SKILLS",
+          "style": "section_title"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p07",
       "kind": "skill",
+      "style": "skill",
       "runs": [
         {
-          "ref": 25,
-          "text": "Languages"
+          "text": "Languages",
+          "style": "body_bold"
         },
         {
-          "ref": 26,
-          "text": ": "
+          "text": ": ",
+          "style": "body"
         },
         {
-          "ref": 27,
-          "text": "C++, Python, SQL, Bash, Luau."
+          "type": "tab"
+        },
+        {
+          "text": "C++, Python, SQL, Bash, Luau.",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 1
+      ]
     },
     {
       "id": "p08",
       "kind": "skill",
+      "style": "skill",
       "runs": [
         {
-          "ref": 28,
-          "text": "Game Dev"
+          "text": "Game Dev",
+          "style": "body_bold"
         },
         {
-          "ref": 29,
-          "text": ": "
+          "text": ": ",
+          "style": "body"
         },
         {
-          "ref": 30,
-          "text": "Unreal Engine 4.27, Blueprints, Nintendo SDK, SFML, pygame."
+          "type": "tab"
+        },
+        {
+          "text": "Unreal Engine 4.27, Blueprints, Nintendo SDK, SFML, pygame.",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 1
+      ]
     },
     {
       "id": "p09",
       "kind": "skill",
+      "style": "skill",
       "runs": [
         {
-          "ref": 31,
-          "text": "C++ stuff"
+          "text": "C++ stuff",
+          "style": "body_bold"
         },
         {
-          "ref": 32,
-          "text": ": "
+          "text": ": ",
+          "style": "body"
         },
         {
-          "ref": 33,
-          "text": "STL, Multithreading, GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp."
+          "type": "tab"
+        },
+        {
+          "text": "STL, Multithreading, GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp.",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 1
+      ]
     },
     {
       "id": "p10",
       "kind": "skill",
+      "style": "skill",
       "runs": [
         {
-          "ref": 34,
-          "text": "Python stuff"
+          "text": "Python stuff",
+          "style": "body_bold"
         },
         {
-          "ref": 35,
-          "text": ": "
+          "text": ": ",
+          "style": "body"
         },
         {
-          "ref": 36,
-          "text": "Multiprocessing, asynchrony, Telethon, PyVista, Django, SQLAlchemy, unittest."
+          "type": "tab"
+        },
+        {
+          "text": "Multiprocessing, asynchrony, Telethon, PyVista, Django, SQLAlchemy, unittest.",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 1
+      ]
     },
     {
       "id": "p11",
       "kind": "skill",
+      "style": "skill",
       "runs": [
         {
-          "ref": 37,
-          "text": "Databases"
+          "text": "Databases",
+          "style": "body_bold"
         },
         {
-          "ref": 38,
-          "text": ": "
+          "text": ": ",
+          "style": "body"
         },
         {
-          "ref": 39,
-          "text": "PostgreSQL, SQLite, MSSQL, MySQL."
+          "type": "tab"
+        },
+        {
+          "text": "PostgreSQL, SQLite, MSSQL, MySQL.",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 1
+      ]
     },
     {
       "id": "p12",
       "kind": "skill",
+      "style": "skill",
       "runs": [
         {
-          "ref": 40,
-          "text": "AI:"
+          "text": "AI:",
+          "style": "body_bold"
         },
         {
-          "ref": 41,
-          "text": "Claude Code, OpenAI Codex, MCP, Agentic loops, harness, AI integrations, hooks, context management."
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "text": "Claude Code, OpenAI Codex, MCP, Agentic loops, harness, AI integrations, hooks, context management.",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 2
+      ]
     },
     {
       "id": "p13",
       "kind": "skill",
+      "style": "skill",
       "runs": [
         {
-          "ref": 42,
-          "text": "Tools"
+          "text": "Tools",
+          "style": "body_bold"
         },
         {
-          "ref": 43,
-          "text": ": "
+          "text": ": ",
+          "style": "body"
         },
         {
-          "ref": 44,
-          "text": "Git, GitLab CI/CD, GitHub AR, SVN, Jira, static/dynamic analyzers."
+          "type": "tab"
+        },
+        {
+          "type": "tab"
+        },
+        {
+          "text": "Git, GitLab CI/CD, GitHub AR, SVN, Jira, static/dynamic analyzers.",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 2
+      ]
     },
     {
       "id": "p14",
       "kind": "section_heading",
+      "style": "section_heading_after",
+      "bookmarks": [
+        "_o9xz1uvc47ht"
+      ],
       "runs": [
         {
-          "ref": 45,
-          "text": "EXPERIENCE"
+          "text": "EXPERIENCE",
+          "style": "section_title"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p15",
       "kind": "experience_heading",
+      "style": "experience_heading",
       "runs": [
         {
-          "ref": 46,
-          "text": "C++ Middle Software Engineer — ["
+          "text": "C++ Middle Software Engineer — [",
+          "style": "body_bold"
         },
         {
-          "ref": 47,
-          "text": "SoftServe"
+          "text": "SoftServe",
+          "style": "body"
         },
         {
-          "ref": 48,
-          "text": "] ["
+          "text": "] [",
+          "style": "body_bold"
         },
         {
-          "ref": 49,
-          "text": "USA client with 33 million users"
+          "text": "USA client with 33 million users",
+          "style": "body"
         },
         {
-          "ref": 50,
-          "text": "] — "
+          "text": "] — ",
+          "style": "body_bold"
         },
         {
-          "ref": 51,
-          "text": "Jan 2026 – Sep 2026 (9 months)"
+          "text": "Jan 2026 – Sep 2026 (9 months)",
+          "style": "body_italic"
         },
         {
-          "ref": 52,
-          "text": "Stack:"
+          "type": "break"
         },
         {
-          "ref": 53,
-          "text": " C++, Python, Protobuf, IPC, ETW, GitLab CI/CD, Claude Code, Codex, Ollama, AI orchestration & agentic loops"
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " C++, Python, Protobuf, IPC, ETW, GitLab CI/CD, Claude Code, Codex, Ollama, AI orchestration & agentic loops",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p16",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 54,
-          "text": "Delivered 6 PoC implementations and iterative design refinements aligned with stakeholder requirements;"
+          "text": "Delivered 6 PoC implementations and iterative design refinements aligned with stakeholder requirements;",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "2"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p17",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 55,
-          "text": "Suggested and implemented 8 solution architectures, iteratively creating 15 DRDs (design research documents);"
+          "text": "Suggested and implemented 8 solution architectures, iteratively creating 15 DRDs (design research documents);",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "2"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p18",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 56,
-          "text": "Designed 4 EVT (engineering verification tests) articles and kept docs updated across an 8-repository setup;"
+          "text": "Designed 4 EVT (engineering verification tests) articles and kept docs updated across an 8-repository setup;",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "2"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p19",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 57,
-          "text": "Diagnosed a focus-switch race affecting profile switching and directed migration from unreliable Windows hooks to Microsoft-recommended ETW, retaining hooks/WMI as fallback paths."
+          "text": "Diagnosed a focus-switch race affecting profile switching and directed migration from unreliable Windows hooks to Microsoft-recommended ETW, retaining hooks/WMI as fallback paths.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "2"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p20",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 58,
-          "text": "Designed an event-driven process-state cache and snapshot-based internal consistency recovery, replacing per-second process-list requesting and path resolving with data carried directly by ETW events."
+          "text": "Designed an event-driven process-state cache and snapshot-based internal consistency recovery, replacing per-second process-list requesting and path resolving with data carried directly by ETW events.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "2"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p21",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 59,
-          "text": "Architected an isolated ETW library with RAII-based session/provider management and event sinks (dependency injection), separating ETW lifecycle concerns from the service’s IPC/event-dispatching stack logic."
+          "text": "Architected an isolated ETW library with RAII-based session/provider management and event sinks (dependency injection), separating ETW lifecycle concerns from the service’s IPC/event-dispatching stack logic.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "2"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p22",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 60,
-          "text": "Designed asynchronous event processing, automatic ETW session recovery, and Session 0 operation under a restricted virtual account with Windows DACL/ACE security configuration."
+          "text": "Designed asynchronous event processing, automatic ETW session recovery, and Session 0 operation under a restricted virtual account with Windows DACL/ACE security configuration.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "2"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p23",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 61,
-          "text": "Designed and implemented an agentic AI orchestration framework. Integrated it into daily workflows (Jira, Git, GitLab), solved the WIP-context-per-task problem. Established AI-first development."
+          "text": "Designed and implemented an agentic AI orchestration framework. Integrated it into daily workflows (Jira, Git, GitLab), solved the WIP-context-per-task problem. Established AI-first development.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "2"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p24",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 62,
-          "text": "Automated CLI-based verification of ETW library and service implementation exposed concurrency defects, deadlocks, and an ETW session GUID collision that could have suppressed events on some users' systems. "
+          "text": "Automated CLI-based verification of ETW library and service implementation exposed concurrency defects, deadlocks, and an ETW session GUID collision that could have suppressed events on some users' systems. ",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "2"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p25",
       "kind": "experience_heading",
+      "style": "experience_heading",
       "runs": [
         {
-          "ref": 63,
-          "text": "Python Teacher — ["
+          "text": "Python Teacher — [",
+          "style": "body_bold"
         },
         {
-          "ref": 64,
-          "text": "Beetroot Academy"
+          "text": "Beetroot Academy",
+          "style": "body"
         },
         {
-          "ref": 65,
-          "text": "] — "
+          "text": "] — ",
+          "style": "body_bold"
         },
         {
-          "ref": 66,
-          "text": "May 2025 – Oct 2025 (6 months)"
+          "text": "May 2025 – Oct 2025 (6 months)",
+          "style": "body_italic"
         },
         {
-          "ref": 67,
-          "text": "Stack:"
+          "type": "break"
         },
         {
-          "ref": 68,
-          "text": " "
+          "text": "Stack:",
+          "style": "body_bold"
         },
         {
-          "ref": 69,
-          "text": "Python, Django, JetBrains AI, Google Sheets and Apps Scripts"
+          "text": " ",
+          "style": "body_italic"
+        },
+        {
+          "text": "Python, Django, JetBrains AI, Google Sheets and Apps Scripts",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p26",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "beetroot_academy",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 70,
-          "text": "Conducted classes for students aged 14-40 using topic drafts. Created 52 presentations in Google Slides."
+          "text": "Conducted classes for students aged 14-40 using topic drafts. Created 52 presentations in Google Slides.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "5"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p27",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "beetroot_academy",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 71,
-          "text": "Created 52 lessons from scratch, engaging students through pair programming and group tasks."
+          "text": "Created 52 lessons from scratch, engaging students through pair programming and group tasks.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "5"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p28",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "beetroot_academy",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 72,
-          "text": "Got great feedback from students; some of them moved to my group searching for a better experience."
+          "text": "Got great feedback from students; some of them moved to my group searching for a better experience.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "5"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p29",
       "kind": "experience_heading",
+      "style": "experience_heading_spaced",
       "runs": [
         {
-          "ref": 73,
-          "text": "Roblox Teacher — ["
+          "text": "Roblox Teacher — [",
+          "style": "body_bold"
         },
         {
-          "ref": 74,
-          "text": "GoITeens"
+          "text": "GoITeens",
+          "style": "body"
         },
         {
-          "ref": 75,
-          "text": "] — "
+          "text": "] — ",
+          "style": "body_bold"
         },
         {
-          "ref": 76,
-          "text": "Jan 2025 – Jan 2026 (1 year 1 month)"
+          "text": "Jan 2025 – Jan 2026 (1 year 1 month)",
+          "style": "body_italic"
         },
         {
-          "ref": 77,
-          "text": "Stack:"
+          "type": "break"
         },
         {
-          "ref": 78,
-          "text": " Roblox Studio, Luau, Google Sheets, Google Apps Scripts"
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " Roblox Studio, Luau, Google Sheets, Google Apps Scripts",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p30",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "goiteens",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 79,
-          "text": "Conducted"
+          "text": "Conducted",
+          "style": "body"
         },
         {
-          "ref": 80,
-          "text": " classes for children using Junior and Kids. Reviewed each homework thoroughly."
+          "text": " classes for children using Junior and Kids. Reviewed each homework thoroughly.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "4"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p31",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "goiteens",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 81,
-          "text": "Overhauled 52 obsolete lessons; Per-topic unique maps, methodologies, motivation, and evaluation schemas."
+          "text": "Overhauled 52 obsolete lessons; Per-topic unique maps, methodologies, motivation, and evaluation schemas.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "4"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p32",
       "kind": "list_item",
+      "style": "list_item_end",
+      "list": {
+        "group": "goiteens",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 82,
-          "text": "Got brilliant feedback from children and their parents, a lot of suggestions to continue individual mentoring."
+          "text": "Got brilliant feedback from children and their parents, a lot of suggestions to continue individual mentoring.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "4"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p33",
       "kind": "experience_heading",
+      "style": "experience_heading_after",
       "runs": [
         {
-          "ref": 83,
-          "text": "Python Bot Developer — ["
+          "text": "Python Bot Developer — [",
+          "style": "body_bold"
         },
         {
-          "ref": 84,
-          "text": "3DHub"
+          "text": "3DHub",
+          "style": "body"
         },
         {
-          "ref": 85,
-          "text": "] — "
+          "text": "] — ",
+          "style": "body_bold"
         },
         {
-          "ref": 86,
-          "text": "Jul 2024 – Nov 2024 (4 months)"
+          "text": "Jul 2024 – Nov 2024 (4 months)",
+          "style": "body_italic"
         },
         {
-          "ref": 87,
-          "text": "Stack:"
+          "type": "break"
         },
         {
-          "ref": 88,
-          "text": " Python, Telethon, PyVista, VTK, PostgreSQL, SQLAlchemy, GitHub, ruff, CI/CD (GitHub Actions Runners)"
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " Python, Telethon, PyVista, VTK, PostgreSQL, SQLAlchemy, GitHub, ruff, CI/CD (GitHub Actions Runners)",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p34",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 89,
-          "text": "Automated manual order processing: volume and price calculation, summarization at the end of the day."
+          "text": "Automated manual order processing: volume and price calculation, summarization at the end of the day.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "1"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p35",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 90,
-          "text": "Developed feature MVP, unit tests, and manual tests. Hot-merged via GitHub Actions runners without DoS."
+          "text": "Developed feature MVP, unit tests, and manual tests. Hot-merged via GitHub Actions runners without DoS.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "1"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p36",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 91,
-          "text": "Achievements: cut daily order processing time by 90%."
+          "text": "Achievements: cut daily order processing time by 90%.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "1"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p37",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 92,
-          "text": "Integrated a Telegram bot to create 3D model previews and automate pricing in the daily workflow."
+          "text": "Integrated a Telegram bot to create 3D model previews and automate pricing in the daily workflow.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "1"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p38",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 93,
-          "text": "Saved up to 4 hours with up to 60 clients a day. Cut a manual job per client (3–5 min → 10 sec)."
+          "text": "Saved up to 4 hours with up to 60 clients a day. Cut a manual job per client (3–5 min → 10 sec).",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "1"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p39",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 94,
-          "text": "Reduced disk usage by 40% and sped up file searches. Built a PostgreSQL-based file searching system."
+          "text": "Reduced disk usage by 40% and sped up file searches. Built a PostgreSQL-based file searching system.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "1"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p40",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 95,
-          "text": "Used multiprocessing and asynchronous handling of each order, so processing of 1 order takes ~10 sec."
+          "text": "Used multiprocessing and asynchronous handling of each order, so processing of 1 order takes ~10 sec.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "1"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p41",
       "kind": "experience_heading",
+      "style": "experience_heading",
       "runs": [
         {
-          "ref": 96,
-          "text": "C++ Game Developer — ["
+          "text": "C++ Game Developer — [",
+          "style": "body_bold"
         },
         {
-          "ref": 97,
-          "text": "Gameloft Lviv"
+          "text": "Gameloft Lviv",
+          "style": "body"
         },
         {
-          "ref": 98,
-          "text": "] — "
+          "text": "] — ",
+          "style": "body_bold"
         },
         {
-          "ref": 99,
-          "text": "Sep 2021 – Mar 2024 (2 years 6 months)"
+          "text": "Sep 2021 – Mar 2024 (2 years 6 months)",
+          "style": "body_italic"
         },
         {
-          "ref": 100,
-          "text": "Stack:"
+          "type": "break"
         },
         {
-          "ref": 101,
-          "text": " C++, UE 4.27, Python, Bash, Nintendo SDK, GitLab, SVN"
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " C++, UE 4.27, Python, Bash, Nintendo SDK, GitLab, SVN",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p42",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 102,
-          "text": "Led development of 5 major features across 3 recent updates of The Oregon Trail to the Nintendo Switch."
+          "text": "Led development of 5 major features across 3 recent updates of The Oregon Trail to the Nintendo Switch.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "3"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p43",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 103,
-          "text": "Developed a modular character customization menu integrated with the C++ gameplay simulation core."
+          "text": "Developed a modular character customization menu integrated with the C++ gameplay simulation core.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "3"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p44",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 104,
-          "text": "Reworked a static weather system driven by a custom UE story-graph editor into a dynamic one."
+          "text": "Reworked a static weather system driven by a custom UE story-graph editor into a dynamic one.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "3"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p45",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 105,
-          "text": "Developed a contracts meta-game system, including bounty conditions for gameplay scenarios."
+          "text": "Developed a contracts meta-game system, including bounty conditions for gameplay scenarios.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "3"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p46",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 106,
-          "text": "Integrated Gameloft’s event telemetry to analyze player reactions and subsequently plan updates."
+          "text": "Integrated Gameloft’s event telemetry to analyze player reactions and subsequently plan updates.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "3"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p47",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 107,
-          "text": "Overhauled the inventory system for gamepad-first interaction, improving navigation and usability."
+          "text": "Overhauled the inventory system for gamepad-first interaction, improving navigation and usability.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "3"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p48",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 108,
-          "text": "Implemented memory-level anti-cheat mechanisms targeting leaderboard exploits."
+          "text": "Implemented memory-level anti-cheat mechanisms targeting leaderboard exploits.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "3"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p49",
       "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
       "runs": [
         {
-          "ref": 109,
-          "text": "Optimized the Nintendo Switch port by reducing memory usage within a platform’s memory constraints."
+          "text": "Optimized the Nintendo Switch port by reducing memory usage within a platform’s memory constraints.",
+          "style": "body"
         }
-      ],
-      "list": {
-        "ilvl": "0",
-        "numId": "3"
-      },
-      "tab_count": 0
+      ]
     },
     {
       "id": "p50",
       "kind": "section_heading",
+      "style": "section_heading_after",
+      "bookmarks": [
+        "_bdjhibvpnn9u"
+      ],
       "runs": [
         {
-          "ref": 110,
-          "text": "EDUCATION"
+          "text": "EDUCATION",
+          "style": "section_title"
         }
-      ],
-      "list": null,
-      "tab_count": 0
+      ]
     },
     {
       "id": "p51",
       "kind": "education",
+      "style": "education",
       "runs": [
         {
-          "ref": 111,
-          "text": "Master’s degree in Applied Math — Dnipro State Technical University — 2020"
+          "text": "Master’s degree in Applied Math — Dnipro State Technical University — 2020",
+          "style": "body"
         }
-      ],
-      "list": null,
-      "tab_count": 0
-    }
-  ],
-  "skills": [
-    {
-      "paragraph_id": "p07",
-      "label_refs": [
-        25,
-        26
-      ],
-      "value_refs": [
-        27
-      ],
-      "tab_count": 1
-    },
-    {
-      "paragraph_id": "p08",
-      "label_refs": [
-        28,
-        29
-      ],
-      "value_refs": [
-        30
-      ],
-      "tab_count": 1
-    },
-    {
-      "paragraph_id": "p09",
-      "label_refs": [
-        31,
-        32
-      ],
-      "value_refs": [
-        33
-      ],
-      "tab_count": 1
-    },
-    {
-      "paragraph_id": "p10",
-      "label_refs": [
-        34,
-        35
-      ],
-      "value_refs": [
-        36
-      ],
-      "tab_count": 1
-    },
-    {
-      "paragraph_id": "p11",
-      "label_refs": [
-        37,
-        38
-      ],
-      "value_refs": [
-        39
-      ],
-      "tab_count": 1
-    },
-    {
-      "paragraph_id": "p12",
-      "label_refs": [
-        40
-      ],
-      "value_refs": [
-        41
-      ],
-      "tab_count": 2
-    },
-    {
-      "paragraph_id": "p13",
-      "label_refs": [
-        42,
-        43
-      ],
-      "value_refs": [
-        44
-      ],
-      "tab_count": 2
+      ]
     }
   ]
 }

@@ -1,122 +1,59 @@
-#!/usr/bin/env python3
-"""Editable resume text model. Formatting and OOXML structure live elsewhere."""
+"""Semantic resume content model; no OOXML or extracted-document references."""
 from __future__ import annotations
-from dataclasses import dataclass, field
 import json
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
-@dataclass
-class TextFragment:
-    ref: int
-    text: str
-
-@dataclass
-class ParagraphContent:
-    id: str
-    kind: str
-    fragments: list[TextFragment] = field(default_factory=list)
-    list_definition: dict | None = None
-    tab_count: int = 0
-
+@dataclass(frozen=True)
+class ResumeParagraph:
+    data: dict[str, Any]
+    @property
+    def id(self) -> str:
+        return self.data["id"]
     @property
     def text(self) -> str:
-        return "".join(fragment.text for fragment in self.fragments)
-
-    def replace_text(self, value: str) -> None:
-        """Replace a plain one-fragment paragraph without changing its formatting."""
-        if len(self.fragments) != 1:
-            raise ValueError(f"{self.id} has {len(self.fragments)} styled fragments; edit its fragments individually")
-        self.fragments[0].text = value
-
-    def edit_fragment(self, ref: int, value: str) -> None:
-        for fragment in self.fragments:
-            if fragment.ref == ref:
-                fragment.text = value
-                return
-        raise KeyError(f"Text reference {ref} does not belong to {self.id}")
+        out = []
+        for item in self.data["runs"]:
+            if "text" in item: out.append(item["text"])
+            elif item.get("type") == "tab": out.append("\t")
+            elif item.get("type") == "break": out.append("\n")
+        return "".join(out)
 
 @dataclass
-class SkillRow:
-    paragraph_id: str
-    label_refs: list[int]
-    value_refs: list[int]
-    tab_count: int
-
-    def label(self, content: "ResumeContent") -> str:
-        return content.text_for_refs(self.label_refs)
-
-    def value(self, content: "ResumeContent") -> str:
-        return content.text_for_refs(self.value_refs)
-
-    def set_label(self, content: "ResumeContent", value: str) -> None:
-        content.set_refs(self.label_refs, value)
-
-    def set_value(self, content: "ResumeContent", value: str) -> None:
-        content.set_refs(self.value_refs, value)
-
-@dataclass
-class ResumeContent:
-    paragraphs: list[ParagraphContent]
-    skills: list[SkillRow]
-
+class ResumeDocument:
+    paragraphs: list[ResumeParagraph]
+    source_path: Path
     @classmethod
-    def load(cls, path: Path) -> "ResumeContent":
+    def load(cls, path: Path, formatting: dict[str, Any]) -> "ResumeDocument":
         raw = json.loads(path.read_text(encoding="utf-8"))
-        paragraphs = [ParagraphContent(
-            id=p["id"], kind=p["kind"],
-            fragments=[TextFragment(int(r["ref"]), r["text"]) for r in p["runs"]],
-            list_definition=p.get("list"), tab_count=int(p.get("tab_count", 0)),
-        ) for p in raw["paragraphs"]]
-        skills = [SkillRow(s["paragraph_id"], s["label_refs"], s["value_refs"], s["tab_count"]) for s in raw["skills"]]
-        model = cls(paragraphs, skills)
-        model.validate()
+        if raw.get("schema_version") != 3: raise ValueError("Expected content schema version 3")
+        model = cls([ResumeParagraph(p) for p in raw.get("paragraphs", [])], path)
+        model.validate(formatting)
         return model
-
-    def validate(self) -> None:
-        refs = [f.ref for p in self.paragraphs for f in p.fragments]
-        if len(refs) != len(set(refs)):
-            raise ValueError("A text reference is defined more than once")
-        if sorted(refs) != list(range(len(refs))):
-            raise ValueError("Text references must be contiguous and start at zero")
-        known = {p.id for p in self.paragraphs}
-        if any(s.paragraph_id not in known for s in self.skills):
-            raise ValueError("Skill row references an unknown paragraph")
-
-    def by_id(self, paragraph_id: str) -> ParagraphContent:
-        return next(p for p in self.paragraphs if p.id == paragraph_id)
-
-    def text_for_refs(self, refs: list[int]) -> str:
-        lookup = {f.ref: f.text for p in self.paragraphs for f in p.fragments}
-        return "".join(lookup[r] for r in refs)
-
-    def set_refs(self, refs: list[int], value: str) -> None:
-        fragments = {f.ref: f for p in self.paragraphs for f in p.fragments}
-        if not refs:
-            raise ValueError("Cannot assign text to an empty fragment group")
-        fragments[refs[0]].text = value
-        for ref in refs[1:]:
-            fragments[ref].text = ""
-
-    def text_nodes(self) -> list[str]:
-        values = [None] * sum(len(p.fragments) for p in self.paragraphs)
+    def validate(self, formatting: dict[str, Any]) -> None:
+        ids, bookmarks = set(), set()
         for p in self.paragraphs:
-            for fragment in p.fragments:
-                values[fragment.ref] = fragment.text
-        if any(value is None for value in values):
-            raise ValueError("Missing text reference")
-        return values
-
-    def save(self, path: Path) -> None:
-        raw = {
-            "schema_version": 2,
-            "paragraphs": [{
-                "id": p.id, "kind": p.kind,
-                "runs": [{"ref": f.ref, "text": f.text} for f in p.fragments],
-                "list": p.list_definition, "tab_count": p.tab_count,
-            } for p in self.paragraphs],
-            "skills": [{
-                "paragraph_id": s.paragraph_id, "label_refs": s.label_refs,
-                "value_refs": s.value_refs, "tab_count": s.tab_count,
-            } for s in self.skills],
-        }
-        path.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            d = p.data
+            if not d.get("id") or d["id"] in ids: raise ValueError(f"Missing or duplicate paragraph id: {d.get('id')!r}")
+            ids.add(d["id"])
+            if d.get("style") not in formatting["paragraph_styles"]: raise ValueError(f"{p.id}: unknown paragraph style")
+            if not d.get("runs"): raise ValueError(f"{p.id}: paragraph has no inline elements")
+            for item in d["runs"]:
+                if "text" in item:
+                    if not item["text"]: raise ValueError(f"{p.id}: empty text run")
+                    if item.get("style") not in formatting["run_styles"]: raise ValueError(f"{p.id}: unknown run style")
+                    if "link" in item and not item["link"].startswith(("https://", "http://", "mailto:")): raise ValueError(f"{p.id}: invalid hyperlink")
+                elif item.get("type") not in {"tab", "break"}: raise ValueError(f"{p.id}: invalid inline element {item!r}")
+            for name in d.get("bookmarks", []):
+                if name in bookmarks: raise ValueError(f"Duplicate bookmark: {name}")
+                bookmarks.add(name)
+            if d.get("list", {}).get("level", 0) < 0: raise ValueError(f"{p.id}: invalid list level")
+    def by_id(self, paragraph_id: str) -> ResumeParagraph:
+        for p in self.paragraphs:
+            if p.id == paragraph_id: return p
+        raise KeyError(paragraph_id)
+    def plain_text(self) -> list[str]:
+        return [p.text for p in self.paragraphs]
+    def save(self) -> None:
+        self.source_path.write_text(json.dumps({"schema_version": 3, "paragraphs": [p.data for p in self.paragraphs]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

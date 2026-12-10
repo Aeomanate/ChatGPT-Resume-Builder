@@ -1,25 +1,135 @@
-#!/usr/bin/env python3
-"""Minimal deterministic serializer for the preserved OOXML element model."""
+"""Generate OOXML from semantic content and named styles."""
 from __future__ import annotations
-from xml.sax.saxutils import escape
+import xml.etree.ElementTree as ET
+from typing import Any
 
-def xml_text(value: str) -> str:
-    return escape(value, {'"': '&quot;'})
+W="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+R="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+PKG="http://schemas.openxmlformats.org/package/2006/relationships"
+CT="http://schemas.openxmlformats.org/package/2006/content-types"
+XML="http://www.w3.org/XML/1998/namespace"
+NS={"w":W,"r":R,"rel":PKG,"ct":CT}
+for prefix,uri in NS.items(): ET.register_namespace(prefix,uri)
 
-def emit_node(node: dict, text_nodes: list[str] | None = None) -> str:
-    tag = node["tag"]
-    attrs = "".join(f' {key}="{xml_text(str(value))}"' for key, value in node.get("attrs", []))
-    content = node.get("content", [])
-    if not content:
-        return f"<{tag}{attrs}/>"
-    body = []
-    for item in content:
-        if "text_ref" in item:
-            if text_nodes is None:
-                raise RuntimeError("Text reference without a content source")
-            body.append(xml_text(text_nodes[item["text_ref"]]))
-        elif "text" in item:
-            body.append(xml_text(item["text"]))
-        else:
-            body.append(emit_node(item["element"], text_nodes))
-    return f"<{tag}{attrs}>" + "".join(body) + f"</{tag}>"
+def q(tag: str, ns: str=W) -> str: return f"{{{ns}}}{tag}"
+def el(parent: ET.Element, tag: str, attrs: dict[str,Any]|None=None) -> ET.Element:
+    ns=ET.QName(parent.tag).namespace or W
+    encoded={}
+    for key,value in (attrs or {}).items():
+        if ":" in key:
+            prefix,name=key.split(":",1); encoded[q(name,NS[prefix])]=str(value)
+        else: encoded[q(key,ns)]=str(value)
+    return ET.SubElement(parent,q(tag,ns),encoded)
+def xml(root: ET.Element) -> bytes: return ET.tostring(root,encoding="UTF-8",xml_declaration=True,short_empty_elements=True)
+def pid(name: str) -> str: return "P"+"".join(x.capitalize() for x in name.split("_"))
+def rid(name: str) -> str: return "R"+"".join(x.capitalize() for x in name.split("_"))
+def fonts(parent: ET.Element,name: str) -> None: el(parent,"rFonts",{"ascii":name,"hAnsi":name,"eastAsia":name,"cs":name})
+def run_props(parent: ET.Element,spec: dict[str,Any],default_font: str) -> None:
+    fonts(parent,spec.get("font",default_font))
+    if spec.get("bold"): el(parent,"b"); el(parent,"bCs")
+    if spec.get("italic"): el(parent,"i"); el(parent,"iCs")
+    if spec.get("underline"): el(parent,"u",{"val":spec["underline"]})
+    if spec.get("color"): el(parent,"color",{"val":spec["color"]})
+    if spec.get("size"): el(parent,"sz",{"val":spec["size"]}); el(parent,"szCs",{"val":spec["size"]})
+
+def build_styles(fmt: dict[str,Any]) -> bytes:
+    root=ET.Element(q("styles")); defaults=el(root,"docDefaults")
+    rp=el(el(defaults,"rPrDefault"),"rPr"); fonts(rp,fmt["default_font"])
+    el(rp,"sz",{"val":fmt["default_size"]}); el(rp,"szCs",{"val":fmt["default_size"]}); el(rp,"color",{"val":fmt["default_color"]})
+    pp=el(el(defaults,"pPrDefault"),"pPr"); el(pp,"spacing",{"line":240,"lineRule":"auto"})
+    normal=el(root,"style",{"type":"paragraph","default":1,"styleId":"Normal"}); el(normal,"name",{"val":"Normal"}); el(normal,"qFormat")
+    for name,spec in fmt["paragraph_styles"].items():
+        s=el(root,"style",{"type":"paragraph","styleId":pid(name)}); el(s,"name",{"val":name.replace("_"," ").title()}); el(s,"basedOn",{"val":"Normal"})
+        ppr=el(s,"pPr"); el(ppr,"spacing",{"before":spec.get("before",0),"after":spec.get("after",0),"line":spec.get("line",240),"lineRule":"auto"})
+        if spec.get("alignment"): el(ppr,"jc",{"val":spec["alignment"]})
+        if "left" in spec: el(ppr,"ind",{"left":spec["left"],"hanging":spec.get("hanging",0)})
+        if spec.get("keep_with_next"): el(ppr,"keepNext")
+        if spec.get("base_size") or spec.get("base_color"):
+            rpr=el(s,"rPr"); fonts(rpr,fmt["default_font"]); size=spec.get("base_size",fmt["default_size"])
+            el(rpr,"sz",{"val":size}); el(rpr,"szCs",{"val":size})
+            if spec.get("base_color"): el(rpr,"color",{"val":spec["base_color"]})
+    for name,spec in fmt["run_styles"].items():
+        s=el(root,"style",{"type":"character","styleId":rid(name)}); el(s,"name",{"val":name.replace("_"," ").title()}); el(s,"basedOn",{"val":"DefaultParagraphFont"})
+        run_props(el(s,"rPr"),spec,fmt["default_font"])
+    return xml(root)
+
+def build_document(doc: Any,fmt: dict[str,Any],link_ids: dict[str,str],num_ids: dict[str,int]) -> bytes:
+    root=ET.Element(q("document")); body=el(root,"body"); bookmark_id=0
+    for para in doc.paragraphs:
+        data=para.data; p=el(body,"p"); ppr=el(p,"pPr"); el(ppr,"pStyle",{"val":pid(data["style"])})
+        if data.get("list"):
+            np=el(ppr,"numPr"); el(np,"ilvl",{"val":data["list"].get("level",0)}); el(np,"numId",{"val":num_ids[data["list"]["group"]]})
+        current_bookmarks=[]
+        for name in data.get("bookmarks",[]):
+            current_bookmarks.append(bookmark_id); el(p,"bookmarkStart",{"id":bookmark_id,"name":name}); bookmark_id+=1
+        for item in data["runs"]:
+            if item.get("type")=="tab": el(el(p,"r"),"tab"); continue
+            if item.get("type")=="break": el(el(p,"r"),"br"); continue
+            parent=p
+            if item.get("link"): parent=el(p,"hyperlink",{"r:id":link_ids[item["link"]]})
+            run=el(parent,"r"); el(el(run,"rPr"),"rStyle",{"val":rid(item["style"])})
+            t=el(run,"t"); t.text=item["text"]
+            if t.text[:1].isspace() or t.text[-1:].isspace() or "  " in t.text: t.set(q("space",XML),"preserve")
+        for bookmark in current_bookmarks: el(p,"bookmarkEnd",{"id":bookmark})
+    section=el(body,"sectPr"); page=fmt["page"]; el(section,"pgSz",{"w":page["width"],"h":page["height"],"orient":page["orientation"]})
+    m=page["margins"]; el(section,"pgMar",{"top":m["top"],"right":m["right"],"bottom":m["bottom"],"left":m["left"],"header":m["header"],"footer":m["footer"]})
+    return xml(root)
+
+def build_numbering(groups: list[str],fmt: dict[str,Any]) -> bytes:
+    root=ET.Element(q("numbering")); spec=fmt["numbering"]; abstract=el(root,"abstractNum",{"abstractNumId":0})
+    el(abstract,"multiLevelType",{"val":"singleLevel"}); lvl=el(abstract,"lvl",{"ilvl":0})
+    el(lvl,"start",{"val":1}); el(lvl,"numFmt",{"val":spec["format"]}); el(lvl,"lvlText",{"val":spec["text"]}); el(lvl,"lvlJc",{"val":"left"})
+    ppr=el(lvl,"pPr"); tabs=el(ppr,"tabs"); el(tabs,"tab",{"val":"num","pos":spec["left"]}); el(ppr,"ind",{"left":spec["left"],"hanging":spec["hanging"]})
+    run_props(el(lvl,"rPr"),{"font":spec["font"]},spec["font"])
+    for index,_ in enumerate(groups,1): el(el(root,"num",{"numId":index}),"abstractNumId",{"val":0})
+    return xml(root)
+
+def build_settings(fmt: dict[str,Any]) -> bytes:
+    root=ET.Element(q("settings")); el(root,"embedTrueTypeFonts"); el(root,"defaultTabStop",{"val":fmt["default_tab_stop"]})
+    compat=el(root,"compat"); el(compat,"compatSetting",{"name":"compatibilityMode","uri":"http://schemas.microsoft.com/office/word","val":15})
+    return xml(root)
+
+def build_font_table(fmt: dict[str,Any]) -> tuple[bytes,bytes]:
+    root=ET.Element(q("fonts")); font=el(root,"font",{"name":fmt["default_font"]}); el(font,"family",{"val":"swiss"})
+    for tag,rid_value in (("embedRegular","rId1"),("embedBold","rId2"),("embedItalic","rId3"),("embedBoldItalic","rId4")):
+        el(font,tag,{"fontKey":"{00000000-0000-0000-0000-000000000000}","r:id":rid_value,"subsetted":0})
+    rel=ET.Element(q("Relationships",PKG))
+    for index,target in enumerate(fmt["fonts"].values(),1):
+        el(rel,"Relationship",{"Id":f"rId{index}","Type":"http://schemas.openxmlformats.org/officeDocument/2006/relationships/font","Target":f"fonts/{target}"})
+    return xml(root),xml(rel)
+
+def build_document_rels(links: dict[str,str]) -> bytes:
+    root=ET.Element(q("Relationships",PKG))
+    for rid_value,kind,target in (("rId1","styles","styles.xml"),("rId2","numbering","numbering.xml"),("rId3","settings","settings.xml"),("rId4","fontTable","fontTable.xml")):
+        el(root,"Relationship",{"Id":rid_value,"Type":f"http://schemas.openxmlformats.org/officeDocument/2006/relationships/{kind}","Target":target})
+    for url,rid_value in links.items():
+        el(root,"Relationship",{"Id":rid_value,"Type":"http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink","Target":url,"TargetMode":"External"})
+    return xml(root)
+
+def build_root_rels() -> bytes:
+    root=ET.Element(q("Relationships",PKG)); el(root,"Relationship",{"Id":"rId1","Type":"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument","Target":"word/document.xml"})
+    return xml(root)
+
+def build_content_types() -> bytes:
+    root=ET.Element(q("Types",CT))
+    el(root,"Default",{"Extension":"rels","ContentType":"application/vnd.openxmlformats-package.relationships+xml"})
+    el(root,"Default",{"Extension":"xml","ContentType":"application/xml"}); el(root,"Default",{"Extension":"ttf","ContentType":"application/x-font-ttf"})
+    overrides={"/word/document.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml","/word/styles.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml","/word/numbering.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml","/word/settings.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml","/word/fontTable.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"}
+    for name,typ in overrides.items(): el(root,"Override",{"PartName":name,"ContentType":typ})
+    return xml(root)
+
+def build_parts(doc: Any,fmt: dict[str,Any]) -> tuple[dict[str,bytes],dict[str,str]]:
+    links=[]; groups=[]
+    for p in doc.paragraphs:
+        if p.data.get("list") and p.data["list"]["group"] not in groups: groups.append(p.data["list"]["group"])
+        for item in p.data["runs"]:
+            if item.get("link") and item["link"] not in links: links.append(item["link"])
+    link_ids={url:f"rId{index+5}" for index,url in enumerate(links)}
+    num_ids={group:index for index,group in enumerate(groups,1)}
+    font_table,font_rels=build_font_table(fmt)
+    parts={"[Content_Types].xml":build_content_types(),"_rels/.rels":build_root_rels(),
+      "word/document.xml":build_document(doc,fmt,link_ids,num_ids),"word/styles.xml":build_styles(fmt),
+      "word/numbering.xml":build_numbering(groups,fmt),"word/settings.xml":build_settings(fmt),
+      "word/fontTable.xml":font_table,"word/_rels/document.xml.rels":build_document_rels(link_ids),
+      "word/_rels/fontTable.xml.rels":font_rels}
+    return parts,link_ids

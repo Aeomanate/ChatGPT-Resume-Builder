@@ -1,55 +1,41 @@
 # AeoCurResumeBuilder
 
-The sole maintained, plug-and-play DOCX generator. The original DOCX is not required at build time.
+A semantic, standard-library-only DOCX resume generator. It creates a new Word document from editable content and named styles; it does not load, clone, or patch an existing DOCX.
 
 ## Build
 
-Requirement: Python 3.10+; standard library only.
+Python 3.10+; no third-party dependencies.
 
-- Windows: run `build.bat`.
-- Linux/macOS: run `./build.sh`.
+- Windows: run build.bat.
+- Linux/macOS: run ./build.sh.
+- Output: output/resume.docx.
 
-Default output: `output/resume.docx`. Generated DOCX files and verification reports are ignored by Git.
+The build runs unit tests, generates the DOCX, and validates content, structure, lists, tabs, bookmarks, hyperlinks, page geometry, and embedded fonts. CI also renders with LibreOffice and checks the one-page requirement.
 
 ## Edit the resume
 
-Edit `definitions/content.json`. It contains 52 paragraphs, stable paragraph IDs, semantic kinds, and text fragments matching the original Word runs. Change text values while preserving IDs, fragment references, list metadata, and skill references.
+- definitions/content.json is the authoritative document content and semantic paragraph order.
+- definitions/formatting.json is the authoritative page, paragraph-style, run-style, numbering, and font configuration.
+- definitions/assets/fonts/ contains the four embedded Nunito Sans font faces.
 
-For programmatic edits, import `ResumeContent`:
+Each paragraph has a stable ID, semantic kind, named paragraph style, and ordered inline elements. Text runs refer to named character styles; tabs and line breaks are explicit elements; hyperlinks store their destination; list items identify a semantic list group. No numeric run references or XML-node paths are used.
 
-```python
-from pathlib import Path
-from resume_content import ResumeContent
+Change text in the relevant runs[].text values. Change layout in formatting.json. Add a paragraph by adding one semantic paragraph object and selecting existing or new named styles.
 
-path = Path("definitions/content.json")
-content = ResumeContent.load(path)
-content.by_id("p04").replace_text("Updated summary paragraph.")
-content.skills[0].set_value(content, "C++, Python, SQL, Bash, Luau, ...")
-content.save(path)
-```
+## Design rules
 
-Use `paragraph.edit_fragment(ref, text)` for rich paragraphs. `set_value()` retains actual Word tab alignment.
-
-## Runtime definitions
-
-- `definitions/content.json`: editable text, paragraph identity, list classification, and skill references.
-- `definitions/document_structure.json`: required OOXML model for hyperlinks, bookmarks, tabs, line breaks, direct formatting, and section properties. It is extracted data, but it is a runtime input—not a disposable build output. Do not delete or ignore it unless the generator is redesigned to replace this model.
-- `definitions/formatting/`: required font, color, theme, styles, numbering, and settings definitions.
-- `definitions/package/` and `definitions/package_manifest.json`: required package relationships, entry order, and metadata.
-- `definitions/assets/fonts/`: embedded Nunito Sans font resources.
-
-Ordinary vacancy tailoring changes only `definitions/content.json`.
+- Content and formatting are independent inputs.
+- Paragraph styles own spacing, alignment, indentation, and keep-with-next behavior.
+- Character styles own font, size, color, bold, italic, and underline.
+- Lists are real Word numbering paragraphs, not typed bullet glyphs.
+- Skills use real Word tab elements.
+- Hyperlinks and bookmarks are generated from semantic document metadata.
+- Page geometry and margins are generated from named settings.
+- Nunito Sans font faces are embedded in the DOCX.
+- The source DOCX is not required for a clean build.
 
 ## Validation
 
-The generator validates the ZIP package, paragraph text, real Word list paragraphs, tab elements, core OOXML parts, and embedded fonts. Optional exact-original comparison requires an external canonical DOCX.
+verify.py validates generated output against semantic definitions. Binary identity with a source file is intentionally not checked: this generator creates a valid editable document rather than reproducing another document's internal XML bytes.
 
-```sh
-python3 verify.py /path/to/original.docx output/resume.docx --report output/original-comparison.json
-```
-
-Generated output and reports are not committed.
-
-## Inspect formatting
-
-Run `python3 inspect_formatting.py` to inspect font, theme, style, color, direct-formatting, numbering, and page-layout details.
+Run python3 -m unittest discover -s tests -v, then python3 verify.py output/resume.docx.

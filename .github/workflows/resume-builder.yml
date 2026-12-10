@@ -1,0 +1,33 @@
+name: Resume builder
+on:
+  push:
+    branches: [main, add-resume-builder-project]
+  pull_request:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run generator tests
+        working-directory: AeoCurResumeBuilder
+        run: python -m unittest discover -s tests -v
+      - name: Build DOCX
+        working-directory: AeoCurResumeBuilder
+        run: python generate_resume.py
+      - name: Render and verify one-page layout
+        working-directory: AeoCurResumeBuilder
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer poppler-utils
+          mkdir -p "$HOME/.local/share/fonts" output
+          cp definitions/assets/fonts/*.ttf "$HOME/.local/share/fonts/"
+          fc-cache -f
+          libreoffice --headless --convert-to pdf --outdir output output/resume.docx
+          pages=$(pdfinfo output/resume.pdf | awk '/^Pages:/ {print $2}')
+          echo "[layout] PDF pages: $pages"
+          test "$pages" = "1"
