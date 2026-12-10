@@ -31,7 +31,10 @@ def validate_docx(path: Path,content_path: Path,formatting_path: Path) -> dict:
         lists=sum(p.find("./"+W+"pPr/"+W+"numPr") is not None for p in paragraphs)
         expected_lists=sum("list" in p.data for p in doc.paragraphs)
         if lists!=expected_lists: raise ValueError(f"Word list count mismatch: {lists} != {expected_lists}")
-        tabs=sum(1 for _ in root.iter(W+"tab")); expected_tabs=sum(x.get("type")=="tab" for p in doc.paragraphs for x in p.data["runs"])
+        tabs=sum(1 for _ in root.iter(W+"tab"))
+        expected_tabs=sum(x.get("type")=="tab" for p in doc.paragraphs
+                          for field in (("label","value") if p.data.get("kind")=="skill" else ("runs",))
+                          for x in p.data[field])
         breaks=sum(1 for _ in root.iter(W+"br")); expected_breaks=sum(x.get("type")=="break" for p in doc.paragraphs for x in p.data["runs"])
         bookmarks=sum(1 for _ in root.iter(W+"bookmarkStart")); expected_bookmarks=sum(len(p.data.get("bookmarks",[])) for p in doc.paragraphs)
         links=sum(1 for _ in root.iter(W+"hyperlink")); expected_links=sum(bool(x.get("link")) for p in doc.paragraphs for x in p.data["runs"])

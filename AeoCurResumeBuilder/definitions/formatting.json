@@ -63,13 +63,7 @@
     "skill": {
       "before": 0,
       "after": 0,
-      "line": 240,
-      "tabs": [
-        {
-          "position": 1440,
-          "alignment": "left"
-        }
-      ]
+      "line": 240
     },
     "experience_heading": {
       "before": 120,
@@ -172,5 +166,12 @@
     "bold": "NunitoSans-bold.ttf",
     "italic": "NunitoSans-italic.ttf",
     "bold_italic": "NunitoSans-boldItalic.ttf"
+  },
+  "tables": {
+    "skills": {
+      "width_pct": 5000,
+      "layout": "autofit",
+      "cell_margin": 0
+    }
   }
 }

@@ -19,25 +19,34 @@ class ResumeGeneratorTests(unittest.TestCase):
         self.assertTrue(ids)
         self.assertEqual(len(ids), len(set(ids)))
 
-    def test_skill_values_share_an_explicit_tab_column(self):
+    def test_skills_use_semantic_fields_and_autofit_table(self):
         fmt = FormattingSet.load(DEFINITIONS / "formatting.json")
         doc = ResumeDocument.load(DEFINITIONS / "content.json", fmt.data)
-        skill_tabs = [sum(item.get("type") == "tab" for item in p.data["runs"])
-                      for p in doc.paragraphs if p.data["style"] == "skill"]
+        skills = [p for p in doc.paragraphs if p.data.get("kind") == "skill"]
 
-        self.assertTrue(skill_tabs)
-        self.assertTrue(all(count == 1 for count in skill_tabs))
-        expected = fmt.data["paragraph_styles"]["skill"]["tabs"][0]["position"]
+        self.assertTrue(skills)
+        self.assertTrue(all(p.data.get("label") and p.data.get("value") for p in skills))
+        self.assertTrue(all("runs" not in p.data for p in skills))
+        self.assertNotIn("tabs", fmt.data["paragraph_styles"]["skill"])
+
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "resume.docx"
             build(output)
             with zipfile.ZipFile(output) as archive:
-                styles = ET.fromstring(archive.read("word/styles.xml"))
+                document = ET.fromstring(archive.read("word/document.xml"))
             ns = {"w": W}
-            skill_style = styles.find(".//w:style[@w:styleId='PSkill']/w:pPr/w:tabs/w:tab", ns)
-            self.assertIsNotNone(skill_style)
-            self.assertEqual(skill_style.get(f"{{{W}}}pos"), str(expected))
-            self.assertEqual(skill_style.get(f"{{{W}}}val"), "left")
+            tables = document.findall(".//w:tbl", ns)
+            self.assertEqual(len(tables), 1)
+            table = tables[0]
+            layout = table.find("./w:tblPr/w:tblLayout", ns)
+            width = table.find("./w:tblPr/w:tblW", ns)
+            self.assertIsNotNone(layout)
+            self.assertEqual(layout.get(f"{{{W}}}type"), "autofit")
+            self.assertEqual(width.get(f"{{{W}}}type"), "pct")
+            rows = table.findall("./w:tr", ns)
+            self.assertEqual(len(rows), len(skills))
+            self.assertTrue(all(len(row.findall("./w:tc", ns)) == 2 for row in rows))
+            self.assertFalse(any(table.iter(W + "tab")))
 
     def test_generated_docx_satisfies_structural_invariants(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -169,7 +169,7 @@
       "id": "p07",
       "kind": "skill",
       "style": "skill",
-      "runs": [
+      "label": [
         {
           "text": "Languages",
           "style": "body_bold"
@@ -177,10 +177,9 @@
         {
           "text": ": ",
           "style": "body"
-        },
-        {
-          "type": "tab"
-        },
+        }
+      ],
+      "value": [
         {
           "text": "C++, Python, SQL, Bash, Luau.",
           "style": "body"
@@ -191,7 +190,7 @@
       "id": "p08",
       "kind": "skill",
       "style": "skill",
-      "runs": [
+      "label": [
         {
           "text": "Game Dev",
           "style": "body_bold"
@@ -199,10 +198,9 @@
         {
           "text": ": ",
           "style": "body"
-        },
-        {
-          "type": "tab"
-        },
+        }
+      ],
+      "value": [
         {
           "text": "Unreal Engine 4.27, Blueprints, Nintendo SDK, SFML, pygame.",
           "style": "body"
@@ -213,7 +211,7 @@
       "id": "p09",
       "kind": "skill",
       "style": "skill",
-      "runs": [
+      "label": [
         {
           "text": "C++ stuff",
           "style": "body_bold"
@@ -221,10 +219,9 @@
         {
           "text": ": ",
           "style": "body"
-        },
-        {
-          "type": "tab"
-        },
+        }
+      ],
+      "value": [
         {
           "text": "STL, Multithreading, GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp.",
           "style": "body"
@@ -235,7 +232,7 @@
       "id": "p10",
       "kind": "skill",
       "style": "skill",
-      "runs": [
+      "label": [
         {
           "text": "Python stuff",
           "style": "body_bold"
@@ -243,10 +240,9 @@
         {
           "text": ": ",
           "style": "body"
-        },
-        {
-          "type": "tab"
-        },
+        }
+      ],
+      "value": [
         {
           "text": "Multiprocessing, asynchrony, Telethon, PyVista, Django, SQLAlchemy, unittest.",
           "style": "body"
@@ -257,7 +253,7 @@
       "id": "p11",
       "kind": "skill",
       "style": "skill",
-      "runs": [
+      "label": [
         {
           "text": "Databases",
           "style": "body_bold"
@@ -265,10 +261,9 @@
         {
           "text": ": ",
           "style": "body"
-        },
-        {
-          "type": "tab"
-        },
+        }
+      ],
+      "value": [
         {
           "text": "PostgreSQL, SQLite, MSSQL, MySQL.",
           "style": "body"
@@ -279,14 +274,13 @@
       "id": "p12",
       "kind": "skill",
       "style": "skill",
-      "runs": [
+      "label": [
         {
           "text": "AI:",
           "style": "body_bold"
-        },
-        {
-          "type": "tab"
-        },
+        }
+      ],
+      "value": [
         {
           "text": "Claude Code, OpenAI Codex, MCP, Agentic loops, harness, AI integrations, hooks, context management.",
           "style": "body"
@@ -297,7 +291,7 @@
       "id": "p13",
       "kind": "skill",
       "style": "skill",
-      "runs": [
+      "label": [
         {
           "text": "Tools",
           "style": "body_bold"
@@ -305,10 +299,9 @@
         {
           "text": ": ",
           "style": "body"
-        },
-        {
-          "type": "tab"
-        },
+        }
+      ],
+      "value": [
         {
           "text": "Git, GitLab CI/CD, GitHub AR, SVN, Jira, static/dynamic analyzers.",
           "style": "body"

@@ -38,7 +38,6 @@ class ResumeDocument:
             if not d.get("id") or d["id"] in ids: raise ValueError(f"Missing or duplicate paragraph id: {d.get('id')!r}")
             ids.add(d["id"])
             if d.get("style") not in formatting["paragraph_styles"]: raise ValueError(f"{p.id}: unknown paragraph style")
-            if not d.get("runs"): raise ValueError(f"{p.id}: paragraph has no inline elements")
             for item in d["runs"]:
                 if "text" in item:
                     if not item["text"]: raise ValueError(f"{p.id}: empty text run")

@@ -62,24 +62,54 @@ def build_styles(fmt: dict[str,Any]) -> bytes:
         run_props(el(s,"rPr"),spec,fmt["default_font"])
     return xml(root)
 
+def append_runs(paragraph: ET.Element,items: list[dict[str,Any]],link_ids: dict[str,str]) -> None:
+    for item in items:
+        if item.get("type")=="tab": el(el(paragraph,"r"),"tab"); continue
+        if item.get("type")=="break": el(el(paragraph,"r"),"br"); continue
+        parent=paragraph
+        if item.get("link"): parent=el(paragraph,"hyperlink",{"r:id":link_ids[item["link"]]})
+        run=el(parent,"r"); el(el(run,"rPr"),"rStyle",{"val":rid(item["style"])})
+        t=el(run,"t"); t.text=item["text"]
+        if t.text[:1].isspace() or t.text[-1:].isspace() or "  " in t.text: t.set(q("space",XML),"preserve")
+
+def append_skill_table(body: ET.Element,rows: list[Any],fmt: dict[str,Any],link_ids: dict[str,str]) -> None:
+    spec=fmt["tables"]["skills"]
+    table=el(body,"tbl"); props=el(table,"tblPr")
+    el(props,"tblW",{"w":spec["width_pct"],"type":"pct"})
+    borders=el(props,"tblBorders")
+    for edge in ("top","left","bottom","right","insideH","insideV"):
+        el(borders,edge,{"val":"nil"})
+    el(props,"tblLayout",{"type":spec["layout"]})
+    margins=el(props,"tblCellMar")
+    for edge in ("top","left","bottom","right"):
+        el(margins,edge,{"w":spec["cell_margin"],"type":"dxa"})
+    for row in rows:
+        tr=el(table,"tr")
+        for field in ("label","value"):
+            tc=el(tr,"tc"); el(tc,"tcPr")
+            p=el(tc,"p"); ppr=el(p,"pPr"); el(ppr,"pStyle",{"val":pid(row.data["style"])})
+            append_runs(p,row.data[field],link_ids)
+
 def build_document(doc: Any,fmt: dict[str,Any],link_ids: dict[str,str],num_ids: dict[str,int]) -> bytes:
     root=ET.Element(q("document")); body=el(root,"body"); bookmark_id=0
-    for para in doc.paragraphs:
+    index=0
+    while index < len(doc.paragraphs):
+        para=doc.paragraphs[index]
+        if para.data.get("kind")=="skill":
+            rows=[]
+            while index < len(doc.paragraphs) and doc.paragraphs[index].data.get("kind")=="skill":
+                rows.append(doc.paragraphs[index]); index+=1
+            append_skill_table(body,rows,fmt,link_ids)
+            continue
         data=para.data; p=el(body,"p"); ppr=el(p,"pPr"); el(ppr,"pStyle",{"val":pid(data["style"])})
         if data.get("list"):
             np=el(ppr,"numPr"); el(np,"ilvl",{"val":data["list"].get("level",0)}); el(np,"numId",{"val":num_ids[data["list"]["group"]]})
-        current_bookmarks=[]
+        bookmarks=[]
         for name in data.get("bookmarks",[]):
-            current_bookmarks.append(bookmark_id); el(p,"bookmarkStart",{"id":bookmark_id,"name":name}); bookmark_id+=1
-        for item in data["runs"]:
-            if item.get("type")=="tab": el(el(p,"r"),"tab"); continue
-            if item.get("type")=="break": el(el(p,"r"),"br"); continue
-            parent=p
-            if item.get("link"): parent=el(p,"hyperlink",{"r:id":link_ids[item["link"]]})
-            run=el(parent,"r"); el(el(run,"rPr"),"rStyle",{"val":rid(item["style"])})
-            t=el(run,"t"); t.text=item["text"]
-            if t.text[:1].isspace() or t.text[-1:].isspace() or "  " in t.text: t.set(q("space",XML),"preserve")
-        for bookmark in current_bookmarks: el(p,"bookmarkEnd",{"id":bookmark})
+            bookmarks.append(bookmark_id); el(p,"bookmarkStart",{"id":bookmark_id,"name":name}); bookmark_id+=1
+        append_runs(p,data["runs"],link_ids)
+        for value in bookmarks: el(p,"bookmarkEnd",{"id":value})
+        index+=1
     section=el(body,"sectPr"); page=fmt["page"]; el(section,"pgSz",{"w":page["width"],"h":page["height"],"orient":page["orientation"]})
     m=page["margins"]; el(section,"pgMar",{"top":m["top"],"right":m["right"],"bottom":m["bottom"],"left":m["left"],"header":m["header"],"footer":m["footer"]})
     return xml(root)
@@ -171,8 +201,10 @@ def build_parts(doc: Any,fmt: dict[str,Any]) -> tuple[dict[str,bytes],dict[str,s
     links=[]; groups=[]
     for p in doc.paragraphs:
         if p.data.get("list") and p.data["list"]["group"] not in groups: groups.append(p.data["list"]["group"])
-        for item in p.data["runs"]:
-            if item.get("link") and item["link"] not in links: links.append(item["link"])
+        fields = ("label", "value") if p.data.get("kind") == "skill" else ("runs",)
+        for field in fields:
+            for item in p.data[field]:
+                if item.get("link") and item["link"] not in links: links.append(item["link"])
     link_ids={url:f"rId{index+6}" for index,url in enumerate(links)}
     num_ids={group:index for index,group in enumerate(groups,1)}
     font_table,font_rels=build_font_table(fmt)
