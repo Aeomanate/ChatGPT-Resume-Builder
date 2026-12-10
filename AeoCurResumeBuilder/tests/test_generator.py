@@ -19,7 +19,7 @@ class ResumeGeneratorTests(unittest.TestCase):
         self.assertTrue(ids)
         self.assertEqual(len(ids), len(set(ids)))
 
-    def test_skills_use_semantic_fields_and_autofit_table(self):
+    def test_skills_use_semantic_fields_and_measured_table_columns(self):
         fmt = FormattingSet.load(DEFINITIONS / "formatting.json")
         doc = ResumeDocument.load(DEFINITIONS / "content.json", fmt.data)
         skills = [p for p in doc.paragraphs if p.data.get("kind") == "skill"]
