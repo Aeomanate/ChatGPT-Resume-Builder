@@ -18,8 +18,8 @@ class ResumeParagraph:
         for field in fields:
             for item in self.data[field]:
                 if "text" in item: out.append(item["text"])
-                elif item.get("type") == "tab": out.append("\\t")
-                elif item.get("type") == "break": out.append("\\n")
+                elif item.get("type") == "tab": out.append("\t")
+                elif item.get("type") == "break": out.append("\n")
         return "".join(out)
 
 @dataclass
