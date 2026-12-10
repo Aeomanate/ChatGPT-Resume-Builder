@@ -22,7 +22,11 @@ def el(parent: ET.Element, tag: str, attrs: dict[str,Any]|None=None) -> ET.Eleme
             prefix,name=key.split(":",1); encoded[q(name,NS[prefix])]=str(value)
         else: encoded[key if ns in (PKG,CT) else q(key,ns)]=str(value)
     return ET.SubElement(parent,q(tag,ns),encoded)
-def xml(root: ET.Element) -> bytes: return ET.tostring(root,encoding="UTF-8",xml_declaration=True,short_empty_elements=True)
+def xml(root: ET.Element) -> bytes:
+    root_tag=root.tag
+    namespace=root_tag[1:].split("}",1)[0] if isinstance(root_tag,str) and root_tag.startswith("{") else ""
+    if namespace in (PKG,CT): ET.register_namespace("",namespace)
+    return ET.tostring(root,encoding="UTF-8",xml_declaration=True,short_empty_elements=True)
 def pid(name: str) -> str: return "P"+"".join(x.capitalize() for x in name.split("_"))
 def rid(name: str) -> str: return "R"+"".join(x.capitalize() for x in name.split("_"))
 def fonts(parent: ET.Element,name: str) -> None: el(parent,"rFonts",{"ascii":name,"hAnsi":name,"eastAsia":name,"cs":name})
