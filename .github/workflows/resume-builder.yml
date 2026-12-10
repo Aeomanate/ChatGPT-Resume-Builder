@@ -18,6 +18,15 @@ jobs:
       - name: Build DOCX
         working-directory: AeoCurResumeBuilder
         run: python generate_resume.py
+      - name: Inspect generated package
+        working-directory: AeoCurResumeBuilder
+        run: |
+          unzip -t output/resume.docx
+          for part in '[Content_Types].xml' '_rels/.rels' 'word/document.xml' 'word/styles.xml' 'word/numbering.xml' 'word/fontTable.xml' 'word/_rels/document.xml.rels' 'word/_rels/fontTable.xml.rels'; do
+            echo "--- $part ---"
+            unzip -p output/resume.docx "$part" | head -c 2500
+            echo
+          done
       - name: Render and verify one-page layout
         working-directory: AeoCurResumeBuilder
         shell: bash
@@ -27,7 +36,7 @@ jobs:
           mkdir -p "$HOME/.local/share/fonts" output
           cp definitions/assets/fonts/*.ttf "$HOME/.local/share/fonts/"
           fc-cache -f
-          libreoffice --headless --convert-to pdf --outdir output output/resume.docx
+          libreoffice -env:UserInstallation=file:///tmp/lo-profile --headless --norestore --convert-to pdf --outdir "$PWD/output" "$PWD/output/resume.docx"
           pages=$(pdfinfo output/resume.pdf | awk '/^Pages:/ {print $2}')
           echo "[layout] PDF pages: $pages"
           test "$pages" = "1"
