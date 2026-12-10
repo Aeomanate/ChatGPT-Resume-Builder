@@ -119,6 +119,48 @@ def build_content_types() -> bytes:
     for name,typ in overrides.items(): el(root,"Override",{"PartName":name,"ContentType":typ})
     return xml(root)
 
+def build_theme(fmt: dict[str,Any]) -> bytes:
+    root=ET.Element(q("theme",A),{q("name",A):"Resume Theme"})
+    elements=ET.SubElement(root,q("themeElements",A))
+    colors=ET.SubElement(elements,q("clrScheme",A),{q("name",A):"Resume"})
+    scheme=[("dk1","171717"),("lt1","FFFFFF"),("dk2","434343"),("lt2","F2F2F2"),("accent1","1155CC"),("accent2","5B9BD5"),("accent3","70AD47"),("accent4","ED7D31"),("accent5","A5A5A5"),("accent6","FFC000"),("hlink","1155CC"),("folHlink","7030A0")]
+    for key,color in scheme:
+        node=ET.SubElement(colors,q(key,A))
+        ET.SubElement(node,q("srgbClr",A),{q("val",A):color})
+    font_scheme=ET.SubElement(elements,q("fontScheme",A),{q("name",A):fmt["default_font"]})
+    for kind in ("majorFont","minorFont"):
+        group=ET.SubElement(font_scheme,q(kind,A))
+        ET.SubElement(group,q("latin",A),{q("typeface",A):fmt["default_font"]})
+        ET.SubElement(group,q("ea",A),{q("typeface",A):""})
+        ET.SubElement(group,q("cs",A),{q("typeface",A):""})
+    fmt_scheme=ET.SubElement(elements,q("fmtScheme",A),{q("name",A):"Resume"})
+    fills=ET.SubElement(fmt_scheme,q("fillStyleLst",A))
+    for _ in range(3):
+        fill=ET.SubElement(fills,q("solidFill",A))
+        ET.SubElement(fill,q("schemeClr",A),{q("val",A):"phClr"})
+    lines=ET.SubElement(fmt_scheme,q("lnStyleLst",A))
+    for width in (6350,12700,19050):
+        line=ET.SubElement(lines,q("ln",A),{q("w",A):str(width),q("cap",A):"flat",q("cmpd",A):"sng",q("algn",A):"ctr"})
+        fill=ET.SubElement(line,q("solidFill",A))
+        ET.SubElement(fill,q("schemeClr",A),{q("val",A):"phClr"})
+        ET.SubElement(line,q("prstDash",A),{q("val",A):"solid"})
+        ET.SubElement(line,q("miter",A),{q("lim",A):"800000"})
+    effects=ET.SubElement(fmt_scheme,q("effectStyleLst",A))
+    for _ in range(3):
+        style=ET.SubElement(effects,q("effectStyle",A))
+        ET.SubElement(style,q("effectLst",A))
+    backgrounds=ET.SubElement(fmt_scheme,q("bgFillStyleLst",A))
+    for _ in range(3):
+        fill=ET.SubElement(backgrounds,q("solidFill",A))
+        ET.SubElement(fill,q("schemeClr",A),{q("val",A):"phClr"})
+    defaults=ET.SubElement(root,q("objectDefaults",A))
+    for kind in ("spDef","lnDef","picDef"):
+        item=ET.SubElement(defaults,q(kind,A))
+        for child in ("spPr","bodyPr","lstStyle","p"):
+            ET.SubElement(item,q(child,A))
+    ET.SubElement(root,q("extraClrSchemeLst",A))
+    return xml(root)
+
 def build_parts(doc: Any,fmt: dict[str,Any]) -> tuple[dict[str,bytes],dict[str,str]]:
     links=[]; groups=[]
     for p in doc.paragraphs:
@@ -131,6 +173,6 @@ def build_parts(doc: Any,fmt: dict[str,Any]) -> tuple[dict[str,bytes],dict[str,s
     parts={"[Content_Types].xml":build_content_types(),"_rels/.rels":build_root_rels(),
       "word/document.xml":build_document(doc,fmt,link_ids,num_ids),"word/styles.xml":build_styles(fmt),
       "word/numbering.xml":build_numbering(groups,fmt),"word/settings.xml":build_settings(fmt),
-      "word/fontTable.xml":font_table,"word/_rels/document.xml.rels":build_document_rels(link_ids),
+      "word/fontTable.xml":font_table,"word/theme/theme1.xml":build_theme(fmt),"word/_rels/document.xml.rels":build_document_rels(link_ids),
       "word/_rels/fontTable.xml.rels":font_rels}
     return parts,link_ids

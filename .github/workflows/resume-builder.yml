@@ -24,7 +24,7 @@ jobs:
           unzip -t output/resume.docx
           for part in '[Content_Types].xml' '_rels/.rels' 'word/document.xml' 'word/styles.xml' 'word/numbering.xml' 'word/fontTable.xml' 'word/_rels/document.xml.rels' 'word/_rels/fontTable.xml.rels'; do
             echo "--- $part ---"
-            unzip -p output/resume.docx "$part" | head -c 2500
+            if [ "$part" = '[Content_Types].xml' ]; then unzip -p output/resume.docx '\\[Content_Types\\].xml' | head -c 2500; else unzip -p output/resume.docx "$part" | head -c 2500; fi
             echo
           done
       - name: Render and verify one-page layout

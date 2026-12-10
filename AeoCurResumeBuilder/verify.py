@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from formatting import FormattingSet
 from resume_content import ResumeDocument
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-REQUIRED={"[Content_Types].xml","_rels/.rels","word/document.xml","word/styles.xml","word/numbering.xml","word/settings.xml","word/fontTable.xml","word/_rels/document.xml.rels","word/_rels/fontTable.xml.rels"}
+REQUIRED={"[Content_Types].xml","_rels/.rels","word/document.xml","word/styles.xml","word/numbering.xml","word/settings.xml","word/fontTable.xml","word/_rels/document.xml.rels","word/_rels/fontTable.xml.rels","word/theme/theme1.xml"}
 def paragraph_text(paragraph: ET.Element) -> str:
     out=[]
     for node in paragraph.iter():
