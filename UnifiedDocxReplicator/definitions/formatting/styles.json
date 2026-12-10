@@ -1,1 +1,1794 @@
-{"declaration":"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>","separator":"\r","root":{"tag":"w:styles","attrs":[["xmlns:mc","http://schemas.openxmlformats.org/markup-compatibility/2006"],["xmlns:o","urn:schemas-microsoft-com:office:office"],["xmlns:r","http://schemas.openxmlformats.org/officeDocument/2006/relationships"],["xmlns:m","http://schemas.openxmlformats.org/officeDocument/2006/math"],["xmlns:v","urn:schemas-microsoft-com:vml"],["xmlns:wp","http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"],["xmlns:w10","urn:schemas-microsoft-com:office:word"],["xmlns:w","http://schemas.openxmlformats.org/wordprocessingml/2006/main"],["xmlns:wne","http://schemas.microsoft.com/office/word/2006/wordml"],["xmlns:sl","http://schemas.openxmlformats.org/schemaLibrary/2006/main"],["xmlns:a","http://schemas.openxmlformats.org/drawingml/2006/main"],["xmlns:pic","http://schemas.openxmlformats.org/drawingml/2006/picture"],["xmlns:c","http://schemas.openxmlformats.org/drawingml/2006/chart"],["xmlns:lc","http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas"],["xmlns:dgm","http://schemas.openxmlformats.org/drawingml/2006/diagram"],["xmlns:wps","http://schemas.microsoft.com/office/word/2010/wordprocessingShape"],["xmlns:wpg","http://schemas.microsoft.com/office/word/2010/wordprocessingGroup"],["xmlns:w14","http://schemas.microsoft.com/office/word/2010/wordml"],["xmlns:w15","http://schemas.microsoft.com/office/word/2012/wordml"],["xmlns:w16","http://schemas.microsoft.com/office/word/2018/wordml"],["xmlns:w16cex","http://schemas.microsoft.com/office/word/2018/wordml/cex"],["xmlns:w16cid","http://schemas.microsoft.com/office/word/2016/wordml/cid"],["xmlns","http://schemas.microsoft.com/office/tasks/2019/documenttasks"],["xmlns:cr","http://schemas.microsoft.com/office/comments/2020/reactions"]],"content":[{"element":{"tag":"w:docDefaults","attrs":[],"content":[{"element":{"tag":"w:rPrDefault","attrs":[],"content":[{"element":{"tag":"w:rPr","attrs":[],"content":[{"element":{"tag":"w:rFonts","attrs":[["w:ascii","Arial"],["w:cs","Arial"],["w:eastAsia","Arial"],["w:hAnsi","Arial"]],"content":[]}},{"element":{"tag":"w:sz","attrs":[["w:val","22"]],"content":[]}},{"element":{"tag":"w:szCs","attrs":[["w:val","22"]],"content":[]}},{"element":{"tag":"w:lang","attrs":[["w:val","uk"]],"content":[]}}]}}]}},{"element":{"tag":"w:pPrDefault","attrs":[],"content":[{"element":{"tag":"w:pPr","attrs":[],"content":[{"element":{"tag":"w:spacing","attrs":[["w:line","276"],["w:lineRule","auto"]],"content":[]}}]}}]}}]}},{"element":{"tag":"w:style","attrs":[["w:type","table"],["w:styleId","TableNormal"],["w:default","1"]],"content":[{"element":{"tag":"w:name","attrs":[["w:val","TableNormal"]],"content":[]}},{"element":{"tag":"w:tblPr","attrs":[],"content":[{"element":{"tag":"w:tblCellMar","attrs":[],"content":[{"element":{"tag":"w:top","attrs":[["w:w","100.0"],["w:type","dxa"]],"content":[]}},{"element":{"tag":"w:left","attrs":[["w:w","100.0"],["w:type","dxa"]],"content":[]}},{"element":{"tag":"w:bottom","attrs":[["w:w","100.0"],["w:type","dxa"]],"content":[]}},{"element":{"tag":"w:right","attrs":[["w:w","100.0"],["w:type","dxa"]],"content":[]}}]}}]}}]}},{"element":{"tag":"w:style","attrs":[["w:type","paragraph"],["w:styleId","Normal"],["w:default","1"]],"content":[{"element":{"tag":"w:name","attrs":[["w:val","normal"]],"content":[]}}]}},{"element":{"tag":"w:style","attrs":[["w:type","paragraph"],["w:styleId","Heading1"]],"content":[{"element":{"tag":"w:name","attrs":[["w:val","heading 1"]],"content":[]}},{"element":{"tag":"w:basedOn","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:next","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:pPr","attrs":[],"content":[{"element":{"tag":"w:keepNext","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:keepLines","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:pageBreakBefore","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:spacing","attrs":[["w:after","120"],["w:before","400"],["w:lineRule","auto"]],"content":[]}}]}},{"element":{"tag":"w:rPr","attrs":[],"content":[{"element":{"tag":"w:sz","attrs":[["w:val","40"]],"content":[]}},{"element":{"tag":"w:szCs","attrs":[["w:val","40"]],"content":[]}}]}}]}},{"element":{"tag":"w:style","attrs":[["w:type","paragraph"],["w:styleId","Heading2"]],"content":[{"element":{"tag":"w:name","attrs":[["w:val","heading 2"]],"content":[]}},{"element":{"tag":"w:basedOn","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:next","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:pPr","attrs":[],"content":[{"element":{"tag":"w:keepNext","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:keepLines","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:pageBreakBefore","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:spacing","attrs":[["w:after","120"],["w:before","360"],["w:lineRule","auto"]],"content":[]}}]}},{"element":{"tag":"w:rPr","attrs":[],"content":[{"element":{"tag":"w:b","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:bCs","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:sz","attrs":[["w:val","32"]],"content":[]}},{"element":{"tag":"w:szCs","attrs":[["w:val","32"]],"content":[]}}]}}]}},{"element":{"tag":"w:style","attrs":[["w:type","paragraph"],["w:styleId","Heading3"]],"content":[{"element":{"tag":"w:name","attrs":[["w:val","heading 3"]],"content":[]}},{"element":{"tag":"w:basedOn","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:next","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:pPr","attrs":[],"content":[{"element":{"tag":"w:keepNext","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:keepLines","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:pageBreakBefore","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:spacing","attrs":[["w:after","80"],["w:before","320"],["w:lineRule","auto"]],"content":[]}}]}},{"element":{"tag":"w:rPr","attrs":[],"content":[{"element":{"tag":"w:b","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:bCs","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:color","attrs":[["w:val","434343"]],"content":[]}},{"element":{"tag":"w:sz","attrs":[["w:val","28"]],"content":[]}},{"element":{"tag":"w:szCs","attrs":[["w:val","28"]],"content":[]}}]}}]}},{"element":{"tag":"w:style","attrs":[["w:type","paragraph"],["w:styleId","Heading4"]],"content":[{"element":{"tag":"w:name","attrs":[["w:val","heading 4"]],"content":[]}},{"element":{"tag":"w:basedOn","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:next","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:pPr","attrs":[],"content":[{"element":{"tag":"w:keepNext","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:keepLines","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:pageBreakBefore","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:spacing","attrs":[["w:after","80"],["w:before","280"],["w:lineRule","auto"]],"content":[]}}]}},{"element":{"tag":"w:rPr","attrs":[],"content":[{"element":{"tag":"w:color","attrs":[["w:val","666666"]],"content":[]}},{"element":{"tag":"w:sz","attrs":[["w:val","24"]],"content":[]}},{"element":{"tag":"w:szCs","attrs":[["w:val","24"]],"content":[]}}]}}]}},{"element":{"tag":"w:style","attrs":[["w:type","paragraph"],["w:styleId","Heading5"]],"content":[{"element":{"tag":"w:name","attrs":[["w:val","heading 5"]],"content":[]}},{"element":{"tag":"w:basedOn","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:next","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:pPr","attrs":[],"content":[{"element":{"tag":"w:keepNext","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:keepLines","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:pageBreakBefore","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:spacing","attrs":[["w:after","80"],["w:before","240"],["w:lineRule","auto"]],"content":[]}}]}},{"element":{"tag":"w:rPr","attrs":[],"content":[{"element":{"tag":"w:color","attrs":[["w:val","666666"]],"content":[]}},{"element":{"tag":"w:sz","attrs":[["w:val","22"]],"content":[]}},{"element":{"tag":"w:szCs","attrs":[["w:val","22"]],"content":[]}}]}}]}},{"element":{"tag":"w:style","attrs":[["w:type","paragraph"],["w:styleId","Heading6"]],"content":[{"element":{"tag":"w:name","attrs":[["w:val","heading 6"]],"content":[]}},{"element":{"tag":"w:basedOn","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:next","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:pPr","attrs":[],"content":[{"element":{"tag":"w:keepNext","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:keepLines","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:pageBreakBefore","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:spacing","attrs":[["w:after","80"],["w:before","240"],["w:lineRule","auto"]],"content":[]}}]}},{"element":{"tag":"w:rPr","attrs":[],"content":[{"element":{"tag":"w:i","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:iCs","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:color","attrs":[["w:val","666666"]],"content":[]}},{"element":{"tag":"w:sz","attrs":[["w:val","22"]],"content":[]}},{"element":{"tag":"w:szCs","attrs":[["w:val","22"]],"content":[]}}]}}]}},{"element":{"tag":"w:style","attrs":[["w:type","paragraph"],["w:styleId","Title"]],"content":[{"element":{"tag":"w:name","attrs":[["w:val","Title"]],"content":[]}},{"element":{"tag":"w:basedOn","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:next","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:pPr","attrs":[],"content":[{"element":{"tag":"w:keepNext","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:keepLines","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:pageBreakBefore","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:spacing","attrs":[["w:after","60"],["w:before","0"],["w:lineRule","auto"]],"content":[]}}]}},{"element":{"tag":"w:rPr","attrs":[],"content":[{"element":{"tag":"w:sz","attrs":[["w:val","52"]],"content":[]}},{"element":{"tag":"w:szCs","attrs":[["w:val","52"]],"content":[]}}]}}]}},{"element":{"tag":"w:style","attrs":[["w:type","paragraph"],["w:styleId","Subtitle"]],"content":[{"element":{"tag":"w:name","attrs":[["w:val","Subtitle"]],"content":[]}},{"element":{"tag":"w:basedOn","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:next","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:pPr","attrs":[],"content":[{"element":{"tag":"w:keepNext","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:keepLines","attrs":[["w:val","1"]],"content":[]}},{"element":{"tag":"w:pageBreakBefore","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:spacing","attrs":[["w:after","320"],["w:before","0"],["w:lineRule","auto"]],"content":[]}}]}},{"element":{"tag":"w:rPr","attrs":[],"content":[{"element":{"tag":"w:rFonts","attrs":[["w:ascii","Arial"],["w:cs","Arial"],["w:eastAsia","Arial"],["w:hAnsi","Arial"]],"content":[]}},{"element":{"tag":"w:i","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:iCs","attrs":[["w:val","0"]],"content":[]}},{"element":{"tag":"w:color","attrs":[["w:val","666666"]],"content":[]}},{"element":{"tag":"w:sz","attrs":[["w:val","30"]],"content":[]}},{"element":{"tag":"w:szCs","attrs":[["w:val","30"]],"content":[]}}]}}]}},{"element":{"tag":"w:style","attrs":[["w:type","paragraph"],["w:styleId","TableofFigures"]],"content":[{"element":{"tag":"w:name","attrs":[["w:val","table of figures"]],"content":[]}},{"element":{"tag":"w:basedOn","attrs":[["w:val","Normal"]],"content":[]}},{"element":{"tag":"w:next","attrs":[["w:val","Normal"]],"content":[]}}]}}]}}
+{
+  "declaration": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>",
+  "separator": "\r",
+  "root": {
+    "tag": "w:styles",
+    "attrs": [
+      [
+        "xmlns:mc",
+        "http://schemas.openxmlformats.org/markup-compatibility/2006"
+      ],
+      [
+        "xmlns:o",
+        "urn:schemas-microsoft-com:office:office"
+      ],
+      [
+        "xmlns:r",
+        "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+      ],
+      [
+        "xmlns:m",
+        "http://schemas.openxmlformats.org/officeDocument/2006/math"
+      ],
+      [
+        "xmlns:v",
+        "urn:schemas-microsoft-com:vml"
+      ],
+      [
+        "xmlns:wp",
+        "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+      ],
+      [
+        "xmlns:w10",
+        "urn:schemas-microsoft-com:office:word"
+      ],
+      [
+        "xmlns:w",
+        "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+      ],
+      [
+        "xmlns:wne",
+        "http://schemas.microsoft.com/office/word/2006/wordml"
+      ],
+      [
+        "xmlns:sl",
+        "http://schemas.openxmlformats.org/schemaLibrary/2006/main"
+      ],
+      [
+        "xmlns:a",
+        "http://schemas.openxmlformats.org/drawingml/2006/main"
+      ],
+      [
+        "xmlns:pic",
+        "http://schemas.openxmlformats.org/drawingml/2006/picture"
+      ],
+      [
+        "xmlns:c",
+        "http://schemas.openxmlformats.org/drawingml/2006/chart"
+      ],
+      [
+        "xmlns:lc",
+        "http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas"
+      ],
+      [
+        "xmlns:dgm",
+        "http://schemas.openxmlformats.org/drawingml/2006/diagram"
+      ],
+      [
+        "xmlns:wps",
+        "http://schemas.microsoft.com/office/word/2010/wordprocessingShape"
+      ],
+      [
+        "xmlns:wpg",
+        "http://schemas.microsoft.com/office/word/2010/wordprocessingGroup"
+      ],
+      [
+        "xmlns:w14",
+        "http://schemas.microsoft.com/office/word/2010/wordml"
+      ],
+      [
+        "xmlns:w15",
+        "http://schemas.microsoft.com/office/word/2012/wordml"
+      ],
+      [
+        "xmlns:w16",
+        "http://schemas.microsoft.com/office/word/2018/wordml"
+      ],
+      [
+        "xmlns:w16cex",
+        "http://schemas.microsoft.com/office/word/2018/wordml/cex"
+      ],
+      [
+        "xmlns:w16cid",
+        "http://schemas.microsoft.com/office/word/2016/wordml/cid"
+      ],
+      [
+        "xmlns",
+        "http://schemas.microsoft.com/office/tasks/2019/documenttasks"
+      ],
+      [
+        "xmlns:cr",
+        "http://schemas.microsoft.com/office/comments/2020/reactions"
+      ]
+    ],
+    "content": [
+      {
+        "element": {
+          "tag": "w:docDefaults",
+          "attrs": [],
+          "content": [
+            {
+              "element": {
+                "tag": "w:rPrDefault",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:rPr",
+                      "attrs": [],
+                      "content": [
+                        {
+                          "element": {
+                            "tag": "w:rFonts",
+                            "attrs": [
+                              [
+                                "w:ascii",
+                                "Arial"
+                              ],
+                              [
+                                "w:cs",
+                                "Arial"
+                              ],
+                              [
+                                "w:eastAsia",
+                                "Arial"
+                              ],
+                              [
+                                "w:hAnsi",
+                                "Arial"
+                              ]
+                            ],
+                            "content": []
+                          }
+                        },
+                        {
+                          "element": {
+                            "tag": "w:sz",
+                            "attrs": [
+                              [
+                                "w:val",
+                                "22"
+                              ]
+                            ],
+                            "content": []
+                          }
+                        },
+                        {
+                          "element": {
+                            "tag": "w:szCs",
+                            "attrs": [
+                              [
+                                "w:val",
+                                "22"
+                              ]
+                            ],
+                            "content": []
+                          }
+                        },
+                        {
+                          "element": {
+                            "tag": "w:lang",
+                            "attrs": [
+                              [
+                                "w:val",
+                                "uk"
+                              ]
+                            ],
+                            "content": []
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "element": {
+                "tag": "w:pPrDefault",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:pPr",
+                      "attrs": [],
+                      "content": [
+                        {
+                          "element": {
+                            "tag": "w:spacing",
+                            "attrs": [
+                              [
+                                "w:line",
+                                "276"
+                              ],
+                              [
+                                "w:lineRule",
+                                "auto"
+                              ]
+                            ],
+                            "content": []
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "element": {
+          "tag": "w:style",
+          "attrs": [
+            [
+              "w:type",
+              "table"
+            ],
+            [
+              "w:styleId",
+              "TableNormal"
+            ],
+            [
+              "w:default",
+              "1"
+            ]
+          ],
+          "content": [
+            {
+              "element": {
+                "tag": "w:name",
+                "attrs": [
+                  [
+                    "w:val",
+                    "TableNormal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:tblPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:tblCellMar",
+                      "attrs": [],
+                      "content": [
+                        {
+                          "element": {
+                            "tag": "w:top",
+                            "attrs": [
+                              [
+                                "w:w",
+                                "100.0"
+                              ],
+                              [
+                                "w:type",
+                                "dxa"
+                              ]
+                            ],
+                            "content": []
+                          }
+                        },
+                        {
+                          "element": {
+                            "tag": "w:left",
+                            "attrs": [
+                              [
+                                "w:w",
+                                "100.0"
+                              ],
+                              [
+                                "w:type",
+                                "dxa"
+                              ]
+                            ],
+                            "content": []
+                          }
+                        },
+                        {
+                          "element": {
+                            "tag": "w:bottom",
+                            "attrs": [
+                              [
+                                "w:w",
+                                "100.0"
+                              ],
+                              [
+                                "w:type",
+                                "dxa"
+                              ]
+                            ],
+                            "content": []
+                          }
+                        },
+                        {
+                          "element": {
+                            "tag": "w:right",
+                            "attrs": [
+                              [
+                                "w:w",
+                                "100.0"
+                              ],
+                              [
+                                "w:type",
+                                "dxa"
+                              ]
+                            ],
+                            "content": []
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "element": {
+          "tag": "w:style",
+          "attrs": [
+            [
+              "w:type",
+              "paragraph"
+            ],
+            [
+              "w:styleId",
+              "Normal"
+            ],
+            [
+              "w:default",
+              "1"
+            ]
+          ],
+          "content": [
+            {
+              "element": {
+                "tag": "w:name",
+                "attrs": [
+                  [
+                    "w:val",
+                    "normal"
+                  ]
+                ],
+                "content": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "element": {
+          "tag": "w:style",
+          "attrs": [
+            [
+              "w:type",
+              "paragraph"
+            ],
+            [
+              "w:styleId",
+              "Heading1"
+            ]
+          ],
+          "content": [
+            {
+              "element": {
+                "tag": "w:name",
+                "attrs": [
+                  [
+                    "w:val",
+                    "heading 1"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:basedOn",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:next",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:pPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:keepNext",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:keepLines",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:pageBreakBefore",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:spacing",
+                      "attrs": [
+                        [
+                          "w:after",
+                          "120"
+                        ],
+                        [
+                          "w:before",
+                          "400"
+                        ],
+                        [
+                          "w:lineRule",
+                          "auto"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "element": {
+                "tag": "w:rPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:sz",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "40"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:szCs",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "40"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "element": {
+          "tag": "w:style",
+          "attrs": [
+            [
+              "w:type",
+              "paragraph"
+            ],
+            [
+              "w:styleId",
+              "Heading2"
+            ]
+          ],
+          "content": [
+            {
+              "element": {
+                "tag": "w:name",
+                "attrs": [
+                  [
+                    "w:val",
+                    "heading 2"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:basedOn",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:next",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:pPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:keepNext",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:keepLines",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:pageBreakBefore",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:spacing",
+                      "attrs": [
+                        [
+                          "w:after",
+                          "120"
+                        ],
+                        [
+                          "w:before",
+                          "360"
+                        ],
+                        [
+                          "w:lineRule",
+                          "auto"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "element": {
+                "tag": "w:rPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:b",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:bCs",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:sz",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "32"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:szCs",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "32"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "element": {
+          "tag": "w:style",
+          "attrs": [
+            [
+              "w:type",
+              "paragraph"
+            ],
+            [
+              "w:styleId",
+              "Heading3"
+            ]
+          ],
+          "content": [
+            {
+              "element": {
+                "tag": "w:name",
+                "attrs": [
+                  [
+                    "w:val",
+                    "heading 3"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:basedOn",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:next",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:pPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:keepNext",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:keepLines",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:pageBreakBefore",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:spacing",
+                      "attrs": [
+                        [
+                          "w:after",
+                          "80"
+                        ],
+                        [
+                          "w:before",
+                          "320"
+                        ],
+                        [
+                          "w:lineRule",
+                          "auto"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "element": {
+                "tag": "w:rPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:b",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:bCs",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:color",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "434343"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:sz",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "28"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:szCs",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "28"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "element": {
+          "tag": "w:style",
+          "attrs": [
+            [
+              "w:type",
+              "paragraph"
+            ],
+            [
+              "w:styleId",
+              "Heading4"
+            ]
+          ],
+          "content": [
+            {
+              "element": {
+                "tag": "w:name",
+                "attrs": [
+                  [
+                    "w:val",
+                    "heading 4"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:basedOn",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:next",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:pPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:keepNext",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:keepLines",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:pageBreakBefore",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:spacing",
+                      "attrs": [
+                        [
+                          "w:after",
+                          "80"
+                        ],
+                        [
+                          "w:before",
+                          "280"
+                        ],
+                        [
+                          "w:lineRule",
+                          "auto"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "element": {
+                "tag": "w:rPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:color",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "666666"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:sz",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "24"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:szCs",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "24"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "element": {
+          "tag": "w:style",
+          "attrs": [
+            [
+              "w:type",
+              "paragraph"
+            ],
+            [
+              "w:styleId",
+              "Heading5"
+            ]
+          ],
+          "content": [
+            {
+              "element": {
+                "tag": "w:name",
+                "attrs": [
+                  [
+                    "w:val",
+                    "heading 5"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:basedOn",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:next",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:pPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:keepNext",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:keepLines",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:pageBreakBefore",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:spacing",
+                      "attrs": [
+                        [
+                          "w:after",
+                          "80"
+                        ],
+                        [
+                          "w:before",
+                          "240"
+                        ],
+                        [
+                          "w:lineRule",
+                          "auto"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "element": {
+                "tag": "w:rPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:color",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "666666"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:sz",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "22"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:szCs",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "22"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "element": {
+          "tag": "w:style",
+          "attrs": [
+            [
+              "w:type",
+              "paragraph"
+            ],
+            [
+              "w:styleId",
+              "Heading6"
+            ]
+          ],
+          "content": [
+            {
+              "element": {
+                "tag": "w:name",
+                "attrs": [
+                  [
+                    "w:val",
+                    "heading 6"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:basedOn",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:next",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:pPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:keepNext",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:keepLines",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:pageBreakBefore",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:spacing",
+                      "attrs": [
+                        [
+                          "w:after",
+                          "80"
+                        ],
+                        [
+                          "w:before",
+                          "240"
+                        ],
+                        [
+                          "w:lineRule",
+                          "auto"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "element": {
+                "tag": "w:rPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:i",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:iCs",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:color",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "666666"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:sz",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "22"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:szCs",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "22"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "element": {
+          "tag": "w:style",
+          "attrs": [
+            [
+              "w:type",
+              "paragraph"
+            ],
+            [
+              "w:styleId",
+              "Title"
+            ]
+          ],
+          "content": [
+            {
+              "element": {
+                "tag": "w:name",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Title"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:basedOn",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:next",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:pPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:keepNext",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:keepLines",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:pageBreakBefore",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:spacing",
+                      "attrs": [
+                        [
+                          "w:after",
+                          "60"
+                        ],
+                        [
+                          "w:before",
+                          "0"
+                        ],
+                        [
+                          "w:lineRule",
+                          "auto"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "element": {
+                "tag": "w:rPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:sz",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "52"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:szCs",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "52"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "element": {
+          "tag": "w:style",
+          "attrs": [
+            [
+              "w:type",
+              "paragraph"
+            ],
+            [
+              "w:styleId",
+              "Subtitle"
+            ]
+          ],
+          "content": [
+            {
+              "element": {
+                "tag": "w:name",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Subtitle"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:basedOn",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:next",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:pPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:keepNext",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:keepLines",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "1"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:pageBreakBefore",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:spacing",
+                      "attrs": [
+                        [
+                          "w:after",
+                          "320"
+                        ],
+                        [
+                          "w:before",
+                          "0"
+                        ],
+                        [
+                          "w:lineRule",
+                          "auto"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "element": {
+                "tag": "w:rPr",
+                "attrs": [],
+                "content": [
+                  {
+                    "element": {
+                      "tag": "w:rFonts",
+                      "attrs": [
+                        [
+                          "w:ascii",
+                          "Arial"
+                        ],
+                        [
+                          "w:cs",
+                          "Arial"
+                        ],
+                        [
+                          "w:eastAsia",
+                          "Arial"
+                        ],
+                        [
+                          "w:hAnsi",
+                          "Arial"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:i",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:iCs",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "0"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:color",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "666666"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:sz",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "30"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  },
+                  {
+                    "element": {
+                      "tag": "w:szCs",
+                      "attrs": [
+                        [
+                          "w:val",
+                          "30"
+                        ]
+                      ],
+                      "content": []
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "element": {
+          "tag": "w:style",
+          "attrs": [
+            [
+              "w:type",
+              "paragraph"
+            ],
+            [
+              "w:styleId",
+              "TableofFigures"
+            ]
+          ],
+          "content": [
+            {
+              "element": {
+                "tag": "w:name",
+                "attrs": [
+                  [
+                    "w:val",
+                    "table of figures"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:basedOn",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            },
+            {
+              "element": {
+                "tag": "w:next",
+                "attrs": [
+                  [
+                    "w:val",
+                    "Normal"
+                  ]
+                ],
+                "content": []
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
