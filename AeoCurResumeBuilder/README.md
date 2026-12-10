@@ -18,9 +18,9 @@ The build runs unit tests, generates the DOCX, and validates content, structure,
 - definitions/formatting.json is the authoritative page, paragraph-style, run-style, numbering, and font configuration.
 - definitions/assets/fonts/ contains the four embedded Nunito Sans font faces.
 
-Each paragraph has a stable ID, semantic kind, named paragraph style, and ordered inline elements. Text runs refer to named character styles; tabs and line breaks are explicit elements; hyperlinks store their destination; list items identify a semantic list group. No numeric run references or XML-node paths are used.
+Each paragraph has a stable ID, semantic kind, and named paragraph style. Ordinary paragraphs contain ordered inline runs; skill rows store label and value runs separately. Text runs refer to named character styles; tabs and line breaks are explicit elements where needed; hyperlinks store their destination; list items identify a semantic list group. No numeric run references or XML-node paths are used.
 
-Change text in the relevant runs[].text values. Change layout in formatting.json. Add a paragraph by adding one semantic paragraph object and selecting existing or new named styles.
+Edit ordinary paragraph text in runs[].text and skill text in label[].text or value[].text. Change layout in formatting.json. Add a paragraph by adding one semantic paragraph object and selecting existing or new named styles.
 
 ## Design rules
 
@@ -28,7 +28,7 @@ Change text in the relevant runs[].text values. Change layout in formatting.json
 - Paragraph styles own spacing, alignment, indentation, and keep-with-next behavior.
 - Character styles own font, size, color, bold, italic, and underline.
 - Lists are real Word numbering paragraphs, not typed bullet glyphs.
-- Skills use real Word tab elements.
+- Skills use a borderless two-column Word table. The label column is measured from the embedded Nunito Sans glyph metrics; the value column uses the remaining page content width.
 - Hyperlinks and bookmarks are generated from semantic document metadata.
 - Page geometry and margins are generated from named settings.
 - Nunito Sans font faces are embedded in the DOCX.

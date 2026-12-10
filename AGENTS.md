@@ -29,7 +29,7 @@ The generator creates a DOCX from semantic content and named formatting definiti
 
 - Preserve paragraph order and boundaries unless a structural redesign is requested.
 - Preserve paragraph spacing, indentation, page geometry, margins, colors, and Nunito Sans typography.
-- Represent skill categories and values as separate semantic fields, then render consecutive skill rows in a borderless AutoFit Word table. Do not use tab characters or fixed tab stops for the skills section.
+- Represent skill categories and values as separate semantic fields, then render consecutive skill rows in a borderless two-column Word table. Measure the label column from the embedded font glyph metrics and give the value column the remaining page content width. Do not use tab characters or fixed tab stops for the skills section.
 - Use real Word numbering for lists.
 - Preserve meaningful bold/italic fragments, hyperlinks, bookmarks, and line breaks.
 - Avoid awkward 1.2-line wraps. Prefer one line, about 1.7 lines, or two full lines.
