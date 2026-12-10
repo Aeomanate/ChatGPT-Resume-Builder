@@ -7,8 +7,9 @@ W="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 R="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 PKG="http://schemas.openxmlformats.org/package/2006/relationships"
 CT="http://schemas.openxmlformats.org/package/2006/content-types"
+A="http://schemas.openxmlformats.org/drawingml/2006/main"
 XML="http://www.w3.org/XML/1998/namespace"
-NS={"w":W,"r":R,"rel":PKG,"ct":CT}
+NS={"w":W,"r":R,"rel":PKG,"ct":CT,"a":A}
 for prefix,uri in NS.items(): ET.register_namespace(prefix,uri)
 
 def q(tag: str, ns: str=W) -> str: return f"{{{ns}}}{tag}"
