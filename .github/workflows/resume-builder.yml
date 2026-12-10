@@ -37,6 +37,18 @@ jobs:
           cp definitions/assets/fonts/*.ttf "$HOME/.local/share/fonts/"
           fc-cache -f
           libreoffice -env:UserInstallation=file:///tmp/lo-profile --headless --norestore --convert-to pdf --outdir "$PWD/output" "$PWD/output/resume.docx"
+          pdftotext -layout output/resume.pdf -
           pages=$(pdfinfo output/resume.pdf | awk '/^Pages:/ {print $2}')
           echo "[layout] PDF pages: $pages"
+          pdftoppm -png -r 100 output/resume.pdf output/page >/dev/null 2>&1
           test "$pages" = "1"
+      - name: Upload generated DOCX and render
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-resume-render
+          path: |
+            AeoCurResumeBuilder/output/resume.docx
+            AeoCurResumeBuilder/output/resume.pdf
+            AeoCurResumeBuilder/output/page-*.png
+          if-no-files-found: ignore
