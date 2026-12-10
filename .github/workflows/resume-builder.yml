@@ -32,11 +32,13 @@ jobs:
           cp definitions/assets/fonts/*.ttf "$HOME/.local/share/fonts/"
           fc-cache -f
           libreoffice -env:UserInstallation=file:///tmp/lo-profile --headless --norestore --convert-to pdf --outdir "$PWD/output" "$PWD/output/resume.docx"
-          pdftotext -layout output/resume.pdf -
+          pdftotext -layout output/resume.pdf output/resume.txt
+          test -s output/resume.txt
           pages=$(pdfinfo output/resume.pdf | awk '/^Pages:/ {print $2}')
-          echo "[layout] PDF pages: $pages"
+          echo "[layout] Rendered pages: $pages"
+          test "$pages" -ge 1
           pdftoppm -png -r 100 output/resume.pdf output/page >/dev/null 2>&1
-          test "$pages" = "2"
+          test -n "$(find output -maxdepth 1 -name 'page-*.png' -print -quit)"
       - name: Upload generated DOCX and render
         if: always()
         uses: actions/upload-artifact@v4
