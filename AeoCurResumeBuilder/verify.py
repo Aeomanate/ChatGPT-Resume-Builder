@@ -26,8 +26,17 @@ def validate_docx(path: Path,content_path: Path,formatting_path: Path) -> dict:
         for name in names:
             if name.endswith((".xml",".rels")): ET.fromstring(archive.read(name))
         root=ET.fromstring(archive.read("word/document.xml"))
+        body=root.find("./"+W+"body")
+        actual_text=[]
+        for child in body:
+            if child.tag==W+"p":
+                actual_text.append(paragraph_text(child))
+            elif child.tag==W+"tbl":
+                for row in child.findall(W+"tr"):
+                    cells=row.findall(W+"tc")
+                    actual_text.append("".join(paragraph_text(p) for cell in cells for p in cell.findall(W+"p")))
+        if actual_text!=doc.plain_text(): raise ValueError("Document content/order differs from semantic content")
         paragraphs=list(root.iter(W+"p"))
-        if [paragraph_text(p) for p in paragraphs]!=doc.plain_text(): raise ValueError("Paragraph content/order differs from content.json")
         lists=sum(p.find("./"+W+"pPr/"+W+"numPr") is not None for p in paragraphs)
         expected_lists=sum("list" in p.data for p in doc.paragraphs)
         if lists!=expected_lists: raise ValueError(f"Word list count mismatch: {lists} != {expected_lists}")
@@ -54,7 +63,7 @@ def validate_docx(path: Path,content_path: Path,formatting_path: Path) -> dict:
             if expected not in style_ids: raise ValueError(f"Missing paragraph style: {expected}")
         section=root.find("./"+W+"body/"+W+"sectPr")
         if section is None or section.find(W+"pgSz") is None or section.find(W+"pgMar") is None: raise ValueError("Page geometry or margins missing")
-    return {"valid_zip":True,"package_parts":len(names),"paragraphs":len(paragraphs),"word_list_paragraphs":lists,"tab_elements":tabs,"line_breaks":breaks,"bookmarks":bookmarks,"hyperlinks":links,"embedded_font_files":len(fonts),"page_geometry":"present","content_matches":True}
+    return {"valid_zip":True,"package_parts":len(names),"paragraphs":len(doc.paragraphs),"word_list_paragraphs":lists,"tab_elements":tabs,"line_breaks":breaks,"bookmarks":bookmarks,"hyperlinks":links,"embedded_font_files":len(fonts),"page_geometry":"present","content_matches":True}
 def main() -> None:
     root=Path(__file__).resolve().parent
     parser=argparse.ArgumentParser(description=__doc__)
