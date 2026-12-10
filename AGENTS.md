@@ -29,7 +29,8 @@ The generator creates a DOCX from semantic content and named formatting definiti
 
 - Preserve paragraph order and boundaries unless a structural redesign is requested.
 - Preserve paragraph spacing, indentation, page geometry, margins, colors, and Nunito Sans typography.
-- Use actual Word tabs for skills alignment and real Word numbering for lists.
+- Represent skill categories and values as separate semantic fields, then render consecutive skill rows in a borderless AutoFit Word table. Do not use tab characters or fixed tab stops for the skills section.
+- Use real Word numbering for lists.
 - Preserve meaningful bold/italic fragments, hyperlinks, bookmarks, and line breaks.
 - Avoid awkward 1.2-line wraps. Prefer one line, about 1.7 lines, or two full lines.
 - The supplied source resume currently renders to two A4 pages in LibreOffice. Do not force it onto one page during generator migration; ask before making a content/layout redesign.
