@@ -48,6 +48,9 @@ def build_styles(fmt: dict[str,Any]) -> bytes:
         s=el(root,"style",{"type":"paragraph","styleId":pid(name)}); el(s,"name",{"val":name.replace("_"," ").title()}); el(s,"basedOn",{"val":"Normal"})
         ppr=el(s,"pPr"); el(ppr,"spacing",{"before":spec.get("before",0),"after":spec.get("after",0),"line":spec.get("line",240),"lineRule":"auto"})
         if spec.get("alignment"): el(ppr,"jc",{"val":spec["alignment"]})
+        if spec.get("tabs"):
+            tab_stops=el(ppr,"tabs")
+            for stop in spec["tabs"]: el(tab_stops,"tab",{"val":stop.get("alignment","left"),"pos":stop["position"]})
         if "left" in spec: el(ppr,"ind",{"left":spec["left"],"hanging":spec.get("hanging",0)})
         if spec.get("keep_with_next"): el(ppr,"keepNext")
         if spec.get("base_size") or spec.get("base_color"):

@@ -288,9 +288,6 @@
           "type": "tab"
         },
         {
-          "type": "tab"
-        },
-        {
           "text": "Claude Code, OpenAI Codex, MCP, Agentic loops, harness, AI integrations, hooks, context management.",
           "style": "body"
         }
@@ -308,9 +305,6 @@
         {
           "text": ": ",
           "style": "body"
-        },
-        {
-          "type": "tab"
         },
         {
           "type": "tab"

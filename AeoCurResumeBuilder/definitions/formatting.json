@@ -63,7 +63,13 @@
     "skill": {
       "before": 0,
       "after": 0,
-      "line": 240
+      "line": 240,
+      "tabs": [
+        {
+          "position": 1440,
+          "alignment": "left"
+        }
+      ]
     },
     "experience_heading": {
       "before": 120,
