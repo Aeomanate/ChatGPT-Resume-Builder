@@ -169,8 +169,8 @@
   },
   "tables": {
     "skills": {
-      "width_pct": 5000,
-      "layout": "autofit",
+      "layout": "fixed",
+      "label_padding": 120,
       "cell_margin": 0
     }
   }
