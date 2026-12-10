@@ -1,4 +1,0 @@
-LibreOffice: 2 pages each; A4 595.304 x 841.89 pt.
-pdftotext -layout: identical.
-144-DPI page 1: 0 differing pixels.
-144-DPI page 2: 0 differing pixels.

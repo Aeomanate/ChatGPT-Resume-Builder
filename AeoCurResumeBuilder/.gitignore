@@ -1,4 +1,7 @@
 __pycache__/
 *.py[cod]
-output/*.docx
-output/original-comparison.json
+output/
+original-comparison.json
+verification.json
+verification_report.md
+*.pdf

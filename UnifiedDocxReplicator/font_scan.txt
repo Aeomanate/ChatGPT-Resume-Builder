@@ -1,4 +1,0 @@
-Nunito Sans|Bold
-Nunito Sans|Bold Italic
-Nunito Sans|Italic
-Nunito Sans|Regular

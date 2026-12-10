@@ -2,5 +2,10 @@ __pycache__/
 *.py[cod]
 .DS_Store
 Thumbs.db
-AeoCurResumeBuilder/output/*.docx
-AeoCurResumeBuilder/output/original-comparison.json
+
+# Generated build and verification outputs
+**/output/
+**/original-comparison.json
+**/verification.json
+**/verification_report.md
+*.pdf

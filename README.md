@@ -1,57 +1,40 @@
 # ChatGPT Resume Builder
 
-A small, editable DOCX resume project. The current builder keeps the document's Word formatting intact while letting an AI assistant tailor the content to a vacancy.
+A compact, editable DOCX resume project. Use **AeoCurResumeBuilder/** for normal resume work.
 
-## Start here
+## Build
 
-Use **`AeoCurResumeBuilder/`**. `UnifiedDocxReplicator/` is the preserved first implementation and is kept as a reference for people interested in reconstructing DOCX files.
+Requires Python 3.10+; the generator uses only the standard library.
 
-### Build your resume
+- Windows: run `AeoCurResumeBuilder/build.bat`.
+- Linux/macOS: run `./AeoCurResumeBuilder/build.sh`.
 
-Requirements: Python 3.10 or newer. The finished builder uses only the Python standard library; no `pip install` is required.
+The builder reads `AeoCurResumeBuilder/definitions/content.json` and writes `AeoCurResumeBuilder/output/resume.docx`. Generated output and verification reports are ignored by Git.
 
-- **Windows:** double-click `AeoCurResumeBuilder/build.bat`.
-- **Linux/macOS:** run `./AeoCurResumeBuilder/build.sh` from the repository root, or run `python3 AeoCurResumeBuilder/generate_resume.py`.
+## Tailor to a vacancy
 
-The builder reads `AeoCurResumeBuilder/definitions/content.json` and writes `AeoCurResumeBuilder/output/resume.docx` by default. It does not need the original DOCX to generate a tailored resume.
+1. Read `AGENTS.md` and `AeoCurResumeBuilder/README.md`.
+2. Edit only relevant text in `AeoCurResumeBuilder/definitions/content.json`.
+3. Check every claim against the resume and supplied experience notes.
+4. Generate and inspect the DOCX; render to PDF when possible.
 
-### Tailor it to a vacancy
+## Repository contents
 
-1. Give the vacancy text and your instructions to your AI assistant.
-2. Ask it to read the root `AGENTS.md` and the builder's `README.md` first.
-3. Ask it to update only relevant text in `AeoCurResumeBuilder/definitions/content.json`.
-4. Ask it to check every claim against your experience and additional knowledge; no invented skills, dates, employers, metrics, or responsibilities.
-5. Run the build script and review the resulting DOCX.
-6. If the vacancy requires a cover letter, ask for one separately.
+- `AeoCurResumeBuilder/`: the sole maintained generator.
+- `MyCurrentResume.docx`: published example output, tracked with Git LFS.
+- `AGENTS.md`: evidence and resume-tailoring rules.
+- `PROJECT_MAP.md`: architecture and data flow.
 
-`content.json` is the editable source of truth. Preserve paragraph IDs, run references, list metadata, and skill references. Rich paragraphs may contain multiple fragments with different formatting or hyperlinks; edit the relevant fragment instead of flattening the paragraph.
+The abandoned first implementation and its duplicate definitions, reconstruction, inventories, and verification dumps are intentionally excluded. Generated reports and build outputs do not belong in version control.
 
-### Current resume example
+## Structure data
 
-`MyCurrentResume.docx` is the example output corresponding to the current content definition. It is included as a sample document; replace it only when you intentionally publish a new current version.
+`definitions/document_structure.json` is an extracted OOXML model consumed at runtime to preserve paragraph/run structure, hyperlinks, bookmarks, tabs, and direct formatting. It is not a generated build artifact: deleting or ignoring it without replacing the serializer would make the generator fail. It is retained as a unique runtime input; routine tailoring edits only `content.json`.
 
-## Project layout
+## Git LFS
 
-| Path | Purpose |
-|---|---|
-| `AeoCurResumeBuilder/` | Finished, plug-and-play generator; use this for normal work. |
-| `UnifiedDocxReplicator/` | First reconstruction attempt, preserved as a technical reference. |
-| `MyCurrentResume.docx` | Example resume generated from the current content definition. |
-| `AGENTS.md` | Project-wide rules for AI-assisted resume tailoring and maintenance. |
-| `PROJECT_MAP.md` | Mind map and architecture guide for future AI work. |
+`MyCurrentResume.docx` is a sample, not a runtime dependency. Track and upload it with Git LFS; see `LFS_MIGRATION.md`.
 
-## Formatting guarantees
+## Publishing
 
-The finished builder preserves the OOXML structure, real Word list paragraphs, tab-based skill alignment, Nunito Sans embedded fonts, styles, colors, page layout, and package relationships. It validates the generated DOCX structure on every build. The optional exact-original comparison is a separate development check; modified content is normal and does not require a special flag.
-
-## Privacy
-
-This repository is public. `MyCurrentResume.docx` contains personal contact and employment information. Keep it public only while you intentionally want it to serve as a public example. Do not add vacancy-specific resumes, cover letters, private correspondence, or credentials to this repository.
-
-## Git LFS for the example file
-
-Before the first push, follow [`LFS_MIGRATION.md`](LFS_MIGRATION.md) to track `MyCurrentResume.docx` with Git LFS. Do not replace it with a pointer manually; Git LFS must upload the corresponding object.
-
-## Publish to GitHub
-
-To publish this prepared project from a machine with Git, Git LFS, and GitHub authentication configured, run `./publish.sh` (Git Bash/WSL on Windows also works). It fetches the existing `main` history and the `add-resume-builder-project` feature branch, stages the project, tracks `MyCurrentResume.docx` with Git LFS, creates one commit, and pushes the feature branch. Then open a pull request from `add-resume-builder-project` into `main`. Review the script before running it if you want a different commit identity or branch.
+Run `./publish.sh` from a machine with Git, Git LFS, and GitHub authentication. It publishes one commit to `add-resume-builder-project`; open or update the PR into `main`.
