@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from generate_resume import build, DEFINITIONS
 from resume_content import ResumeDocument
 from formatting import FormattingSet
-from ooxml import W
+from ooxml import W, skill_column_widths
 
 
 class ResumeGeneratorTests(unittest.TestCase):

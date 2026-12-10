@@ -43,6 +43,8 @@ class ResumeDocument:
             fields = ("label", "value") if d.get("kind") == "skill" else ("runs",)
             if d.get("kind") == "skill":
                 if d.get("style") != "skill" or "runs" in d: raise ValueError(f"{p.id}: invalid skill row structure")
+                if any("text" not in item for field in ("label", "value") for item in d.get(field, [])):
+                    raise ValueError(f"{p.id}: skill fields must contain text runs only")
             elif not d.get("runs"):
                 raise ValueError(f"{p.id}: paragraph has no inline elements")
             for field in fields:
