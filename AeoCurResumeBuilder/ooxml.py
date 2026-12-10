@@ -102,7 +102,7 @@ def build_font_table(fmt: dict[str,Any]) -> tuple[bytes,bytes]:
 
 def build_document_rels(links: dict[str,str]) -> bytes:
     root=ET.Element(q("Relationships",PKG))
-    for rid_value,kind,target in (("rId1","styles","styles.xml"),("rId2","numbering","numbering.xml"),("rId3","settings","settings.xml"),("rId4","fontTable","fontTable.xml")):
+    for rid_value,kind,target in (("rId1","styles","styles.xml"),("rId2","numbering","numbering.xml"),("rId3","settings","settings.xml"),("rId4","fontTable","fontTable.xml"),("rId5","theme","theme/theme1.xml")):
         el(root,"Relationship",{"Id":rid_value,"Type":f"http://schemas.openxmlformats.org/officeDocument/2006/relationships/{kind}","Target":target})
     for url,rid_value in links.items():
         el(root,"Relationship",{"Id":rid_value,"Type":"http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink","Target":url,"TargetMode":"External"})
@@ -116,7 +116,7 @@ def build_content_types() -> bytes:
     root=ET.Element(q("Types",CT))
     el(root,"Default",{"Extension":"rels","ContentType":"application/vnd.openxmlformats-package.relationships+xml"})
     el(root,"Default",{"Extension":"xml","ContentType":"application/xml"}); el(root,"Default",{"Extension":"ttf","ContentType":"application/x-font-ttf"})
-    overrides={"/word/document.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml","/word/styles.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml","/word/numbering.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml","/word/settings.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml","/word/fontTable.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"}
+    overrides={"/word/document.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml","/word/styles.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml","/word/numbering.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml","/word/settings.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml","/word/fontTable.xml":"application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml","/word/theme/theme1.xml":"application/vnd.openxmlformats-officedocument.theme+xml"}
     for name,typ in overrides.items(): el(root,"Override",{"PartName":name,"ContentType":typ})
     return xml(root)
 
@@ -166,7 +166,7 @@ def build_parts(doc: Any,fmt: dict[str,Any]) -> tuple[dict[str,bytes],dict[str,s
         if p.data.get("list") and p.data["list"]["group"] not in groups: groups.append(p.data["list"]["group"])
         for item in p.data["runs"]:
             if item.get("link") and item["link"] not in links: links.append(item["link"])
-    link_ids={url:f"rId{index+5}" for index,url in enumerate(links)}
+    link_ids={url:f"rId{index+6}" for index,url in enumerate(links)}
     num_ids={group:index for index,group in enumerate(groups,1)}
     font_table,font_rels=build_font_table(fmt)
     parts={"[Content_Types].xml":build_content_types(),"_rels/.rels":build_root_rels(),
