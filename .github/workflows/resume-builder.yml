@@ -22,11 +22,6 @@ jobs:
         working-directory: AeoCurResumeBuilder
         run: |
           unzip -t output/resume.docx
-          for part in '[Content_Types].xml' '_rels/.rels' 'word/document.xml' 'word/styles.xml' 'word/numbering.xml' 'word/fontTable.xml' 'word/_rels/document.xml.rels' 'word/_rels/fontTable.xml.rels' 'word/theme/theme1.xml'; do
-            echo "--- $part ---"
-            if [ "$part" = '[Content_Types].xml' ]; then python -c 'import zipfile; print(zipfile.ZipFile("output/resume.docx").read("[Content_Types].xml").decode())' | head -c 2500; else unzip -p output/resume.docx "$part" | head -c 2500; fi
-            echo
-          done
       - name: Render and verify baseline layout
         working-directory: AeoCurResumeBuilder
         shell: bash
