@@ -14,10 +14,12 @@ class ResumeParagraph:
     @property
     def text(self) -> str:
         out = []
-        for item in self.data["runs"]:
-            if "text" in item: out.append(item["text"])
-            elif item.get("type") == "tab": out.append("\t")
-            elif item.get("type") == "break": out.append("\n")
+        fields = ("label", "value") if self.data.get("kind") == "skill" else ("runs",)
+        for field in fields:
+            for item in self.data[field]:
+                if "text" in item: out.append(item["text"])
+                elif item.get("type") == "tab": out.append("\\t")
+                elif item.get("type") == "break": out.append("\\n")
         return "".join(out)
 
 @dataclass
@@ -38,12 +40,19 @@ class ResumeDocument:
             if not d.get("id") or d["id"] in ids: raise ValueError(f"Missing or duplicate paragraph id: {d.get('id')!r}")
             ids.add(d["id"])
             if d.get("style") not in formatting["paragraph_styles"]: raise ValueError(f"{p.id}: unknown paragraph style")
-            for item in d["runs"]:
-                if "text" in item:
-                    if not item["text"]: raise ValueError(f"{p.id}: empty text run")
-                    if item.get("style") not in formatting["run_styles"]: raise ValueError(f"{p.id}: unknown run style")
-                    if "link" in item and not item["link"].startswith(("https://", "http://", "mailto:")): raise ValueError(f"{p.id}: invalid hyperlink")
-                elif item.get("type") not in {"tab", "break"}: raise ValueError(f"{p.id}: invalid inline element {item!r}")
+            fields = ("label", "value") if d.get("kind") == "skill" else ("runs",)
+            if d.get("kind") == "skill":
+                if d.get("style") != "skill" or "runs" in d: raise ValueError(f"{p.id}: invalid skill row structure")
+            elif not d.get("runs"):
+                raise ValueError(f"{p.id}: paragraph has no inline elements")
+            for field in fields:
+                if not d.get(field): raise ValueError(f"{p.id}: missing {field}")
+                for item in d[field]:
+                    if "text" in item:
+                        if not item["text"]: raise ValueError(f"{p.id}: empty text run")
+                        if item.get("style") not in formatting["run_styles"]: raise ValueError(f"{p.id}: unknown run style")
+                        if "link" in item and not item["link"].startswith(("https://", "http://", "mailto:")): raise ValueError(f"{p.id}: invalid hyperlink")
+                    elif item.get("type") not in {"tab", "break"}: raise ValueError(f"{p.id}: invalid inline element {item!r}")
             for name in d.get("bookmarks", []):
                 if name in bookmarks: raise ValueError(f"Duplicate bookmark: {name}")
                 bookmarks.add(name)
