@@ -14,16 +14,17 @@ DEFAULT_OUTPUT=ROOT/"output"/"resume.docx"
 def build(output: Path,content_path: Path=DEFINITIONS/"content.json") -> dict:
     formatting=FormattingSet.load(DEFINITIONS/"formatting.json")
     document=ResumeDocument.load(content_path,formatting.data)
-    parts,_=build_parts(document,formatting.data)
-    fonts={filename:DEFINITIONS/"assets"/"fonts"/filename for filename in formatting.data["fonts"].values()}
+    fonts={face:DEFINITIONS/"assets"/"fonts"/filename for face,filename in formatting.data["fonts"].items()}
     for path in fonts.values():
         if not path.is_file(): raise FileNotFoundError(f"Embedded font missing: {path}")
-    result=build_package(parts,fonts,output)
+    parts,_=build_parts(document,formatting.data,fonts)
+    result=build_package(parts,{path.name:path for path in fonts.values()},output)
     result["validation"]=validate_docx(output,content_path,DEFINITIONS/"formatting.json")
     print(f"[build] DOCX: {output} ({result['size']} bytes)")
     v=result["validation"]
     print(f"[build] Validated {v['paragraphs']} paragraphs, {v['word_list_paragraphs']} Word list items, {v['tab_elements']} tabs, {v['embedded_font_files']} embedded fonts")
     return result
+
 def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("-o","--output",type=Path,default=DEFAULT_OUTPUT)

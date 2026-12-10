@@ -1,6 +1,10 @@
 """Generate OOXML from semantic content and named styles."""
 from __future__ import annotations
 import xml.etree.ElementTree as ET
+import math
+import struct
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 W="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -38,6 +42,73 @@ def run_props(parent: ET.Element,spec: dict[str,Any],default_font: str) -> None:
     if spec.get("color"): el(parent,"color",{"val":spec["color"]})
     if spec.get("size"): el(parent,"sz",{"val":spec["size"]}); el(parent,"szCs",{"val":spec["size"]})
 
+
+@lru_cache(maxsize=8)
+def _font_tables(path: str) -> tuple[bytes,int,list[int],int,int]:
+    data=Path(path).read_bytes()
+    table_count=struct.unpack_from(">H",data,4)[0]
+    tables={}
+    for index in range(table_count):
+        pos=12+index*16
+        tag=data[pos:pos+4].decode("ascii")
+        tables[tag]=struct.unpack_from(">I",data,pos+8)[0]
+    units=struct.unpack_from(">H",data,tables["head"]+18)[0]
+    metric_count=struct.unpack_from(">H",data,tables["hhea"]+34)[0]
+    glyph_count=struct.unpack_from(">H",data,tables["maxp"]+4)[0]
+    cmap=tables["cmap"]
+    subtable=None
+    for index in range(struct.unpack_from(">H",data,cmap+2)[0]):
+        pos=cmap+4+index*8
+        candidate=cmap+struct.unpack_from(">I",data,pos+4)[0]
+        if struct.unpack_from(">H",data,candidate)[0]==4:
+            subtable=candidate
+            break
+    if subtable is None: raise ValueError(f"Font has no BMP format-4 cmap: {path}")
+    hmtx=tables["hmtx"]
+    advances=[struct.unpack_from(">H",data,hmtx+index*4)[0] for index in range(metric_count)]
+    advances.extend([advances[-1]]*(glyph_count-metric_count))
+    segments=struct.unpack_from(">H",data,subtable+6)[0]//2
+    return data,units,advances,subtable,segments
+
+def _glyph_index(data: bytes,subtable: int,segment_count: int,codepoint: int) -> int:
+    if codepoint>0xFFFF: return 0
+    end_codes=subtable+14
+    start_codes=end_codes+segment_count*2+2
+    deltas=start_codes+segment_count*2
+    ranges=deltas+segment_count*2
+    for index in range(segment_count):
+        end=struct.unpack_from(">H",data,end_codes+index*2)[0]
+        if codepoint>end: continue
+        start=struct.unpack_from(">H",data,start_codes+index*2)[0]
+        if codepoint<start: return 0
+        delta=struct.unpack_from(">h",data,deltas+index*2)[0]
+        range_pos=ranges+index*2
+        range_offset=struct.unpack_from(">H",data,range_pos)[0]
+        if range_offset==0: return (codepoint+delta)&0xFFFF
+        glyph_pos=range_pos+range_offset+2*(codepoint-start)
+        glyph=struct.unpack_from(">H",data,glyph_pos)[0]
+        return (glyph+delta)&0xFFFF if glyph else 0
+    return 0
+
+def skill_column_widths(rows: list[Any],fmt: dict[str,Any],font_paths: dict[str,Path]) -> tuple[int,int]:
+    max_label_width=0
+    for row in rows:
+        width=0.0
+        for item in row.data["label"]:
+            style=fmt["run_styles"][item["style"]]
+            bold=bool(style.get("bold")); italic=bool(style.get("italic"))
+            face="bold_italic" if bold and italic else "bold" if bold else "italic" if italic else "regular"
+            data,units,advances,cmap,segments=_font_tables(str(font_paths[face]))
+            size=style.get("size",fmt["default_size"])
+            width+=sum(advances[_glyph_index(data,cmap,segments,ord(char))] for char in item["text"])*size*10/units
+        max_label_width=max(max_label_width,math.ceil(width))
+    spec=fmt["tables"]["skills"]
+    label_width=max_label_width+spec["label_padding"]
+    page=fmt["page"]; margins=page["margins"]
+    content_width=page["width"]-margins["left"]-margins["right"]
+    if label_width>=content_width: raise ValueError("Skill labels leave no room for values")
+    return label_width,content_width-label_width
+
 def build_styles(fmt: dict[str,Any]) -> bytes:
     root=ET.Element(q("styles")); defaults=el(root,"docDefaults")
     rp=el(el(defaults,"rPrDefault"),"rPr"); fonts(rp,fmt["default_font"])
@@ -72,25 +143,29 @@ def append_runs(paragraph: ET.Element,items: list[dict[str,Any]],link_ids: dict[
         t=el(run,"t"); t.text=item["text"]
         if t.text[:1].isspace() or t.text[-1:].isspace() or "  " in t.text: t.set(q("space",XML),"preserve")
 
-def append_skill_table(body: ET.Element,rows: list[Any],fmt: dict[str,Any],link_ids: dict[str,str]) -> None:
+def append_skill_table(body: ET.Element,rows: list[Any],fmt: dict[str,Any],link_ids: dict[str,str],font_paths: dict[str,Path]) -> None:
     spec=fmt["tables"]["skills"]
+    label_width,value_width=skill_column_widths(rows,fmt,font_paths)
     table=el(body,"tbl"); props=el(table,"tblPr")
-    el(props,"tblW",{"w":spec["width_pct"],"type":"pct"})
+    el(props,"tblW",{"w":label_width+value_width,"type":"dxa"})
     borders=el(props,"tblBorders")
     for edge in ("top","left","bottom","right","insideH","insideV"):
         el(borders,edge,{"val":"nil"})
-    el(props,"tblLayout",{"type":spec["layout"]})
+    el(props,"tblLayout",{"type":"fixed"})
     margins=el(props,"tblCellMar")
     for edge in ("top","left","bottom","right"):
         el(margins,edge,{"w":spec["cell_margin"],"type":"dxa"})
+    grid=el(table,"tblGrid")
+    el(grid,"gridCol",{"w":label_width}); el(grid,"gridCol",{"w":value_width})
     for row in rows:
         tr=el(table,"tr")
         for field in ("label","value"):
-            tc=el(tr,"tc"); el(tc,"tcPr")
+            tc=el(tr,"tc"); tcpr=el(tc,"tcPr")
+            el(tcpr,"tcW",{"w":label_width if field=="label" else value_width,"type":"dxa"})
             p=el(tc,"p"); ppr=el(p,"pPr"); el(ppr,"pStyle",{"val":pid(row.data["style"])})
             append_runs(p,row.data[field],link_ids)
 
-def build_document(doc: Any,fmt: dict[str,Any],link_ids: dict[str,str],num_ids: dict[str,int]) -> bytes:
+def build_document(doc: Any,fmt: dict[str,Any],link_ids: dict[str,str],num_ids: dict[str,int],font_paths: dict[str,Path]) -> bytes:
     root=ET.Element(q("document")); body=el(root,"body"); bookmark_id=0
     index=0
     while index < len(doc.paragraphs):
@@ -99,7 +174,7 @@ def build_document(doc: Any,fmt: dict[str,Any],link_ids: dict[str,str],num_ids: 
             rows=[]
             while index < len(doc.paragraphs) and doc.paragraphs[index].data.get("kind")=="skill":
                 rows.append(doc.paragraphs[index]); index+=1
-            append_skill_table(body,rows,fmt,link_ids)
+            append_skill_table(body,rows,fmt,link_ids,font_paths)
             continue
         data=para.data; p=el(body,"p"); ppr=el(p,"pPr"); el(ppr,"pStyle",{"val":pid(data["style"])})
         if data.get("list"):
@@ -197,7 +272,7 @@ def build_theme(fmt: dict[str,Any]) -> bytes:
     ET.SubElement(root,q("extraClrSchemeLst",A))
     return xml(root)
 
-def build_parts(doc: Any,fmt: dict[str,Any]) -> tuple[dict[str,bytes],dict[str,str]]:
+def build_parts(doc: Any,fmt: dict[str,Any],font_paths: dict[str,Path]) -> tuple[dict[str,bytes],dict[str,str]]:
     links=[]; groups=[]
     for p in doc.paragraphs:
         if p.data.get("list") and p.data["list"]["group"] not in groups: groups.append(p.data["list"]["group"])
@@ -209,7 +284,7 @@ def build_parts(doc: Any,fmt: dict[str,Any]) -> tuple[dict[str,bytes],dict[str,s
     num_ids={group:index for index,group in enumerate(groups,1)}
     font_table,font_rels=build_font_table(fmt)
     parts={"[Content_Types].xml":build_content_types(),"_rels/.rels":build_root_rels(),
-      "word/document.xml":build_document(doc,fmt,link_ids,num_ids),"word/styles.xml":build_styles(fmt),
+      "word/document.xml":build_document(doc,fmt,link_ids,num_ids,font_paths),"word/styles.xml":build_styles(fmt),
       "word/numbering.xml":build_numbering(groups,fmt),"word/settings.xml":build_settings(fmt),
       "word/fontTable.xml":font_table,"word/theme/theme1.xml":build_theme(fmt),"word/_rels/document.xml.rels":build_document_rels(link_ids),
       "word/_rels/fontTable.xml.rels":font_rels}
