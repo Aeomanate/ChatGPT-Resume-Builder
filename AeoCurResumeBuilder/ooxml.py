@@ -19,7 +19,7 @@ def el(parent: ET.Element, tag: str, attrs: dict[str,Any]|None=None) -> ET.Eleme
     for key,value in (attrs or {}).items():
         if ":" in key:
             prefix,name=key.split(":",1); encoded[q(name,NS[prefix])]=str(value)
-        else: encoded[q(key,ns)]=str(value)
+        else: encoded[key if ns in (PKG,CT) else q(key,ns)]=str(value)
     return ET.SubElement(parent,q(tag,ns),encoded)
 def xml(root: ET.Element) -> bytes: return ET.tostring(root,encoding="UTF-8",xml_declaration=True,short_empty_elements=True)
 def pid(name: str) -> str: return "P"+"".join(x.capitalize() for x in name.split("_"))
