@@ -13,7 +13,8 @@ for prefix,uri in NS.items(): ET.register_namespace(prefix,uri)
 
 def q(tag: str, ns: str=W) -> str: return f"{{{ns}}}{tag}"
 def el(parent: ET.Element, tag: str, attrs: dict[str,Any]|None=None) -> ET.Element:
-    ns=ET.QName(parent.tag).namespace or W
+    parent_tag=parent.tag
+    ns=parent_tag[1:].split("}",1)[0] if isinstance(parent_tag,str) and parent_tag.startswith("{") else W
     encoded={}
     for key,value in (attrs or {}).items():
         if ":" in key:
