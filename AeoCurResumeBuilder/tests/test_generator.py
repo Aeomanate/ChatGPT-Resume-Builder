@@ -12,6 +12,7 @@ from ooxml import PKG, R, W, build_parts
 from package_builder import build_package
 from resume_content import ResumeDocument
 from verify import validate_inputs
+from layout import accepted_row_size, measure_document_rows, measure_run_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFINITIONS = ROOT / "definitions"
@@ -281,6 +282,25 @@ class ResumeGeneratorTests(unittest.TestCase):
                 self.assertEqual(relations[relationship_id], f"fonts/{font_part_name(filename)}")
                 self.assertEqual(embedded.get(f"{{{W}}}fontKey"), f"{{{font_guid(filename)}}}")
 
+
+    def test_resume_paragraph_rows_fit_accepted_page_bands(self):
+        rows = measure_document_rows(self.document, self.formatting.data, self.fonts)
+        rejected = {paragraph_id: size for paragraph_id, size in rows.items()
+                    if not accepted_row_size(size)}
+        self.assertEqual(rejected, {})
+        self.assertLessEqual(max(rows.values()), 3)
+
+    def test_row_size_bands_and_long_row_detection(self):
+        for size in (0.5, 1, 1.5 + 0.01, 2, 2.5 + 0.01, 3):
+            with self.subTest(size=size):
+                self.assertTrue(accepted_row_size(size))
+        for size in (1.01, 1.5, 2.01, 2.5, 3.01):
+            with self.subTest(size=size):
+                self.assertFalse(accepted_row_size(size))
+        long_row = [{"text": "W" * 300, "style": "body"}]
+        self.assertGreater(
+            measure_run_rows(long_row, 1000, {}, self.formatting.data, self.fonts), 3
+        )
 
 
 if __name__ == "__main__":

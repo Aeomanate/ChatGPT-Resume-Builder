@@ -7,6 +7,7 @@ from formatting import FormattingSet
 from ooxml import build_parts
 from package_builder import build_package
 from resume_content import ResumeDocument
+from layout import validate_document_rows
 ROOT = Path(__file__).resolve().parent
 DEFINITIONS = ROOT / "definitions"
 DEFAULT_OUTPUT = ROOT / "output" / "resume.docx"
@@ -17,6 +18,7 @@ def build(output: Path, content_path: Path = DEFINITIONS / "content.json") -> di
              for face, filename in formatting.data["fonts"].items()}
     for path in fonts.values():
         if not path.is_file(): raise FileNotFoundError(f"Embedded font missing: {path}")
+    validate_document_rows(document, formatting.data, fonts)
     parts, _ = build_parts(document, formatting.data, fonts)
     result = build_package(parts, {path.name: path for path in fonts.values()}, output)
     print(f"[build] DOCX: {output} ({result['size']} bytes)")

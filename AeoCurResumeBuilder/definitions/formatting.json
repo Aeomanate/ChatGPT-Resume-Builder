@@ -5,16 +5,16 @@
   "default_color": "171717",
   "default_tab_stop": 720,
   "page": {
-    "width": 11906,
-    "height": 16838,
+    "width": 14400,
+    "height": 20160,
     "orientation": "portrait",
     "margins": {
-      "top": 567,
-      "right": 540,
-      "bottom": 975,
-      "left": 567,
-      "header": 720,
-      "footer": 720
+      "top": 540,
+      "right": 480,
+      "bottom": 720,
+      "left": 480,
+      "header": 540,
+      "footer": 540
     }
   },
   "paragraph_styles": {
