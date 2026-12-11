@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "default_font": "Nunito Sans",
+  "default_size": 20,
+  "default_color": "171717",
+  "default_tab_stop": 720,
+  "page": {
+    "width": 14400,
+    "height": 20160,
+    "orientation": "portrait",
+    "margins": {
+      "top": 540,
+      "right": 480,
+      "bottom": 720,
+      "left": 480,
+      "header": 540,
+      "footer": 540
+    }
+  },
+  "paragraph_styles": {
+    "identity": {
+      "before": 0,
+      "after": 0,
+      "line": 240,
+      "keep_with_next": true,
+      "base_size": 28,
+      "base_color": "434343"
+    },
+    "headline": {
+      "before": 0,
+      "after": 0,
+      "line": 240
+    },
+    "contacts": {
+      "before": 0,
+      "after": 0,
+      "line": 240
+    },
+    "section_heading": {
+      "before": 200,
+      "after": 0,
+      "line": 240,
+      "keep_with_next": true
+    },
+    "section_heading_spaced": {
+      "before": 200,
+      "after": 200,
+      "line": 240,
+      "keep_with_next": true
+    },
+    "section_heading_after": {
+      "before": 200,
+      "after": 140,
+      "line": 240,
+      "keep_with_next": true
+    },
+    "summary": {
+      "before": 120,
+      "after": 0,
+      "line": 240,
+      "alignment": "both"
+    },
+    "skill": {
+      "before": 0,
+      "after": 0,
+      "line": 240
+    },
+    "experience_heading": {
+      "before": 120,
+      "after": 120,
+      "line": 240
+    },
+    "experience_heading_spaced": {
+      "before": 200,
+      "after": 200,
+      "line": 240
+    },
+    "experience_heading_after": {
+      "before": 120,
+      "after": 200,
+      "line": 240
+    },
+    "list_item": {
+      "before": 0,
+      "after": 0,
+      "line": 240,
+      "alignment": "both",
+      "left": 720,
+      "hanging": 360
+    },
+    "list_item_end": {
+      "before": 0,
+      "after": 360,
+      "line": 240,
+      "alignment": "both",
+      "left": 720,
+      "hanging": 360
+    },
+    "education": {
+      "before": 120,
+      "after": 120,
+      "line": 240
+    }
+  },
+  "run_styles": {
+    "body": {
+      "font": "Nunito Sans",
+      "size": 20,
+      "color": "171717"
+    },
+    "body_bold": {
+      "font": "Nunito Sans",
+      "size": 20,
+      "color": "171717",
+      "bold": true
+    },
+    "body_italic": {
+      "font": "Nunito Sans",
+      "size": 20,
+      "color": "171717",
+      "italic": true
+    },
+    "section_title": {
+      "font": "Nunito Sans",
+      "size": 26,
+      "color": "171717",
+      "bold": true
+    },
+    "link": {
+      "font": "Nunito Sans",
+      "size": 20,
+      "color": "1155cc",
+      "underline": "single"
+    },
+    "name": {
+      "font": "Nunito Sans",
+      "size": 24,
+      "bold": true
+    },
+    "identity_bold": {
+      "font": "Nunito Sans",
+      "bold": true
+    },
+    "identity_bold_small": {
+      "font": "Nunito Sans",
+      "size": 20,
+      "bold": true
+    },
+    "identity_default": {
+      "font": "Nunito Sans"
+    },
+    "identity_small": {
+      "font": "Nunito Sans",
+      "size": 20
+    }
+  },
+  "numbering": {
+    "format": "bullet",
+    "text": "●",
+    "font": "Nunito Sans",
+    "left": 720,
+    "hanging": 360
+  },
+  "fonts": {
+    "regular": "NunitoSans-regular.ttf",
+    "bold": "NunitoSans-bold.ttf",
+    "italic": "NunitoSans-italic.ttf",
+    "bold_italic": "NunitoSans-boldItalic.ttf"
+  },
+  "tables": {
+    "skills": {
+      "layout": "fixed",
+      "label_padding": 120,
+      "cell_margin": 0
+    }
+  }
+}
