@@ -57,14 +57,14 @@
       "style": "headline",
       "runs": [
         {
-          "text": "Forward Deployed Engineer | Software Engineer | AI Engineer",
+          "text": "Software | C++ | Python | Systems | Windows | AI | AI Tooling | Developer Tools | Forward Deployed Engineer",
           "style": "body_italic"
         },
         {
           "type": "break"
         },
         {
-          "text": "Systems Engineer | C++ Engineer | Game Developer",
+          "text": "Game | Unreal Engine | C++ Game Developer",
           "style": "body_italic"
         }
       ]
