@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Generated build and verification outputs
+**/output/
+**/original-comparison.json
+**/verification.json
+**/verification_report.md
+*.pdf

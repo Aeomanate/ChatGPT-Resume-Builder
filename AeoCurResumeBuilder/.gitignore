@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+output/
+original-comparison.json
+verification.json
+verification_report.md
+*.pdf

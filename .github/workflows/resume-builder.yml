@@ -1,0 +1,51 @@
+name: Resume builder
+on:
+  push:
+    branches: [main, add-resume-builder-project]
+  pull_request:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run generator tests
+        working-directory: AeoCurResumeBuilder
+        run: python -m unittest discover -s tests -v
+      - name: Build DOCX
+        working-directory: AeoCurResumeBuilder
+        run: python generate_resume.py
+      - name: Inspect generated package
+        working-directory: AeoCurResumeBuilder
+        run: |
+          unzip -t output/resume.docx
+      - name: Render and verify baseline layout
+        working-directory: AeoCurResumeBuilder
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer poppler-utils
+          mkdir -p "$HOME/.local/share/fonts" output
+          cp definitions/assets/fonts/*.ttf "$HOME/.local/share/fonts/"
+          fc-cache -f
+          libreoffice -env:UserInstallation=file:///tmp/lo-profile --headless --norestore --convert-to pdf --outdir "$PWD/output" "$PWD/output/resume.docx"
+          pdftotext -layout output/resume.pdf output/resume.txt
+          test -s output/resume.txt
+          pages=$(pdfinfo output/resume.pdf | awk '/^Pages:/ {print $2}')
+          echo "[layout] Rendered pages: $pages"
+          test "$pages" -ge 1
+          pdftoppm -png -r 100 output/resume.pdf output/page >/dev/null 2>&1
+          test -n "$(find output -maxdepth 1 -name 'page-*.png' -print -quit)"
+      - name: Upload generated DOCX and render
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-resume-render
+          path: |
+            AeoCurResumeBuilder/output/resume.docx
+            AeoCurResumeBuilder/output/resume.pdf
+            AeoCurResumeBuilder/output/page-*.png
+          if-no-files-found: ignore
