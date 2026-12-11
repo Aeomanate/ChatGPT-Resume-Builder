@@ -9,9 +9,9 @@
 
 ## Complete experience baseline
 
-- AeoCurResumeBuilder/definitions/content.json is the authoritative, comprehensive record of professional experience and editable resume content.
-- Keep the repository baseline detailed. Do not optimize it for one vacancy or compress it to a one-page document. The baseline headline is `Forward Deployed Engineer | AI-Native | AI-First | C++ | Python | Unreal Engine | Game Development`; it represents the broad professional profile, not a target role.
-- Preserve the existing general experience order.
+- AeoCurResumeBuilder/definitions/content.json is the authoritative source for resume content, including the headline, summary, experience, and skills.
+- The baseline is a general software-engineering resume, not a game-development-only profile or a vacancy-targeted version. Keep its positioning broad across product development, systems, tooling, automation, and AI engineering.
+- Keep the baseline detailed and preserve the general experience order. Do not compress it to fit a fixed page count.
 - Do not remove experience, technologies, proficiency qualifiers, responsibilities, or outcomes from the baseline merely to meet a page target.
 - Use the supplied additional-knowledge notes as evidence for relevant details; do not invent employers, dates, job titles, seniority, technologies, proficiency, project scope, metrics, shipped products, or outcomes. Preserve existing numerical claims unless the user explicitly requests a change.
 - Treat client identity, client product names, internal project names, and client-specific identifiers as confidential. Never include them in resume content, generated documents, examples, documentation, rules, commit messages, branch names, PR metadata, logs, or test fixtures. Describe the engagement generically.

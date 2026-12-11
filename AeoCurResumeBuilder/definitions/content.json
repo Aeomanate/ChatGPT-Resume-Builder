@@ -42,7 +42,7 @@
           "style": "identity_small"
         },
         {
-          "text": "Ukraine, Odesa | EET (UTC+2; EEST UTC+3 in summer) | ",
+          "text": "Ukraine, Odesa | UTC+2 | CET | ",
           "style": "identity_small"
         },
         {
@@ -57,7 +57,14 @@
       "style": "headline",
       "runs": [
         {
-          "text": "Forward Deployed Engineer | AI-Native | AI-First | C++ | Python | Unreal Engine | Game Development",
+          "text": "Forward Deployed Engineer | Software Engineer | AI Engineer",
+          "style": "body_italic"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "Systems Engineer | C++ Engineer | Game Developer",
           "style": "body_italic"
         }
       ]
@@ -135,7 +142,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "Software Engineer with 4+ years of commercial experience across C++, game development, Windows services, and Python automation. I enjoy investigating difficult problems, building reliable systems, and turning frequent practical ideas into improvements that help users and teams. ",
+          "text": "C++-oriented Software Engineer with a career starting in 2021 and 4+ years of commercial software experience, including 2.5 years developing a commercial game product at Gameloft. I have worked across product development, engineering tools, automation, and system-level software, taking ownership of features and improvements throughout their development.",
           "style": "body"
         }
       ]
@@ -146,7 +153,18 @@
       "style": "summary",
       "runs": [
         {
-          "text": "I take initiative in architecture, debugging, testing, and AI-assisted engineering. I use AI to accelerate research and repetitive work, then verify results myself. I value open team communication and discuss the costs and priorities of improvements with managers before committing extra time. ",
+          "text": "I help teams turn technical challenges and ideas into practical, maintainable solutions. I bring curiosity, initiative, and a proactive approach; welcome suggestions and feedback, collaborate closely with teammates, and balance technical quality against priorities and product needs. I enjoy investigating complex problems, improving existing systems, and building tools that make future work easier.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p05a",
+      "kind": "summary",
+      "style": "summary",
+      "runs": [
+        {
+          "text": "My technical path spans several areas: game development (Unreal Engine, gameplay, UI/UX, platform adaptation); system programming (C++, Windows internals, services, ETW, IPC, concurrency, networking); automation and tooling (Python, CI/CD, developer workflows); performance and optimization; and AI engineering (agent harness development, reusable skills and roles, workflow orchestration, and AI-assisted engineering).",
           "style": "body"
         }
       ]
@@ -192,7 +210,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "Game Development",
+          "text": "Game Dev",
           "style": "body_bold"
         },
         {
@@ -234,7 +252,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "Python Ecosystem",
+          "text": "Python",
           "style": "body_bold"
         },
         {
@@ -276,7 +294,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "AI-assisted engineering",
+          "text": "AI",
           "style": "body_bold"
         },
         {
@@ -286,7 +304,7 @@
       ],
       "value": [
         {
-          "text": "Claude Code, OpenAI Codex, MCP, Agentic loops, harness, AI integrations, hooks, context management.",
+          "text": "AI orchestration, agentic workflows, MCP, agent harnesses, reusable skills and roles, tool integrations, hooks, context management, Claude Code, OpenAI Codex.",
           "style": "body"
         }
       ]
