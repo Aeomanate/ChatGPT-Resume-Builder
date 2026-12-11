@@ -1,0 +1,54 @@
+name: Resume builder
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run generator tests
+        working-directory: AeoCurResumeBuilder
+        run: python -m unittest discover -s tests -v
+      - name: Build DOCX
+        working-directory: AeoCurResumeBuilder
+        run: python generate_resume.py
+      - name: Inspect generated package
+        working-directory: AeoCurResumeBuilder
+        run: |
+          unzip -t output/resume.docx
+      - name: Convert DOCX to PDF
+        working-directory: AeoCurResumeBuilder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer
+          libreoffice --headless --convert-to pdf --outdir output output/resume.docx
+          test -s output/resume.pdf
+      - name: Upload generated resume
+        uses: actions/upload-artifact@v4
+        with:
+          name: current-resume
+          path: |
+            AeoCurResumeBuilder/output/resume.docx
+            AeoCurResumeBuilder/output/resume.pdf
+          if-no-files-found: error
+  windows-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Windows build
+        working-directory: AeoCurResumeBuilder
+        shell: cmd
+        run: call build.bat
+      - name: Inspect generated package
+        working-directory: AeoCurResumeBuilder
+        shell: cmd
+        run: python -m zipfile -t output\\resume.docx

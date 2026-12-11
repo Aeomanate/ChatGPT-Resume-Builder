@@ -1,0 +1,1040 @@
+{
+  "schema_version": 3,
+  "paragraphs": [
+    {
+      "id": "p00",
+      "kind": "identity",
+      "style": "identity",
+      "bookmarks": [
+        "_j8mmd9evmdsi"
+      ],
+      "runs": [
+        {
+          "text": "OLEKSIY ZYUZ",
+          "style": "name"
+        },
+        {
+          "text": " ",
+          "style": "identity_bold"
+        },
+        {
+          "text": "—",
+          "style": "identity_default"
+        },
+        {
+          "text": " ",
+          "style": "identity_bold"
+        },
+        {
+          "text": "English: ",
+          "style": "identity_bold_small"
+        },
+        {
+          "text": "Upper-Intermediate (B2) | ",
+          "style": "identity_small"
+        },
+        {
+          "text": "Location",
+          "style": "identity_bold_small"
+        },
+        {
+          "text": ": ",
+          "style": "identity_small"
+        },
+        {
+          "text": "Ukraine, Odesa | EET (UTC+2; EEST UTC+3 in summer) | ",
+          "style": "identity_small"
+        },
+        {
+          "text": "Remote-friendly",
+          "style": "identity_bold_small"
+        }
+      ]
+    },
+    {
+      "id": "p01",
+      "kind": "headline",
+      "style": "headline",
+      "runs": [
+        {
+          "text": "Forward Deployed Engineer | AI-Native | AI-First | C++ | Python | Unreal Engine | Game Development",
+          "style": "body_italic"
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "kind": "contacts",
+      "style": "contacts",
+      "runs": [
+        {
+          "text": "Contacts: ",
+          "style": "body"
+        },
+        {
+          "text": "oleksiy.zyuz@gmail.com",
+          "style": "link",
+          "link": "mailto:oleksiy.zyuz@gmail.com"
+        },
+        {
+          "text": " |",
+          "style": "body"
+        },
+        {
+          "text": " ",
+          "style": "body",
+          "link": "http://linkedin.com/in/oleksiy-zyuz"
+        },
+        {
+          "text": "linkedin.com/in/oleksiy-zyuz",
+          "style": "link",
+          "link": "http://linkedin.com/in/oleksiy-zyuz"
+        },
+        {
+          "text": " | ",
+          "style": "body"
+        },
+        {
+          "text": "t.me/oleksiy_zyuz",
+          "style": "link",
+          "link": "http://t.me/oleksiy_zyuz"
+        },
+        {
+          "text": " |",
+          "style": "identity_default"
+        },
+        {
+          "text": " ",
+          "style": "body",
+          "link": "http://github.com/Aeomanate"
+        },
+        {
+          "text": "github.com/Aeomanate",
+          "style": "link",
+          "link": "http://github.com/Aeomanate"
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "kind": "section_heading",
+      "style": "section_heading",
+      "bookmarks": [
+        "_a01qkeif9bql"
+      ],
+      "runs": [
+        {
+          "text": "SUMMARY",
+          "style": "section_title"
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "kind": "summary",
+      "style": "summary",
+      "runs": [
+        {
+          "text": "Software Engineer with 4+ years of commercial experience across C++, game development, Windows services, and Python automation. I enjoy investigating difficult problems, building reliable systems, and turning frequent practical ideas into improvements that help users and teams. ",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "kind": "summary",
+      "style": "summary",
+      "runs": [
+        {
+          "text": "I take initiative in architecture, debugging, testing, and AI-assisted engineering. I use AI to accelerate research and repetitive work, then verify results myself. I value open team communication and discuss the costs and priorities of improvements with managers before committing extra time. ",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "kind": "section_heading",
+      "style": "section_heading_spaced",
+      "bookmarks": [
+        "_1ulefi2tk9nr"
+      ],
+      "runs": [
+        {
+          "text": "SKILLS",
+          "style": "section_title"
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Languages",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "C++, Python, SQL, Bash, Luau.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Game Development",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "Unreal Engine 4.27, Blueprints, Nintendo SDK, SFML, pygame.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "C++ Ecosystem",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "STL, Multithreading, GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Python Ecosystem",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "Multiprocessing, asynchrony, Telethon, PyVista, Django, SQLAlchemy, unittest.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Databases",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "PostgreSQL, SQLite, MSSQL, MySQL.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "AI-assisted engineering",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "Claude Code, OpenAI Codex, MCP, Agentic loops, harness, AI integrations, hooks, context management.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p13",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Tools",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, static/dynamic analyzers.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p13a",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Networking (basic)",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "WinSock2, TCP/UDP connections, RAII socket wrappers, binary message framing (headers, parsing, serialization), NAT, port forwarding, and firewall exclusions.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p13b",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Linux (basic)",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "Ubuntu, Mint, Debian, Bash scripting, system parameter tuning, terminal-only workflows, Vim, Kindle firmware reinstall, SSH access, and file synchronization.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "kind": "section_heading",
+      "style": "section_heading_after",
+      "bookmarks": [
+        "_o9xz1uvc47ht"
+      ],
+      "runs": [
+        {
+          "text": "EXPERIENCE",
+          "style": "section_title"
+        }
+      ]
+    },
+    {
+      "id": "p15",
+      "kind": "experience_heading",
+      "style": "experience_heading",
+      "runs": [
+        {
+          "text": "C++ Middle Software Engineer — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "SoftServe",
+          "style": "body"
+        },
+        {
+          "text": " — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "Jan 2026 – Sep 2026 (9 months)",
+          "style": "body_italic"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " C++, Python, Protobuf, IPC, ETW, GitLab CI/CD, Claude Code, Codex, Ollama, AI orchestration & agentic loops",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p15a",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Rewrote parts of the core systems as part of the SoftServe outstaffing engagement.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Delivered 6 PoC implementations and iterative design refinements aligned with stakeholder requirements;",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p17",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Suggested and implemented 8 solution architectures, iteratively creating 15 DRDs (design research documents);",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p18",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Designed 4 EVT (engineering verification tests) articles and kept docs updated across an 8-repository setup;",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p19",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Diagnosed a focus-switch race affecting profile switching and directed migration from unreliable Windows hooks to Microsoft-recommended ETW, retaining hooks/WMI as fallback paths.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p20",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Designed an event-driven process-state cache and snapshot-based internal consistency recovery, replacing per-second process-list requesting and path resolving with data carried directly by ETW events.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p21",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Architected an isolated ETW library with RAII-based session/provider management and event sinks (dependency injection), separating ETW lifecycle concerns from the service’s IPC/event-dispatching stack logic.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p22",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Designed asynchronous event processing, automatic ETW session recovery, and Session 0 operation under a restricted virtual account with Windows DACL/ACE security configuration.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p23",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Designed and implemented an agentic AI orchestration framework. Integrated it into daily workflows (Jira, Git, GitLab), solved the WIP-context-per-task problem. Established AI-first development.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p24",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Automated CLI-based verification of ETW library and service implementation exposed concurrency defects, deadlocks, and an ETW session GUID collision that could have suppressed events on some users' systems. ",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p25",
+      "kind": "experience_heading",
+      "style": "experience_heading",
+      "runs": [
+        {
+          "text": "Python Teacher — [",
+          "style": "body_bold"
+        },
+        {
+          "text": "Beetroot Academy",
+          "style": "body"
+        },
+        {
+          "text": "] — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "May 2025 – Oct 2025 (6 months)",
+          "style": "body_italic"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " ",
+          "style": "body_italic"
+        },
+        {
+          "text": "Python, Django, JetBrains AI, Google Sheets and Apps Scripts",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p26",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "beetroot_academy",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Conducted classes for students aged 14-40 using topic drafts. Created 52 presentations in Google Slides.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p27",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "beetroot_academy",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Created 52 lessons from scratch, engaging students through pair programming and group tasks.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p28",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "beetroot_academy",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Got great feedback from students; some of them moved to my group searching for a better experience.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p29",
+      "kind": "experience_heading",
+      "style": "experience_heading_spaced",
+      "runs": [
+        {
+          "text": "Roblox Teacher — [",
+          "style": "body_bold"
+        },
+        {
+          "text": "GoITeens",
+          "style": "body"
+        },
+        {
+          "text": "] — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "Jan 2025 – Jan 2026 (1 year 1 month)",
+          "style": "body_italic"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " Roblox Studio, Luau, Google Sheets, Google Apps Scripts",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p30",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "goiteens",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Conducted",
+          "style": "body"
+        },
+        {
+          "text": " classes for children using Junior and Kids. Reviewed each homework thoroughly.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p31",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "goiteens",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Overhauled 52 obsolete lessons; Per-topic unique maps, methodologies, motivation, and evaluation schemas.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p32",
+      "kind": "list_item",
+      "style": "list_item_end",
+      "list": {
+        "group": "goiteens",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Got brilliant feedback from children and their parents, a lot of suggestions to continue individual mentoring.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p33",
+      "kind": "experience_heading",
+      "style": "experience_heading_after",
+      "runs": [
+        {
+          "text": "Python Bot Developer — [",
+          "style": "body_bold"
+        },
+        {
+          "text": "3DHub",
+          "style": "body"
+        },
+        {
+          "text": "] — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "Jul 2024 – Nov 2024 (4 months)",
+          "style": "body_italic"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " Python, Telethon, PyVista, VTK, PostgreSQL, SQLAlchemy, GitHub, ruff, CI/CD (GitHub Actions Runners)",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p34",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Automated manual order processing: volume and price calculation, summarization at the end of the day.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p35",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Developed feature MVP, unit tests, and manual tests. Hot-merged via GitHub Actions runners without DoS.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p36",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Achievements: cut daily order processing time by 90%.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p37",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Integrated a Telegram bot to create 3D model previews and automate pricing in the daily workflow.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p38",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Saved up to 4 hours with up to 60 clients a day. Cut a manual job per client (3–5 min → 10 sec).",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p39",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Reduced disk usage by 40% and sped up file searches. Built a PostgreSQL-based file searching system.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p40",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Used multiprocessing and asynchronous handling of each order, so processing of 1 order takes ~10 sec.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p41",
+      "kind": "experience_heading",
+      "style": "experience_heading",
+      "runs": [
+        {
+          "text": "C++ Game Developer — [",
+          "style": "body_bold"
+        },
+        {
+          "text": "Gameloft Lviv",
+          "style": "body"
+        },
+        {
+          "text": "] — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "Sep 2021 – Mar 2024 (2 years 6 months)",
+          "style": "body_italic"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " C++, UE 4.27, Python, Bash, Nintendo SDK, GitLab, SVN",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p42",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Led development of 5 major features across 3 recent updates of The Oregon Trail to the Nintendo Switch.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p43",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Developed a modular character customization menu integrated with the C++ gameplay simulation core.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p44",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Reworked a static weather system driven by a custom UE story-graph editor into a dynamic one.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p45",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Developed a contracts meta-game system, including bounty conditions for gameplay scenarios.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p46",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Integrated Gameloft’s event telemetry to analyze player reactions and subsequently plan updates.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p47",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Overhauled the inventory system for gamepad-first interaction, improving navigation and usability.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p48",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Implemented memory-level anti-cheat mechanisms targeting leaderboard exploits.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p49",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "gameloft",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Optimized the Nintendo Switch port by reducing memory usage within a platform’s memory constraints.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p50",
+      "kind": "section_heading",
+      "style": "section_heading_after",
+      "bookmarks": [
+        "_bdjhibvpnn9u"
+      ],
+      "runs": [
+        {
+          "text": "EDUCATION",
+          "style": "section_title"
+        }
+      ]
+    },
+    {
+      "id": "p51",
+      "kind": "education",
+      "style": "education",
+      "runs": [
+        {
+          "text": "Master’s degree in Applied Math — Dnipro State Technical University — 2020",
+          "style": "body"
+        }
+      ]
+    }
+  ]
+}
