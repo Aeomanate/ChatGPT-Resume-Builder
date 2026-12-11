@@ -108,6 +108,8 @@ def skill_column_widths(rows: list[Any],fmt: dict[str,Any],font_paths: dict[str,
     label_width=max_label_width+spec["label_padding"]
     page=fmt["page"]; margins=page["margins"]
     content_width=page["width"]-margins["left"]-margins["right"]
+    if label_width > content_width * 0.30:
+        raise ValueError("Skill labels must fit on one line within 30% of the available width")
     if label_width>=content_width: raise ValueError("Skill labels leave no room for values")
     return label_width,content_width-label_width
 

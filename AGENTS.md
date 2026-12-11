@@ -34,6 +34,13 @@
 - The user reviews generated documents. Do not automatically render, extract text from, count elements in, or visually inspect generated DOCX/PDF files. If the user identifies a visual issue, fix the generator and regenerate.
 - Do not patch generated OOXML manually as a substitute for editing semantic content and rebuilding.
 
+## Skill-row layout
+
+- Keep every skill category label concise and on a single line; never split a category name across multiple lines to preserve a long label.
+- Keep the measured label column within 30% of the available content width so the values retain most of the row.
+- Prefer shortening a category label over reducing the value text or widening the label column. Preserve the listed skills and technologies.
+- The generator rejects explicit line breaks in labels and labels that exceed the width budget; auto-tests cover both constraints.
+
 ## Engineering
 
 - Python 3.10+; standard library only unless a dependency is approved.

@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 
 from formatting import FormattingSet
 from font_embedding import font_guid, font_part_name, obfuscate_font
-from ooxml import PKG, R, W, build_parts
+from ooxml import PKG, R, W, build_parts, skill_column_widths
 from package_builder import build_package
 from resume_content import ResumeDocument
 from verify import validate_inputs
@@ -56,6 +56,34 @@ class ResumeGeneratorTests(unittest.TestCase):
         raw = self._content_copy()
         raw["paragraphs"][0]["style"] = "headline"
         with self.assertRaisesRegex(ValueError, "invalid for kind"):
+            ResumeDocument.load(self._write_content(raw), self.formatting.data)
+
+    def test_skill_labels_are_single_line_and_fit_the_label_column_budget(self):
+        skills = [paragraph for paragraph in self.document.paragraphs
+                  if paragraph.data["kind"] == "skill"]
+        label_width, value_width = skill_column_widths(
+            skills, self.formatting.data, self.fonts
+        )
+        page = self.formatting.data["page"]
+        margins = page["margins"]
+        content_width = page["width"] - margins["left"] - margins["right"]
+        self.assertLessEqual(label_width, content_width * 0.30)
+        self.assertGreater(value_width, 0)
+        for paragraph in skills:
+            label = "".join(item["text"] for item in paragraph.data["label"])
+            with self.subTest(paragraph=paragraph.id):
+                self.assertNotRegex(label, r"[\r\n\t]")
+
+        long_label = self.document.by_id("p08")
+        long_label.data["label"] = [{"text": "A" * 500, "style": "body"}]
+        with self.assertRaisesRegex(ValueError, "within 30%"):
+            skill_column_widths([long_label], self.formatting.data, self.fonts)
+
+    def test_skill_label_rejects_embedded_line_breaks(self):
+        raw = self._content_copy()
+        skill = next(entry for entry in raw["paragraphs"] if entry["kind"] == "skill")
+        skill["label"][0]["text"] = "Game\nDevelopment: "
+        with self.assertRaisesRegex(ValueError, "must stay on one line"):
             ResumeDocument.load(self._write_content(raw), self.formatting.data)
 
     def test_skill_rows_reject_inline_links_and_unknown_run_fields(self):

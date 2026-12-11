@@ -98,6 +98,8 @@ class ResumeDocument:
                     raise ValueError(f"{where} has unsupported fields: {sorted(unknown)}")
                 if not isinstance(item["text"], str) or not item["text"]:
                     raise ValueError(f"{where}.text must be a non-empty string")
+                if field == "label" and any(char in item["text"] for char in "\n\r\t"):
+                    raise ValueError(f"{where}.text must stay on one line")
                 if any(not (char in "\t\n\r" or 0x20 <= ord(char) <= 0xD7FF
                             or 0xE000 <= ord(char) <= 0xFFFD
                             or 0x10000 <= ord(char) <= 0x10FFFF)
