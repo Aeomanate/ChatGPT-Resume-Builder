@@ -28,7 +28,7 @@
 
 ## Document style and generator
 
-- Preserve the established document style. Edit semantic content and use existing named styles; do not change page geometry, margins, typography, colors, spacing, indentation, numbering, or table layout for ordinary vacancy tailoring.
+- Preserve the established document style for ordinary vacancy tailoring. The dedicated global-spacing change is an explicit exception: every paragraph style must use `after: 0`, including section headings, summaries, skill rows, experience headings, list-item endings, and education. Keep intentional `before` spacing unchanged so section starts remain distinct.
 - Use AeoCurResumeBuilder/definitions/content.json for semantic content and AeoCurResumeBuilder/definitions/formatting.json for named styles and page layout.
 - Generate DOCX with AeoCurResumeBuilder/. Create PDF from the generated DOCX only as part of the requested resume deliverable.
 - The user reviews generated documents. Do not automatically render, extract text from, count elements in, or visually inspect generated DOCX/PDF files. If the user identifies a visual issue, fix the generator and regenerate.
