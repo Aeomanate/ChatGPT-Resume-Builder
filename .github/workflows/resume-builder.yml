@@ -22,6 +22,14 @@ jobs:
         working-directory: AeoCurResumeBuilder
         run: |
           unzip -t output/resume.docx
+      - name: Install embedded resume fonts for PDF rendering
+        run: |
+          mkdir -p "$HOME/.local/share/fonts"
+          cp AeoCurResumeBuilder/definitions/assets/fonts/*.ttf "$HOME/.local/share/fonts/"
+          fc-cache -f "$HOME/.local/share/fonts"
+          font_file="$(fc-match -f '%{file}' 'Nunito Sans:style=Regular')"
+          test "$font_file" = "$HOME/.local/share/fonts/NunitoSans-regular.ttf"
+          echo "[pdf-font] Nunito Sans resolves to $font_file"
       - name: Convert DOCX to PDF
         working-directory: AeoCurResumeBuilder
         run: |
