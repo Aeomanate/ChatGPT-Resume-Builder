@@ -14,8 +14,10 @@ from package_builder import build_package
 from resume_content import ResumeDocument
 from verify import validate_inputs
 from layout import (
+    MAX_SKILL_SINGLE_LINE_FILL_RATIO,
     MIN_SKILL_TAIL_FILL_RATIO,
     accepted_row_size,
+    find_crowded_skill_values,
     find_sparse_skill_tails,
     measure_document_rows,
     measure_run_line_widths,
@@ -389,6 +391,24 @@ class ResumeGeneratorTests(unittest.TestCase):
         )
         rows = validate_document_rows(document, self.formatting.data, self.fonts)
         self.assertEqual(rows[paragraph.data["id"]], 1)
+
+    def test_skill_table_checker_rejects_single_line_values_near_column_edge(self):
+        document, paragraph, value_width = self._sparse_skill_fixture(0.30)
+        style = self.formatting.data["paragraph_styles"]["skill"]
+        glyph_width = measure_run_line_widths(
+            [{"text": "W", "style": "body"}], value_width * 2,
+            style, self.formatting.data, self.fonts,
+        )[0]
+        chars = int(value_width * 0.98 // glyph_width) + 1
+        paragraph.data["value"] = [{"text": "W" * chars, "style": "body"}]
+        crowded = find_crowded_skill_values(document, self.formatting.data, self.fonts)
+        self.assertIn(paragraph.data["id"], crowded)
+        self.assertGreater(
+            crowded[paragraph.data["id"]],
+            MAX_SKILL_SINGLE_LINE_FILL_RATIO,
+        )
+        with self.assertRaisesRegex(ValueError, "crowded skill-table values"):
+            validate_document_rows(document, self.formatting.data, self.fonts)
 
 
 if __name__ == "__main__":
