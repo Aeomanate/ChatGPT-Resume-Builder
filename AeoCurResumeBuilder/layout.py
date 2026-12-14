@@ -116,6 +116,9 @@ def measure_document_rows(document: Any, formatting: dict[str, Any],
         skill_column_widths(skill_paragraphs, formatting, font_paths)
         if skill_paragraphs else (0, 0)
     )
+    cell_margin = formatting["tables"]["skills"]["cell_margin"]
+    skill_label_width = max(1, skill_label_width - 2 * cell_margin)
+    skill_value_width = max(1, skill_value_width - 2 * cell_margin)
     for paragraph in document.paragraphs:
         data = paragraph.data
         style = formatting["paragraph_styles"][data["style"]]
@@ -146,14 +149,14 @@ def measure_skill_tail_fills(document: Any, formatting: dict[str, Any],
     if not skill_paragraphs:
         return fills
     _, value_width = skill_column_widths(skill_paragraphs, formatting, font_paths)
+    value_width = max(1, value_width - 2 * formatting["tables"]["skills"]["cell_margin"])
     for paragraph in skill_paragraphs:
         data = paragraph.data
         style = formatting["paragraph_styles"][data["style"]]
         line_widths = measure_run_line_widths(
             data["value"], value_width, style, formatting, font_paths
         )
-        if len(line_widths) > 1:
-            fills[data["id"]] = (len(line_widths), line_widths[-1] / value_width)
+        fills[data["id"]] = (len(line_widths), line_widths[-1] / value_width)
     return fills
 
 
@@ -165,7 +168,10 @@ def find_sparse_skill_tails(document: Any, formatting: dict[str, Any],
         for paragraph_id, (_, fill_ratio) in measure_skill_tail_fills(
             document, formatting, font_paths
         ).items()
-        if fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
+        if line_count > 1 and fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
+        for line_count, fill_ratio in [(
+            measure_skill_tail_fills(document, formatting, font_paths)[paragraph_id]
+        )]
     }
 
 
