@@ -8,7 +8,7 @@ A semantic, standard-library-only DOCX resume generator. It creates a new Word d
 - definitions/formatting.json is the authoritative page, paragraph-style, run-style, numbering, table, and font configuration.
 - definitions/assets/fonts/ contains the four Nunito Sans font faces used by the generator.
 
-Keep the repository content complete and detailed. It is not optimized for one vacancy and has no fixed page target.
+Keep the repository content complete and detailed. It is not optimized for one vacancy and has no fixed page target. Compress wording, not content: preserve every distinct skill, qualifier, responsibility, contribution, metric, and outcome. Merge related statements only when all source claims remain explicit; verify a before/after semantic inventory and restore any omitted detail.
 
 ## Vacancy-tailoring workflow
 
