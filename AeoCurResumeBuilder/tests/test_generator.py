@@ -380,6 +380,16 @@ class ResumeGeneratorTests(unittest.TestCase):
         rows = validate_document_rows(document, self.formatting.data, self.fonts)
         self.assertEqual(rows[paragraph.data["id"]], 2)
 
+    def test_skill_table_checker_reports_single_line_values_without_rejecting_them(self):
+        document, paragraph, _ = self._sparse_skill_fixture(0.30)
+        paragraph.data["value"] = [{"text": "C++", "style": "body"}]
+        self.assertEqual(
+            find_sparse_skill_tails(document, self.formatting.data, self.fonts),
+            {},
+        )
+        rows = validate_document_rows(document, self.formatting.data, self.fonts)
+        self.assertEqual(rows[paragraph.data["id"]], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
