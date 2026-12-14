@@ -57,7 +57,7 @@
       "style": "headline",
       "runs": [
         {
-          "text": "Software | C++ | Python | Systems | Windows | AI Engineering | Developer Tools | Forward Deployed Engineer | Game Development | Unreal Engine | C++ Game Developer",
+          "text": "Forward Deployed Engineer | C++ Game Developer | C++ | Python | Systems | Windows | AI Engineering | Developer Tools | Game Development | Unreal Engine",
           "style": "body"
         }
       ]
@@ -323,7 +323,7 @@
           "style": "body_bold"
         },
         {
-          "text": " C++, Python, Protobuf, IPC, ETW, Windows services, CMake, Conan, GitLab CI/CD, Claude Code, Codex, Ollama, AI orchestration and agentic loops",
+          "text": " C++, Python, Protobuf, IPC, ETW, Windows services, CMake, Conan, GitLab CI/CD, AI orchestration and agentic loops, Claude Code, Codex, Ollama",
           "style": "body"
         }
       ]
@@ -398,7 +398,7 @@
       },
       "runs": [
         {
-          "text": "Diagnosed a focus-switch race affecting profile switching and directed migration from unreliable Windows hooks to Microsoft-recommended ETW, retaining hooks/WMI as fallback paths.",
+          "text": "Fixed a profile-switch focus race by migrating from unreliable Windows hooks to Microsoft-recommended ETW, while retaining hooks/WMI as fallback paths.",
           "style": "body"
         }
       ]
@@ -413,7 +413,7 @@
       },
       "runs": [
         {
-          "text": "Designed an event-driven process-state cache and snapshot-based internal consistency recovery, replacing per-second process-list polling and path resolution with data carried directly by ETW events.",
+          "text": "Replaced per-second process polling and path resolution with ETW event data, an event-driven process-state cache, and snapshot-based consistency recovery.",
           "style": "body"
         }
       ]
@@ -443,7 +443,7 @@
       },
       "runs": [
         {
-          "text": "Designed asynchronous event processing, automatic ETW session recovery, and Session 0 operation under a restricted virtual account with Windows DACL/ACE security configuration.",
+          "text": "Designed asynchronous event processing and automatic ETW session recovery; secured Session 0 with a restricted virtual account and Windows DACL/ACE configuration.",
           "style": "body"
         }
       ]
@@ -458,7 +458,7 @@
       },
       "runs": [
         {
-          "text": "Designed and implemented an agentic AI orchestration framework for daily Jira, Git, and GitLab workflows, solving the WIP-context-per-task problem through reusable roles and skills.",
+          "text": "Built an agentic AI orchestration framework for Jira, Git, and GitLab, solving WIP context-per-task through reusable roles and skills.",
           "style": "body"
         }
       ]
@@ -537,7 +537,7 @@
       },
       "runs": [
         {
-          "text": "Taught through pair programming and practical group exercises; received strong feedback, with some students moving to my group for a better learning experience.",
+          "text": "Used pair programming and practical group exercises; strong student feedback led some to move into my group for a better learning experience.",
           "style": "body"
         }
       ]
