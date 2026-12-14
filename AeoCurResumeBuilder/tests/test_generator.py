@@ -13,7 +13,15 @@ from ooxml import PKG, R, W, build_parts, skill_column_widths
 from package_builder import build_package
 from resume_content import ResumeDocument
 from verify import validate_inputs
-from layout import (MIN_SKILL_TAIL_FILL_RATIO, accepted_row_size, find_sparse_skill_tails,\n                    measure_document_rows, measure_run_line_widths, measure_run_rows,\n                    validate_document_rows)
+from layout import (
+    MIN_SKILL_TAIL_FILL_RATIO,
+    accepted_row_size,
+    find_sparse_skill_tails,
+    measure_document_rows,
+    measure_run_line_widths,
+    measure_run_rows,
+    validate_document_rows,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFINITIONS = ROOT / "definitions"
