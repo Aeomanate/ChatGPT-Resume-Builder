@@ -1,7 +1,7 @@
 name: Resume builder
 on:
   push:
-    branches: [main, resume-fit]
+    branches: ['**']
   pull_request:
     branches: [main]
 
@@ -97,11 +97,20 @@ jobs:
         run: |
           for branch in "resume/linux-software-developer" "mwdn/cpp-medtech-resume" "tailor/mwdn-medtech-cpp"; do
             encoded="${branch//\\//%2F}"
-            ref="repos/${GITHUB_REPOSITORY}/git/ref/heads/${encoded}"
-            if gh api --silent "$ref" >/dev/null 2>&1; then
-              gh api --silent --method DELETE "$ref"
+            lookup_ref="repos/${GITHUB_REPOSITORY}/git/ref/heads/${encoded}"
+            delete_ref="repos/${GITHUB_REPOSITORY}/git/refs/heads/${encoded}"
+            if gh api --silent "$lookup_ref" >/dev/null 2>&1; then
+              gh api --silent --method DELETE "$delete_ref"
               echo "[branch-cleanup] deleted $branch"
             else
               echo "[branch-cleanup] already absent: $branch"
             fi
           done
+          actual="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/branches?per_page=100" --jq '.[].name' | sort)"
+          expected="$(printf 'main\nresume-fit')"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "[branch-cleanup] FAIL: expected only main and resume-fit; found:"
+            printf '%s\n' "$actual"
+            exit 1
+          fi
+          echo "[branch-cleanup] PASS: only main and resume-fit remain"
