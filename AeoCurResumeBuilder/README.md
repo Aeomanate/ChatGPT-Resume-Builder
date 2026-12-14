@@ -41,7 +41,7 @@ Edit ordinary paragraph text in runs[].text and skill text in label[].text or va
 - Paragraph styles own spacing, alignment, indentation, and keep-with-next behavior.
 - Character styles own font, size, color, bold, italic, and underline.
 - Lists are real Word numbering paragraphs, not typed bullet glyphs.
-- Skills use a borderless two-column Word table. The label column is measured from the embedded Nunito Sans glyph metrics; the value column uses the remaining page content width. The generator also measures each wrapped value line and rejects almost-empty final lines below 20% of the value-column width.
+- Skills use a borderless two-column Word table. The label column is measured from the embedded Nunito Sans glyph metrics; the value column uses the remaining page content width. The generator reports each skill value's wrapped line count and final-line occupancy, rejects almost-empty final lines below 20%, and rejects single-line values above 90% occupancy to preserve rendering headroom.
 - Hyperlinks and bookmarks are generated from semantic document metadata.
 - Page geometry and margins are generated from named settings.
 - Embedded TrueType fonts use OOXML font obfuscation, font keys, and matching package relationships.
