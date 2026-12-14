@@ -1,11 +1,35 @@
 name: Resume builder
 on:
   push:
-    branches: [main]
+    branches: [main, resume-fit]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: write
+
 jobs:
+  branch-policy:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Enforce the reusable work branch
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [[ "$EVENT_NAME" == "pull_request" && "$HEAD_REF" != "resume-fit" ]]; then
+            echo "[branch-policy] FAIL: vacancy work must use resume-fit (got '$HEAD_REF')"
+            exit 1
+          fi
+          if [[ "$EVENT_NAME" == "push" && "$REF" != "refs/heads/main" && "$REF" != "refs/heads/resume-fit" ]]; then
+            echo "[branch-policy] FAIL: pushes are allowed only to main and resume-fit (got '$REF')"
+            exit 1
+          fi
+          echo "[branch-policy] PASS: event=$EVENT_NAME ref=$REF head=$HEAD_REF"
+
   build:
+    needs: branch-policy
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -20,8 +44,7 @@ jobs:
         run: python generate_resume.py
       - name: Inspect generated package
         working-directory: AeoCurResumeBuilder
-        run: |
-          unzip -t output/resume.docx
+        run: unzip -t output/resume.docx
       - name: Install embedded resume fonts for PDF rendering
         run: |
           mkdir -p "$HOME/.local/share/fonts"
@@ -45,7 +68,9 @@ jobs:
             AeoCurResumeBuilder/output/resume.docx
             AeoCurResumeBuilder/output/resume.pdf
           if-no-files-found: error
+
   windows-build:
+    needs: branch-policy
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -60,3 +85,23 @@ jobs:
         working-directory: AeoCurResumeBuilder
         shell: cmd
         run: python -m zipfile -t output\\resume.docx
+
+  cleanup-stale-branches:
+    needs: [build, windows-build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/resume-fit'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Remove obsolete vacancy branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for branch in "resume/linux-software-developer" "mwdn/cpp-medtech-resume" "tailor/mwdn-medtech-cpp"; do
+            encoded="${branch//\\//%2F}"
+            ref="repos/${GITHUB_REPOSITORY}/git/ref/heads/${encoded}"
+            if gh api --silent "$ref" >/dev/null 2>&1; then
+              gh api --silent --method DELETE "$ref"
+              echo "[branch-cleanup] deleted $branch"
+            else
+              echo "[branch-cleanup] already absent: $branch"
+            fi
+          done
