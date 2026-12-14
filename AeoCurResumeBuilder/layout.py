@@ -9,6 +9,9 @@ from typing import Any
 from ooxml import _font_tables, _glyph_index, skill_column_widths
 
 
+MIN_SKILL_TAIL_FILL_RATIO = 0.20
+
+
 @lru_cache(maxsize=16384)
 def _glyph_width(font_path: str, size: int, character: str) -> float:
     data, units, advances, cmap, segments = _font_tables(font_path)
@@ -25,17 +28,18 @@ def _face(style: dict[str, Any]) -> str:
     return "bold_italic" if bold and italic else "bold" if bold else "italic" if italic else "regular"
 
 
-def measure_run_rows(
+def measure_run_line_widths(
     items: list[dict[str, Any]],
     width: int,
     paragraph_style: dict[str, Any],
     formatting: dict[str, Any],
     font_paths: dict[str, Path],
-) -> int:
-    """Return wrapped visual line count for one semantic paragraph/cell."""
+) -> list[float]:
+    """Return occupied widths for each wrapped visual line."""
     if width <= 0:
         raise ValueError("Row width must be positive")
-    lines, current = 1, 0.0
+    line_widths = [0.0]
+    current = 0.0
     tab_stop = formatting["default_tab_stop"]
     default_size = paragraph_style.get("base_size", formatting["default_size"])
 
@@ -45,39 +49,57 @@ def measure_run_rows(
         path = str(font_paths[_face(style)])
         return sum(_glyph_width(path, size, char) for char in text)
 
+    def next_line() -> None:
+        nonlocal current
+        line_widths.append(0.0)
+        current = 0.0
+
     for item in items:
         kind = item.get("type")
         if kind == "break":
-            lines += 1
-            current = 0.0
+            next_line()
             continue
         if kind == "tab":
-            current = (int(current // tab_stop) + 1) * tab_stop
-            if current > width:
-                lines += 1
-                current = 0.0
+            next_tab = (int(current // tab_stop) + 1) * tab_stop
+            if next_tab > width:
+                next_line()
+            else:
+                current = next_tab
+                line_widths[-1] = current
             continue
 
         style_name = item["style"]
-        for token in re.findall(r"\s+|\S+", item.get("text", "")):
+        for token in re.findall(r"\\s+|\\S+", item.get("text", "")):
             token_width = advance(token, style_name)
             if token.isspace():
                 if current and current + token_width <= width:
                     current += token_width
+                    line_widths[-1] = current
                 continue
             if current and current + token_width > width:
-                lines += 1
-                current = 0.0
+                next_line()
             if token_width <= width:
                 current += token_width
+                line_widths[-1] = current
                 continue
             for character in token:
                 character_width = advance(character, style_name)
                 if current and current + character_width > width:
-                    lines += 1
-                    current = 0.0
+                    next_line()
                 current += character_width
-    return lines
+                line_widths[-1] = current
+    return line_widths
+
+
+def measure_run_rows(
+    items: list[dict[str, Any]],
+    width: int,
+    paragraph_style: dict[str, Any],
+    formatting: dict[str, Any],
+    font_paths: dict[str, Path],
+) -> int:
+    """Return wrapped visual line count for one semantic paragraph/cell."""
+    return len(measure_run_line_widths(items, width, paragraph_style, formatting, font_paths))
 
 
 def measure_document_rows(document: Any, formatting: dict[str, Any],
@@ -102,13 +124,48 @@ def measure_document_rows(document: Any, formatting: dict[str, Any],
     return result
 
 
+def find_sparse_skill_tails(document: Any, formatting: dict[str, Any],
+                            font_paths: dict[str, Path]) -> dict[str, float]:
+    """Find skill value cells whose final wrapped line is nearly empty."""
+    sparse: dict[str, float] = {}
+    for paragraph in document.paragraphs:
+        data = paragraph.data
+        if data.get("kind") != "skill":
+            continue
+        style = formatting["paragraph_styles"][data["style"]]
+        _, value_width = skill_column_widths([paragraph], formatting, font_paths)
+        line_widths = measure_run_line_widths(
+            data["value"], value_width, style, formatting, font_paths
+        )
+        if len(line_widths) < 2:
+            continue
+        fill_ratio = line_widths[-1] / value_width
+        if fill_ratio < MIN_SKILL_TAIL_FILL_RATIO:
+            sparse[data["id"]] = fill_ratio
+    return sparse
+
+
 def validate_document_rows(document: Any, formatting: dict[str, Any],
                            font_paths: dict[str, Path]) -> dict[str, int]:
     rows = measure_document_rows(document, formatting, font_paths)
     rejected = {paragraph_id: size for paragraph_id, size in rows.items()
                 if not accepted_row_size(size)}
+    sparse_tails = find_sparse_skill_tails(document, formatting, font_paths)
+    issues = []
     if rejected:
-        details = ", ".join(f"{paragraph_id}={size}" for paragraph_id, size in rejected.items())
-        raise ValueError(f"Resume row sizes must be <=1, >1.5..2, or >2.5..3; rejected: {details}")
-    print(f"[layout] {len(rows)} rows checked; maximum {max(rows.values(), default=0)}; pass")
+        details = ", ".join(f"{paragraph_id}={size} lines" for paragraph_id, size in rejected.items())
+        issues.append(f"unsupported row heights ({details})")
+    if sparse_tails:
+        details = ", ".join(
+            f"{paragraph_id} final value line={fill_ratio:.1%} "
+            f"(minimum {MIN_SKILL_TAIL_FILL_RATIO:.0%})"
+            for paragraph_id, fill_ratio in sparse_tails.items()
+        )
+        issues.append(f"almost-empty skill-table lines ({details}); shorten or rebalance the value text")
+    if issues:
+        raise ValueError("[layout] FAIL: " + "; ".join(issues))
+    print(
+        f"[layout] {len(rows)} rows checked; maximum {max(rows.values(), default=0)} lines; "
+        f"skill-table final-line fill >= {MIN_SKILL_TAIL_FILL_RATIO:.0%}; pass"
+    )
     return rows
