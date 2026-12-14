@@ -8,7 +8,7 @@ A semantic, standard-library-only DOCX resume generator. It creates a new Word d
 - definitions/formatting.json is the authoritative page, paragraph-style, run-style, numbering, table, and font configuration.
 - definitions/assets/fonts/ contains the four Nunito Sans font faces used by the generator.
 
-Keep the repository content complete and detailed. It is not optimized for one vacancy and has no fixed page target.
+Keep the repository content complete and detailed. It is not optimized for one vacancy and has no fixed page target. Compress wording, not content: preserve every distinct skill, qualifier, responsibility, contribution, metric, and outcome. Merge related statements only when all source claims remain explicit; verify a before/after semantic inventory and restore any omitted detail.
 
 ## Vacancy-tailoring workflow
 
@@ -41,7 +41,7 @@ Edit ordinary paragraph text in runs[].text and skill text in label[].text or va
 - Paragraph styles own spacing, alignment, indentation, and keep-with-next behavior. Global paragraph spacing below content is zero (`after: 0`) for every paragraph style; intentional spacing above sections remains controlled by `before`.
 - Character styles own font, size, color, bold, italic, and underline.
 - Lists are real Word numbering paragraphs, not typed bullet glyphs.
-- Skills use a borderless two-column Word table. The label column is measured from the embedded Nunito Sans glyph metrics; the value column uses the remaining page content width.
+- Skills use a borderless two-column Word table. The label column is measured from the embedded Nunito Sans glyph metrics; the value column uses the remaining page content width. The generator reports final-line occupancy for summary and experience paragraphs plus each complete skill-table row, rejects any final line below 50% of its available row width, and rejects single-line skill values above 90% of their value-cell width to preserve rendering headroom. For skill rows, the label and value cells are combined when they share the first visual line; related skill categories may be grouped into one row to avoid short, isolated entries.
 - Hyperlinks and bookmarks are generated from semantic document metadata.
 - Page geometry and margins are generated from named settings.
 - Embedded TrueType fonts use OOXML font obfuscation, font keys, and matching package relationships.
