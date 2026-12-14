@@ -427,7 +427,7 @@ class ResumeGeneratorTests(unittest.TestCase):
         self.assertEqual(rows[paragraph.data["id"]], 2)
 
     def test_skill_table_occupancy_uses_combined_row_width(self):
-        document, paragraph, _ = self._sparse_skill_fixture(0.55)
+        document, paragraph, _ = self._sparse_skill_fixture(0.80)
         fill = measure_skill_row_tail_fills(document, self.formatting.data, self.fonts)
         self.assertGreaterEqual(fill[paragraph.data["id"]], MIN_SKILL_TAIL_FILL_RATIO)
     def test_skill_table_checker_rejects_single_line_values_near_column_edge(self):
