@@ -22,7 +22,10 @@
 - AeoCurResumeBuilder/definitions/content.json is the authoritative source for resume content, including the headline, summary, experience, and skills.
 - The baseline is a general software-engineering resume, not a game-development-only profile or a vacancy-targeted version. Keep its positioning broad across product development, systems, tooling, automation, and AI engineering.
 - Keep the baseline detailed and preserve the general experience order. Do not compress it to fit a fixed page count.
-- Do not remove experience, technologies, proficiency qualifiers, responsibilities, or outcomes from the baseline merely to meet a page target.
+- **Compress wording, never the evidence.** Page/layout targets are not permission to delete, omit, or weaken any source fact, skill, technology, qualifier, responsibility, project contribution, metric, or outcome.
+- Rephrase, remove duplicated wording, combine tightly related clauses, and consolidate paragraphs only when every distinct claim remains explicit and accurate. A single summary paragraph is preferred when it preserves the complete scope and passes layout validation.
+- Before and after every content edit, compare a semantic inventory of the source and result: every role, responsibility, technology, qualifier, project contribution, metric, and outcome must remain represented. Treat a missing item as a regression; restore it before accepting layout results.
+- Do not delete bullets to improve row count. Merge bullets only when all distinct actions and outcomes remain clearly represented and the combined bullet stays readable.
 - Use the supplied additional-knowledge notes as evidence for relevant details; do not invent employers, dates, job titles, seniority, technologies, proficiency, project scope, metrics, shipped products, or outcomes. Preserve existing numerical claims unless the user explicitly requests a change.
 - Treat client identity, client product names, internal project names, and client-specific identifiers as confidential. Never include them in resume content, generated documents, examples, documentation, rules, commit messages, branch names, PR metadata, logs, or test fixtures. Describe the engagement generically.
 
