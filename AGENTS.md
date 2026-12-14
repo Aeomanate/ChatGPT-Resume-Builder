@@ -13,6 +13,7 @@
 - At the start of each task, fetch the latest `main` and inspect the current `resume-fit` state. If `resume-fit` does not exist, create it from the latest `main`; otherwise update the existing branch.
 - Before editing, merge the latest `origin/main` into `resume-fit` with a merge commit: `git merge --no-ff origin/main`. Never rebase, reset, or force-push to synchronize with `main`.
 - Keep all task changes on `resume-fit`; open or update a pull request from `resume-fit` to `main`.
+- Integrate the pull request with GitHub's merge-commit method. Never squash or rebase this branch.
 - CI must reject vacancy work pushed from any branch other than `resume-fit`, while still allowing validation pushes to `main`.
 - Do not delete or recreate `resume-fit` between vacancies. Reuse it and merge the newest `main` before starting the next task.
 
