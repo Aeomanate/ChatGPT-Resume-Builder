@@ -124,10 +124,10 @@ def measure_document_rows(document: Any, formatting: dict[str, Any],
     return result
 
 
-def find_sparse_skill_tails(document: Any, formatting: dict[str, Any],
-                            font_paths: dict[str, Path]) -> dict[str, float]:
-    """Find skill value cells whose final wrapped line is nearly empty."""
-    sparse: dict[str, float] = {}
+def measure_skill_tail_fills(document: Any, formatting: dict[str, Any],
+                              font_paths: dict[str, Path]) -> dict[str, tuple[int, float]]:
+    """Return wrapped line count and final-line fill for each multiline skill value."""
+    fills: dict[str, tuple[int, float]] = {}
     for paragraph in document.paragraphs:
         data = paragraph.data
         if data.get("kind") != "skill":
@@ -137,12 +137,21 @@ def find_sparse_skill_tails(document: Any, formatting: dict[str, Any],
         line_widths = measure_run_line_widths(
             data["value"], value_width, style, formatting, font_paths
         )
-        if len(line_widths) < 2:
-            continue
-        fill_ratio = line_widths[-1] / value_width
-        if fill_ratio < MIN_SKILL_TAIL_FILL_RATIO:
-            sparse[data["id"]] = fill_ratio
-    return sparse
+        if len(line_widths) > 1:
+            fills[data["id"]] = (len(line_widths), line_widths[-1] / value_width)
+    return fills
+
+
+def find_sparse_skill_tails(document: Any, formatting: dict[str, Any],
+                            font_paths: dict[str, Path]) -> dict[str, float]:
+    """Find skill value cells whose final wrapped line is nearly empty."""
+    return {
+        paragraph_id: fill_ratio
+        for paragraph_id, (_, fill_ratio) in measure_skill_tail_fills(
+            document, formatting, font_paths
+        ).items()
+        if fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
+    }
 
 
 def validate_document_rows(document: Any, formatting: dict[str, Any],
@@ -150,7 +159,17 @@ def validate_document_rows(document: Any, formatting: dict[str, Any],
     rows = measure_document_rows(document, formatting, font_paths)
     rejected = {paragraph_id: size for paragraph_id, size in rows.items()
                 if not accepted_row_size(size)}
-    sparse_tails = find_sparse_skill_tails(document, formatting, font_paths)
+    tail_fills = measure_skill_tail_fills(document, formatting, font_paths)
+    for paragraph_id, (line_count, fill_ratio) in tail_fills.items():
+        print(
+            f"[layout] {paragraph_id}: skill value wraps to {line_count} lines; "
+            f"final line fill {fill_ratio:.1%}"
+        )
+    sparse_tails = {
+        paragraph_id: fill_ratio
+        for paragraph_id, (_, fill_ratio) in tail_fills.items()
+        if fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
+    }
     issues = []
     if rejected:
         details = ", ".join(f"{paragraph_id}={size} lines" for paragraph_id, size in rejected.items())
