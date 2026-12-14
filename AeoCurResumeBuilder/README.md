@@ -38,7 +38,7 @@ Edit ordinary paragraph text in runs[].text and skill text in label[].text or va
 ## Design rules
 
 - Content and formatting are independent inputs.
-- Paragraph styles own spacing, alignment, indentation, and keep-with-next behavior.
+- Paragraph styles own spacing, alignment, indentation, and keep-with-next behavior. Global paragraph spacing below content is zero (`after: 0`) for every paragraph style; intentional spacing above sections remains controlled by `before`.
 - Character styles own font, size, color, bold, italic, and underline.
 - Lists are real Word numbering paragraphs, not typed bullet glyphs.
 - Skills use a borderless two-column Word table. The label column is measured from the embedded Nunito Sans glyph metrics; the value column uses the remaining page content width.
