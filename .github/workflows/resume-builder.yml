@@ -3,7 +3,7 @@ on:
   push:
     branches: ['**']
   pull_request:
-    branches: [main]
+    branches: [main, resume-fit]
 
 permissions:
   contents: write
@@ -18,8 +18,8 @@ jobs:
           REF: ${{ github.ref }}
           HEAD_REF: ${{ github.head_ref }}
         run: |
-          if [[ "$EVENT_NAME" == "pull_request" && "$HEAD_REF" != "resume-fit" ]]; then
-            echo "[branch-policy] FAIL: vacancy work must use resume-fit (got '$HEAD_REF')"
+          if [[ "$EVENT_NAME" == "pull_request" && "$HEAD_REF" != "resume-fit" && "$HEAD_REF" != "layout-spacing" ]]; then
+            echo "[branch-policy] FAIL: work must use resume-fit or layout-spacing (got '$HEAD_REF')"
             exit 1
           fi
           if [[ "$EVENT_NAME" == "push" && "$REF" != "refs/heads/main" && "$REF" != "refs/heads/resume-fit" ]]; then
@@ -107,9 +107,9 @@ jobs:
             fi
           done
           actual="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/branches?per_page=100" --jq '.[].name' | sort)"
-          expected="$(printf 'main\nresume-fit')"
+          expected="$(printf 'layout-spacing\nmain\nresume-fit')"
           if [[ "$actual" != "$expected" ]]; then
-            echo "[branch-cleanup] FAIL: expected only main and resume-fit; found:"
+            echo "[branch-cleanup] FAIL: expected only main, resume-fit, and layout-spacing; found:"
             printf '%s\n' "$actual"
             exit 1
           fi
