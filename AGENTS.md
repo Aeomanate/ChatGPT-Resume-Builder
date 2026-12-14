@@ -7,6 +7,15 @@
 3. Prepare a cover letter in the user's style only when explicitly requested. Keep it concise and grounded in documented experience.
 4. Deliver the generated resume in both DOCX and PDF. Deliver a cover letter separately only when requested.
 
+## Branch and integration workflow
+
+- All vacancy-specific work must be done on the single reusable branch `resume-fit`. Never create a vacancy-named branch or another temporary work branch.
+- At the start of each task, fetch the latest `main` and inspect the current `resume-fit` state. If `resume-fit` does not exist, create it from the latest `main`; otherwise update the existing branch.
+- Before editing, merge the latest `origin/main` into `resume-fit` with a merge commit: `git merge --no-ff origin/main`. Never rebase, reset, or force-push to synchronize with `main`.
+- Keep all task changes on `resume-fit`; open or update a pull request from `resume-fit` to `main`.
+- CI must reject vacancy work pushed from any branch other than `resume-fit`, while still allowing validation pushes to `main`.
+- Do not delete or recreate `resume-fit` between vacancies. Reuse it and merge the newest `main` before starting the next task.
+
 ## Complete experience baseline
 
 - AeoCurResumeBuilder/definitions/content.json is the authoritative source for resume content, including the headline, summary, experience, and skills.
@@ -51,4 +60,4 @@
 - Keep semantic content, formatting definitions, OOXML serialization, and package creation separate.
 - Validate input schemas and references before generation, with actionable errors.
 - Add tests for generator behavior, invalid inputs, OOXML relationships, numbering, bookmarks, hyperlinks, and embedded-font packaging. Do not add rendered-document checks or text/element-count assertions.
-- Leave CI architecture and harness integration to a separate PR.
+- Keep branch-policy enforcement and stale-branch cleanup in the repository workflow; do not duplicate these rules in vacancy-specific instructions.
