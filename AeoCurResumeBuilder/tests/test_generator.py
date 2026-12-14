@@ -40,6 +40,13 @@ class ResumeGeneratorTests(unittest.TestCase):
         self.assertGreater(len(document.paragraphs), 0)
         self.assertEqual(formatting.data["schema_version"], 1)
 
+    def test_all_paragraph_styles_have_zero_spacing_after(self):
+        styles = self.formatting.data["paragraph_styles"]
+        self.assertTrue(styles)
+        for name, style in styles.items():
+            with self.subTest(style=name):
+                self.assertEqual(style.get("after"), 0)
+
     def test_unknown_paragraph_kind_is_rejected(self):
         raw = self._content_copy()
         raw["paragraphs"][0]["kind"] = "unknown_kind"
