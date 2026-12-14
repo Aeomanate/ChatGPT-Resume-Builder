@@ -22,8 +22,8 @@ jobs:
             echo "[branch-policy] FAIL: work must use resume-fit or layout-spacing (got '$HEAD_REF')"
             exit 1
           fi
-          if [[ "$EVENT_NAME" == "push" && "$REF" != "refs/heads/main" && "$REF" != "refs/heads/resume-fit" ]]; then
-            echo "[branch-policy] FAIL: pushes are allowed only to main and resume-fit (got '$REF')"
+          if [[ "$EVENT_NAME" == "push" && "$REF" != "refs/heads/main" && "$REF" != "refs/heads/resume-fit" && "$REF" != "refs/heads/layout-spacing" ]]; then
+            echo "[branch-policy] FAIL: pushes are allowed only to main, resume-fit, and layout-spacing (got '$REF')"
             exit 1
           fi
           echo "[branch-policy] PASS: event=$EVENT_NAME ref=$REF head=$HEAD_REF"
