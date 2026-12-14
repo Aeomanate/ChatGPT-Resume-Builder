@@ -162,18 +162,14 @@ def measure_skill_tail_fills(document: Any, formatting: dict[str, Any],
 
 def find_sparse_skill_tails(document: Any, formatting: dict[str, Any],
                             font_paths: dict[str, Path]) -> dict[str, float]:
-    """Find skill value cells whose final wrapped line is nearly empty."""
+    """Find multiline skill value cells whose final wrapped line is nearly empty."""
     return {
         paragraph_id: fill_ratio
-        for paragraph_id, (_, fill_ratio) in measure_skill_tail_fills(
+        for paragraph_id, (line_count, fill_ratio) in measure_skill_tail_fills(
             document, formatting, font_paths
         ).items()
         if line_count > 1 and fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
-        for line_count, fill_ratio in [(
-            measure_skill_tail_fills(document, formatting, font_paths)[paragraph_id]
-        )]
     }
-
 
 def validate_document_rows(document: Any, formatting: dict[str, Any],
                            font_paths: dict[str, Path]) -> dict[str, int]:
@@ -183,13 +179,13 @@ def validate_document_rows(document: Any, formatting: dict[str, Any],
     tail_fills = measure_skill_tail_fills(document, formatting, font_paths)
     for paragraph_id, (line_count, fill_ratio) in tail_fills.items():
         print(
-            f"[layout] {paragraph_id}: skill value wraps to {line_count} lines; "
-            f"final line fill {fill_ratio:.1%}"
+            f"[layout] {paragraph_id}: skill value lines={line_count}; "
+            f"final line fill={fill_ratio:.1%}"
         )
     sparse_tails = {
         paragraph_id: fill_ratio
-        for paragraph_id, (_, fill_ratio) in tail_fills.items()
-        if fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
+        for paragraph_id, (line_count, fill_ratio) in tail_fills.items()
+        if line_count > 1 and fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
     }
     issues = []
     if rejected:
