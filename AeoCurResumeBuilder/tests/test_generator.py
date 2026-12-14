@@ -3,6 +3,7 @@ import json
 import posixpath
 import tempfile
 import unittest
+from types import SimpleNamespace
 import zipfile
 import xml.etree.ElementTree as ET
 
@@ -12,7 +13,7 @@ from ooxml import PKG, R, W, build_parts, skill_column_widths
 from package_builder import build_package
 from resume_content import ResumeDocument
 from verify import validate_inputs
-from layout import accepted_row_size, measure_document_rows, measure_run_rows
+from layout import (MIN_SKILL_TAIL_FILL_RATIO, accepted_row_size, find_sparse_skill_tails,\n                    measure_document_rows, measure_run_line_widths, measure_run_rows,\n                    validate_document_rows)
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFINITIONS = ROOT / "definitions"
@@ -329,6 +330,47 @@ class ResumeGeneratorTests(unittest.TestCase):
         self.assertGreater(
             measure_run_rows(long_row, 1000, {}, self.formatting.data, self.fonts), 3
         )
+
+
+    def _sparse_skill_fixture(self, final_line_fraction):
+        paragraph = SimpleNamespace(data={
+            "id": "test_skill",
+            "kind": "skill",
+            "style": "skill",
+            "label": [
+                {"text": "C++ Ecosystem", "style": "body_bold"},
+                {"text": ":", "style": "body"},
+            ],
+            "value": [{"text": "placeholder", "style": "body"}],
+        })
+        _, value_width = skill_column_widths([paragraph], self.formatting.data, self.fonts)
+        glyph_width = measure_run_line_widths(
+            [{"text": "W", "style": "body"}], value_width * 2,
+            self.formatting.data["paragraph_styles"]["skill"],
+            self.formatting.data, self.fonts,
+        )[0]
+        full_line_chars = int(value_width // glyph_width)
+        tail_chars = max(1, round(full_line_chars * final_line_fraction))
+        paragraph.data["value"] = [{
+            "text": "W" * (full_line_chars + tail_chars),
+            "style": "body",
+        }]
+        return SimpleNamespace(paragraphs=[paragraph]), paragraph, value_width
+
+    def test_skill_table_checker_rejects_almost_empty_final_line(self):
+        document, paragraph, value_width = self._sparse_skill_fixture(0.05)
+        fill = find_sparse_skill_tails(document, self.formatting.data, self.fonts)
+        self.assertIn(paragraph.data["id"], fill)
+        self.assertLess(fill[paragraph.data["id"]], MIN_SKILL_TAIL_FILL_RATIO)
+        with self.assertRaisesRegex(ValueError, "almost-empty skill-table lines"):
+            validate_document_rows(document, self.formatting.data, self.fonts)
+
+    def test_skill_table_checker_accepts_meaningfully_filled_final_line(self):
+        document, paragraph, value_width = self._sparse_skill_fixture(0.30)
+        fill = find_sparse_skill_tails(document, self.formatting.data, self.fonts)
+        self.assertNotIn(paragraph.data["id"], fill)
+        rows = validate_document_rows(document, self.formatting.data, self.fonts)
+        self.assertEqual(rows[paragraph.data["id"]], 2)
 
 
 if __name__ == "__main__":
