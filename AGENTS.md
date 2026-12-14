@@ -31,6 +31,7 @@
 - Preserve the established document style. Edit semantic content and use existing named styles; do not change page geometry, margins, typography, colors, spacing, indentation, numbering, or table layout for ordinary vacancy tailoring.
 - Use AeoCurResumeBuilder/definitions/content.json for semantic content and AeoCurResumeBuilder/definitions/formatting.json for named styles and page layout.
 - Generate DOCX with AeoCurResumeBuilder/. Create PDF from the generated DOCX only as part of the requested resume deliverable.
+- The CI PDF conversion must use the repository's embedded Nunito Sans font files, not a system substitute. The workflow installs and verifies the regular face before LibreOffice conversion; treat a font-resolution failure as a build failure because it invalidates layout comparisons.
 - The user reviews generated documents. Do not automatically render, extract text from, count elements in, or visually inspect generated DOCX/PDF files. If the user identifies a visual issue, fix the generator and regenerate.
 - Do not patch generated OOXML manually as a substitute for editing semantic content and rebuilding.
 
