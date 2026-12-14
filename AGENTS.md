@@ -21,11 +21,12 @@
 
 - AeoCurResumeBuilder/definitions/content.json is the authoritative source for resume content, including the headline, summary, experience, and skills.
 - The baseline is a general software-engineering resume, not a game-development-only profile or a vacancy-targeted version. Keep its positioning broad across product development, systems, tooling, automation, and AI engineering.
-- Keep the baseline detailed and preserve the general experience order. Do not compress it to fit a fixed page count.
-- **Compress wording, never the evidence.** Page/layout targets are not permission to delete, omit, or weaken any source fact, skill, technology, qualifier, responsibility, project contribution, metric, or outcome.
-- Rephrase, remove duplicated wording, combine tightly related clauses, and consolidate paragraphs only when every distinct claim remains explicit and accurate. A single summary paragraph is preferred when it preserves the complete scope and passes layout validation.
-- Before and after every content edit, compare a semantic inventory of the source and result: every role, responsibility, technology, qualifier, project contribution, metric, and outcome must remain represented. Treat a missing item as a regression; restore it before accepting layout results.
-- Do not delete bullets to improve row count. Merge bullets only when all distinct actions and outcomes remain clearly represented and the combined bullet stays readable.
+- Keep the baseline detailed and preserve its general experience order. Never permanently trim the baseline to fit one page.
+- **Tailored resumes are relevance-first.** For a specific vacancy, one page is an optional optimization target, not a mandatory rule. When the user requests one page or the vacancy makes brevity appropriate, remove genuinely irrelevant skills, technologies, bullets, and even entire roles; do not preserve material merely because it exists in the baseline.
+- Examples: omit Python from the headline, skills, and role stacks when the vacancy neither requires it nor benefits from it; omit teaching roles when the target position has no teaching, mentoring, coaching, or directly relevant people-development responsibilities. Keep teaching when it provides evidence relevant to the vacancy.
+- Compress wording and merge related evidence where useful, but never distort retained claims, inflate proficiency, or remove a relevant metric, responsibility, technology, qualifier, contribution, or outcome. A single summary paragraph is one layout option, not a default or requirement; use multiple paragraphs when they communicate the target fit more clearly.
+- Before and after tailoring, compare a semantic inventory against the complete baseline and vacancy. Classify each material item as retained, compressed/combined, or omitted; every omission must have a vacancy-based relevance reason. Treat accidental loss of relevant evidence as a regression, but do not restore intentionally omitted irrelevant material.
+- Do not delete relevant bullets solely to improve row count. Remove or merge bullets only when the remaining resume still presents the strongest relevant evidence clearly.
 - Use the supplied additional-knowledge notes as evidence for relevant details; do not invent employers, dates, job titles, seniority, technologies, proficiency, project scope, metrics, shipped products, or outcomes. Preserve existing numerical claims unless the user explicitly requests a change.
 - Treat client identity, client product names, internal project names, and client-specific identifiers as confidential. Never include them in resume content, generated documents, examples, documentation, rules, commit messages, branch names, PR metadata, logs, or test fixtures. Describe the engagement generically.
 
@@ -36,7 +37,9 @@
 - For game-development vacancies, summarize SoftServe where appropriate and emphasize game-development work.
 - For systems/software vacancies, summarize game-development work where appropriate and emphasize SoftServe.
 - Identify responsibilities, project targets, qualifications, and ATS terms before editing. Preserve relevant terms and verify the final content against the vacancy.
-- Cut or summarize only information that is less relevant to the specific vacancy; do not alter the comprehensive baseline to make a tailored output fit one page.
+- One-page optimization may remove low-relevance material, including whole teaching or technical roles, unrelated technologies, and secondary project details. Keep the baseline untouched; make these cuts only in the vacancy-specific generated copy.
+- Do not assume every listed skill belongs in every resume. Include only skills supported by the vacancy or that materially strengthen the application; retain accurate proficiency qualifiers.
+- Every generated resume must be accompanied by a concise tailoring report (outside the resume document): overall section/role structure, key content retained, wording compressed or combined, skills/technologies removed, roles/bullets omitted, and a short reason for each meaningful omission. State whether the one-page target was used and whether it was achieved. Do not claim a page count unless the generated PDF confirms it.
 - Preserve proficiency qualifiers such as basic, introductory, and limited. Never turn exposure or personal use into professional experience.
 
 ## Document style and generator
