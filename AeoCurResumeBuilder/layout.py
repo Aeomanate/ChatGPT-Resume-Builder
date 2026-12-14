@@ -69,7 +69,7 @@ def measure_run_line_widths(
             continue
 
         style_name = item["style"]
-        for token in re.findall(r"\\s+|\\S+", item.get("text", "")):
+        for token in re.findall(r"\s+|\S+", item.get("text", "")):
             token_width = advance(token, style_name)
             if token.isspace():
                 if current and current + token_width <= width:
