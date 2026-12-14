@@ -9,7 +9,8 @@ from typing import Any
 from ooxml import _font_tables, _glyph_index, skill_column_widths
 
 
-MIN_SKILL_TAIL_FILL_RATIO = 0.20
+MIN_SKILL_TAIL_FILL_RATIO = 0.50
+MIN_TEXT_TAIL_FILL_RATIO = 0.50
 MAX_SKILL_SINGLE_LINE_FILL_RATIO = 0.90
 
 
@@ -161,14 +162,68 @@ def measure_skill_tail_fills(document: Any, formatting: dict[str, Any],
     return fills
 
 
+def measure_skill_row_tail_fills(document: Any, formatting: dict[str, Any],
+                                  font_paths: dict[str, Path]) -> dict[str, float]:
+    """Measure the final visual line against the complete table-row width."""
+    skills = [
+        paragraph for paragraph in document.paragraphs
+        if paragraph.data.get("kind") == "skill"
+    ]
+    if not skills:
+        return {}
+    page = formatting["page"]
+    margins = page["margins"]
+    row_width = page["width"] - margins["left"] - margins["right"]
+    label_width, value_width = skill_column_widths(skills, formatting, font_paths)
+    cell_margin = formatting["tables"]["skills"]["cell_margin"]
+    label_width = max(1, label_width - 2 * cell_margin)
+    value_width = max(1, value_width - 2 * cell_margin)
+    fills: dict[str, float] = {}
+    for paragraph in skills:
+        data = paragraph.data
+        style = formatting["paragraph_styles"][data["style"]]
+        label_lines = measure_run_line_widths(
+            data["label"], label_width, style, formatting, font_paths
+        )
+        value_lines = measure_run_line_widths(
+            data["value"], value_width, style, formatting, font_paths
+        )
+        row_lines = max(len(label_lines), len(value_lines))
+        final_label = label_lines[-1] if len(label_lines) == row_lines else 0.0
+        fills[data["id"]] = (final_label + value_lines[-1]) / row_width
+    return fills
+
+
+def measure_text_tail_fills(document: Any, formatting: dict[str, Any],
+                            font_paths: dict[str, Path]) -> dict[str, float]:
+    """Measure final wrapped lines for content paragraphs, excluding short headings."""
+    page = formatting["page"]
+    margins = page["margins"]
+    content_width = page["width"] - margins["left"] - margins["right"]
+    kinds = {"headline", "summary", "experience_heading", "list_item", "education"}
+    fills: dict[str, float] = {}
+    for paragraph in document.paragraphs:
+        data = paragraph.data
+        if data.get("kind") not in kinds:
+            continue
+        style = formatting["paragraph_styles"][data["style"]]
+        available = content_width - style.get("left", 0)
+        lines = measure_run_line_widths(
+            data["runs"], available, style, formatting, font_paths
+        )
+        fills[data["id"]] = lines[-1] / available
+    return fills
+
+
 def find_sparse_skill_tails(document: Any, formatting: dict[str, Any],
                             font_paths: dict[str, Path]) -> dict[str, float]:
-    """Find multiline skill value cells whose final wrapped line is nearly empty."""
-    fills = measure_skill_tail_fills(document, formatting, font_paths)
+    """Find skill-table rows whose final visual line occupies less than half the row."""
     return {
         paragraph_id: fill_ratio
-        for paragraph_id, (line_count, fill_ratio) in fills.items()
-        if line_count > 1 and fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
+        for paragraph_id, fill_ratio in measure_skill_row_tail_fills(
+            document, formatting, font_paths
+        ).items()
+        if fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
     }
 
 def find_crowded_skill_values(document: Any, formatting: dict[str, Any],
@@ -189,15 +244,25 @@ def validate_document_rows(document: Any, formatting: dict[str, Any],
     rejected = {paragraph_id: size for paragraph_id, size in rows.items()
                 if not accepted_row_size(size)}
     tail_fills = measure_skill_tail_fills(document, formatting, font_paths)
-    for paragraph_id, (line_count, fill_ratio) in tail_fills.items():
+    skill_row_fills = measure_skill_row_tail_fills(document, formatting, font_paths)
+    text_tail_fills = measure_text_tail_fills(document, formatting, font_paths)
+    for paragraph_id, (line_count, value_fill) in tail_fills.items():
         print(
             f"[layout] {paragraph_id}: skill value lines={line_count}; "
-            f"final line fill={fill_ratio:.1%}"
+            f"value-cell final line={value_fill:.1%}; "
+            f"whole-row final line={skill_row_fills[paragraph_id]:.1%}"
         )
+    for paragraph_id, fill_ratio in text_tail_fills.items():
+        print(f"[layout] {paragraph_id}: final content line fill={fill_ratio:.1%}")
     sparse_tails = {
         paragraph_id: fill_ratio
-        for paragraph_id, (line_count, fill_ratio) in tail_fills.items()
-        if line_count > 1 and fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
+        for paragraph_id, fill_ratio in skill_row_fills.items()
+        if fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
+    }
+    sparse_text_tails = {
+        paragraph_id: fill_ratio
+        for paragraph_id, fill_ratio in text_tail_fills.items()
+        if fill_ratio < MIN_TEXT_TAIL_FILL_RATIO
     }
     crowded_values = {
         paragraph_id: fill_ratio
@@ -215,6 +280,13 @@ def validate_document_rows(document: Any, formatting: dict[str, Any],
             for paragraph_id, fill_ratio in sparse_tails.items()
         )
         issues.append(f"almost-empty skill-table lines ({details}); shorten or rebalance the value text")
+    if sparse_text_tails:
+        details = ", ".join(
+            f"{paragraph_id} final content line={fill_ratio:.1%} "
+            f"(minimum {MIN_TEXT_TAIL_FILL_RATIO:.0%})"
+            for paragraph_id, fill_ratio in sparse_text_tails.items()
+        )
+        issues.append(f"almost-empty content rows ({details}); rewrite or rebalance the paragraph")
     if crowded_values:
         details = ", ".join(
             f"{paragraph_id} single-line value={fill_ratio:.1%} "
@@ -226,6 +298,6 @@ def validate_document_rows(document: Any, formatting: dict[str, Any],
         raise ValueError("[layout] FAIL: " + "; ".join(issues))
     print(
         f"[layout] {len(rows)} rows checked; maximum {max(rows.values(), default=0)} lines; "
-        f"skill-table final-line fill >= {MIN_SKILL_TAIL_FILL_RATIO:.0%}; pass"
+        f"content and whole-table final-line fill >= {MIN_TEXT_TAIL_FILL_RATIO:.0%}; pass"
     )
     return rows
