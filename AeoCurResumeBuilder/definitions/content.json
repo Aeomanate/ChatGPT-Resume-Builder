@@ -465,7 +465,7 @@
       },
       "runs": [
         {
-          "text": "Implemented async event processing and ETW recovery; secured Session 0 with a restricted virtual account and Windows DACL/ACE security.",
+          "text": "Implemented async event handling and ETW recovery; secured Session 0 with a restricted virtual account via Windows DACL/ACE.",
           "style": "body"
         }
       ]
