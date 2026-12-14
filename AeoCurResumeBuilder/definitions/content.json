@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "I own engineering tasks from investigation and design through implementation, verification, and documentation. I debug complex issues and build maintainable systems that reduce operational risk.",
+          "text": "I own complex engineering work from investigation and technical design through implementation, verification, and documentation. I debug difficult issues, improve existing systems, and build maintainable solutions that reduce operational risk.",
           "style": "body"
         }
       ]
@@ -157,7 +157,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "Windows systems work: services, ETW, IPC, async processing, RAII, session recovery, restricted execution, and automated verification. Also Python tooling, CI/CD, C++ products, and AI-assisted engineering.",
+          "text": "Systems work: Windows services, ETW, IPC, asynchronous event processing, RAII resource management, session recovery, restricted execution, and automated verification. Broader work: Python tooling, CI/CD, C++ products, and AI-assisted engineering.",
           "style": "body"
         }
       ]
@@ -276,7 +276,7 @@
       ],
       "value": [
         {
-          "text": "AI orchestration, agentic workflows, MCP, agent harnesses, reusable skills and roles, tool integrations, hooks, context management, Claude Code, OpenAI Codex, Git, GitLab CI/CD, GitHub Actions, CMake, Conan, SVN, Jira, static/dynamic analyzers.",
+          "text": "AI orchestration, agentic workflows/harnesses, MCP, reusable skills/roles, tool integrations, hooks, context management, Claude Code, OpenAI Codex; Git, GitLab CI/CD, GitHub Actions, CMake, Conan, SVN, Jira, static/dynamic analyzers.",
           "style": "body"
         }
       ]
@@ -420,7 +420,7 @@
       },
       "runs": [
         {
-          "text": "Migrated process tracking from unreliable Windows hooks to Microsoft-recommended ETW, fixing a profile-switch race while retaining hooks/WMI fallbacks.",
+          "text": "Replaced unreliable Windows hooks with Microsoft-recommended ETW, fixing a profile-switch race while retaining hooks/WMI fallbacks.",
           "style": "body"
         }
       ]
@@ -435,7 +435,7 @@
       },
       "runs": [
         {
-          "text": "Replaced process-list polling and path resolution with an event-driven process-state cache, using ETW event data and snapshots for consistency recovery.",
+          "text": "Replaced process polling/path resolution with an ETW-driven state cache and snapshot-based consistency recovery.",
           "style": "body"
         }
       ]
@@ -450,7 +450,7 @@
       },
       "runs": [
         {
-          "text": "Built an isolated ETW library with RAII session/provider management and injected event sinks, separating ETW lifecycle from service IPC and event dispatch.",
+          "text": "Built an isolated ETW library with RAII session/provider management and injected sinks, decoupling ETW lifecycle from service IPC.",
           "style": "body"
         }
       ]
@@ -465,7 +465,7 @@
       },
       "runs": [
         {
-          "text": "Implemented asynchronous event handling, automatic ETW session recovery, and Session 0 execution under a restricted virtual account with Windows DACL/ACE controls.",
+          "text": "Implemented async event processing and ETW recovery; secured Session 0 with a restricted virtual account and Windows DACL/ACE controls.",
           "style": "body"
         }
       ]
@@ -480,7 +480,7 @@
       },
       "runs": [
         {
-          "text": "Built an agentic AI orchestration framework for Jira, Git, and GitLab workflows, using reusable roles and skills to maintain consistent task context.",
+          "text": "Built agentic AI orchestration for Jira, Git, and GitLab workflows, using reusable roles/skills to keep task context consistent.",
           "style": "body"
         }
       ]
@@ -495,7 +495,7 @@
       },
       "runs": [
         {
-          "text": "Added CLI verification for the ETW library and service; tests exposed concurrency bugs, deadlocks, and a session-GUID collision that could suppress events.",
+          "text": "Built CLI verification; exposed ETW concurrency bugs, deadlocks, and a session-GUID collision that could suppress events.",
           "style": "body"
         }
       ]
@@ -691,7 +691,7 @@
       },
       "runs": [
         {
-          "text": "Reduced daily order-processing time by 90%; saved up to 4 hours per day across workflows for up to 60 clients and cut a 3–5 minute manual task to about 10 seconds.",
+          "text": "Cut daily order processing by 90%, saving up to 4 hours for up to 60 clients; reduced a 3–5 minute manual task to about 10 seconds.",
           "style": "body"
         }
       ]
