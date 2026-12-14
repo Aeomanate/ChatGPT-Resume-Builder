@@ -10,6 +10,7 @@ from ooxml import _font_tables, _glyph_index, skill_column_widths
 
 
 MIN_SKILL_TAIL_FILL_RATIO = 0.20
+MAX_SKILL_SINGLE_LINE_FILL_RATIO = 0.90
 
 
 @lru_cache(maxsize=16384)
@@ -170,6 +171,18 @@ def find_sparse_skill_tails(document: Any, formatting: dict[str, Any],
         if line_count > 1 and fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
     }
 
+def find_crowded_skill_values(document: Any, formatting: dict[str, Any],
+                              font_paths: dict[str, Path]) -> dict[str, float]:
+    """Find single-line skill values that are too close to the column edge."""
+    return {
+        paragraph_id: fill_ratio
+        for paragraph_id, (line_count, fill_ratio) in measure_skill_tail_fills(
+            document, formatting, font_paths
+        ).items()
+        if line_count == 1 and fill_ratio > MAX_SKILL_SINGLE_LINE_FILL_RATIO
+    }
+
+
 def validate_document_rows(document: Any, formatting: dict[str, Any],
                            font_paths: dict[str, Path]) -> dict[str, int]:
     rows = measure_document_rows(document, formatting, font_paths)
@@ -186,6 +199,11 @@ def validate_document_rows(document: Any, formatting: dict[str, Any],
         for paragraph_id, (line_count, fill_ratio) in tail_fills.items()
         if line_count > 1 and fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
     }
+    crowded_values = {
+        paragraph_id: fill_ratio
+        for paragraph_id, (line_count, fill_ratio) in tail_fills.items()
+        if line_count == 1 and fill_ratio > MAX_SKILL_SINGLE_LINE_FILL_RATIO
+    }
     issues = []
     if rejected:
         details = ", ".join(f"{paragraph_id}={size} lines" for paragraph_id, size in rejected.items())
@@ -197,6 +215,13 @@ def validate_document_rows(document: Any, formatting: dict[str, Any],
             for paragraph_id, fill_ratio in sparse_tails.items()
         )
         issues.append(f"almost-empty skill-table lines ({details}); shorten or rebalance the value text")
+    if crowded_values:
+        details = ", ".join(
+            f"{paragraph_id} single-line value={fill_ratio:.1%} "
+            f"(maximum {MAX_SKILL_SINGLE_LINE_FILL_RATIO:.0%})"
+            for paragraph_id, fill_ratio in crowded_values.items()
+        )
+        issues.append(f"crowded skill-table values ({details}); shorten or rebalance the value text")
     if issues:
         raise ValueError("[layout] FAIL: " + "; ".join(issues))
     print(
