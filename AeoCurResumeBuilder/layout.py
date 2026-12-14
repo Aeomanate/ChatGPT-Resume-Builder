@@ -163,11 +163,10 @@ def measure_skill_tail_fills(document: Any, formatting: dict[str, Any],
 def find_sparse_skill_tails(document: Any, formatting: dict[str, Any],
                             font_paths: dict[str, Path]) -> dict[str, float]:
     """Find multiline skill value cells whose final wrapped line is nearly empty."""
+    fills = measure_skill_tail_fills(document, formatting, font_paths)
     return {
         paragraph_id: fill_ratio
-        for paragraph_id, (line_count, fill_ratio) in measure_skill_tail_fills(
-            document, formatting, font_paths
-        ).items()
+        for paragraph_id, (line_count, fill_ratio) in fills.items()
         if line_count > 1 and fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
     }
 
