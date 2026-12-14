@@ -275,11 +275,11 @@ def validate_document_rows(document: Any, formatting: dict[str, Any],
         issues.append(f"unsupported row heights ({details})")
     if sparse_tails:
         details = ", ".join(
-            f"{paragraph_id} final value line={fill_ratio:.1%} "
+            f"{paragraph_id} final table-row line={fill_ratio:.1%} "
             f"(minimum {MIN_SKILL_TAIL_FILL_RATIO:.0%})"
             for paragraph_id, fill_ratio in sparse_tails.items()
         )
-        issues.append(f"almost-empty skill-table lines ({details}); shorten or rebalance the value text")
+        issues.append(f"almost-empty skill-table rows ({details}); regroup related terms or rebalance the row content")
     if sparse_text_tails:
         details = ", ".join(
             f"{paragraph_id} final content line={fill_ratio:.1%} "

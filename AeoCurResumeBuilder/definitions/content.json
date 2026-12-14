@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++-oriented Software Engineer with 4+ years of commercial software experience since 2021, including recent systems engineering work and 2.5 years developing a commercial game product. Focused on reliable C++ software, Windows internals, event-driven services, concurrency, engineering tools, and automation.",
+          "text": "C++ Software Engineer with 4+ commercial years since 2021, combining Windows systems engineering with 2.5 years of commercial game development. Focused on reliable services, concurrency, and developer tooling.",
           "style": "body"
         }
       ]
@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "I take ownership of complex engineering tasks from investigation and technical design through implementation, verification, and documentation. I enjoy debugging difficult issues, improving existing systems, and building maintainable solutions that reduce operational risk and make future development easier.",
+          "text": "I own engineering tasks from investigation and design through implementation, verification, and documentation. I debug complex issues and build maintainable systems that reduce operational risk.",
           "style": "body"
         }
       ]
@@ -157,7 +157,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "Recent systems work includes Windows services, ETW, IPC, asynchronous event processing, RAII-based resource management, session recovery, restricted execution, and automated verification. My broader experience also covers Python tooling, CI/CD, C++ product development, and responsible AI-assisted engineering.",
+          "text": "Windows systems work: services, ETW, IPC, async processing, RAII, session recovery, restricted execution, and automated verification. Also Python tooling, CI/CD, C++ products, and AI-assisted engineering.",
           "style": "body"
         }
       ]
@@ -182,7 +182,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "Languages",
+          "text": "Languages & Data",
           "style": "body_bold"
         },
         {
@@ -192,7 +192,7 @@
       ],
       "value": [
         {
-          "text": "C++, Python, SQL, Bash, Luau.",
+          "text": "C++, Python, SQL, Bash, Luau, PostgreSQL, SQLite, MSSQL, MySQL.",
           "style": "body"
         }
       ]
@@ -261,33 +261,12 @@
       ]
     },
     {
-      "id": "p11",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Databases",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "PostgreSQL, SQLite, MSSQL, MySQL.",
-          "style": "body"
-        }
-      ]
-    },
-    {
       "id": "p12",
       "kind": "skill",
       "style": "skill",
       "label": [
         {
-          "text": "AI",
+          "text": "AI & Tooling",
           "style": "body_bold"
         },
         {
@@ -297,28 +276,7 @@
       ],
       "value": [
         {
-          "text": "AI orchestration, agentic workflows, MCP, agent harnesses, reusable skills and roles, tool integrations, hooks, context management, Claude Code, OpenAI Codex.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p13",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Tools",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "Git, GitLab CI/CD, GitHub Actions, CMake, Conan, SVN, Jira, static/dynamic analyzers.",
+          "text": "AI orchestration, agentic workflows, MCP, agent harnesses, reusable skills and roles, tool integrations, hooks, context management, Claude Code, OpenAI Codex, Git, GitLab CI/CD, GitHub Actions, CMake, Conan, SVN, Jira, static/dynamic analyzers.",
           "style": "body"
         }
       ]
@@ -329,7 +287,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "Networking (basic)",
+          "text": "Systems (basic)",
           "style": "body_bold"
         },
         {
@@ -339,28 +297,7 @@
       ],
       "value": [
         {
-          "text": "WinSock2, TCP/UDP connections, RAII socket wrappers, binary message framing, parsing, serialization, NAT, port forwarding, and firewall configuration.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p13b",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Linux (basic)",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "Ubuntu, Mint, Debian, Bash scripting, system tuning, terminal workflows, Vim, SSH, file synchronization.",
+          "text": "Ubuntu, Mint, Debian, Bash scripting, system tuning, terminal workflows, Vim, SSH, file synchronization; WinSock2, TCP/UDP connections, RAII socket wrappers, binary message framing, parsing, serialization, NAT, port forwarding, firewall configuration.",
           "style": "body"
         }
       ]
@@ -483,7 +420,7 @@
       },
       "runs": [
         {
-          "text": "Diagnosed a focus-switch race affecting profile switching and led migration from unreliable Windows hooks to Microsoft-recommended ETW, retaining hooks/WMI as fallback paths.",
+          "text": "Migrated process tracking from unreliable Windows hooks to Microsoft-recommended ETW, fixing a profile-switch race while retaining hooks/WMI fallbacks.",
           "style": "body"
         }
       ]
@@ -498,7 +435,7 @@
       },
       "runs": [
         {
-          "text": "Designed an event-driven process-state cache and snapshot-based consistency recovery, replacing periodic process-list polling and path resolution with data carried directly by ETW events.",
+          "text": "Replaced process-list polling and path resolution with an event-driven process-state cache, using ETW event data and snapshots for consistency recovery.",
           "style": "body"
         }
       ]
@@ -513,7 +450,7 @@
       },
       "runs": [
         {
-          "text": "Architected an isolated ETW library with RAII-based session/provider management and dependency-injected event sinks, separating ETW lifecycle concerns from the service's IPC and event-dispatching layers.",
+          "text": "Built an isolated ETW library with RAII session/provider management and injected event sinks, separating ETW lifecycle from service IPC and event dispatch.",
           "style": "body"
         }
       ]
@@ -528,7 +465,7 @@
       },
       "runs": [
         {
-          "text": "Designed asynchronous event processing, automatic ETW session recovery, and Session 0 operation under a restricted virtual account with Windows DACL/ACE security configuration.",
+          "text": "Implemented asynchronous event handling, automatic ETW session recovery, and Session 0 execution under a restricted virtual account with Windows DACL/ACE controls.",
           "style": "body"
         }
       ]
@@ -543,7 +480,7 @@
       },
       "runs": [
         {
-          "text": "Designed and implemented an agentic AI orchestration framework integrated with Jira, Git, and GitLab workflows, using reusable roles and skills to keep task context consistent.",
+          "text": "Built an agentic AI orchestration framework for Jira, Git, and GitLab workflows, using reusable roles and skills to maintain consistent task context.",
           "style": "body"
         }
       ]
@@ -558,7 +495,7 @@
       },
       "runs": [
         {
-          "text": "Built automated CLI verification for the ETW library and service; it exposed concurrency defects, deadlocks, and a session GUID collision that could suppress events on affected systems.",
+          "text": "Added CLI verification for the ETW library and service; tests exposed concurrency bugs, deadlocks, and a session-GUID collision that could suppress events.",
           "style": "body"
         }
       ]
@@ -592,7 +529,7 @@
           "style": "body_bold"
         },
         {
-          "text": " ",
+          "text": " Python, Django, JetBrains AI, Google Sheets, Google Apps Script automation",
           "style": "body_italic"
         },
         {
@@ -645,7 +582,7 @@
           "style": "body_bold"
         },
         {
-          "text": " Roblox Studio, Luau, Google Sheets, Google Apps Scripts",
+          "text": " Roblox Studio, Luau, Google Sheets, Google Apps Script automation",
           "style": "body"
         }
       ]
@@ -730,21 +667,6 @@
       ]
     },
     {
-      "id": "p36",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "3dhub",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Reduced daily order-processing time by 90%.",
-          "style": "body"
-        }
-      ]
-    },
-    {
       "id": "p37",
       "kind": "list_item",
       "style": "list_item",
@@ -769,7 +691,7 @@
       },
       "runs": [
         {
-          "text": "Saved up to 4 hours per day for workflows handling up to 60 clients; reduced a 3–5 minute manual task to about 10 seconds.",
+          "text": "Reduced daily order-processing time by 90%; saved up to 4 hours per day across workflows for up to 60 clients and cut a 3–5 minute manual task to about 10 seconds.",
           "style": "body"
         }
       ]
@@ -833,7 +755,7 @@
           "style": "body_bold"
         },
         {
-          "text": " C++, UE 4.27, Python, Bash, Nintendo SDK, GitLab, SVN",
+          "text": " C++, UE 4.27, Python, Bash, Nintendo SDK, GitLab, SVN, memory optimization",
           "style": "body"
         }
       ]
