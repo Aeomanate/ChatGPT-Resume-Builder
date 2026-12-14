@@ -234,7 +234,7 @@
       ],
       "value": [
         {
-          "text": "STL, multithreading, synchronization, GoogleTest (GTest), Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp.",
+          "text": "STL, multithreading, synchronization, GoogleTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp.",
           "style": "body"
         }
       ]
@@ -360,7 +360,7 @@
       ],
       "value": [
         {
-          "text": "Ubuntu, Mint, Debian, Bash scripting, system parameter tuning, terminal workflows, Vim, SSH, and file synchronization.",
+          "text": "Ubuntu, Mint, Debian, Bash scripting, system tuning, terminal workflows, Vim, SSH, file synchronization.",
           "style": "body"
         }
       ]
