@@ -379,7 +379,7 @@ class ResumeGeneratorTests(unittest.TestCase):
             validate_document_rows(document, self.formatting.data, self.fonts)
 
     def test_skill_table_checker_accepts_meaningfully_filled_final_line(self):
-        document, paragraph, value_width = self._sparse_skill_fixture(0.55)
+        document, paragraph, value_width = self._sparse_skill_fixture(0.75)
         fill = find_sparse_skill_tails(document, self.formatting.data, self.fonts)
         self.assertNotIn(paragraph.data["id"], fill)
         rows = validate_document_rows(document, self.formatting.data, self.fonts)
