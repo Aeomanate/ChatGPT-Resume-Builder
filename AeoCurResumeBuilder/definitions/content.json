@@ -57,7 +57,14 @@
       "style": "headline",
       "runs": [
         {
-          "text": "Forward Deployed Engineer | C++ Game Developer | C++ | Python | Systems | Windows | AI Engineering | Developer Tools | Game Development | Unreal Engine",
+          "text": "Forward Deployed Engineer | C++ Game Developer | C++ | Python | Systems",
+          "style": "body"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "Windows | AI Engineering | Developer Tools | Game Development | Unreal Engine",
           "style": "body"
         }
       ]
@@ -323,7 +330,14 @@
           "style": "body_bold"
         },
         {
-          "text": " C++, Python, Protobuf, IPC, ETW, Windows services, CMake, Conan, GitLab CI/CD, AI orchestration and agentic loops, Claude Code, Codex, Ollama",
+          "text": " C++, Python, Protobuf, IPC, ETW, AI orchestration/agentic loops, Windows services",
+          "style": "body"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "CMake/Conan, GitLab CI/CD, Claude Code, Codex, Ollama",
           "style": "body"
         }
       ]
@@ -398,7 +412,7 @@
       },
       "runs": [
         {
-          "text": "Fixed a profile-switch focus race by migrating from unreliable Windows hooks to Microsoft-recommended ETW, while retaining hooks/WMI as fallback paths.",
+          "text": "Fixed a profile-switch race: replaced unreliable Windows hooks with Microsoft-recommended ETW, retaining hooks/WMI as fallbacks.",
           "style": "body"
         }
       ]
@@ -413,7 +427,7 @@
       },
       "runs": [
         {
-          "text": "Replaced per-second process polling and path resolution with ETW event data, an event-driven process-state cache, and snapshot-based consistency recovery.",
+          "text": "Replaced per-second process polling/path resolution with ETW-driven process-state caching and snapshot-based consistency recovery.",
           "style": "body"
         }
       ]
@@ -443,7 +457,7 @@
       },
       "runs": [
         {
-          "text": "Designed asynchronous event processing and automatic ETW session recovery; secured Session 0 with a restricted virtual account and Windows DACL/ACE configuration.",
+          "text": "Designed async event processing and automatic ETW recovery; secured Session 0 with a restricted virtual account and Windows DACL/ACE rules.",
           "style": "body"
         }
       ]
@@ -537,7 +551,7 @@
       },
       "runs": [
         {
-          "text": "Used pair programming and practical group exercises; strong student feedback led some to move into my group for a better learning experience.",
+          "text": "Strong feedback followed pair programming and group exercises; some students moved to my group for a better learning experience.",
           "style": "body"
         }
       ]
