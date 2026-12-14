@@ -330,14 +330,14 @@
           "style": "body_bold"
         },
         {
-          "text": " C++, Python, Protobuf, IPC, ETW, AI orchestration/agentic loops, Windows services",
+          "text": " C++, Python, Protobuf, IPC, ETW, AI orchestration/agentic loops",
           "style": "body"
         },
         {
           "type": "break"
         },
         {
-          "text": "CMake/Conan, GitLab CI/CD, Claude Code, Codex, Ollama",
+          "text": "Windows services, CMake/Conan, GitLab CI/CD, Claude Code, Codex, Ollama",
           "style": "body"
         }
       ]
@@ -457,7 +457,14 @@
       },
       "runs": [
         {
-          "text": "Designed async event processing and automatic ETW recovery; secured Session 0 with a restricted virtual account and Windows DACL/ACE rules.",
+          "text": "Designed async event processing and automatic ETW session recovery;",
+          "style": "body"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "secured Session 0 via a restricted virtual account and Windows DACL/ACE controls.",
           "style": "body"
         }
       ]
