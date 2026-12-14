@@ -51,10 +51,10 @@
 - Keep the measured label column within 30% of the available content width so the values retain most of the row.
 - Prefer shortening a category label over reducing the value text or widening the label column. Preserve the listed skills and technologies.
 - The generator rejects explicit line breaks in labels and labels that exceed the width budget; auto-tests cover both constraints.
-- Reject skill value cells whose final wrapped line occupies less than 20% of the available value-column width. A row that technically fits the allowed line count can still be visually defective when its last line is almost blank.
+- Reject skill-table rows whose final visual line occupies less than 50% of the complete table-row width, counting the label and value cells together when they share the first line. Apply the same 50% minimum to final lines of headline, summary, experience-heading, bullet, and education paragraphs. A paragraph or table row that technically fits the allowed line count can still be visually defective when its last line is almost blank.
 - Also reject single-line skill values that occupy more than 90% of the available value-column width; leave rendering headroom so font/layout differences cannot create a nearly empty overflow line.
 - When a crowded value is reported, shorten redundant wording while preserving every relevant technology and proficiency qualifier. Do not widen the column or reduce the font to force a pass.
-- When a sparse final line is reported, first compact or rephrase the value without losing relevant skills or proficiency qualifiers; preserve the label-column budget. Do not add filler text, shrink fonts, alter page geometry, or widen the label column to hide the problem. Add a separate skill row only when it represents a meaningful category.
+- When a sparse final line is reported, first compact or rephrase the value or paragraph without losing relevant skills, evidence, or proficiency qualifiers; preserve the label-column budget. Do not add filler text, shrink fonts, alter page geometry, or widen the label column to hide the problem. Add a separate skill row only when it represents a meaningful category.
 - Run the generator and read the complete `[layout]` diagnostic before delivering documents. Resolve every reported paragraph ID; do not treat a successful unit-test run or DOCX/PDF conversion as proof that skill rows are balanced.
 
 ## Engineering
