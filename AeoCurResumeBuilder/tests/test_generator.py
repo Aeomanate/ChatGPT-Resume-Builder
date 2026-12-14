@@ -375,7 +375,7 @@ class ResumeGeneratorTests(unittest.TestCase):
         fill = find_sparse_skill_tails(document, self.formatting.data, self.fonts)
         self.assertIn(paragraph.data["id"], fill)
         self.assertLess(fill[paragraph.data["id"]], MIN_SKILL_TAIL_FILL_RATIO)
-        with self.assertRaisesRegex(ValueError, "almost-empty skill-table lines"):
+        with self.assertRaisesRegex(ValueError, "almost-empty skill-table rows"):
             validate_document_rows(document, self.formatting.data, self.fonts)
 
     def test_skill_table_checker_accepts_meaningfully_filled_final_line(self):
@@ -391,7 +391,7 @@ class ResumeGeneratorTests(unittest.TestCase):
         fill = find_sparse_skill_tails(document, self.formatting.data, self.fonts)
         self.assertIn(paragraph.data["id"], fill)
         self.assertLess(fill[paragraph.data["id"]], MIN_SKILL_TAIL_FILL_RATIO)
-        with self.assertRaisesRegex(ValueError, "almost-empty skill-table lines"):
+        with self.assertRaisesRegex(ValueError, "almost-empty skill-table rows"):
             validate_document_rows(document, self.formatting.data, self.fonts)
 
     def _summary_fixture(self, final_line_fraction):
