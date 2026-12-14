@@ -108,13 +108,24 @@ def measure_document_rows(document: Any, formatting: dict[str, Any],
     margins = page["margins"]
     content_width = page["width"] - margins["left"] - margins["right"]
     result: dict[str, int] = {}
+    skill_paragraphs = [
+        paragraph for paragraph in document.paragraphs
+        if paragraph.data.get("kind") == "skill"
+    ]
+    skill_label_width, skill_value_width = (
+        skill_column_widths(skill_paragraphs, formatting, font_paths)
+        if skill_paragraphs else (0, 0)
+    )
     for paragraph in document.paragraphs:
         data = paragraph.data
         style = formatting["paragraph_styles"][data["style"]]
         if data.get("kind") == "skill":
-            label_width, value_width = skill_column_widths([paragraph], formatting, font_paths)
-            label_rows = measure_run_rows(data["label"], label_width, style, formatting, font_paths)
-            value_rows = measure_run_rows(data["value"], value_width, style, formatting, font_paths)
+            label_rows = measure_run_rows(
+                data["label"], skill_label_width, style, formatting, font_paths
+            )
+            value_rows = measure_run_rows(
+                data["value"], skill_value_width, style, formatting, font_paths
+            )
             result[data["id"]] = max(label_rows, value_rows)
         else:
             available = content_width - style.get("left", 0)
@@ -128,12 +139,16 @@ def measure_skill_tail_fills(document: Any, formatting: dict[str, Any],
                               font_paths: dict[str, Path]) -> dict[str, tuple[int, float]]:
     """Return wrapped line count and final-line fill for each multiline skill value."""
     fills: dict[str, tuple[int, float]] = {}
-    for paragraph in document.paragraphs:
+    skill_paragraphs = [
+        paragraph for paragraph in document.paragraphs
+        if paragraph.data.get("kind") == "skill"
+    ]
+    if not skill_paragraphs:
+        return fills
+    _, value_width = skill_column_widths(skill_paragraphs, formatting, font_paths)
+    for paragraph in skill_paragraphs:
         data = paragraph.data
-        if data.get("kind") != "skill":
-            continue
         style = formatting["paragraph_styles"][data["style"]]
-        _, value_width = skill_column_widths([paragraph], formatting, font_paths)
         line_widths = measure_run_line_widths(
             data["value"], value_width, style, formatting, font_paths
         )
