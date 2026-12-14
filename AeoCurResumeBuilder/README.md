@@ -8,16 +8,17 @@ A semantic, standard-library-only DOCX resume generator. It creates a new Word d
 - definitions/formatting.json is the authoritative page, paragraph-style, run-style, numbering, table, and font configuration.
 - definitions/assets/fonts/ contains the four Nunito Sans font faces used by the generator.
 
-Keep the repository content complete and detailed. It is not optimized for one vacancy and has no fixed page target. Compress wording, not content: preserve every distinct skill, qualifier, responsibility, contribution, metric, and outcome. Merge related statements only when all source claims remain explicit; verify a before/after semantic inventory and restore any omitted detail.
+Keep the repository baseline complete and detailed; it is not optimized for one vacancy and has no fixed page target. Vacancy-specific output is relevance-first, and one page is an optional optimization target. It is valid to omit irrelevant skills, technologies, bullets, or entire roles from the generated copy while leaving the baseline untouched. For example, omit Python when it does not support the vacancy, and omit teaching roles when the position has no teaching, mentoring, coaching, or related people-development responsibilities. Compress and combine relevant evidence without distorting it. A single summary paragraph is optional, not preferred by default. Compare the result with the baseline and vacancy, classify retained/compressed/omitted material, and justify meaningful omissions.
 
 ## Vacancy-tailoring workflow
 
 1. Read the vacancy and identify its responsibilities, project targets, required qualifications, and ATS terms.
 2. Tailor headline, summary, skills emphasis, and role-specific wording for that vacancy.
-3. Preserve the general experience order. Summarize SoftServe for game-development roles where appropriate; summarize game-development experience for systems/software roles where appropriate.
-4. Keep relevant evidence and terminology. Do not invent experience or overstate proficiency.
-5. Generate DOCX. Create PDF from the generated DOCX for the requested deliverable.
-6. Prepare a concise cover letter only when explicitly requested.
+3. Prioritize experience and skills by relevance. Remove unrelated technologies and roles when they do not strengthen the application; teaching experience is optional and should be omitted when the target role has no teaching, mentoring, coaching, or related responsibilities.
+4. Use one page when requested or strategically appropriate, but do not force it by deleting relevant evidence. A one-paragraph summary is only one possible layout choice.
+5. Preserve accurate claims and proficiency qualifiers. Never invent experience or overstate proficiency.
+6. Generate DOCX and PDF. Include a separate tailoring report listing retained, compressed/combined, and omitted content with reasons, plus whether the one-page target was achieved.
+7. Prepare a concise cover letter only when explicitly requested.
 
 ## Build
 
