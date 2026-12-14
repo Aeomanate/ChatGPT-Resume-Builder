@@ -140,7 +140,7 @@ def measure_document_rows(document: Any, formatting: dict[str, Any],
 
 def measure_skill_tail_fills(document: Any, formatting: dict[str, Any],
                               font_paths: dict[str, Path]) -> dict[str, tuple[int, float]]:
-    """Return wrapped line count and final-line fill for each multiline skill value."""
+    """Return wrapped line count and final-line fill for every skill value."""
     fills: dict[str, tuple[int, float]] = {}
     skill_paragraphs = [
         paragraph for paragraph in document.paragraphs
