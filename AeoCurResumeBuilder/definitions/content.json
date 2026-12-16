@@ -57,15 +57,8 @@
       "style": "headline",
       "runs": [
         {
-          "text": "Software | C++ | Python | Systems | Windows | AI | AI Tooling | Developer Tools | Forward Deployed Engineer",
-          "style": "body_italic"
-        },
-        {
-          "type": "break"
-        },
-        {
-          "text": "Game | Unreal Engine | C++ Game Developer",
-          "style": "body_italic"
+          "text": "Software Engineer | C++ & Python | Systems, Tools & Automation",
+          "style": "body"
         }
       ]
     },
@@ -153,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "I work proactively, take ownership, and turn technical challenges and ideas into practical, maintainable solutions. I contribute ideas and architectural improvements, investigate complex problems, welcome feedback, and adapt quickly to new domains. I collaborate with international, multicultural teams, communicate technical decisions clearly, and balance engineering quality with team priorities and product needs.",
+          "text": "I take technical work from investigation and design through implementation and verification, contribute architectural improvements, and debug complex product behavior. I document technical decisions, collaborate with international teams, and use review feedback to improve maintainability and delivery.",
           "style": "body"
         }
       ]
@@ -164,7 +157,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "Beyond C++ and Unreal Engine, I bring Python automation, CI/CD, AI tooling and teaching experience. I seek long-term engineering work, learning production-scale system design and growing in ownership toward Lead Engineer or Software Architect roles.",
+          "text": "I also bring experience in Python automation, AI-assisted engineering and teaching. I am interested in long-term engineering work, learning how production-scale systems evolve across teams, and gradually taking greater technical ownership.",
           "style": "body"
         }
       ]
@@ -258,7 +251,7 @@
       ],
       "value": [
         {
-          "text": "Requirements-to-release SDLC, regular code reviews (including AI-assisted changes), RAII, dependency injection, ongoing design-pattern study, and UML diagram reading.",
+          "text": "Requirements-to-release SDLC, peer code review, RAII, dependency injection, and UML diagram reading.",
           "style": "body"
         }
       ]
@@ -275,7 +268,7 @@
       ],
       "value": [
         {
-          "text": "Least-privilege Windows service design and Windows DACL/ACE configuration; secure coding practices reinforced through peer review.",
+          "text": "Windows service hardening, least-privilege access, restricted virtual accounts, Session 0 isolation, and DACL/ACE permissions.",
           "style": "body"
         }
       ]
@@ -359,7 +352,7 @@
       ],
       "value": [
         {
-          "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, standalone ETW, Sleepy Profiler, static/dynamic analyzers; familiar with Valgrind and Visual Studio Profiler.",
+          "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, ETW, Sleepy Profiler, static and dynamic analysis.",
           "style": "body"
         }
       ]
@@ -401,7 +394,7 @@
       ],
       "value": [
         {
-          "text": "Ubuntu, Mint, Debian, Bash scripting, system parameter tuning, terminal-only workflows, Vim, Kindle firmware reinstall, SSH access, and file synchronization.",
+          "text": "Bash scripting, system parameter tuning, terminal workflows, Vim, and SSH-based file access and synchronization.",
           "style": "body"
         }
       ]
