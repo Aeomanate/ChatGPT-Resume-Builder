@@ -181,7 +181,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "C++ Ecosystem",
+          "text": "C++ & Networking",
           "style": "body_bold"
         },
         {
@@ -191,7 +191,7 @@
       ],
       "value": [
         {
-          "text": "C++, STL, RAII, multithreading, synchronization, Protobuf, Boost, GoogleTest, CMake, Conan.",
+          "text": "C++, STL, RAII, multithreading, synchronization, Protobuf, Boost, GoogleTest, CMake, Conan, WinSock2, TCP/UDP, socket wrappers, binary framing.",
           "style": "body"
         }
       ]
@@ -213,27 +213,6 @@
       "value": [
         {
           "text": "Unit testing, CLI-based verification, Git, GitLab CI/CD, technical documentation, static/dynamic analyzers.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p12",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Networking (basic)",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "WinSock2, TCP/UDP, RAII sockets, binary framing, NAT, port forwarding.",
           "style": "body"
         }
       ]
@@ -279,30 +258,7 @@
       "style": "experience_heading",
       "runs": [
         {
-          "text": "C++ Middle Software Engineer — ",
-          "style": "body_bold"
-        },
-        {
-          "text": "SoftServe",
-          "style": "body"
-        },
-        {
-          "text": " — ",
-          "style": "body_bold"
-        },
-        {
-          "text": "Jan 2026 – Sep 2026 (9 months)",
-          "style": "body_italic"
-        },
-        {
-          "type": "break"
-        },
-        {
-          "text": "Stack:",
-          "style": "body_bold"
-        },
-        {
-          "text": " C++, ETW, IPC, Protobuf, Windows services, CMake, Conan, GitLab CI/CD",
+          "text": "C++ Middle Software Engineer — SoftServe — Jan 2026 – Sep 2026 (9 months) | C++, ETW, IPC, Protobuf, Windows services, CMake, Conan, GitLab CI/CD",
           "style": "body"
         }
       ]
@@ -407,7 +363,7 @@
       },
       "runs": [
         {
-          "text": "Designed an isolated ETW library with RAII session management and injected event sinks, decoupling ETW lifecycle from IPC dispatch.",
+          "text": "Designed an isolated ETW library with RAII-based session and provider lifecycle management, injected event sinks, and clear separation from the service's IPC and event-dispatching stack.",
           "style": "body"
         }
       ]
@@ -422,7 +378,7 @@
       },
       "runs": [
         {
-          "text": "Implemented async event processing and ETW recovery; secured Session 0 with a restricted account and Windows DACL/ACE controls.",
+          "text": "Implemented asynchronous event processing and automatic ETW session recovery, then secured the service in Session 0 using a restricted virtual account and Windows DACL/ACE access controls.",
           "style": "body"
         }
       ]
@@ -437,7 +393,7 @@
       },
       "runs": [
         {
-          "text": "Automated CLI verification, finding concurrency defects, deadlocks, and an ETW session GUID collision.",
+          "text": "Built automated CLI verification for the ETW library and Windows service, uncovering concurrency defects, deadlocks, and an ETW session GUID collision capable of suppressing events on affected systems.",
           "style": "body"
         }
       ]
@@ -448,30 +404,7 @@
       "style": "experience_heading",
       "runs": [
         {
-          "text": "C++ Game Developer — ",
-          "style": "body_bold"
-        },
-        {
-          "text": "Gameloft Lviv",
-          "style": "body"
-        },
-        {
-          "text": " — ",
-          "style": "body_bold"
-        },
-        {
-          "text": "Sep 2021 – Mar 2024 (2 years 6 months)",
-          "style": "body_italic"
-        },
-        {
-          "type": "break"
-        },
-        {
-          "text": "Stack:",
-          "style": "body_bold"
-        },
-        {
-          "text": " C++, UE 4.27, Nintendo SDK, memory optimization",
+          "text": "C++ Game Developer — Gameloft Lviv — Sep 2021 – Mar 2024 (2 years 6 months) | C++, Unreal Engine 4.27, Nintendo SDK, memory optimization",
           "style": "body"
         }
       ]
