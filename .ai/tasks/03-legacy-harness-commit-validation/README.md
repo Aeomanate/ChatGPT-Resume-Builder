@@ -16,7 +16,7 @@ Additive
 - The caller continues using the reusable workflow from `@main`; do not point it at a feature branch.
 - The temporary PR-number cutoff of 9 remains until PR #5 is merged; all newer PRs use strict enforcement.
 - The range checker records the first invalid subject. Aggregating every legacy violation remains tracked in Harness Task 08; do not rewrite existing PR history.
-- PR #5 is currently stacked on PR #14's policy branch. After PR #14 merges into `dev`, retarget PR #5 to `dev` and rerun full CI. Do not merge vacancy-specific content directly to `main`.
+- PR #5 was stacked on the policy branch from PR #14. Clean-history replacement PR #18 has now merged into `dev`; retarget PR #5 to `dev` and rerun full CI. Do not merge vacancy-specific content directly to `main`.
 - PR #5's earlier stacked-base CI failure was caused by GitHub's synthetic merge ref not matching the lower PR branch head; merging the lower PR into `dev` before retargeting avoids that stack dependency.
 
 ## Acceptance criteria
@@ -32,7 +32,7 @@ Additive
 - [x] Configure legacy PR mode | Set warning-only mode for PRs up to #9 and strict mode for later PRs.
 - [x] Validate consumer warning mode | PR #9 run 49841487143 used `warn` and passed the remaining CI gates.
 - [ ] Remove legacy cutoff | Restore default strict enforcement after PR #5 merges into dev.
-- [ ] Validate top PR after lower merge | After PR #14 merges into dev, retarget PR #5 to dev and rerun full CI.
+- [ ] Validate top PR after lower merge | After PR #18 merged into dev, retarget PR #5 to dev and rerun full CI.
 
 ## Pull-request allocation
 

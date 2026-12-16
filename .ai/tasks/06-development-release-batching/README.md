@@ -21,7 +21,7 @@ Substantial
 
 - A persistent `dev` branch exists from `main`.
 - Target PR guidance defines feature-to-dev, resume-fit-on-dev and dev-to-main release flow.
-- Harness bump automation updates and opens its PR against `dev`.
+- Harness bump automation compares the actual `dev` gitlink and opens a version-specific PR against `dev`, even when an older automation branch already has the latest pin.
 - Pushes and PRs targeting `dev` continue to use the existing Harness consumer CI and resume-builder checks.
 - Only a merged `dev`-to-`main` PR triggers the main-only release workflow; its first changes table supplies release notes.
 - Existing branch history is preserved; no rebase, reset or force-push is used.
@@ -41,4 +41,4 @@ Substantial
 
 - This task: target branch policy and Harness bump routing.
 - PR #16: main-only PDF release workflow and release-note extraction.
-- PR #14 and PR #5: migrate to dev as their dependency order permits.
+- PR #18: policy replacement merged into dev; PR #5: retarget to dev and preserve the vacancy-specific content.

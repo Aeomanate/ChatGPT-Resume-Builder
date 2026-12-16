@@ -42,11 +42,25 @@ jobs:
           GH_TOKEN: ${{ secrets.HARNESS_BUMP_TOKEN || github.token }}
         run: |
           set -euo pipefail
-          branch="automation/bump-harness"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git fetch origin dev
+          git submodule update --init .harness
+          git -C .harness fetch --tags origin
+          dev_pinned_sha="$(git ls-tree origin/dev .harness | awk '{print $3}')"
+          latest_tag="$(git -C .harness tag --list '[0-9]*.[0-9]*' --sort=-version:refname | head -n 1)"
+          test -n "$latest_tag" || { echo "[harness-bump] ERROR: no numeric Harness release tag found"; exit 1; }
+          latest_sha="$(git -C .harness rev-parse "$latest_tag^{commit}")"
+          echo "[harness-bump] dev-pinned=$dev_pinned_sha latest=$latest_tag ($latest_sha)"
+
+          if [[ "$dev_pinned_sha" == "$latest_sha" ]]; then
+            echo "[harness-bump] dev already has the latest Harness pin"
+            exit 0
+          fi
+
+          tag_slug="${latest_tag//./-}"
+          branch="automation/bump-harness-$tag_slug"
           if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
             git fetch origin "$branch"
             git checkout -B "$branch" FETCH_HEAD
@@ -56,21 +70,15 @@ jobs:
           fi
 
           git submodule update --init .harness
-          git -C .harness fetch --tags origin
-          latest_tag="$(git -C .harness tag --list '[0-9]*.[0-9]*' --sort=-version:refname | head -n 1)"
-          test -n "$latest_tag" || { echo "[harness-bump] ERROR: no numeric Harness release tag found"; exit 1; }
-          latest_sha="$(git -C .harness rev-parse "$latest_tag^{commit}")"
-          pinned_sha="$(git ls-tree HEAD .harness | awk '{print $3}')"
-          echo "[harness-bump] pinned=$pinned_sha latest=$latest_tag ($latest_sha)"
-
-          if [[ "$pinned_sha" == "$latest_sha" ]]; then
-            echo "[harness-bump] already current"
-            exit 0
+          branch_pinned_sha="$(git ls-tree HEAD .harness | awk '{print $3}')"
+          echo "[harness-bump] branch-pinned=$branch_pinned_sha target=$latest_sha"
+          if [[ "$branch_pinned_sha" != "$latest_sha" ]]; then
+            git -C .harness checkout --detach "$latest_sha"
+            git add .harness
+            git commit -m "[Development release batching] Refresh Harness pin: update consumer submodule to $latest_tag"
+          else
+            echo "[harness-bump] versioned automation branch already contains the target pin"
           fi
-
-          git -C .harness checkout --detach "$latest_sha"
-          git add .harness
-          git commit -m "[Development release batching] Refresh Harness pin: update consumer submodule to $latest_tag"
           git push --set-upstream origin "$branch"
 
           pr_number="$(gh pr list --state open --head "$branch" --json number --jq '.[0].number // empty')"
@@ -86,6 +94,7 @@ jobs:
           ## Execution / implementation
 
           - Updates the **.harness** submodule to **$latest_tag**.
+          - Compares the pinned commit on dev, not the automation branch.
           - Uses the existing reusable consumer CI; no direct update to main.
 
           ## Handoff
