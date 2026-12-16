@@ -12,12 +12,14 @@ Keep the repository baseline complete and detailed. It is not optimized for one 
 
 ## Vacancy-tailoring workflow
 
-1. Read the vacancy and identify its responsibilities, project targets, required qualifications, and ATS terms.
-2. Tailor headline, summary, skills emphasis, and role-specific wording for that vacancy. The summary must explain both candidate fit and concrete team contribution, backed by evidence. A third row may briefly state the candidate's motivation/expectations and a transparent weighted fit estimate; it belongs only in the vacancy-specific copy and is not a hiring probability.
-3. Preserve the general experience order. Summarize SoftServe for game-development roles where appropriate; summarize game-development experience for systems/software roles where appropriate.
-4. Keep relevant evidence and terminology. Do not invent experience or overstate proficiency.
-5. Generate DOCX. Create PDF from the generated DOCX for the requested deliverable.
-6. Prepare a concise cover letter only when explicitly requested.
+1. Read the full vacancy and identify responsibilities, project targets, required qualifications, and ATS terms.
+2. For every vacancy, ask the user targeted questions about unclear, missing, partially evidenced, or proficiency-dependent requirements before editing or generating. This checkpoint is mandatory even for apparently straightforward vacancies. Record answers and keep unconfirmed requirements marked as gaps; do not generate until the user answers or explicitly authorizes proceeding with those gaps.
+3. Add newly confirmed transferable experience to the general baseline. Keep vacancy-specific wording, cuts, motivation, and fit estimates only in the tailored copy.
+4. Tailor headline, summary, skills emphasis, and role-specific wording for that vacancy. The summary must explain both candidate fit and concrete team contribution, backed by evidence. A third row may briefly state the candidate's motivation/expectations and a transparent weighted fit estimate; it belongs only in the vacancy-specific copy and is not a hiring probability.
+5. Preserve the general experience order. Summarize SoftServe for game-development roles where appropriate; summarize game-development experience for systems/software roles where appropriate.
+6. Keep relevant evidence and terminology. Do not invent experience or overstate proficiency.
+7. Generate DOCX. Create PDF from the generated DOCX for the requested deliverable.
+8. Prepare a concise cover letter only when explicitly requested.
 
 ## Build
 
