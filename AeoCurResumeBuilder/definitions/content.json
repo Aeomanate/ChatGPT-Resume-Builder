@@ -155,7 +155,7 @@
           "link": "https://github.com/Aeomanate/ChatGPT-Resume-Builder/blob/main/.ai/standards/resume-content.md#vacancy-keyword-coverage"
         },
         {
-          "text": "; 6+ C++ years and regulated-medical experience remain gaps.",
+          "text": ". I can apply this systems-engineering experience to C++ products where reliability, diagnostics and controlled access matter.",
           "style": "body"
         }
       ]
@@ -166,7 +166,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "My core strengths include modern C++ (lambdas, variadic templates and smart pointers), RAII/SOLID, observer and event-sink patterns, multithreading, GoogleTest, CI/CD and technical documentation. Earlier Python automation and teaching/mentoring work can also support internal tooling, workflow automation, knowledge sharing and future team enablement.",
+          "text": "I work with modern C++ features, RAII/SOLID, observer and event-sink patterns, multithreading, GoogleTest, CI/CD and technical documentation. My Python automation and teaching experience also supports internal tooling and clear knowledge transfer.",
           "style": "body"
         }
       ]
@@ -222,7 +222,7 @@
       ],
       "value": [
         {
-          "text": "Least-privilege service design, restricted virtual accounts, Windows DACL/ACE.",
+          "text": "Windows service hardening, least-privilege access, restricted virtual accounts, Session 0 isolation, and DACL/ACE permissions.",
           "style": "body"
         }
       ]
@@ -243,7 +243,7 @@
       ],
       "value": [
         {
-          "text": "C++11+ features (lambdas, variadic templates, unique/shared_ptr), STL, OOP, RAII, Boost, Protobuf.",
+          "text": "C++ (lambdas, variadic templates, smart pointers), STL, OOP, RAII, Boost, and Protobuf.",
           "style": "body"
         }
       ]

@@ -32,6 +32,18 @@
 11. Treat one page as optional. Do not remove relevant evidence merely to meet a page target.
 12. Read the complete layout diagnostic from the generator and resolve every reported paragraph ID. Passing unit tests or converting DOCX to PDF does not prove skill rows are balanced.
 
+## Final artifact QA (mandatory before delivery)
+
+Run this gate after the final build and before sending any resume files or claiming the result is ready. It applies to both general and vacancy-tailored resumes.
+
+1. Inspect the generated DOCX and PDF, not only the semantic JSON or build log. Extract DOCX text/structure to confirm content and ordering; render the PDF and inspect every page at normal reading size. When DOCX rendering is available, compare its rendered pages with the delivered PDF.
+2. Cross-check both formats against the final semantic content: no missing, duplicated, truncated or stale paragraphs; correct dates, titles, metrics, links, section order and proficiency qualifiers. Verify the keyword-coverage link target and visible percentage.
+3. Perform a candidate-facing marketing review of the complete document: headline, summary, every skill row, every experience bullet and education. Reject vacancy-gap commentary, ATS-audit wording, apologies, defensive caveats, self-disqualification, internal notes, placeholders, keyword stuffing, awkward fragments, empty claims and wording that weakens the case without a factual necessity. Search for known bad patterns, then read for meaning; phrase searches alone are insufficient.
+4. Review skill claims as actual competencies, not labels or keyword lists. Each category must contain concrete, evidenced capabilities; remove generic claims that are unsupported, too broad, or merely describe ongoing study/review activity. Keep basic/introductory qualifiers where relevant, but avoid standalone low-value disclosures and hobby details that do not strengthen the target application. Prefer concrete demonstrated security or platform work over vague claims such as "secure coding" unless the source evidence supports them.
+5. Inspect every rendered page for clipping, overflow, broken links, awkward wrapping, sparse final lines, crowded rows, inconsistent bullets, isolated headings, orphaned role headings, bad page breaks, excessive blank space and inconsistent typography. Confirm that page count and any one-page claim match the actual PDF.
+6. If any issue is found, fix the canonical semantic content or generator/layout source, rebuild both formats, and repeat the complete QA gate. Do not patch generated OOXML as a shortcut and do not deliver a known-defective artifact.
+7. Include a short QA result in the handoff: both formats inspected, PDF page count, material issues found, and whether they were resolved. Do not claim checks that were skipped.
+
 ## Delivery
 
 - Deliver the generated resume in both DOCX and PDF.

@@ -62,6 +62,6 @@
 
 ## Generated documents
 
-- The user reviews generated documents. Do not automatically render, extract text from, count elements in or visually inspect generated DOCX/PDF files.
+- The user reviews generated documents. Before delivery, the resume-generation workflow requires a final content, marketing and rendered-artifact QA pass on both DOCX and PDF; follow that workflow for the exact procedure.
 - Do not patch generated OOXML manually as a substitute for editing semantic content and rebuilding.
-- A visual issue identified by the user is corrected in the generator, then the document is regenerated.
+- A visual or content issue identified during QA or by the user is corrected in the canonical semantic source or generator, then both formats are rebuilt and rechecked.
