@@ -157,7 +157,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "My toolkit spans C++, Python, concurrency, CI/CD and AI-assisted engineering, with additional experience in Unreal Engine and technical teaching. I am interested in long-term engineering work, learning how production-scale systems evolve across teams, and gradually taking greater technical ownership.",
+          "text": "My toolkit spans C++, Python, concurrency, CI/CD and AI-assisted engineering. I am interested in long-term engineering work, production-scale systems and gradually taking greater technical ownership.",
           "style": "body"
         }
       ]
@@ -295,27 +295,6 @@
       ]
     },
     {
-      "id": "p11",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Databases",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "PostgreSQL, SQLite, MSSQL, MySQL.",
-          "style": "body"
-        }
-      ]
-    },
-    {
       "id": "p12",
       "kind": "skill",
       "style": "skill",
@@ -353,27 +332,6 @@
       "value": [
         {
           "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, ETW, Sleepy Profiler, static and dynamic analysis.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p13a",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Networking (basic)",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "WinSock2, TCP/UDP connections, RAII socket wrappers, binary message framing (headers, parsing, serialization), NAT, port forwarding, and firewall exclusions.",
           "style": "body"
         }
       ]
@@ -422,21 +380,6 @@
         },
         {
           "text": " C++, Python, Protobuf, IPC, ETW, GitLab CI/CD, Claude Code, Codex, Ollama, AI orchestration & agentic loops",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p16",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "softserve",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Delivered 6 proof-of-concept implementations and refined designs against stakeholder requirements.",
           "style": "body"
         }
       ]
@@ -833,17 +776,6 @@
         {
           "text": "Developed a modular character-customization menu integrated with the C++ gameplay simulation core.",
           "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p43a",
-      "kind": "experience_heading",
-      "style": "experience_heading",
-      "runs": [
-        {
-          "text": "C++ Game Developer — [Gameloft Lviv] (continued)",
-          "style": "body_bold"
         }
       ]
     },
