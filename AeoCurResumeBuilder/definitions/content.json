@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++ engineer with 4+ years of commercial experience across Windows systems and game development. Designed an isolated ETW library and Windows-service components using RAII, IPC, asynchronous event processing, and session recovery; led 5 major features across 3 updates for a commercial Nintendo Switch game.",
+          "text": "C++ engineer with 4+ years of commercial experience across Windows systems and game development. At SoftServe, designed an isolated ETW library and Windows-service components; at Gameloft, led 5 major features across 3 updates for a commercial Nintendo Switch game.",
           "style": "body"
         }
       ]
@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "Can help the team deliver reliable C++ software by owning technical investigations from root cause through implementation and verification, designing maintainable components, finding concurrency defects and deadlocks, and strengthening testing and engineering documentation. Brings practical experience with multithreading, synchronization, GoogleTest, CMake, Conan, GitLab CI/CD, and responsible AI-assisted development.",
+          "text": "Can contribute reliable C++ features, maintainable architecture, and disciplined verification. I take technical issues from root-cause investigation through implementation and testing, with hands-on experience in multithreading, synchronization, GoogleTest, CI/CD, engineering documentation, and responsible AI-assisted workflows.",
           "style": "body"
         }
       ]
