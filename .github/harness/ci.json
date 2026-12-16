@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "adapter": "resume-builder",
+  "fast": [
+    {
+      "name": "validate resume semantic inputs",
+      "command": ["python3", "AeoCurResumeBuilder/verify.py"]
+    },
+    {
+      "name": "validate target Markdown links",
+      "command": ["bash", ".harness/tools/harness/core/check_markdown_links.sh"]
+    },
+    {
+      "name": "validate target English-script policy",
+      "command": ["bash", ".harness/tools/harness/utilities/check_english_only.sh", "--root", "."]
+    }
+  ],
+  "full": [],
+  "pr": []
+}
