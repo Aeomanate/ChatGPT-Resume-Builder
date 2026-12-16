@@ -25,6 +25,7 @@ Substantial
 
 - [x] Inspect existing summary guidance | Confirm the gap between the fit/value requirement and the missing writing method.
 - [x] Implement summary writing guidance | Add summary quality policy and a practical drafting/review sequence.
+- [x] Remove duplicate summary guidance | Keep quality criteria in the standard and make the workflow procedural.
 - [ ] Validate documentation and target checks | Verify Markdown links, English policy, semantic inputs and changed-file repetition.
 - [ ] Stack beneath resume-fit | Open the focused lower PR and preserve PR #5 as the top branch.
 

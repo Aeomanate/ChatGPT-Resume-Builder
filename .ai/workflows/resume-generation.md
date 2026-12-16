@@ -15,11 +15,10 @@
    - Choose the strongest one or two documented proof points that match the vacancy's responsibilities or problems.
    - Connect those proof points to the contribution the candidate can make in the target role.
    - Synthesize the evidence into natural prose; do not turn the summary into a list of skills, tools, employers or achievements.
-4. Review the summary independently before finalizing it. A reader should be able to answer, from the summary alone: what role the candidate fits, what evidence makes the fit credible, and what value the candidate can contribute. Confirm that each claim is supported by the baseline, that the wording is specific rather than generic, and that it does not merely repeat the skills rows or experience bullets.
-5. Keep the summary concise, usually two or three sentences across one or two compact paragraphs. Use paragraph breaks when they improve the argument; do not force a fixed template or paragraph count. Rewrite any years-only opener, generic trait statement, empty "bring" list or disconnected capability inventory.
-6. Compare a semantic inventory against the complete baseline and vacancy. Classify each material item as retained, compressed/combined or omitted; every meaningful omission needs a vacancy-based relevance reason.
-7. Treat one page as optional. Do not remove relevant evidence merely to meet a page target.
-8. Read the complete [layout] diagnostic from the generator and resolve every reported paragraph ID. Passing unit tests or converting DOCX to PDF does not prove skill rows are balanced.
+4. Review the summary independently before finalizing it. A reader should be able to answer, from the summary alone: what role the candidate fits, what evidence makes the fit credible, and what value the candidate can contribute. Confirm that each claim is supported by the baseline, that the wording is specific rather than generic, and that it does not merely repeat the skills rows or experience bullets. Revise until it meets the summary quality criteria in the [resume-content standard](../standards/resume-content.md).
+5. Compare a semantic inventory against the complete baseline and vacancy. Classify each material item as retained, compressed/combined or omitted; every meaningful omission needs a vacancy-based relevance reason.
+6. Treat one page as optional. Do not remove relevant evidence merely to meet a page target.
+7. Read the complete [layout] diagnostic from the generator and resolve every reported paragraph ID. Passing unit tests or converting DOCX to PDF does not prove skill rows are balanced.
 
 ## Delivery
 
