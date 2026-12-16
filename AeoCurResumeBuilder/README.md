@@ -10,6 +10,14 @@ A semantic, standard-library-only DOCX resume generator. It creates a new Word d
 
 Keep the repository baseline complete and detailed. It is not optimized for one vacancy and has no fixed page target. The general summary should cover professional scope, team contribution, and evidence-backed soft skills such as proactive ownership, initiative, adaptability, clear communication, feedback receptiveness, and international/multicultural collaboration. A third summary row may be added only to a vacancy-specific copy for the candidate's short motivation/expectations and an evidence-based fit estimate; never store vacancy-specific words, cuts, scores, or expectations in the baseline.
 
+## Pull-request stack
+
+- All changes to source, tests, workflows, rules, agent instructions, and documentation go through pull requests; never commit them directly to `main`.
+- Stack focused PRs bottom-up: the first targets `main`, each subsequent PR targets the preceding PR branch, and the active `resume-fit` branch stays at the top.
+- Run CI on every push and every PR target branch, including stacked PRs. Merge lower PRs into `main` only after their own checks pass, bottom-up; then retest the next PR.
+- Before vacancy work and before generating a resume, merge the latest `main` and all lower stack branches into the existing `resume-fit` branch using merge commits. Never rebase, reset, or force-push it.
+- Keep generic facts in the baseline and vacancy-specific edits on `resume-fit`. After lower PRs merge, retarget the top PR to `main`; do not merge it until all lower changes and its own checks are green.
+
 ## Vacancy-tailoring workflow
 
 1. Read the full vacancy and identify responsibilities, project targets, required qualifications, and ATS terms.
