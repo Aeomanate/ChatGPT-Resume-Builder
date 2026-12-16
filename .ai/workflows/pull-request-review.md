@@ -4,19 +4,22 @@
 
 - The complete review progression, evidence requirements, pass-to-pass comparison and handoff are owned by [.harness/.ai/workflows/WORKFLOW.md](../../.harness/.ai/workflows/WORKFLOW.md).
 - Task records, commit subjects and PR descriptions follow [.harness/.ai/workflows/TASKS_AND_COMMITS.md](../../.harness/.ai/workflows/TASKS_AND_COMMITS.md).
-- This file owns only the target-specific PR stack, resume-generator constraints and consumer review commands.
+- This file owns only the target-specific branch/release flow, resume-generator constraints and consumer review commands.
 - For resume-generator changes, follow [.ai/standards/resume-content.md](../standards/resume-content.md). Never inspect generated DOCX/PDF content automatically.
 
-## PR stack
+## Branch and release flow
 
-- All source, tests, CI, repository rules, agent instructions and documentation changes go through focused PRs; never commit directly to main.
-- Stack PRs bottom-up. The first PR targets main; each subsequent PR targets the immediately preceding lower PR branch. Keep the active resume-fit branch at the top.
-- CI runs on every push and every PR, including PRs targeting intermediate stack branches.
-- Merge lower PRs into main bottom-up only after their own checks pass, then merge the advanced lower stack into resume-fit using merge commits and rerun the top PR's checks.
-- Before vacancy work, merge the latest main and every lower stack branch into the existing resume-fit branch with merge commits. Never rebase, reset or force-push.
-- Keep generic experience facts and reusable engineering changes in lower PRs; keep vacancy-specific resume content on resume-fit.
-- After all lower PRs are merged, retarget the top resume-fit PR to main. Merge it only after its own checks pass.
-- Do not delete or recreate the ongoing resume-fit branch between vacancies.
+- `main` is the published release branch; `dev` is the integration branch for the next release.
+- All feature, maintenance, CI, repository-rule, agent-instruction and documentation PRs target `dev`; do not open ordinary change PRs directly to `main`.
+- Merge focused PRs into `dev` after their own checks pass. Keep independent changes in separate PRs; use merge commits and preserve branch history.
+- Keep generic experience facts and reusable engineering changes on feature branches targeting `dev`.
+- Keep vacancy-specific resume content on the ongoing `resume-fit` branch. Its PR targets `dev`, never `main`.
+- When `dev` advances while `resume-fit` is open, merge `dev` into `resume-fit` with a merge commit and rerun its checks. Never rebase, reset or force-push; do not delete or recreate `resume-fit` between vacancies.
+- Open one `dev`-to-`main` PR only when the accumulated integration branch is ready for a release. That PR is the sole release boundary; do not merge individual feature PRs into `main`.
+- The first Markdown table in the `dev`-to-`main` PR body is the release-note source. Keep it as the first table, use the established `Severity | Original tasks` structure, and list every accumulated user-visible change.
+- The general-resume publishing workflow runs only on pushes to `main`. It reads the first table from the merged `dev`-to-`main` PR; pushes and PR merges into `dev` must not publish releases.
+- The automated Harness pin-bump workflow also targets `dev`; it must never open a PR directly to `main`.
+- Existing Harness consumer CI and resume-builder checks run on every branch push and PR, including PRs targeting `dev`. Do not add a separate dev-only CI path or weaken existing gates.
 
 ## Consumer review commands
 
