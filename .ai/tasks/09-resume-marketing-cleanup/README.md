@@ -29,6 +29,7 @@ Substantial
 
 ## Subtasks
 
+- [x] Keep education with the main resume body | Tighten the career-direction paragraph to avoid a sparse second page.
 - [x] Rebalance page flow before the Gameloft role | Keep the role heading with its bullets on the same page.
 - [x] Improve general resume page flow | Remove low-value rows and duplicate bullets so the final role heading stays with its content.
 - [x] Polish general resume positioning, skills and experience | Remove negative or weak copy, clarify evidence and improve page flow.
