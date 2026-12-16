@@ -223,7 +223,7 @@
       ],
       "value": [
         {
-          "text": "Solution architecture, dependency injection, design-pattern study, UML reading, requirements-to-publishing SDLC.",
+          "text": "Solution architecture, dependency injection, design-pattern study, UML, end-to-end SDLC.",
           "style": "body"
         }
       ]
@@ -349,7 +349,7 @@
       ],
       "value": [
         {
-          "text": "WinSock2, TCP/UDP, RAII sockets, binary framing/serialization, NAT, port forwarding, firewall exclusions.",
+          "text": "WinSock2, TCP/UDP, RAII sockets, binary framing/serialization, NAT and port forwarding.",
           "style": "body"
         }
       ]
