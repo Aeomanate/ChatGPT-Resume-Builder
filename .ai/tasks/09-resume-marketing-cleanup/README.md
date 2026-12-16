@@ -29,6 +29,7 @@ Substantial
 
 ## Subtasks
 
+- [x] Add a continuation cue for the split Gameloft entry | Keep the role identity visible across the page break.
 - [x] Improve general resume page flow | Remove low-value rows and duplicate bullets so the final role heading stays with its content.
 - [x] Polish general resume positioning, skills and experience | Remove negative or weak copy, clarify evidence and improve page flow.
 - [x] Remove vacancy-gap language and strengthen evidenced security/C++ skills in `resume-fit` | Keep all gaps in the tailoring report and preserve evidence limits.
