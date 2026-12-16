@@ -9,10 +9,17 @@
 ## Tailoring
 
 1. Use the existing generator and authoritative baseline to prepare the complete professional-experience baseline for the vacancy.
-2. Tailor headline, summary, skills emphasis and role-specific wording according to the resume content and document policy.
-3. Compare a semantic inventory against the complete baseline and vacancy. Classify each material item as retained, compressed/combined or omitted; every meaningful omission needs a vacancy-based relevance reason.
-4. Treat one page as optional. Do not remove relevant evidence merely to meet a page target.
-5. Read the complete [layout] diagnostic from the generator and resolve every reported paragraph ID. Passing unit tests or converting DOCX to PDF does not prove skill rows are balanced.
+2. Tailor the headline, summary, skills emphasis and role-specific wording according to the resume content and document policy.
+3. Draft the summary as a role-specific value proposition:
+   - Identify the target-relevant professional identity and specialization; include experience duration only when it adds useful, verified context.
+   - Choose the strongest one or two documented proof points that match the vacancy's responsibilities or problems.
+   - Connect those proof points to the contribution the candidate can make in the target role.
+   - Synthesize the evidence into natural prose; do not turn the summary into a list of skills, tools, employers or achievements.
+4. Review the summary independently before finalizing it. A reader should be able to answer, from the summary alone: what role the candidate fits, what evidence makes the fit credible, and what value the candidate can contribute. Confirm that each claim is supported by the baseline, that the wording is specific rather than generic, and that it does not merely repeat the skills rows or experience bullets.
+5. Keep the summary concise, usually two or three sentences across one or two compact paragraphs. Use paragraph breaks when they improve the argument; do not force a fixed template or paragraph count. Rewrite any years-only opener, generic trait statement, empty "bring" list or disconnected capability inventory.
+6. Compare a semantic inventory against the complete baseline and vacancy. Classify each material item as retained, compressed/combined or omitted; every meaningful omission needs a vacancy-based relevance reason.
+7. Treat one page as optional. Do not remove relevant evidence merely to meet a page target.
+8. Read the complete [layout] diagnostic from the generator and resolve every reported paragraph ID. Passing unit tests or converting DOCX to PDF does not prove skill rows are balanced.
 
 ## Delivery
 

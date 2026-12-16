@@ -21,7 +21,15 @@
 - Omit Python when the vacancy neither requires it nor benefits from it; omit teaching roles when the target has no teaching, mentoring, coaching or directly relevant people-development responsibilities.
 - Keep the general experience order while adjusting detail and emphasis. For game-development vacancies, summarize systems work where appropriate; for systems/software vacancies, summarize game-development work where appropriate.
 - Compress wording and merge related evidence without distorting retained claims or removing relevant metrics, responsibilities, technologies, qualifiers, contributions or outcomes.
-- A single summary paragraph is one layout option, not a default. Use multiple paragraphs when they communicate target fit more clearly.
+
+## Summary quality
+
+- Treat the summary as the resume's opening value proposition for the target role, not as a profile label, chronological career recap or compressed skills list.
+- Open with a clear professional identity and the specialization most relevant to the vacancy. Years of experience may support the positioning when accurate and useful, but must not be the whole opening message.
+- Select only the strongest one or two evidence points from the experience section. Prefer concrete scope, ownership, results or technical problems solved when documented; connect that evidence to what the vacancy needs.
+- Make the candidate's likely contribution explicit and specific to the role. Explain what the demonstrated experience enables the candidate to deliver rather than appending a list of capabilities.
+- Write natural, confident, complete prose. Avoid generic traits, clichés, self-praise, unsupported claims, tool inventories, empty phrases such as "bring [list of skills]", and wording copied from the skills section or experience bullets.
+- Keep the summary concise, usually two or three sentences across one or two compact paragraphs. Choose paragraph breaks for clarity; neither a single paragraph nor a fixed sentence count is mandatory.
 - Every tailored summary must explain both why the candidate fits and what concrete value they can bring, supported by experience rather than generic traits.
 
 ## Document style and layout
