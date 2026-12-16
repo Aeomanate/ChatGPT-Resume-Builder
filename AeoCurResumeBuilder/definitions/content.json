@@ -837,6 +837,17 @@
       ]
     },
     {
+      "id": "p43a",
+      "kind": "experience_heading",
+      "style": "experience_heading",
+      "runs": [
+        {
+          "text": "C++ Game Developer — [Gameloft Lviv] (continued)",
+          "style": "body_bold"
+        }
+      ]
+    },
+    {
       "id": "p44",
       "kind": "list_item",
       "style": "list_item",
