@@ -57,7 +57,7 @@
       "style": "headline",
       "runs": [
         {
-          "text": "C++ Software Engineer | Windows Systems | Concurrency, IPC & ETW",
+          "text": "C++ Software Engineer | Windows Systems | Concurrency, IPC & ETW Development",
           "style": "body"
         }
       ]
@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++ Software Engineer with 4+ commercial years since 2021, including 3+ years in C++ roles. Experienced in Windows services, ETW, IPC, asynchronous processing, concurrency debugging, architecture, verification, and technical documentation. Master’s in Applied Mathematics; builds AI-assisted workflows with reusable task roles.",
+          "text": "C++ Software Engineer with 4+ commercial years since 2021, including 3+ years in C++ roles. Focused on Windows services, ETW, IPC, asynchronous processing, concurrency debugging, architecture, verification, and technical documentation.",
           "style": "body"
         }
       ]
@@ -191,7 +191,7 @@
       ],
       "value": [
         {
-          "text": "Git, GitLab CI/CD, Jira, architecture proposals, technical documentation, automated verification, debugging, AI orchestration, reusable roles and skills, Claude Code, Codex, Ollama.",
+          "text": "Git, GitLab CI/CD, Jira, architecture proposals, technical documentation, automated CLI verification, debugging, AI orchestration, reusable task roles and skills, task planning and code review; Claude Code, Codex, Ollama.",
           "style": "body"
         }
       ]
@@ -239,14 +239,7 @@
           "style": "body_bold"
         },
         {
-          "text": " C++, Protobuf, IPC, ETW, Windows services",
-          "style": "body"
-        },
-        {
-          "type": "break"
-        },
-        {
-          "text": "CMake, Conan, GitLab CI/CD",
+          "text": " C++, Protobuf, IPC, ETW, CMake, Conan, GitLab CI/CD",
           "style": "body"
         }
       ]
@@ -276,7 +269,22 @@
       },
       "runs": [
         {
-          "text": "Delivered 6 proof-of-concept implementations and proposed and implemented 8 solution architectures, supported by 15 iterative design research documents.",
+          "text": "Delivered 6 proof-of-concept implementations aligned with stakeholder requirements.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p17",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Proposed and implemented 8 solution architectures, supported by 15 iterative design research documents.",
           "style": "body"
         }
       ]
@@ -336,7 +344,14 @@
       },
       "runs": [
         {
-          "text": "Architected an isolated ETW library with RAII session/provider management and injected event sinks, separating ETW lifecycle from the service’s IPC and event-dispatch stack.",
+          "text": "Architected an isolated ETW library with RAII session/provider management",
+          "style": "body"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "and injected event sinks, separating ETW lifecycle from service IPC and event dispatch.",
           "style": "body"
         }
       ]
@@ -351,7 +366,14 @@
       },
       "runs": [
         {
-          "text": "Designed asynchronous event processing and automatic ETW session recovery; secured Session 0 via a restricted virtual account and Windows DACL/ACE controls.",
+          "text": "Designed asynchronous event processing and automatic ETW session recovery;",
+          "style": "body"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "secured Session 0 with a restricted virtual account and Windows DACL/ACE controls.",
           "style": "body"
         }
       ]
@@ -400,7 +422,7 @@
           "style": "body_bold"
         },
         {
-          "text": " C++, Unreal Engine 4.27, Nintendo SDK, GitLab, SVN",
+          "text": " C++, gameplay systems, Unreal Engine 4.27, Nintendo SDK, GitLab, SVN",
           "style": "body"
         }
       ]
@@ -430,7 +452,7 @@
       },
       "runs": [
         {
-          "text": "Developed a modular character-customization menu integrated with the C++ gameplay simulation core and optimized the Nintendo Switch port’s memory use within platform constraints.",
+          "text": "Built a modular character-customization menu in the C++ gameplay core; reduced Nintendo Switch memory use within platform limits.",
           "style": "body"
         }
       ]
