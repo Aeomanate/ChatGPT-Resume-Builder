@@ -181,7 +181,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "C++ & Networking",
+          "text": "C++ Ecosystem",
           "style": "body_bold"
         },
         {
@@ -191,7 +191,7 @@
       ],
       "value": [
         {
-          "text": "C++, STL, RAII, multithreading, synchronization, Protobuf, Boost, GoogleTest, CMake, Conan, WinSock2, TCP/UDP, socket wrappers, binary framing.",
+          "text": "C++, STL, RAII, multithreading, synchronization, Protobuf, Boost, GoogleTest, CMake, Conan.",
           "style": "body"
         }
       ]
@@ -213,6 +213,27 @@
       "value": [
         {
           "text": "Unit testing, CLI-based verification, Git, GitLab CI/CD, technical documentation, static/dynamic analyzers.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Networking",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "WinSock2, TCP/UDP, sockets, binary framing and serialization.",
           "style": "body"
         }
       ]
@@ -258,7 +279,7 @@
       "style": "experience_heading",
       "runs": [
         {
-          "text": "C++ Middle Software Engineer — SoftServe — Jan 2026 – Sep 2026 (9 months) | C++, ETW, IPC, Protobuf, Windows services, CMake, Conan, GitLab CI/CD",
+          "text": "C++ Middle Software Engineer — SoftServe | Jan 2026 – Sep 2026",
           "style": "body"
         }
       ]
@@ -363,7 +384,7 @@
       },
       "runs": [
         {
-          "text": "Designed an isolated ETW library with RAII-based session and provider lifecycle management, injected event sinks, and clear separation from the service's IPC and event-dispatching stack.",
+          "text": "Designed an isolated ETW library with RAII-based session and provider lifecycle management, injected event sinks, and dependency injection, separating ETW lifecycle concerns from the Windows service's IPC communication and event-dispatching stack.",
           "style": "body"
         }
       ]
@@ -378,7 +399,7 @@
       },
       "runs": [
         {
-          "text": "Implemented asynchronous event processing and automatic ETW session recovery, then secured the service in Session 0 using a restricted virtual account and Windows DACL/ACE access controls.",
+          "text": "Implemented asynchronous event processing and automatic ETW session recovery, then secured the service in Session 0 using a restricted virtual account and Windows DACL/ACE access controls, limiting privileges while preserving required event collection.",
           "style": "body"
         }
       ]
@@ -393,7 +414,7 @@
       },
       "runs": [
         {
-          "text": "Built automated CLI verification for the ETW library and Windows service, uncovering concurrency defects, deadlocks, and an ETW session GUID collision capable of suppressing events on affected systems.",
+          "text": "Built automated CLI verification for the ETW library and Windows service, uncovering concurrency defects, deadlocks, and an ETW session GUID collision that could suppress event delivery on affected customer systems.",
           "style": "body"
         }
       ]
