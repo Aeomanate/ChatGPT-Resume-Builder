@@ -27,11 +27,11 @@ Substantial
 
 ## Subtasks
 
-- [ ] Record task and scope | Capture the general-resume publishing requirement and release boundary.
-- [ ] Add release workflow | Publish the general PDF with the dev PR changes table.
-- [ ] Extract release notes from dev PR | Use the first changes table as the release notes.
+- [x] Record task and scope | Capture the general-resume publishing requirement and release boundary.
+- [x] Add release workflow | Publish the general PDF with the dev PR changes table.
+- [x] Extract release notes from dev PR | Use the first changes table as the release notes.
 - [ ] Validate release execution | Confirm the first main push creates a release with the expected PDF asset and notes.
 
 ## Pull-request allocation
 
-- PR #17: general resume release publishing and dev-merge release notes.
+- PR #16: general resume release publishing and dev-merge release notes.
