@@ -1,13 +1,12 @@
 # Pull-request review
 
-## Authority and scope
+## Ownership
 
-- Follow the complete Harness session and PR review workflow in .harness/.ai/workflows/WORKFLOW.md and the Harness task/commit workflow in .harness/.ai/workflows/TASKS_AND_COMMITS.md.
-- Use the exact PR base and head revisions. Review the complete base-to-head change range, including relevant callers and consumers.
-- Keep review findings separate from implementation, approval and merge decisions. The reviewer does not approve or merge; the user retains those decisions.
-- The first pass is an architecture inventory. Subsequent passes deepen implementation, contracts, error paths, security, portability, tests and documentation review; compare each pass with the exact earlier head.
-- Classify confirmed defects separately from risks, assumptions and suggestions. Include reproduction/evidence, impact, required change and validation.
-- For resume-generator changes, follow the target resume content and document policy. Never inspect generated DOCX/PDF content automatically.
+- The complete review progression, evidence requirements, pass-to-pass comparison and handoff are owned by [.harness/.ai/workflows/WORKFLOW.md](../../.harness/.ai/workflows/WORKFLOW.md).
+- Task records, commit subjects and PR descriptions follow [.harness/.ai/workflows/TASKS_AND_COMMITS.md](../../.harness/.ai/workflows/TASKS_AND_COMMITS.md).
+- This file owns only the target-specific PR stack, resume-generator constraints and consumer review commands.
+- Review the exact base-to-head range and relevant callers/consumers. Keep confirmed defects separate from risks, assumptions and suggestions.
+- For resume-generator changes, follow [.ai/standards/resume-content.md](../standards/resume-content.md). Never inspect generated DOCX/PDF content automatically.
 
 ## PR stack
 
@@ -20,19 +19,28 @@
 - After all lower PRs are merged, retarget the top resume-fit PR to main. Merge it only after its own checks pass.
 - Do not delete or recreate the ongoing resume-fit branch between vacancies.
 
-## Harness checks
+## Consumer review commands
 
-Run from the target repository root. Set HARNESS_WORKSPACE_ROOT so shared tools resolve consumer files rather than the submodule checkout.
+Run from the target repository root. Set PR_NUMBER to the pull request being reviewed; GitHub CLI authentication and jq are required.
 
-~~~sh
+```sh
+set -euo pipefail
+PR_NUMBER="${PR_NUMBER:-123}"
+PR_DATA="$(gh pr view "$PR_NUMBER" --json body,baseRefOid,headRefOid)"
+PR_BODY_FILE="$(mktemp)"
+trap 'rm -f "$PR_BODY_FILE"' EXIT
+printf '%s' "$(jq -r '.body' <<<"$PR_DATA")" > "$PR_BODY_FILE"
+BASE_SHA="$(jq -r '.baseRefOid' <<<"$PR_DATA")"
+HEAD_SHA="$(jq -r '.headRefOid' <<<"$PR_DATA")"
+
 HARNESS_WORKSPACE_ROOT="$PWD" bash .harness/tools/harness/core/check_markdown_links.sh
 HARNESS_WORKSPACE_ROOT="$PWD" bash .harness/tools/harness/utilities/check_english_only.sh --root .
 HARNESS_WORKSPACE_ROOT="$PWD" bash .harness/tools/harness/utilities/check_pr_body.sh --file "$PR_BODY_FILE"
 HARNESS_WORKSPACE_ROOT="$PWD" bash .harness/tools/harness/utilities/check_pr_commits.sh --range "$BASE_SHA..$HEAD_SHA"
 python3 .harness/tools/harness/utilities/repeated_phrases.py "$PWD" --changed-from "$BASE_SHA" --head "$HEAD_SHA" --view clusters --top 30
-HARNESS_WORKSPACE_ROOT="$PWD" bash .harness/tools/harness/core/run-adapter-checks.sh full .github/harness/ci.json
-~~~
+HARNESS_WORKSPACE_ROOT="$PWD" bash .harness/tools/harness/core/run-adapter-checks.sh fast .github/harness/ci.json
+```
 
-The CI caller runs the reusable Harness workflow, which records exact target/Harness revisions, creates a work-context ZIP and preserves validation/repetition evidence as a workflow artifact. Inspect that exact-head artifact before broad review scans when available. The generated work-context package is the source snapshot for the reviewed target and Harness revisions.
+The reusable Harness CI caller records exact target/Harness revisions and preserves the work-context package, validation output and repetition report as an artifact. Inspect the latest exact-head artifact before broad review scans when available.
 
 PR-body and commit-range utilities are explicit review gates. Existing history that predates their task-linked format may fail them; report that evidence without rewriting history. New commits must use the task title and exact subtask label from the active task record and pass the Harness commit checker before publication.

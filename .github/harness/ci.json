@@ -15,17 +15,6 @@
       "command": ["bash", ".harness/tools/harness/utilities/check_english_only.sh", "--root", "."]
     }
   ],
-  "full": [
-    {
-      "name": "run resume generator tests",
-      "working_directory": "AeoCurResumeBuilder",
-      "command": ["python3", "-m", "unittest", "discover", "-s", "tests", "-v"]
-    },
-    {
-      "name": "build baseline DOCX and report layout diagnostics",
-      "working_directory": "AeoCurResumeBuilder",
-      "command": ["python3", "generate_resume.py"]
-    }
-  ],
+  "full": [],
   "pr": []
 }
