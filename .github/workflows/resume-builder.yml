@@ -3,33 +3,13 @@ on:
   push:
     branches: ['**']
   pull_request:
-    branches: [main, resume-fit]
+    branches: ['**']
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  branch-policy:
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Enforce the reusable work branch
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          REF: ${{ github.ref }}
-          HEAD_REF: ${{ github.head_ref }}
-        run: |
-          if [[ "$EVENT_NAME" == "pull_request" && "$HEAD_REF" != "resume-fit" && "$HEAD_REF" != "layout-spacing" ]]; then
-            echo "[branch-policy] FAIL: work must use resume-fit or layout-spacing (got '$HEAD_REF')"
-            exit 1
-          fi
-          if [[ "$EVENT_NAME" == "push" && "$REF" != "refs/heads/main" && "$REF" != "refs/heads/resume-fit" && "$REF" != "refs/heads/layout-spacing" ]]; then
-            echo "[branch-policy] FAIL: pushes are allowed only to main, resume-fit, and layout-spacing (got '$REF')"
-            exit 1
-          fi
-          echo "[branch-policy] PASS: event=$EVENT_NAME ref=$REF head=$HEAD_REF"
-
   build:
-    needs: branch-policy
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -70,7 +50,6 @@ jobs:
           if-no-files-found: error
 
   windows-build:
-    needs: branch-policy
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -85,32 +64,3 @@ jobs:
         working-directory: AeoCurResumeBuilder
         shell: cmd
         run: python -m zipfile -t output\\resume.docx
-
-  cleanup-stale-branches:
-    needs: [build, windows-build]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/resume-fit'
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Remove obsolete vacancy branches
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for branch in "resume/linux-software-developer" "mwdn/cpp-medtech-resume" "tailor/mwdn-medtech-cpp"; do
-            encoded="${branch//\\//%2F}"
-            lookup_ref="repos/${GITHUB_REPOSITORY}/git/ref/heads/${encoded}"
-            delete_ref="repos/${GITHUB_REPOSITORY}/git/refs/heads/${encoded}"
-            if gh api --silent "$lookup_ref" >/dev/null 2>&1; then
-              gh api --silent --method DELETE "$delete_ref"
-              echo "[branch-cleanup] deleted $branch"
-            else
-              echo "[branch-cleanup] already absent: $branch"
-            fi
-          done
-          actual="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/branches?per_page=100" --jq '.[].name' | sort)"
-          expected="$(printf 'layout-spacing\nmain\nresume-fit')"
-          if [[ "$actual" != "$expected" ]]; then
-            echo "[branch-cleanup] FAIL: expected only main, resume-fit, and layout-spacing; found:"
-            printf '%s\n' "$actual"
-            exit 1
-          fi
-          echo "[branch-cleanup] PASS: only main and resume-fit remain"

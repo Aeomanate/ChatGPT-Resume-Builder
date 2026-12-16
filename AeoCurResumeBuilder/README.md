@@ -10,6 +10,14 @@ A semantic, standard-library-only DOCX resume generator. It creates a new Word d
 
 Keep the repository baseline complete and detailed; it is not optimized for one vacancy and has no fixed page target. Vacancy-specific output is relevance-first, and one page is an optional optimization target. It is valid to omit irrelevant skills, technologies, bullets, or entire roles from the generated copy while leaving the baseline untouched. For example, omit Python when it does not support the vacancy, and omit teaching roles when the position has no teaching, mentoring, coaching, or related people-development responsibilities. Compress and combine relevant evidence without distorting it. A single summary paragraph is optional, not preferred by default. Compare the result with the baseline and vacancy, classify retained/compressed/omitted material, and justify meaningful omissions.
 
+## Pull-request stack
+
+- All source, test, workflow, rule, agent-instruction, and documentation changes go through PRs; never commit directly to `main`.
+- Stack focused PRs bottom-up: first to `main`, each next PR to the previous PR branch, with `resume-fit` always at the top.
+- CI runs for every push and PR target, including intermediate stack branches. Merge lower PRs bottom-up only after their own checks pass; retest the next PR after its base advances.
+- Before vacancy work, merge latest `main` and all lower stack branches into the existing `resume-fit` using merge commits; never rebase, reset, or force-push.
+- Keep generic facts and reusable engineering changes below; keep vacancy-specific resume content on `resume-fit`. Retarget the top PR to `main` only after all lower PRs have merged.
+
 ## Vacancy-tailoring workflow
 
 1. Read the vacancy and identify its responsibilities, project targets, required qualifications, and ATS terms.

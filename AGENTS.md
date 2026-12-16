@@ -3,19 +3,21 @@
 ## Required workflow
 
 1. Read this repository and its instructions before preparing a resume.
-2. Use the provided vacancy to tailor the complete professional-experience baseline through the existing generator.
+2. For every vacancy, inspect the complete vacancy and ask targeted questions about unclear, missing, partially evidenced, or proficiency-dependent requirements before editing or generating. Do not generate until the user answers or explicitly authorizes proceeding with documented gaps.
+3. Use the provided vacancy to tailor the complete professional-experience baseline through the existing generator.
 3. Prepare a cover letter only when explicitly requested. Keep it concise, grounded in documented experience, and in the user's direct style. The cover letter must be plain body text in ordinary Word paragraphs using untouched default Word document settings. Do not add a title/headline, name or contact block, address/date block, subject line, header/footer, tables, logos, decorative elements, or a separate signature block; include only the letter text. Do not customize fonts, margins, paragraph spacing, or other Word defaults.
 4. Deliver the generated resume in both DOCX and PDF. Deliver a cover letter separately only when requested.
 
-## Branch and integration workflow
+## Pull-request stack and integration
 
-- All vacancy-specific work must be done on the single reusable branch `resume-fit`. Never create a vacancy-named branch or another temporary work branch.
-- At the start of each task, fetch the latest `main` and inspect the current `resume-fit` state. If `resume-fit` does not exist, create it from the latest `main`; otherwise update the existing branch.
-- Before editing, merge the latest `origin/main` into `resume-fit` with a merge commit: `git merge --no-ff origin/main`. Never rebase, reset, or force-push to synchronize with `main`.
-- Keep all task changes on `resume-fit`; open or update a pull request from `resume-fit` to `main`.
-- Integrate the pull request with GitHub's merge-commit method. Never squash or rebase this branch.
-- CI must reject vacancy work pushed from any branch other than `resume-fit`, while still allowing validation pushes to `main`.
-- Do not delete or recreate `resume-fit` between vacancies. Reuse it and merge the newest `main` before starting the next task.
+- All changes to source, tests, CI workflows, repository rules, agent instructions, and project documentation must be made on a branch and delivered through a pull request. Never commit these changes directly to `main`.
+- Stack focused PRs bottom-up. The first PR targets `main`; each subsequent PR targets the immediately preceding lower PR branch. Keep the active `resume-fit` branch at the top.
+- CI must run on every push and every pull request, including PRs targeting intermediate stack branches. Never use a workflow to delete branches or mutate repository refs.
+- Merge lower PRs into `main` from the bottom upward, only after each lower PR's own checks pass. Rerun the next PR's checks after its base advances.
+- Before vacancy work, merge the latest `main` and every lower stack branch into the existing `resume-fit` branch using merge commits. Never rebase, reset, or force-push.
+- Keep generic experience facts and reusable engineering changes in lower PRs; keep vacancy-specific resume content on `resume-fit`.
+- After all lower PRs are merged, retarget the top `resume-fit` PR to `main`. Merge it only after its own checks pass.
+- Do not delete or recreate the ongoing `resume-fit` branch between vacancies. Reuse it and keep it synchronized with the complete lower stack.
 
 ## Complete experience baseline
 
