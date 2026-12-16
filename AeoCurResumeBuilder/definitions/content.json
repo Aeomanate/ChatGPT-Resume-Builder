@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++ Software Engineer with 4+ years of commercial software experience, including 3+ years in C++ roles, focused on Windows systems and product software.",
+          "text": "Windows-focused C++ Software Engineer with 4+ commercial years, including 3+ years in C++ roles.",
           "style": "body"
         }
       ]
@@ -166,7 +166,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "My core strengths include modern C++ (lambdas, variadic templates and smart pointers), RAII/SOLID, observer and event-sink patterns, multithreading, GoogleTest, CI/CD and technical documentation. Earlier Python automation and teaching/mentoring work can also support internal tooling, workflow automation and knowledge sharing.",
+          "text": "My core strengths include modern C++ (lambdas, variadic templates and smart pointers), RAII/SOLID, observer and event-sink patterns, multithreading, GoogleTest, CI/CD and technical documentation. Earlier Python automation and teaching/mentoring work can also support internal tooling, workflow automation, knowledge sharing and future team enablement.",
           "style": "body"
         }
       ]
@@ -201,7 +201,28 @@
       ],
       "value": [
         {
-          "text": "Windows services, ETW/WMI, IPC, Session 0, restricted virtual accounts, per-session event isolation, DACL/ACE.",
+          "text": "Windows services, ETW/WMI, IPC, Session 0, per-session event isolation.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p08a",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Security",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "Least-privilege service design, restricted virtual accounts, Windows DACL/ACE.",
           "style": "body"
         }
       ]
@@ -222,7 +243,7 @@
       ],
       "value": [
         {
-          "text": "C++11+ features (lambdas, variadic templates, unique/shared_ptr), STL, OOP, RAII, Boost, Protobuf; C++20 ranges (Unreal bootcamp ECS task).",
+          "text": "C++11+ features (lambdas, variadic templates, unique/shared_ptr), STL, OOP, RAII, Boost, Protobuf.",
           "style": "body"
         }
       ]
@@ -243,7 +264,7 @@
       ],
       "value": [
         {
-          "text": "SOLID, dependency injection, observer pattern (including a custom game implementation), event sinks, router/endpoints architecture, SDLC.",
+          "text": "SOLID, dependency injection, observer pattern, event sinks, router/endpoints architecture, SDLC.",
           "style": "body"
         }
       ]
