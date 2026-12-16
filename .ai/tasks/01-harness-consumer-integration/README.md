@@ -26,6 +26,7 @@ Substantial
 - Existing resume-builder Ubuntu/PDF and Windows build checks remain active.
 - Consumer-owned CI checks for new numeric Harness release tags daily and after pushes to main.
 - A new release updates one stable automation branch and creates or updates one consumer PR containing the .harness gitlink change; it never commits the bump directly to main.
+- Configure repository secret HARNESS_BUMP_TOKEN with a fine-grained token granting Contents and Pull requests read/write. Use it for branch/PR creation so GitHub starts the normal consumer CI checks for the bot-created PR.
 
 ## Subtasks
 
