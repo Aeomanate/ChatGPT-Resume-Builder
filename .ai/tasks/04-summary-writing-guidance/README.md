@@ -19,7 +19,7 @@ Substantial
 ## Acceptance criteria
 
 - The resume-content standard requires exactly three summary paragraphs with fixed roles: candidate identity; evidence-based hiring case plus keyword coverage; skills plus relevant adjacent/omitted experience.
-- The standard defines a reproducible, evidence-based keyword-coverage calculation and its limitations.
+- The standard defines a reproducible, evidence-based keyword-coverage calculation and its limitations; the summary percentage links directly to the calculation paragraph.
 - The generation workflow identifies mandatory source files, evidence classification, targeted questions and a no-generation gate.
 - The workflow requires a tailoring report that explains retained, compressed and omitted content, keyword coverage and adjacent experience surfaced in the summary.
 - Resume content, generator implementation, formatting definitions and document layout remain unchanged.
@@ -30,6 +30,7 @@ Substantial
 - [x] Record task scope and allocation | Updated acceptance criteria and assigned the policy change beneath resume-fit.
 - [x] Enforce three-paragraph summary | Define the fixed paragraph order and required content.
 - [x] Define vacancy keyword coverage | Specify evidence mapping, weights, formula and limitations.
+- [x] Link keyword coverage | Require the percentage run to link directly to the calculation paragraph.
 - [x] Document source review and questions | Require baseline/supporting-source review and targeted clarification before generation.
 - [x] Validate documentation and target checks | Run link, language, repetition and relevant target checks; inspect the final diff.
 - [x] Stack policy beneath resume-fit | Keep reusable policy in a lower PR and preserve resume-fit as the top branch.
