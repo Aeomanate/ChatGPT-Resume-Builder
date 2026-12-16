@@ -239,7 +239,7 @@
           "style": "body_bold"
         },
         {
-          "text": " C++, Protobuf, IPC, ETW, CMake, Conan, GitLab CI/CD",
+          "text": " C++, Protobuf, IPC, ETW, Windows services, CMake, Conan 1/2, GitLab CI/CD",
           "style": "body"
         }
       ]
