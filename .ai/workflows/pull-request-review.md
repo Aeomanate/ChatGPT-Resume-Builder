@@ -5,7 +5,6 @@
 - The complete review progression, evidence requirements, pass-to-pass comparison and handoff are owned by [.harness/.ai/workflows/WORKFLOW.md](../../.harness/.ai/workflows/WORKFLOW.md).
 - Task records, commit subjects and PR descriptions follow [.harness/.ai/workflows/TASKS_AND_COMMITS.md](../../.harness/.ai/workflows/TASKS_AND_COMMITS.md).
 - This file owns only the target-specific PR stack, resume-generator constraints and consumer review commands.
-- Review the exact base-to-head range and relevant callers/consumers. Keep confirmed defects separate from risks, assumptions and suggestions.
 - For resume-generator changes, follow [.ai/standards/resume-content.md](../standards/resume-content.md). Never inspect generated DOCX/PDF content automatically.
 
 ## PR stack
