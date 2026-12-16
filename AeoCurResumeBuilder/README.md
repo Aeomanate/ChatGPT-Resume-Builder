@@ -8,26 +8,25 @@ A semantic, standard-library-only DOCX resume generator. It creates a new Word d
 - definitions/formatting.json is the authoritative page, paragraph-style, run-style, numbering, table, and font configuration.
 - definitions/assets/fonts/ contains the four Nunito Sans font faces used by the generator.
 
-Keep the repository baseline complete and detailed. It is not optimized for one vacancy and has no fixed page target. The general summary should cover professional scope, team contribution, and evidence-backed soft skills such as proactive ownership, initiative, adaptability, clear communication, feedback receptiveness, and international/multicultural collaboration. A third summary row may be added only to a vacancy-specific copy for the candidate's short motivation/expectations and an evidence-based fit estimate; never store vacancy-specific words, cuts, scores, or expectations in the baseline.
+Keep the repository baseline complete and detailed; it is not optimized for one vacancy and has no fixed page target. Vacancy-specific output is relevance-first, and one page is an optional optimization target. It is valid to omit irrelevant skills, technologies, bullets, or entire roles from the generated copy while leaving the baseline untouched. For example, omit Python when it does not support the vacancy, and omit teaching roles when the position has no teaching, mentoring, coaching, or related people-development responsibilities. Compress and combine relevant evidence without distorting it. A single summary paragraph is optional, not preferred by default. Compare the result with the baseline and vacancy, classify retained/compressed/omitted material, and justify meaningful omissions.
 
 ## Pull-request stack
 
-- All changes to source, tests, workflows, rules, agent instructions, and documentation go through pull requests; never commit them directly to `main`.
-- Stack focused PRs bottom-up: the first targets `main`, each subsequent PR targets the preceding PR branch, and the active `resume-fit` branch stays at the top.
-- Run CI on every push and every PR target branch, including stacked PRs. Merge lower PRs into `main` only after their own checks pass, bottom-up; then retest the next PR.
-- Before vacancy work and before generating a resume, merge the latest `main` and all lower stack branches into the existing `resume-fit` branch using merge commits. Never rebase, reset, or force-push it.
-- Keep generic facts in the baseline and vacancy-specific edits on `resume-fit`. After lower PRs merge, retarget the top PR to `main`; do not merge it until all lower changes and its own checks are green.
+- All source, test, workflow, rule, agent-instruction, and documentation changes go through PRs; never commit directly to `main`.
+- Stack focused PRs bottom-up: first to `main`, each next PR to the previous PR branch, with `resume-fit` always at the top.
+- CI runs for every push and PR target, including intermediate stack branches. Merge lower PRs bottom-up only after their own checks pass; retest the next PR after its base advances.
+- Before vacancy work, merge latest `main` and all lower stack branches into the existing `resume-fit` using merge commits; never rebase, reset, or force-push.
+- Keep generic facts and reusable engineering changes below; keep vacancy-specific resume content on `resume-fit`. Retarget the top PR to `main` only after all lower PRs have merged.
 
 ## Vacancy-tailoring workflow
 
-1. Read the full vacancy and identify responsibilities, project targets, required qualifications, and ATS terms.
-2. For every vacancy, ask the user targeted questions about unclear, missing, partially evidenced, or proficiency-dependent requirements before editing or generating. This checkpoint is mandatory even for apparently straightforward vacancies. Record answers and keep unconfirmed requirements marked as gaps; do not generate until the user answers or explicitly authorizes proceeding with those gaps.
-3. Add newly confirmed transferable experience to the general baseline. Keep vacancy-specific wording, cuts, motivation, and fit estimates only in the tailored copy.
-4. Tailor headline, summary, skills emphasis, and role-specific wording for that vacancy. The summary must explain both candidate fit and concrete team contribution, backed by evidence. A third row may briefly state the candidate's motivation/expectations and a transparent weighted fit estimate; it belongs only in the vacancy-specific copy and is not a hiring probability.
-5. Preserve the general experience order. Summarize SoftServe for game-development roles where appropriate; summarize game-development experience for systems/software roles where appropriate.
-6. Keep relevant evidence and terminology. Do not invent experience or overstate proficiency.
-7. Generate DOCX. Create PDF from the generated DOCX for the requested deliverable.
-8. Prepare a concise cover letter only when explicitly requested.
+1. Read the vacancy and identify its responsibilities, project targets, required qualifications, and ATS terms.
+2. Tailor headline, summary, skills emphasis, and role-specific wording for that vacancy. The summary must state both why the candidate fits and what concrete capabilities and outcomes they can contribute to the team; substantiate proposed contributions with experience rather than generic claims.
+3. Prioritize experience and skills by relevance. Remove unrelated technologies and roles when they do not strengthen the application; teaching experience is optional and should be omitted when the target role has no teaching, mentoring, coaching, or related responsibilities.
+4. Use one page when requested or strategically appropriate, but do not force it by deleting relevant evidence. A one-paragraph summary is only one possible layout choice.
+5. Preserve accurate claims and proficiency qualifiers. Never invent experience or overstate proficiency.
+6. Generate DOCX and PDF. Include a separate tailoring report listing retained, compressed/combined, and omitted content with reasons, plus whether the one-page target was achieved.
+7. Prepare a concise cover letter only when explicitly requested. The cover letter is plain text in ordinary Word paragraphs with untouched default Word settings: no title/headline, name or contact block, address/date, subject line, header/footer, tables, logos, decorative styling, or separate signature block; include only the letter body and do not customize fonts, margins, or paragraph spacing.
 
 ## Build
 
@@ -51,7 +50,7 @@ Edit ordinary paragraph text in runs[].text and skill text in label[].text or va
 - Paragraph styles own spacing, alignment, indentation, and keep-with-next behavior.
 - Character styles own font, size, color, bold, italic, and underline.
 - Lists are real Word numbering paragraphs, not typed bullet glyphs.
-- Skills use a borderless two-column Word table. The label column is measured from the embedded Nunito Sans glyph metrics; the value column uses the remaining page content width.
+- Skills use a borderless two-column Word table. The label column is measured from the embedded Nunito Sans glyph metrics; the value column uses the remaining page content width. The generator reports final-line occupancy for summary and experience paragraphs plus each complete skill-table row, rejects any final line below 50% of its available row width, and rejects single-line skill values above 90% of their value-cell width to preserve rendering headroom. For skill rows, the label and value cells are combined when they share the first visual line; related skill categories may be grouped into one row to avoid short, isolated entries.
 - Hyperlinks and bookmarks are generated from semantic document metadata.
 - Page geometry and margins are generated from named settings.
 - Embedded TrueType fonts use OOXML font obfuscation, font keys, and matching package relationships.
