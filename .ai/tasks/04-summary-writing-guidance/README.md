@@ -37,7 +37,7 @@ Substantial
 - [x] Remove self-disqualifying language | Keep vacancy-gap analysis outside the marketing resume and add a final quality gate.
 - [x] Add career direction to the baseline summary | Require one positive, goal-framed sentence in paragraph 3 and preserve the distinction between aspiration and experience.
 - [x] Fix workflow step numbering | Keep the tailoring procedure's ordered steps sequential.
-- [ ] Validate documentation and target checks | Markdown links, English policy, semantic inputs, changed-document repetition and CI.
+- [x] Validate documentation and target checks | Markdown links, English policy, semantic inputs, changed-document repetition and CI.
 
 ## Pull-request allocation
 
