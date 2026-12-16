@@ -417,6 +417,17 @@
         {
           "text": "C++ Middle Software Engineer — SoftServe | Jan 2026 – Sep 2026 (9 months) | C++, Python, Protobuf, IPC, ETW, GitLab CI/CD, CMake, Conan",
           "style": "body"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " C++, Python, Protobuf, ETW, Windows APIs, IPC, CMake, Conan, GitLab CI/CD.",
+          "style": "body"
         }
       ]
     },
@@ -562,6 +573,17 @@
       "runs": [
         {
           "text": "C++ Game Developer — Gameloft Lviv | Sep 2021 – Mar 2024 (2 years 6 months) | C++, Unreal Engine 4.27, Nintendo SDK, memory optimization",
+          "style": "body"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " C++, Unreal Engine 4.27, Blueprints, Nintendo Switch SDK, Microsoft Visual Studio Profiler.",
           "style": "body"
         }
       ]
