@@ -24,13 +24,25 @@
 
 ## Summary quality
 
-- Treat the summary as the resume's opening value proposition for the target role, not as a profile label, chronological career recap or compressed skills list.
-- Open with a clear professional identity and the specialization most relevant to the vacancy. Years of experience may support the positioning when accurate and useful, but must not be the whole opening message.
-- Select only the strongest one or two evidence points from the experience section. Prefer concrete scope, ownership, results or technical problems solved when documented; connect that evidence to what the vacancy needs.
-- Make the candidate's likely contribution explicit and specific to the role. Explain what the demonstrated experience enables the candidate to deliver rather than appending a list of capabilities.
-- Write natural, confident, complete prose. Avoid generic traits, clichés, self-praise, unsupported claims, tool inventories, empty phrases such as "bring [list of skills]", and wording copied from the skills section or experience bullets.
-- Keep the summary concise, usually two or three sentences across one or two compact paragraphs. Choose paragraph breaks for clarity; neither a single paragraph nor a fixed sentence count is mandatory.
-- Every tailored summary must explain both why the candidate fits and what concrete value they can bring, supported by experience rather than generic traits.
+- The summary is a three-paragraph opening value proposition. Keep exactly three distinct paragraphs in this order; do not merge them or add a fourth summary paragraph.
+- Paragraph 1 — **Who I am:** state the candidate's professional identity, target-relevant specialization and verified experience level/duration where useful. Lead with the role identity, not a generic adjective or a bare years-of-experience claim.
+- Paragraph 2 — **Why hire me:** connect the strongest one or two documented proof points to the vacancy's main needs and state the concrete contribution those experiences enable. Include the calculated vacancy keyword-coverage percentage in this paragraph, clearly labelled as keyword coverage.
+- Paragraph 3 — **Skills and adjacent experience:** summarize the most relevant skill groups in natural prose without reproducing the skills section. Briefly mention selected roles or experience omitted/compressed elsewhere when they provide transferable value for plausible adjacent or future assignments; explain the relevance rather than restoring a full career chronology.
+- Keep the three paragraphs concise, readable and vacancy-specific. The summary must complement—not duplicate—the skills rows and experience bullets.
+- Select evidence by strength and relevance: prefer demonstrated ownership, scope, outcomes and technical problems solved. A claim must be supported by the baseline or corroborated supporting material, with its original proficiency qualifier.
+- Do not invent generic traits, clichés, self-praise, unsupported claims, tool inventories or empty phrases such as "bring [list of skills]". Do not copy vacancy wording as if it were candidate evidence.
+- The third paragraph is not a dumping ground for every omitted item. Mention only adjacent experience that could credibly broaden the candidate's usefulness; keep unrelated omissions in the tailoring report with reasons.
+
+## Vacancy keyword coverage
+
+- The percentage is a transparent, evidence-based coverage estimate, not an ATS score, overall suitability rating, hiring probability or claim that the candidate meets every requirement.
+- Extract distinct, material criteria from the vacancy and group duplicates and equivalent terms so the same requirement is not counted more than once. Include required qualifications, core responsibilities and preferred qualifications; exclude generic wording and incidental company language.
+- Weight each must-have qualification at 2 points, each core responsibility at 1.5 points and each preferred qualification at 1 point.
+- Score each criterion as 1.0 when directly supported by documented experience or a well-established equivalent term, 0.5 when only partially supported by adjacent evidence, and 0 when unsupported or unknown. Do not count a keyword merely because it appears in a source; evidence must support the underlying capability.
+- Calculate: earned weighted points divided by total possible weighted points, multiplied by 100; round to the nearest whole percent. Preserve the category breakdown and evidence/gap mapping in the tailoring report.
+- Keep the percentage consistent between the summary and tailoring report. Explain material gaps separately; a high coverage percentage must not conceal a missing mandatory requirement.
+- Make the keyword-coverage percentage itself a clickable hyperlink to the canonical calculation paragraph: `https://github.com/Aeomanate/ChatGPT-Resume-Builder/blob/main/.ai/standards/resume-content.md#vacancy-keyword-coverage`. In the semantic content, put the URL in the percentage run's `link` field; do not link the whole paragraph or use a generic rules landing page.
+- If the vacancy does not distinguish must-have, responsibility and preferred criteria, classify conservatively from its wording. Ask the user when a material classification or evidence level cannot be resolved from available sources.
 
 ## Document style and layout
 
