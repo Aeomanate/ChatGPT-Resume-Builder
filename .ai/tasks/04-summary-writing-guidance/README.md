@@ -10,26 +10,30 @@ Substantial
 
 ## Context and constraints
 
-- The existing policy required tailored summaries to explain candidate fit and concrete value, but did not define a practical writing or review method.
+- The existing policy explained fit and value but left paragraph structure flexible; the user now explicitly requires exactly three ordered paragraphs.
 - PR #5 owns vacancy-specific resume content. This task changes reusable resume-content policy and generation procedure only.
-- Do not change the current resume content, generator implementation, formatting definitions or document layout.
+- Preserve the complete generic experience baseline. Do not change the current vacancy-specific resume content, generator implementation, formatting definitions or document layout as part of this policy change.
+- The three-paragraph summary must include a transparent vacancy keyword-coverage percentage and selectively surface omitted experience that may support adjacent or future delegated work.
+- The current PR #5 description identifies a MedTech vacancy, but the complete vacancy text is not present in the repository work context. Do not generate another version until the user supplies the full vacancy or a link and material evidence questions are resolved.
 
 ## Acceptance criteria
 
-- The resume-content standard defines the summary's purpose, evidence selection, role-specific value, prose quality and common failure patterns.
-- The generation workflow gives a clear drafting sequence and an independent summary review gate.
-- The guidance preserves flexibility in paragraph count and does not force a rigid template.
-- The change leaves resume content and document formatting untouched.
+- The resume-content standard requires exactly three summary paragraphs with fixed roles: candidate identity; evidence-based hiring case plus keyword coverage; skills plus relevant adjacent/omitted experience.
+- The standard defines a reproducible, evidence-based keyword-coverage calculation and its limitations.
+- The generation workflow identifies mandatory source files, evidence classification, targeted questions and a no-generation gate.
+- The workflow requires a tailoring report that explains retained, compressed and omitted content, keyword coverage and adjacent experience surfaced in the summary.
+- Resume content, generator implementation, formatting definitions and document layout remain unchanged.
 
 ## Subtasks
 
-- [x] Inspect existing summary guidance | Confirm the gap between the fit/value requirement and the missing writing method.
-- [x] Implement summary writing guidance | Add summary quality policy and a practical drafting/review sequence.
-- [x] Remove duplicate summary guidance | Keep quality criteria in the standard and make the workflow procedural.
-- [x] Validate documentation and target checks | Markdown links, English policy, semantic inputs, changed-document repetition and PR CI passed.
-- [x] Stack beneath resume-fit | PR #5 targets this lower branch through a merge commit; its vacancy-specific diff remains separate.
-- [x] Record actual PR allocation | Point the task record to the created lower PR #11.
+- [x] Inspect existing summary guidance | Confirmed that paragraph count, keyword scoring and adjacent-experience disclosure were not enforced.
+- [ ] Enforce three-paragraph summary | Define the fixed paragraph order and required content.
+- [ ] Define vacancy keyword coverage | Specify evidence mapping, weights, formula and limitations.
+- [ ] Document source review and questions | Require baseline/supporting-source review and targeted clarification before generation.
+- [ ] Validate documentation and target checks | Run link, language, repetition and relevant target checks; inspect the final diff.
+- [ ] Stack policy beneath resume-fit | Keep reusable policy in a lower PR and preserve resume-fit as the top branch.
 
 ## Pull-request allocation
 
-- PR #11: summary policy and generation workflow; PR #5 remains the vacancy-specific top PR and depends on this branch.
+- PR #11: original summary guidance, merged into main.
+- New policy change: PR #12 (planned); PR #5 remains the vacancy-specific resume-fit top PR.
