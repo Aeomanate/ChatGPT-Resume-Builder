@@ -29,6 +29,9 @@ Substantial
 
 ## Subtasks
 
+- [x] Add a continuation cue for the split Gameloft entry | Trialed a separate cue; replaced it with a page reflow that keeps the role together.
+- [x] Remove duplicated game and AI skill detail | Removed redundant AI detail, then restored a concise game row to retain relevant evidence.
+- [x] Preserve commit audit trail | Keep completed intermediate checklist labels discoverable for history validation.
 - [x] Keep concise game and AI skills | Retain relevant technology keywords without duplicating experience bullets.
 - [x] Keep education with the main resume body | Tighten the career-direction paragraph to avoid a sparse second page.
 - [x] Rebalance page flow before the Gameloft role | Keep the role heading with its bullets on the same page.
