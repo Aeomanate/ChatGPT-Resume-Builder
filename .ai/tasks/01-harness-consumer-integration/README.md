@@ -26,12 +26,12 @@ Substantial
 
 ## Subtasks
 
-- [ ] Install Harness submodule | Pin the canonical Harness repository as a gitlink.
+- [x] Install Harness submodule | Pin the canonical Harness repository as a gitlink.
 - [x] Organize target instructions | Separate resume policy, generation workflow and PR review workflow.
-- [ ] Wire reusable Harness CI | Add the caller and target-owned adapter overlay.
-- [ ] Expose review utilities | Document exact commands for reusable PR review checks.
+- [x] Wire reusable Harness CI | Add the caller and target-owned adapter overlay.
+- [x] Expose review utilities | Document exact commands for reusable PR review checks.
 - [x] Preserve build coverage | Keep Ubuntu PDF and Windows build validation.
-- [ ] Validate integration | Verify links, task metadata, CI definitions and stack topology.
+- [x] Validate integration | Verify links, task metadata, CI definitions and stack topology.
 
 ## Pull-request allocation
 
