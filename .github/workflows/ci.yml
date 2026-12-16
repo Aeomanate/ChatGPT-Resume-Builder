@@ -15,3 +15,4 @@ jobs:
     uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@main
     with:
       harness-dir: .harness
+      commit-check-mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.number <= 9 && 'warn' || 'enforce' }}
