@@ -46,7 +46,7 @@
 - Score each criterion as 1.0 when directly supported by documented experience or a well-established equivalent term, 0.5 when only partially supported by adjacent evidence, and 0 when unsupported or unknown. Do not count a keyword merely because it appears in a source; evidence must support the underlying capability.
 - Calculate: earned weighted points divided by total possible weighted points, multiplied by 100; round to the nearest whole percent. Preserve the category breakdown and evidence/gap mapping in the tailoring report.
 - Keep the percentage consistent between the summary and tailoring report. Explain material gaps separately; a high coverage percentage must not conceal a missing mandatory requirement.
-- Make the keyword-coverage percentage itself a clickable hyperlink to the canonical calculation paragraph: `https://github.com/Aeomanate/ChatGPT-Resume-Builder/blob/main/.ai/standards/resume-content.md#vacancy-keyword-coverage`. In the semantic content, put the URL in the percentage run's `link` field; do not link the whole paragraph or use a generic rules landing page.
+- Make the keyword-coverage percentage itself a clickable hyperlink to the canonical calculation paragraph: `https://github.com/Aeomanate/ChatGPT-Resume-Builder/blob/dev/.ai/standards/resume-content.md#vacancy-keyword-coverage`. In the semantic content, put the URL in the percentage run's `link` field; do not link the whole paragraph or use a generic rules landing page.
 - If the vacancy does not distinguish must-have, responsibility and preferred criteria, classify conservatively from its wording. Ask the user when a material classification or evidence level cannot be resolved from available sources.
 
 ## Document style and layout
