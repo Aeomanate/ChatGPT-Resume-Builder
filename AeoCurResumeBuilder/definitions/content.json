@@ -164,7 +164,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "My technical path spans several areas: game development (Unreal Engine, gameplay, UI/UX, platform adaptation); system programming (C++, Windows internals, services, ETW, IPC, concurrency, networking); automation and tooling (Python, CI/CD, developer workflows); performance and optimization; and AI engineering (agent harness development, reusable skills and roles, workflow orchestration, and AI-assisted engineering).",
+          "text": "My background spans Unreal Engine game development; C++ systems (Windows internals, services, ETW, IPC, concurrency and networking); Python automation, CI/CD and developer tooling; performance; and AI engineering through agent harnesses and workflow orchestration. I seek long-term C++ work, learning how teams design and operate production-scale systems while growing in technical ownership toward Lead Engineer or Software Architect responsibilities.",
           "style": "body"
         }
       ]
