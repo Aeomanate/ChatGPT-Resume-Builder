@@ -8,6 +8,16 @@
 4. Prepare a cover letter in the user's style only when explicitly requested. Keep it concise and grounded in documented experience.
 5. Deliver the generated resume in both DOCX and PDF. Deliver a cover letter separately only when requested.
 
+## Pull-request stack and integration
+
+- All changes to source, tests, CI workflows, repository rules, agent instructions, and project documentation must be made on a branch and delivered through a pull request. Never commit these changes directly to `main`.
+- Use a bottom-up PR stack. Every lower PR targets `main` or the immediately preceding lower PR branch; the next PR targets the previous PR's head branch. Keep each PR focused and independently testable.
+- The active `resume-fit` branch is always the top of the stack. Before starting or updating vacancy work, merge the latest `main` and every lower stack branch into `resume-fit` using merge commits; never rebase, reset, or force-push.
+- Keep vacancy-specific resume edits on `resume-fit`; generic experience facts belong in the baseline. Infrastructure, workflow, rules, and generator changes belong in separate lower PRs.
+- Run CI for every PR, including PRs targeting another PR branch. Do not merge a lower PR until its own checks pass. Merge lower PRs into `main` from the bottom upward, rerunning the next PR's checks after its base advances. Merge `resume-fit` only after all lower PRs are merged and its checks pass.
+- After lower PRs merge, update the `resume-fit` PR base to `main`; keep the branch history as merge commits so the top PR contains only its vacancy-specific delta.
+- Do not delete or recreate the ongoing `resume-fit` branch between vacancies. Reuse it and synchronize it with the complete lower stack before the next vacancy.
+
 ## Complete experience baseline
 
 - AeoCurResumeBuilder/definitions/content.json is the authoritative source for resume content, including the headline, summary, experience, and skills.
