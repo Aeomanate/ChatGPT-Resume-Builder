@@ -13,7 +13,7 @@ Keep the repository baseline complete and detailed; it is not optimized for one 
 ## Vacancy-tailoring workflow
 
 1. Read the vacancy and identify its responsibilities, project targets, required qualifications, and ATS terms.
-2. Tailor headline, summary, skills emphasis, and role-specific wording for that vacancy.
+2. Tailor headline, summary, skills emphasis, and role-specific wording for that vacancy. The summary must state both why the candidate fits and what concrete capabilities and outcomes they can contribute to the team; substantiate proposed contributions with experience rather than generic claims.
 3. Prioritize experience and skills by relevance. Remove unrelated technologies and roles when they do not strengthen the application; teaching experience is optional and should be omitted when the target role has no teaching, mentoring, coaching, or related responsibilities.
 4. Use one page when requested or strategically appropriate, but do not force it by deleting relevant evidence. A one-paragraph summary is only one possible layout choice.
 5. Preserve accurate claims and proficiency qualifiers. Never invent experience or overstate proficiency.
