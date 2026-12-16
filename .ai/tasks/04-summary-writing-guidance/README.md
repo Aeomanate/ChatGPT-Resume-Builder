@@ -27,8 +27,9 @@ Substantial
 - [x] Implement summary writing guidance | Add summary quality policy and a practical drafting/review sequence.
 - [x] Remove duplicate summary guidance | Keep quality criteria in the standard and make the workflow procedural.
 - [ ] Validate documentation and target checks | Verify Markdown links, English policy, semantic inputs and changed-file repetition.
-- [ ] Stack beneath resume-fit | Open the focused lower PR and preserve PR #5 as the top branch.
+- [ ] Stack beneath resume-fit | Retarget PR #5 to this lower branch and preserve the vacancy-specific changes.
+- [x] Record actual PR allocation | Point the task record to the created lower PR #11.
 
 ## Pull-request allocation
 
-- PR #6: summary policy and generation workflow; PR #5 remains the vacancy-specific top PR and depends on this branch.
+- PR #11: summary policy and generation workflow; PR #5 remains the vacancy-specific top PR and depends on this branch.
