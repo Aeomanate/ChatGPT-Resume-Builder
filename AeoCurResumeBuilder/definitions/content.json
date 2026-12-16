@@ -142,7 +142,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++-oriented Software Engineer with 4+ years of commercial software experience, including 3+ years in C++ roles. I have worked across product development, engineering tools, automation, and system-level software, taking ownership of features and improvements from investigation and design through implementation and verification.",
+          "text": "C++-oriented Software Engineer with 4+ years of commercial software experience, including 3+ years in C++ roles. I have delivered work in existing products from requirements and design through implementation, verification, and release, across product development, engineering tools, automation, and system-level software.",
           "style": "body"
         }
       ]
@@ -241,7 +241,41 @@
       ],
       "value": [
         {
-          "text": "STL, Multithreading, GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp.",
+          "text": "C++98–C++26, OOP, STL, multithreading, mutexes, condition variables, atomics, GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p09a",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Practices: ",
+          "style": "body_bold"
+        }
+      ],
+      "value": [
+        {
+          "text": "Requirements-to-release SDLC, regular code reviews (including AI-assisted changes), RAII, dependency injection, design patterns, UML diagram reading.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p09b",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Security: ",
+          "style": "body_bold"
+        }
+      ],
+      "value": [
+        {
+          "text": "Least-privilege Windows service design and Windows DACL/ACE configuration; secure coding practices reinforced through peer review.",
           "style": "body"
         }
       ]
@@ -325,7 +359,7 @@
       ],
       "value": [
         {
-          "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, static/dynamic analyzers.",
+          "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, ETW, Sleepy Profiler, static/dynamic analyzers; familiar with Valgrind and Visual Studio Profiler.",
           "style": "body"
         }
       ]
