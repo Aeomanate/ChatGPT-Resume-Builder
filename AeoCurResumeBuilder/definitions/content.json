@@ -449,7 +449,7 @@
       },
       "runs": [
         {
-          "text": "Diagnosed a focus-switch race and led migration from Windows hooks to Microsoft ETW, retaining hooks/WMI as fallbacks.",
+          "text": "Diagnosed a profile-switch race; moved tracking to ETW, keeping hooks/WMI as fallbacks.",
           "style": "body"
         }
       ]
