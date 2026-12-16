@@ -10,26 +10,31 @@ Substantial
 
 ## Context and constraints
 
-- The existing policy required tailored summaries to explain candidate fit and concrete value, but did not define a practical writing or review method.
+- The previous guidance left paragraph count flexible and did not define vacancy keyword scoring or adjacent-experience disclosure.
 - PR #5 owns vacancy-specific resume content. This task changes reusable resume-content policy and generation procedure only.
-- Do not change the current resume content, generator implementation, formatting definitions or document layout.
+- Preserve the complete general experience baseline. Do not change vacancy-specific resume content, generator implementation, formatting definitions or document layout in this policy task.
+- The summary must have exactly three ordered paragraphs, include evidence-based keyword coverage, and selectively surface omitted experience that could support adjacent work.
+- The percentage must link directly to its calculation paragraph.
 
 ## Acceptance criteria
 
-- The resume-content standard defines the summary's purpose, evidence selection, role-specific value, prose quality and common failure patterns.
-- The generation workflow gives a clear drafting sequence and an independent summary review gate.
-- The guidance preserves flexibility in paragraph count and does not force a rigid template.
-- The change leaves resume content and document formatting untouched.
+- The resume-content standard requires exactly three paragraphs: candidate identity; evidence-based hiring case and keyword coverage; relevant skills and adjacent experience.
+- The standard defines reproducible weighted vacancy keyword coverage, evidence scoring, formula and limitations.
+- The summary percentage is a clickable link to the exact keyword-coverage calculation section in the resume-content standard.
+- The generation workflow requires complete vacancy and baseline review, supporting-source review, criterion-to-evidence mapping, targeted questions and an explicit no-generation gate for unresolved material gaps.
+- The workflow requires a tailoring report for retained, compressed and omitted content, criterion-level coverage, material gaps and adjacent experience surfaced in the summary.
+- No resume content, generator implementation, formatting definitions or document layout is changed.
 
 ## Subtasks
 
-- [x] Inspect existing summary guidance | Confirm the gap between the fit/value requirement and the missing writing method.
-- [x] Implement summary writing guidance | Add summary quality policy and a practical drafting/review sequence.
-- [x] Remove duplicate summary guidance | Keep quality criteria in the standard and make the workflow procedural.
-- [x] Validate documentation and target checks | Markdown links, English policy, semantic inputs, changed-document repetition and PR CI passed.
-- [x] Stack beneath resume-fit | PR #5 targets this lower branch through a merge commit; its vacancy-specific diff remains separate.
-- [x] Record actual PR allocation | Point the task record to the created lower PR #11.
+- [x] Enforce three-paragraph summary | Define fixed paragraph order and required content.
+- [x] Define vacancy keyword coverage | Specify criteria, weights, evidence scores, formula and limitations.
+- [x] Link keyword coverage | Require the percentage run to link directly to the calculation paragraph.
+- [x] Document source review and questions | Require complete baseline/supporting-source review and targeted clarification before generation.
+- [x] Validate documentation and target checks | Markdown links, English policy, semantic inputs, changed-document repetition and CI.
+- [x] Stack beneath resume-fit | Keep reusable policy as the lower PR and preserve PR #5 as the vacancy-specific top PR.
 
 ## Pull-request allocation
 
-- PR #11: summary policy and generation workflow; PR #5 remains the vacancy-specific top PR and depends on this branch.
+- PR #14: reusable three-paragraph summary and vacancy keyword-coverage policy.
+- PR #5: vacancy-specific resume-fit top PR; it must target the policy branch and integrate the policy before merging.
