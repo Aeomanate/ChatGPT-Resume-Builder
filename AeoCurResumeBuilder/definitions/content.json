@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++ engineer with 4+ commercial years and 3+ years in C++ roles, focused on Windows systems.",
+          "text": "C++ Software Engineer with 4+ years of commercial software experience, including 3+ years in C++ roles, focused on Windows systems and product software.",
           "style": "body"
         }
       ]
@@ -146,7 +146,27 @@
       "style": "summary",
       "runs": [
         {
-          "text": "At SoftServe, designed an isolated ETW library and extended Windows-service components. Automated CLI verification exposed concurrency defects, deadlocks and an ETW session GUID collision that could suppress event delivery. This experience supports building observable Windows services and diagnosing complex concurrency failures. Earlier, led five features across three Nintendo Switch updates.",
+          "text": "At SoftServe, I designed an isolated ETW library and extended a Windows service, applying RAII, asynchronous processing, least-privilege Session 0 security and per-session event isolation. I contributed 8 solution architectures and 15 design documents; automated CLI verification exposed concurrency defects, deadlocks and an ETW session GUID collision. This evidence covers ",
+          "style": "body"
+        },
+        {
+          "text": "79% vacancy keyword coverage",
+          "style": "link",
+          "link": "https://github.com/Aeomanate/ChatGPT-Resume-Builder/blob/main/.ai/standards/resume-content.md#vacancy-keyword-coverage"
+        },
+        {
+          "text": ", with strongest overlap in C++ systems, concurrency, testing and architecture; 6+ years of professional C++ and regulated-medical-software experience remain gaps.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p04b",
+      "kind": "summary",
+      "style": "summary",
+      "runs": [
+        {
+          "text": "My core strengths include modern C++ (lambdas, variadic templates and smart pointers), RAII/SOLID, observer and event-sink patterns, multithreading, GoogleTest, CI/CD and technical documentation. Earlier Python automation and teaching/mentoring work can also support internal tooling, workflow automation and knowledge sharing.",
           "style": "body"
         }
       ]
@@ -181,7 +201,7 @@
       ],
       "value": [
         {
-          "text": "Windows services, ETW/WMI, IPC, Session 0, restricted accounts, least-privilege DACL/ACE.",
+          "text": "Windows services, ETW/WMI, IPC, Session 0, restricted virtual accounts, per-session event isolation, DACL/ACE.",
           "style": "body"
         }
       ]
@@ -202,7 +222,7 @@
       ],
       "value": [
         {
-          "text": "C++98–C++26 (11/14/17), OOP, STL, RAII, Boost, Protobuf, modern standard library.",
+          "text": "C++11+ features (lambdas, variadic templates, unique/shared_ptr), STL, OOP, RAII, Boost, Protobuf; C++20 ranges (Unreal bootcamp ECS task).",
           "style": "body"
         }
       ]
@@ -223,7 +243,7 @@
       ],
       "value": [
         {
-          "text": "Solution architecture, dependency injection, design-pattern study, UML, end-to-end SDLC.",
+          "text": "SOLID, dependency injection, observer pattern (including a custom game implementation), event sinks, router/endpoints architecture, SDLC.",
           "style": "body"
         }
       ]
@@ -286,7 +306,7 @@
       ],
       "value": [
         {
-          "text": "Regular AI-assisted code review, UML diagram reading, technical documentation.",
+          "text": "AI-assisted code review, technical and architectural documentation, UML diagram reading.",
           "style": "body"
         }
       ]
@@ -307,7 +327,7 @@
       ],
       "value": [
         {
-          "text": "AI workflow orchestration, reusable agent roles, task-specific context, AI-assisted code review.",
+          "text": "AI orchestration, reusable agent roles, task-specific context, daily development workflows.",
           "style": "body"
         }
       ]
@@ -328,7 +348,7 @@
       ],
       "value": [
         {
-          "text": "GoogleTest, CLI verification, Python scripting, Git, GitLab CI/CD, CMake, Conan.",
+          "text": "GoogleTest, CLI verification, Git, GitLab CI/CD, CMake, Conan.",
           "style": "body"
         }
       ]
@@ -500,7 +520,7 @@
       },
       "runs": [
         {
-          "text": "Designed an isolated ETW library with RAII-based session and provider lifecycle management, injected event sinks, and dependency injection, separating ETW lifecycle concerns from the Windows service's IPC communication and event-dispatching stack.",
+          "text": "Designed an isolated ETW library with RAII-based session/provider management and event sinks for logging and subscriptions, separating ETW lifecycle concerns from the service's IPC communication and event-dispatching stack.",
           "style": "body"
         }
       ]
@@ -515,7 +535,7 @@
       },
       "runs": [
         {
-          "text": "Implemented asynchronous event processing and automatic ETW session recovery, then secured the service in Session 0 using a restricted virtual account and Windows DACL/ACE access controls, limiting privileges while preserving required event collection.",
+          "text": "Designed asynchronous event processing and automatic ETW session recovery in Session 0 under a restricted virtual account. Propagated the originating Windows session ID with each ETW event and filtered backend delivery by session, preventing one user's events from reaching another user's client; configured Windows DACL/ACE access controls to enforce least privilege.",
           "style": "body"
         }
       ]
