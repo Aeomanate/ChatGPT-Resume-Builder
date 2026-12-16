@@ -155,27 +155,6 @@
       ]
     },
     {
-      "id": "p07",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "C++",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "C++, STL, object-oriented design, RAII.",
-          "style": "body"
-        }
-      ]
-    },
-    {
       "id": "p08",
       "kind": "skill",
       "style": "skill",
@@ -212,7 +191,7 @@
       ],
       "value": [
         {
-          "text": "Multithreading, synchronization, Protobuf, Boost, GoogleTest, CMake, Conan.",
+          "text": "C++, STL, RAII, multithreading, synchronization, Protobuf, Boost, GoogleTest, CMake, Conan.",
           "style": "body"
         }
       ]
@@ -254,7 +233,7 @@
       ],
       "value": [
         {
-          "text": "WinSock2, TCP/UDP, RAII socket wrappers, binary message framing, parsing and serialization, NAT, port forwarding, firewall configuration.",
+          "text": "WinSock2, TCP/UDP, RAII sockets, binary framing, NAT, port forwarding.",
           "style": "body"
         }
       ]
@@ -316,11 +295,14 @@
           "style": "body_italic"
         },
         {
+          "type": "break"
+        },
+        {
           "text": "Stack:",
           "style": "body_bold"
         },
         {
-          "text": " C++, Protobuf, IPC, ETW, Windows services, CMake, Conan, GitLab CI/CD",
+          "text": " C++, ETW, IPC, Protobuf, Windows services, CMake, Conan, GitLab CI/CD",
           "style": "body"
         }
       ]
@@ -425,7 +407,7 @@
       },
       "runs": [
         {
-          "text": "Architected an isolated ETW library with RAII-based session/provider management and injected event sinks, separating ETW lifecycle concerns from the service's IPC and event-dispatching stack.",
+          "text": "Designed an isolated ETW library with RAII session management and injected event sinks, decoupling ETW lifecycle from IPC dispatch.",
           "style": "body"
         }
       ]
@@ -440,7 +422,7 @@
       },
       "runs": [
         {
-          "text": "Designed asynchronous event processing and automatic ETW session recovery; secured Session 0 via a restricted virtual account and Windows DACL/ACE controls.",
+          "text": "Implemented async event processing and ETW recovery; secured Session 0 with a restricted account and Windows DACL/ACE controls.",
           "style": "body"
         }
       ]
@@ -455,7 +437,7 @@
       },
       "runs": [
         {
-          "text": "Automated CLI-based verification of the ETW library and service, exposing concurrency defects, deadlocks, and an ETW session GUID collision that could have suppressed events on some users' systems.",
+          "text": "Automated CLI verification, finding concurrency defects, deadlocks, and an ETW session GUID collision.",
           "style": "body"
         }
       ]
@@ -482,11 +464,14 @@
           "style": "body_italic"
         },
         {
+          "type": "break"
+        },
+        {
           "text": "Stack:",
           "style": "body_bold"
         },
         {
-          "text": " C++, Unreal Engine 4.27, Nintendo SDK, memory optimization",
+          "text": " C++, UE 4.27, Nintendo SDK, memory optimization",
           "style": "body"
         }
       ]
