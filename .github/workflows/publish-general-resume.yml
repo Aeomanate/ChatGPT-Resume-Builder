@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: read
 
 jobs:
   publish:
@@ -45,14 +46,45 @@ jobs:
           libreoffice --headless --convert-to pdf --outdir output output/resume.docx
           test -s output/resume.pdf
           echo "[pdf] Generated output/resume.pdf"
-      - name: Publish a release for this main commit
+      - name: Prepare release notes from the merged dev PR
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          echo "[release] Resolving the dev-to-main PR for $GITHUB_SHA"
+          associated_prs="$(gh api -H 'Accept: application/vnd.github+json' "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls")"
+          pr_number="$(jq -r '[.[] | select(.base.ref == "main" and .head.ref == "dev" and .merged_at != null)] | if length == 0 then empty else max_by(.merged_at).number end' <<<"$associated_prs")"
+          test -n "$pr_number" || { echo "[release] ERROR: no merged dev-to-main PR is associated with $GITHUB_SHA"; exit 1; }
+          pr_body="$(gh pr view "$pr_number" --json body --jq .body)"
+          release_table="$(awk '
+            /^\|/ { started=1; print; next }
+            started { exit }
+          ' <<<"$pr_body")"
+          table_rows="$(grep -c '^|' <<<"$release_table" || true)"
+          (( table_rows >= 3 )) || { echo "[release] ERROR: dev PR #$pr_number has no complete first changes table"; exit 1; }
+          {
+            echo "Changes included in this release (dev → main):"
+            echo
+            printf '%s\n' "$release_table"
+          } > "$RUNNER_TEMP/release-notes.md"
+          echo "[release] Using the first changes table from PR #$pr_number"
+
+      - name: Create or update the release for this main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
           tag="general-resume-${GITHUB_RUN_NUMBER}"
           title="General resume — ${GITHUB_SHA:0:7}"
+          asset="AeoCurResumeBuilder/output/resume.pdf"
           echo "[release] Publishing $tag from $GITHUB_SHA"
-          gh release create "$tag" AeoCurResumeBuilder/output/resume.pdf \
-            --title "$title" \
-            --notes "General resume PDF generated from main at commit $GITHUB_SHA." \
-            --target "$GITHUB_SHA"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "[release] Existing release found; updating its notes and PDF for this rerun"
+            gh release edit "$tag" --title "$title" --notes-file "$RUNNER_TEMP/release-notes.md"
+            gh release upload "$tag" "$asset" --clobber
+          else
+            gh release create "$tag" "$asset" \
+              --title "$title" \
+              --notes-file "$RUNNER_TEMP/release-notes.md" \
+              --target "$GITHUB_SHA"
+          fi
