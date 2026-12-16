@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++ software engineer with 4+ years of commercial experience, including 3+ years in C++ roles across Windows systems and game development. At SoftServe, designed an isolated ETW library and Windows-service components; at Gameloft, led 5 major features across 3 updates for a commercial Nintendo Switch game.",
+          "text": "C++ engineer with 4+ years in commercial software, including 3+ years in C++ roles. Focused on Windows systems, multithreading, and maintainable C++ architecture.",
           "style": "body"
         }
       ]
@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "Can contribute to maintainable C++ systems through architecture, concurrency debugging, automated verification, and disciplined documentation. Experienced with GoogleTest, requirements-to-publishing workflows, regular code reviews (including AI-assisted changes), and cross-functional collaboration.",
+          "text": "At SoftServe, designed an isolated ETW library and Windows-service components; at Gameloft, led 5 features across 3 Nintendo Switch updates. Bring concurrency debugging, automated verification, and technical documentation.",
           "style": "body"
         }
       ]
@@ -202,7 +202,7 @@
       ],
       "value": [
         {
-          "text": "C++98–C++26, OOP, STL, RAII, multithreading, mutexes, condition variables, atomics, Boost, Protobuf, Qt, CMake, Conan.",
+          "text": "C++98–C++26, OOP, STL, RAII, multithreading, mutexes, condition variables, atomics, Boost, Protobuf.",
           "style": "body"
         }
       ]
@@ -223,7 +223,7 @@
       ],
       "value": [
         {
-          "text": "Requirements-to-publishing SDLC, regular code reviews (including AI-assisted changes), dependency injection, design patterns (ongoing study), UML diagram reading, technical documentation.",
+          "text": "Requirements-to-publishing SDLC, regular code reviews (including AI-assisted changes), dependency injection, design-pattern study, UML diagram reading, documentation.",
           "style": "body"
         }
       ]
@@ -265,7 +265,7 @@
       ],
       "value": [
         {
-          "text": "GoogleTest, unit testing, CLI-based verification, Python scripting, Git, GitLab CI/CD, multi-repository workflows.",
+          "text": "GoogleTest, CLI verification, Python scripting, Git, GitLab CI/CD, CMake, Conan.",
           "style": "body"
         }
       ]
@@ -286,7 +286,7 @@
       ],
       "value": [
         {
-          "text": "WinSock2, TCP/UDP connections, RAII socket wrappers, binary message framing, parsing, serialization, NAT, port forwarding, firewall exclusions.",
+          "text": "WinSock2, TCP/UDP, RAII sockets, binary framing/serialization, NAT, port forwarding.",
           "style": "body"
         }
       ]
@@ -407,7 +407,7 @@
       },
       "runs": [
         {
-          "text": "Diagnosed a focus-switch race affecting profile switching and directed migration from unreliable Windows hooks to Microsoft-recommended ETW, retaining hooks/WMI as fallback paths.",
+          "text": "Diagnosed a profile-switch race and led migration from unreliable hooks to ETW, retaining hooks/WMI as fallbacks.",
           "style": "body"
         }
       ]
