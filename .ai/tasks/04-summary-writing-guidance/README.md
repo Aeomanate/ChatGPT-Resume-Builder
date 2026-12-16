@@ -10,26 +10,36 @@ Substantial
 
 ## Context and constraints
 
-- The existing policy required tailored summaries to explain candidate fit and concrete value, but did not define a practical writing or review method.
-- PR #5 owns vacancy-specific resume content. This task changes reusable resume-content policy and generation procedure only.
-- Do not change the current resume content, generator implementation, formatting definitions or document layout.
+- The previous guidance left paragraph count flexible and did not define vacancy keyword scoring or adjacent-experience disclosure.
+- PR #5 owns vacancy-specific resume content. This task changes reusable summary policy and generation procedure, and includes the requested career-direction sentence in the authoritative general baseline.
+- Preserve the complete general experience baseline; update only its summary paragraph. Do not change vacancy-specific resume content, generator implementation, formatting definitions or document layout.
+- The summary must have exactly three ordered paragraphs, include evidence-based keyword coverage, selectively surface omitted experience that could support adjacent work, and include the candidate's stated career direction in paragraph 3.
+- The percentage must link directly to its calculation paragraph.
 
 ## Acceptance criteria
 
-- The resume-content standard defines the summary's purpose, evidence selection, role-specific value, prose quality and common failure patterns.
-- The generation workflow gives a clear drafting sequence and an independent summary review gate.
-- The guidance preserves flexibility in paragraph count and does not force a rigid template.
-- The change leaves resume content and document formatting untouched.
+- The resume-content standard requires exactly three paragraphs: candidate identity; evidence-based hiring case and keyword coverage; relevant skills, adjacent experience and the candidate's stated career direction.
+- The authoritative general resume summary includes a concise career-direction sentence about long-term engineering work, production-scale system design, increasing technical ownership and a credible path toward Lead Engineer or Software Architect responsibilities.
+- The standard defines reproducible weighted vacancy keyword coverage, evidence scoring, formula and limitations.
+- The summary percentage is a clickable link to the exact keyword-coverage calculation section in the resume-content standard.
+- The generation workflow requires complete vacancy and baseline review, supporting-source review, criterion-to-evidence mapping, targeted questions and an explicit no-generation gate for unresolved material gaps.
+- The workflow requires a tailoring report for retained, compressed and omitted content, criterion-level coverage, material gaps and adjacent experience surfaced in the summary.
+- The standard and workflow require a final marketing-quality review that removes self-disqualifying gap commentary from resume content while preserving factual accuracy; gap analysis stays in the tailoring report.
+- The general baseline summary changes only to include the requested career direction; vacancy-specific content, generator code, formatting definitions and document layout remain unchanged.
 
 ## Subtasks
 
-- [x] Inspect existing summary guidance | Confirm the gap between the fit/value requirement and the missing writing method.
-- [x] Implement summary writing guidance | Add summary quality policy and a practical drafting/review sequence.
-- [x] Remove duplicate summary guidance | Keep quality criteria in the standard and make the workflow procedural.
-- [x] Validate documentation and target checks | Markdown links, English policy, semantic inputs, changed-document repetition and PR CI passed.
-- [x] Stack beneath resume-fit | PR #5 targets this lower branch through a merge commit; its vacancy-specific diff remains separate.
-- [x] Record actual PR allocation | Point the task record to the created lower PR #11.
+- [x] Record task and scope | Capture the summary policy and generation requirements.
+- [x] Enforce three-paragraph summary | Define fixed paragraph order and required content.
+- [x] Define vacancy keyword coverage | Specify criteria, weights, evidence scores, formula and limitations.
+- [x] Link keyword coverage | Require the percentage run to link directly to the calculation paragraph.
+- [x] Document source review and questions | Require complete baseline/supporting-source review and targeted clarification before generation.
+- [x] Remove self-disqualifying language | Keep vacancy-gap analysis outside the marketing resume and add a final quality gate.
+- [x] Add career direction to the baseline summary | Require one positive, goal-framed sentence in paragraph 3 and preserve the distinction between aspiration and experience.
+- [x] Fix workflow step numbering | Keep the tailoring procedure's ordered steps sequential.
+- [x] Validate documentation and target checks | Markdown links, English policy, semantic inputs, changed-document repetition and CI.
 
 ## Pull-request allocation
 
-- PR #11: summary policy and generation workflow; PR #5 remains the vacancy-specific top PR and depends on this branch.
+- PR #18: reusable summary policy, generation workflow and concise general-baseline career direction.
+- PR #5: vacancy-specific resume-fit remains separate and is retargeted to dev after this policy PR merges.
