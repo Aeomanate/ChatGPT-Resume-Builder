@@ -23,6 +23,9 @@
 - For game-development vacancies, summarize SoftServe where appropriate and emphasize game-development work.
 - For systems/software vacancies, summarize game-development work where appropriate and emphasize SoftServe.
 - Identify responsibilities, project targets, qualifications, and ATS terms before editing. Preserve relevant terms and verify the final content against the vacancy.
+- Every tailored summary must explain both why the candidate fits and what concrete value they can bring, with claims tied to evidence.
+- A third summary row may express the candidate's motivation and expectations in their own concise voice and include a transparent, evidence-based vacancy-fit percentage. State the scoring basis and treat the percentage as a requirement-match estimate, never a hiring probability. Keep this row only in the tailored copy.
+- Provide a concise tailoring comparison outside the resume: retained, compressed/combined, and omitted evidence, with vacancy-based reasons for meaningful omissions.
 - Cut or summarize only information that is less relevant to the specific vacancy; do not alter the comprehensive baseline to make a tailored output fit one page.
 - Preserve proficiency qualifiers such as basic, introductory, and limited. Never turn exposure or personal use into professional experience.
 
