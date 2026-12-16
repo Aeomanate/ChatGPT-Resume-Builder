@@ -18,7 +18,7 @@ Keep the repository baseline complete and detailed; it is not optimized for one 
 4. Use one page when requested or strategically appropriate, but do not force it by deleting relevant evidence. A one-paragraph summary is only one possible layout choice.
 5. Preserve accurate claims and proficiency qualifiers. Never invent experience or overstate proficiency.
 6. Generate DOCX and PDF. Include a separate tailoring report listing retained, compressed/combined, and omitted content with reasons, plus whether the one-page target was achieved.
-7. Prepare a concise cover letter only when explicitly requested.
+7. Prepare a concise cover letter only when explicitly requested. The cover letter is plain text in ordinary Word paragraphs with untouched default Word settings: no title/headline, name or contact block, address/date, subject line, header/footer, tables, logos, decorative styling, or separate signature block; include only the letter body and do not customize fonts, margins, or paragraph spacing.
 
 ## Build
 
