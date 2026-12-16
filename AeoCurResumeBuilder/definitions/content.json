@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "At SoftServe, I designed an isolated ETW library and extended a Windows service using RAII, asynchronous processing and least-privilege Session 0 controls. I contributed 8 architectures and 15 design documents; CLI verification exposed concurrency defects, deadlocks and an ETW session GUID collision. This evidence covers ",
+          "text": "At SoftServe, I designed an isolated ETW library and extended a Windows service with RAII, asynchronous processing and least-privilege Session 0 controls. I contributed 8 architectures and 15 design documents; CLI testing exposed concurrency defects, deadlocks and an ETW session collision. ",
           "style": "body"
         },
         {
@@ -155,7 +155,7 @@
           "link": "https://github.com/Aeomanate/ChatGPT-Resume-Builder/blob/main/.ai/standards/resume-content.md#vacancy-keyword-coverage"
         },
         {
-          "text": ". I can apply this systems-engineering experience to C++ products where reliability, diagnostics and controlled access matter.",
+          "text": ".",
           "style": "body"
         }
       ]
