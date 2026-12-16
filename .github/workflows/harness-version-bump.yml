@@ -7,8 +7,7 @@ on:
     - cron: "17 3 * * *"
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: harness-version-bump
@@ -18,15 +17,28 @@ jobs:
   bump:
     if: github.repository == 'Aeomanate/ChatGPT-Resume-Builder'
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
+      - name: Require a workflow-triggering repository token
+        env:
+          BUMP_TOKEN: ${{ secrets.HARNESS_BUMP_TOKEN }}
+        run: |
+          if [[ -z "$BUMP_TOKEN" ]]; then
+            echo "[harness-bump] ERROR: configure HARNESS_BUMP_TOKEN (fine-grained token with Contents and Pull requests read/write) so bot-created PRs trigger normal consumer CI."
+            exit 1
+          fi
+
       - name: Checkout consumer repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          token: ${{ secrets.HARNESS_BUMP_TOKEN }}
 
       - name: Create or update Harness bump PR
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.HARNESS_BUMP_TOKEN }}
         run: |
           set -euo pipefail
           branch="automation/bump-harness"
