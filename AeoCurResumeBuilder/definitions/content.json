@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++ engineer with 4+ years in commercial software, including 3+ years in C++ roles. Focused on Windows systems, multithreading, and maintainable C++ architecture.",
+          "text": "C++ engineer with 4+ years in commercial software, including 3+ years in C++ roles.",
           "style": "body"
         }
       ]
@@ -223,7 +223,7 @@
       ],
       "value": [
         {
-          "text": "Requirements-to-publishing SDLC, regular code reviews (including AI-assisted changes), dependency injection, design-pattern study, UML diagram reading, documentation.",
+          "text": "Requirements-to-publishing SDLC, dependency injection, design-pattern study.",
           "style": "body"
         }
       ]
@@ -245,6 +245,27 @@
       "value": [
         {
           "text": "ETW, Sleepy Profiler, static/dynamic analyzers, concurrency and deadlock investigation.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p09b",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Reviews & Documentation",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "Regular code reviews, AI-assisted change review, UML diagram reading, technical documentation.",
           "style": "body"
         }
       ]
