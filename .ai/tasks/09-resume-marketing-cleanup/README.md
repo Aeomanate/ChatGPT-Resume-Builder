@@ -29,6 +29,7 @@ Substantial
 
 ## Subtasks
 
+- [x] Polish general experience wording and remove low-value details | Replace awkward phrases, duplicates and unclear bullets with concise evidence.
 - [x] Correct general resume positioning and weak skill wording | Set one headline and replace generic copy with evidenced claims.
 - [x] Remove vacancy-gap language and strengthen evidenced security/C++ skills in `resume-fit` | Keep all gaps in the tailoring report and preserve evidence limits.
 - [ ] Build both resumes and inspect DOCX/PDF content and layout | Check text parity, rendered pages, links and page flow.
