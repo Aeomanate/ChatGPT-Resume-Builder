@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++ Software Engineer with 4+ commercial years since 2021, including 3+ years in C++ roles across Windows systems and commercial game development. Experienced in Windows services, ETW, IPC, asynchronous event processing, concurrency debugging, architecture, automated verification, and technical documentation. Master’s degree in Applied Mathematics; builds AI-assisted workflows with reusable task roles and verification.",
+          "text": "C++ Software Engineer with 4+ commercial years since 2021, including 3+ years in C++ roles. Experienced in Windows services, ETW, IPC, asynchronous processing, concurrency debugging, architecture, verification, and technical documentation. Master’s in Applied Mathematics; builds AI-assisted workflows with reusable task roles.",
           "style": "body"
         }
       ]
@@ -155,7 +155,7 @@
       ]
     },
     {
-      "id": "p07",
+      "id": "p08",
       "kind": "skill",
       "style": "skill",
       "label": [
