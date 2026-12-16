@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "At SoftServe, I designed Windows service components and an isolated ETW library, and built CLI verification that exposed concurrency defects and deadlocks. Earlier, I delivered C++ gameplay features for Nintendo Switch and Python automation that reduced manual order processing.",
+          "text": "I build Windows services, ETW tooling and Python automation, and investigate concurrency and reliability defects.",
           "style": "body"
         }
       ]
@@ -198,6 +198,27 @@
       ]
     },
     {
+      "id": "p08",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Game Dev",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "Unreal Engine 4.27, Blueprints, Nintendo SDK, SFML, pygame.",
+          "style": "body"
+        }
+      ]
+    },
+    {
       "id": "p09",
       "kind": "skill",
       "style": "skill",
@@ -213,7 +234,7 @@
       ],
       "value": [
         {
-          "text": "C++ (legacy and modern codebases), OOP, STL, multithreading, mutexes, condition variables, atomics, GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp.",
+          "text": "C++ (legacy and modern codebases), OOP, STL, multithreading, GTest, Boost, Protobuf, Qt, CMake, Conan.",
           "style": "body"
         }
       ]
