@@ -33,6 +33,32 @@
 - Do not invent generic traits, clichés, self-praise, unsupported claims, tool inventories or empty phrases such as "bring [list of skills]". Do not copy vacancy wording as if it were candidate evidence.
 - The third paragraph is not a dumping ground for every omitted item. Mention only adjacent experience that could credibly broaden the candidate's usefulness; keep unrelated omissions in the tailoring report with reasons.
 
+## Vacancy keyword coverage
+
+- The percentage is a transparent, evidence-based coverage estimate, not an ATS score, overall suitability rating, hiring probability or claim that the candidate meets every requirement.
+- Extract distinct, material criteria from the vacancy and group duplicates and equivalent terms so the same requirement is not counted more than once. Include required qualifications, core responsibilities and preferred qualifications; exclude generic wording and incidental company language.
+- Weight each must-have qualification at 2 points, each core responsibility at 1.5 points and each preferred qualification at 1 point.
+- Score each criterion as 1.0 when directly supported by documented experience or a well-established equivalent term, 0.5 when only partially supported by adjacent evidence, and 0 when unsupported or unknown. Do not count a keyword merely because it appears in a source; evidence must support the underlying capability.
+- Calculate: earned weighted points divided by total possible weighted points, multiplied by 100; round to the nearest whole percent. Preserve the category breakdown and evidence/gap mapping in the tailoring report.
+- Keep the percentage consistent between the summary and tailoring report. Explain material gaps separately; a high coverage percentage must not conceal a missing mandatory requirement.
+- If the vacancy does not distinguish must-have, responsibility and preferred criteria, classify conservatively from its wording. Ask the user when a material classification or evidence level cannot be resolved from available sources.
+
+## Document style and layout
+
+- Preserve the established document style. Ordinary vacancy tailoring edits semantic content and uses existing named styles; it does not change page geometry, margins, typography, colors, spacing, indentation, numbering or table layout.
+- Use AeoCurResumeBuilder/definitions/content.json for semantic content and AeoCurResumeBuilder/definitions/formatting.json for named styles and page layout.
+- Keep every skill category label concise and on one line. Never split a category name to preserve a long label.
+- Keep the measured label column within 30% of available content width. Prefer shortening a label over reducing value text or widening the column.
+- Reject skill-table rows whose final visual line occupies less than 50% of the complete row width; when label and value share the first line, measure both cells together. Apply the same 50% minimum to final lines of headline, summary, experience headings, bullets and education paragraphs.
+- Reject single-line skill values occupying more than 90% of the available value-column width to preserve rendering headroom. Shorten redundant wording while preserving relevant technologies and proficiency qualifiers; do not widen columns or reduce font size.
+- When a final line is sparse, regroup related skill terms within a row or compact the paragraph without filler, font reduction, page-geometry changes or column widening. Add a separate skill row only for a meaningful category.
+- Do not delete relevant bullets solely to improve row count.
+
+## Generated documents
+
+- The user reviews generated documents. Do not automatically render, extract text from, count elements in or visually inspect generated DOCX/PDF files.
+- Do not patch generated OOXML manually as a substitute for editing semantic content and rebuilding.
+- A visual issue identified by the user is corrected in the generator, then the document is regenerated.
 ## Document style and layout
 
 - Preserve the established document style. Ordinary vacancy tailoring edits semantic content and uses existing named styles; it does not change page geometry, margins, typography, colors, spacing, indentation, numbering or table layout.
