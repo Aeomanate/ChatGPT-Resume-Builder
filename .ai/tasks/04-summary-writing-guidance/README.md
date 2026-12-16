@@ -28,13 +28,15 @@ Substantial
 
 - [x] Inspect existing summary guidance | Confirmed that paragraph count, keyword scoring and adjacent-experience disclosure were not enforced.
 - [x] Record task scope and allocation | Updated acceptance criteria and assigned the policy change beneath resume-fit.
-- [ ] Enforce three-paragraph summary | Define the fixed paragraph order and required content.
-- [ ] Define vacancy keyword coverage | Specify evidence mapping, weights, formula and limitations.
-- [ ] Document source review and questions | Require baseline/supporting-source review and targeted clarification before generation.
-- [ ] Validate documentation and target checks | Run link, language, repetition and relevant target checks; inspect the final diff.
-- [ ] Stack policy beneath resume-fit | Keep reusable policy in a lower PR and preserve resume-fit as the top branch.
+- [x] Enforce three-paragraph summary | Define the fixed paragraph order and required content.
+- [x] Define vacancy keyword coverage | Specify evidence mapping, weights, formula and limitations.
+- [x] Document source review and questions | Require baseline/supporting-source review and targeted clarification before generation.
+- [x] Validate documentation and target checks | Run link, language, repetition and relevant target checks; inspect the final diff.
+- [x] Stack policy beneath resume-fit | Keep reusable policy in a lower PR and preserve resume-fit as the top branch.
+- [ ] Integrate merged policy into resume-fit | After PR #12 merges, merge main into resume-fit and rerun top-PR checks.
 
 ## Pull-request allocation
 
 - PR #11: original summary guidance, merged into main.
-- New policy change: PR #12 (planned); PR #5 remains the vacancy-specific resume-fit top PR.
+- PR #12: this reusable three-paragraph summary and keyword-coverage policy; draft, targeting main.
+- PR #5: vacancy-specific resume-fit top PR; currently targets the PR #12 branch.
