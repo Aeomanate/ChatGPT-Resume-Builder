@@ -23,6 +23,7 @@ Substantial
 - The summary percentage is a clickable link to the exact keyword-coverage calculation section in the resume-content standard.
 - The generation workflow requires complete vacancy and baseline review, supporting-source review, criterion-to-evidence mapping, targeted questions and an explicit no-generation gate for unresolved material gaps.
 - The workflow requires a tailoring report for retained, compressed and omitted content, criterion-level coverage, material gaps and adjacent experience surfaced in the summary.
+- The standard and workflow require a final marketing-quality review that removes self-disqualifying gap commentary from resume content while preserving factual accuracy; gap analysis stays in the tailoring report.
 - No resume content, generator implementation, formatting definitions or document layout is changed.
 
 ## Subtasks
@@ -31,6 +32,7 @@ Substantial
 - [x] Define vacancy keyword coverage | Specify criteria, weights, evidence scores, formula and limitations.
 - [x] Link keyword coverage | Require the percentage run to link directly to the calculation paragraph.
 - [x] Document source review and questions | Require complete baseline/supporting-source review and targeted clarification before generation.
+- [x] Remove self-disqualifying language | Keep vacancy-gap analysis outside the marketing resume and add a final quality gate.
 - [x] Validate documentation and target checks | Markdown links, English policy, semantic inputs, changed-document repetition and CI.
 - [x] Stack beneath resume-fit | Keep reusable policy as the lower PR and preserve PR #5 as the vacancy-specific top PR.
 
