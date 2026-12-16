@@ -8,7 +8,7 @@ A semantic, standard-library-only DOCX resume generator. It creates a new Word d
 - definitions/formatting.json is the authoritative page, paragraph-style, run-style, numbering, table, and font configuration.
 - definitions/assets/fonts/ contains the four Nunito Sans font faces used by the generator.
 
-Keep the repository content complete and detailed. It is not optimized for one vacancy and has no fixed page target.
+Keep the repository baseline complete and detailed. It is not optimized for one vacancy and has no fixed page target. The general summary should cover professional scope, team contribution, and evidence-backed soft skills such as proactive ownership, initiative, adaptability, clear communication, feedback receptiveness, and international/multicultural collaboration. A third summary row may be added only to a vacancy-specific copy for the candidate's short motivation/expectations and an evidence-based fit estimate; never store vacancy-specific words, cuts, scores, or expectations in the baseline.
 
 ## Vacancy-tailoring workflow
 
