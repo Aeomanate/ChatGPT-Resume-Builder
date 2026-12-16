@@ -37,6 +37,18 @@ Substantial
 - [x] Refresh Harness pin | Map bot-authored submodule update commits to this task.
 - [x] Validate Harness CI on dev | Confirm branch and PR checks retain the existing reusable workflow.
 - [ ] Validate release boundary | Confirm only dev-to-main publishes one release with the first changes table.
+- [ ] Define vacancy branch lifecycle | Use one persistent branch per company/vacancy under the approved domain taxonomy; keep feature branches disposable.
+
+## Follow-up requirements
+
+- Every vacancy fit gets its own persistent branch; do not stack multiple companies or vacancies on one branch.
+- Branch shape: `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
+- Before branch creation, check the company's business and the vacancy's actual role domain, then propose the domain tag for user approval.
+- Maintain a short domain catalogue with descriptions and selection guidance; add a new tag only after proposing it.
+- Closing a vacancy PR must not delete its tailoring branch. Only ordinary feature branches are eligible for cleanup; never delete `main`, `dev`, `resume-fit` or any `resume-tailoring/*` branch.
+- After the user submits a resume for a new cycle, close the previous vacancy PR without merging, preserve its branch, and review the current `dev` state.
+- Changes intended for `dev` always go through focused feature PRs; never push directly to `dev`. Accumulate accepted feature PRs in `dev`, then update the existing `dev → main` release PR.
+- Check active and archived task records before creating a task; prefer adding a subtask to this branch/release workflow task when scope matches.
 
 ## Pull-request allocation
 
