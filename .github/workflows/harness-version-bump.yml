@@ -21,24 +21,25 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - name: Require a workflow-triggering repository token
+      - name: Report automation token mode
         env:
           BUMP_TOKEN: ${{ secrets.HARNESS_BUMP_TOKEN }}
         run: |
           if [[ -z "$BUMP_TOKEN" ]]; then
-            echo "[harness-bump] ERROR: configure HARNESS_BUMP_TOKEN (fine-grained token with Contents and Pull requests read/write) so bot-created PRs trigger normal consumer CI."
-            exit 1
+            echo "[harness-bump] HARNESS_BUMP_TOKEN is not configured; using GITHUB_TOKEN. GitHub may require approval before checks run on the created PR."
+          else
+            echo "[harness-bump] using configured repository-scoped automation token"
           fi
 
       - name: Checkout consumer repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          token: ${{ secrets.HARNESS_BUMP_TOKEN }}
+          token: ${{ secrets.HARNESS_BUMP_TOKEN || github.token }}
 
       - name: Create or update Harness bump PR
         env:
-          GH_TOKEN: ${{ secrets.HARNESS_BUMP_TOKEN }}
+          GH_TOKEN: ${{ secrets.HARNESS_BUMP_TOKEN || github.token }}
         run: |
           set -euo pipefail
           branch="automation/bump-harness"

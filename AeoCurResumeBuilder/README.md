@@ -39,3 +39,9 @@ The repository-level build scripts run tests before generating the DOCX. The use
 - Input schemas and references are validated before generation; unsupported numbering levels, malformed list references, missing styles, invalid links and incomplete font definitions fail with actionable errors.
 
 Project-wide content and document policy lives in the root standards index. Vacancy intake and tailoring procedure lives in the root workflow index.
+
+## Semantic editing
+
+Each paragraph has a stable ID, semantic kind and named paragraph style. Ordinary paragraphs contain ordered inline runs; skill rows store label and value runs separately. Text runs refer to named character styles; tabs and line breaks are explicit elements; hyperlinks store their destination; list items identify a semantic list group.
+
+Edit ordinary paragraph text in `runs[].text` and skill text in `label[].text` or `value[].text`. Do not edit formatting definitions for ordinary vacancy tailoring. Add a paragraph only when needed to represent relevant evidence, using existing or deliberately defined semantic and named styles.
