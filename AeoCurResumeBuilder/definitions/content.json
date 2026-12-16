@@ -202,7 +202,7 @@
       ],
       "value": [
         {
-          "text": "C++98–C++26, C, OOP, STL, RAII, Boost, Protobuf, standard-library use and modern language features.",
+          "text": "C++98–C++26 (11/14/17), C, OOP, STL, RAII, Boost, Protobuf, modern standard library.",
           "style": "body"
         }
       ]
@@ -370,7 +370,7 @@
       ],
       "value": [
         {
-          "text": "Unreal Engine 4.27, Nintendo SDK, memory optimization, C++ gameplay systems.",
+          "text": "Unreal Engine 4.27, Nintendo SDK, Qt, memory optimization, C++ gameplay systems.",
           "style": "body"
         }
       ]
