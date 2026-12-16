@@ -23,10 +23,11 @@
    - **Paragraph 1 — Who I am:** role identity, relevant specialization and verified experience context.
    - **Paragraph 2 — Why hire me:** strongest documented evidence, the concrete contribution it supports and the vacancy keyword-coverage percentage.
    - **Paragraph 3 — Skills and adjacent experience:** relevant skill groups in prose, plus a short, selective mention of omitted/compressed roles or experience that could support adjacent or future delegated work.
-5. Review the summary independently. Confirm there are exactly three paragraphs in the required order; each claim is evidenced; the percentage matches the report; the third paragraph mentions only useful adjacent background; and no paragraph is a generic trait list, tool inventory or duplicate of the skills/experience sections. Revise until it meets the [resume-content standard](../standards/resume-content.md).
-6. Compare a semantic inventory against the complete baseline and vacancy. Classify each material item as retained, compressed/combined or omitted; every meaningful omission needs a vacancy-based reason. Separately identify omitted roles or experience worth briefly surfacing as adjacent capabilities in paragraph 3.
-7. Treat one page as optional. Do not remove relevant evidence merely to meet a page target.
-8. Read the complete layout diagnostic from the generator and resolve every reported paragraph ID. Passing unit tests or converting DOCX to PDF does not prove skill rows are balanced.
+5. Make the percentage in summary paragraph 2 a clickable link to the canonical [vacancy keyword coverage calculation](../standards/resume-content.md#vacancy-keyword-coverage); link the percentage run itself using its `link` property.
+6. Review the summary independently. Confirm there are exactly three paragraphs in the required order; each claim is evidenced; the percentage matches the report; the third paragraph mentions only useful adjacent background; and no paragraph is a generic trait list, tool inventory or duplicate of the skills/experience sections. Revise until it meets the [resume-content standard](../standards/resume-content.md).
+7. Compare a semantic inventory against the complete baseline and vacancy. Classify each material item as retained, compressed/combined or omitted; every meaningful omission needs a vacancy-based reason. Separately identify omitted roles or experience worth briefly surfacing as adjacent capabilities in paragraph 3.
+8. Treat one page as optional. Do not remove relevant evidence merely to meet a page target.
+9. Read the complete layout diagnostic from the generator and resolve every reported paragraph ID. Passing unit tests or converting DOCX to PDF does not prove skill rows are balanced.
 
 ## Delivery
 
