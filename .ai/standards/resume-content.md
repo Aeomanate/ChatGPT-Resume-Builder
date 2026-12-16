@@ -24,13 +24,14 @@
 
 ## Summary quality
 
-- Treat the summary as the resume's opening value proposition for the target role, not as a profile label, chronological career recap or compressed skills list.
-- Open with a clear professional identity and the specialization most relevant to the vacancy. Years of experience may support the positioning when accurate and useful, but must not be the whole opening message.
-- Select only the strongest one or two evidence points from the experience section. Prefer concrete scope, ownership, results or technical problems solved when documented; connect that evidence to what the vacancy needs.
-- Make the candidate's likely contribution explicit and specific to the role. Explain what the demonstrated experience enables the candidate to deliver rather than appending a list of capabilities.
-- Write natural, confident, complete prose. Avoid generic traits, clichés, self-praise, unsupported claims, tool inventories, empty phrases such as "bring [list of skills]", and wording copied from the skills section or experience bullets.
-- Keep the summary concise, usually two or three sentences across one or two compact paragraphs. Choose paragraph breaks for clarity; neither a single paragraph nor a fixed sentence count is mandatory.
-- Every tailored summary must explain both why the candidate fits and what concrete value they can bring, supported by experience rather than generic traits.
+- The summary is a three-paragraph opening value proposition. Keep exactly three distinct paragraphs in this order; do not merge them or add a fourth summary paragraph.
+- Paragraph 1 — **Who I am:** state the candidate's professional identity, target-relevant specialization and verified experience level/duration where useful. Lead with the role identity, not a generic adjective or a bare years-of-experience claim.
+- Paragraph 2 — **Why hire me:** connect the strongest one or two documented proof points to the vacancy's main needs and state the concrete contribution those experiences enable. Include the calculated vacancy keyword-coverage percentage in this paragraph, clearly labelled as keyword coverage.
+- Paragraph 3 — **Skills and adjacent experience:** summarize the most relevant skill groups in natural prose without reproducing the skills section. Briefly mention selected roles or experience omitted/compressed elsewhere when they provide transferable value for plausible adjacent or future assignments; explain the relevance rather than restoring a full career chronology.
+- Keep the three paragraphs concise, readable and vacancy-specific. The summary must complement—not duplicate—the skills rows and experience bullets.
+- Select evidence by strength and relevance: prefer demonstrated ownership, scope, outcomes and technical problems solved. A claim must be supported by the baseline or corroborated supporting material, with its original proficiency qualifier.
+- Do not invent generic traits, clichés, self-praise, unsupported claims, tool inventories or empty phrases such as "bring [list of skills]". Do not copy vacancy wording as if it were candidate evidence.
+- The third paragraph is not a dumping ground for every omitted item. Mention only adjacent experience that could credibly broaden the candidate's usefulness; keep unrelated omissions in the tailoring report with reasons.
 
 ## Document style and layout
 
