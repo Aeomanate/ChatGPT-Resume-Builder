@@ -1,0 +1,58 @@
+name: Publish general resume
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Build and publish general resume PDF
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Run generator tests
+        working-directory: AeoCurResumeBuilder
+        run: python -m unittest discover -s tests -v
+      - name: Build general DOCX
+        working-directory: AeoCurResumeBuilder
+        run: |
+          echo "[resume] Building the unmodified general resume from main"
+          python generate_resume.py
+          test -s output/resume.docx
+          unzip -t output/resume.docx
+      - name: Install embedded resume fonts
+        run: |
+          mkdir -p "$HOME/.local/share/fonts"
+          cp AeoCurResumeBuilder/definitions/assets/fonts/*.ttf "$HOME/.local/share/fonts/"
+          fc-cache -f "$HOME/.local/share/fonts"
+          font_file="$(fc-match -f '%{file}' 'Nunito Sans:style=Regular')"
+          test "$font_file" = "$HOME/.local/share/fonts/NunitoSans-regular.ttf"
+          echo "[pdf-font] Nunito Sans resolves to $font_file"
+      - name: Convert general resume to PDF
+        working-directory: AeoCurResumeBuilder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer
+          libreoffice --headless --convert-to pdf --outdir output output/resume.docx
+          test -s output/resume.pdf
+          echo "[pdf] Generated output/resume.pdf"
+      - name: Publish a release for this main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="general-resume-${GITHUB_RUN_NUMBER}"
+          title="General resume — ${GITHUB_SHA:0:7}"
+          echo "[release] Publishing $tag from $GITHUB_SHA"
+          gh release create "$tag" AeoCurResumeBuilder/output/resume.pdf \
+            --title "$title" \
+            --notes "General resume PDF generated from main at commit $GITHUB_SHA." \
+            --target "$GITHUB_SHA"
