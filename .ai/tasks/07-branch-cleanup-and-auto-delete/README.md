@@ -6,8 +6,8 @@ Clean up the repository branch list. The repository owner will delete obsolete b
 
 ## Context and constraints
 
-- Keep `main` as the release branch, `dev` as the integration branch, and `resume-fit` as the persistent vacancy-specific branch.
-- Never delete or automatically delete those three persistent branches.
+- Keep `main` as the release branch and `dev` as the integration branch. Preserve `resume-fit` and every `resume-tailoring/*` branch as persistent vacancy-specific history.
+- Never delete or automatically delete `main`, `dev`, `resume-fit` or any `resume-tailoring/*` branch.
 - Feature and maintenance PRs target `dev`; the single release PR targets `main`.
 - PR merges remain explicitly authorized by the repository owner. Do not enable automatic PR merging.
 - GitHub's **Automatically delete head branches** setting is a repository setting, not a branch-ruleset rule. Use it for merged feature branches, and use a branch ruleset to protect persistent branches from deletion and force-pushes.
@@ -46,11 +46,12 @@ Needs a separate preservation decision; do not delete as part of the bulk cleanu
 - [ ] Repository owner deletes the ten merged branches listed above.
 - [ ] Repository owner confirms the seven superseded branches contain no work worth retaining, then deletes them.
 - [ ] Review and resolve `layout-spacing` separately.
-- [ ] Keep `main`, `dev` and `resume-fit` present and protected from deletion.
+- [ ] Keep `main`, `dev`, `resume-fit` and every `resume-tailoring/*` branch present and protected from deletion.
+- [ ] Limit automatic post-merge deletion to ordinary feature branches; confirm tailoring branches are excluded by branch protection/ruleset.
 - [ ] Enable GitHub repository setting **Automatically delete head branches** so merged PR source branches are deleted automatically.
 - [ ] Add/update a branch ruleset covering `main`, `dev` and `resume-fit`: prevent deletion and force-pushes; require PR-based changes to `main` and `dev`.
 - [ ] Do not enable auto-merge; each PR merge still requires explicit owner authorization.
-- [ ] Verify the final branch list contains only the three persistent branches and currently active feature branches.
+- [ ] Verify the final branch list retains all persistent release/integration and vacancy-tailoring branches, plus currently active feature branches.
 
 ## Evidence
 
