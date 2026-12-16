@@ -19,6 +19,13 @@ Run from this directory:
 
 The repository-level build scripts run tests before generating the DOCX. The user reviews generated documents; the generator and CI do not render them, extract their text, count their elements or perform visual/page-count checks.
 
+## Engineering boundaries
+
+- Python 3.10+; standard library only unless a dependency is approved.
+- Keep semantic content, formatting definitions, OOXML serialization and package creation separate.
+- Validate input schemas and references before generation, with actionable errors.
+- Tests cover generator behavior, invalid inputs, OOXML relationships, numbering, bookmarks, hyperlinks and embedded-font packaging. Do not add rendered-document checks or text/element-count assertions.
+
 ## Generator design
 
 - Content and formatting are independent inputs.

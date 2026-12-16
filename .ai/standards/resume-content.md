@@ -3,8 +3,8 @@
 ## Authoritative baseline
 
 - AeoCurResumeBuilder/definitions/content.json is the authoritative source for the headline, summary, experience and skills.
-- The baseline is a general software-engineering resume, not a game-development-only profile or vacancy-targeted version.
-- Keep the baseline detailed and preserve its general experience order. Never permanently trim it to fit one page.
+- The baseline is a general software-engineering resume, not a game-development-only profile or vacancy-targeted version. Its positioning stays broad across product development, systems, tooling, automation and AI engineering.
+- Keep the baseline detailed and preserve its general experience order. It has no fixed page target; never permanently trim it to fit one page.
 - Use additional-knowledge notes as supporting evidence; they do not replace the semantic baseline.
 
 ## Evidence and confidentiality
@@ -30,9 +30,9 @@
 - Use AeoCurResumeBuilder/definitions/content.json for semantic content and AeoCurResumeBuilder/definitions/formatting.json for named styles and page layout.
 - Keep every skill category label concise and on one line. Never split a category name to preserve a long label.
 - Keep the measured label column within 30% of available content width. Prefer shortening a label over reducing value text or widening the column.
-- Reject skill-table rows whose final visual line occupies less than 50% of the complete row width. Apply the same 50% minimum to final lines of headline, summary, experience headings, bullets and education paragraphs.
-- Reject single-line skill values occupying more than 90% of the available value-column width.
-- When a final line is sparse, regroup related skill terms or compact the paragraph without filler, font reduction, page-geometry changes or column widening.
+- Reject skill-table rows whose final visual line occupies less than 50% of the complete row width; when label and value share the first line, measure both cells together. Apply the same 50% minimum to final lines of headline, summary, experience headings, bullets and education paragraphs.
+- Reject single-line skill values occupying more than 90% of the available value-column width to preserve rendering headroom. Shorten redundant wording while preserving relevant technologies and proficiency qualifiers; do not widen columns or reduce font size.
+- When a final line is sparse, regroup related skill terms within a row or compact the paragraph without filler, font reduction, page-geometry changes or column widening. Add a separate skill row only for a meaningful category.
 - Do not delete relevant bullets solely to improve row count.
 
 ## Generated documents
