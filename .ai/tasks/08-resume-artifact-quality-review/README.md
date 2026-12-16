@@ -30,6 +30,8 @@ Substantial
 - [x] Add final artifact QA gate | Require candidate-facing and rendered-file inspection before delivery.
 - [x] Align generated-document policy | Remove the blanket inspection prohibition and point to the workflow gate.
 - [ ] Validate workflow wording | Check ownership, links, consistency and PR validation.
+- [x] Enforce strict row occupancy | Reject final-line fills at or below 50% and test the exact boundary.
+- [x] Rephrase MedTech resume | Tighten summary wording and remove the low-value basic networking row.
 
 ## Pull-request allocation
 
