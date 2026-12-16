@@ -21,7 +21,7 @@ Substantial
 - General headline presents one coherent software-engineering identity.
 - General summary uses evidence-led wording rather than generic self-praise.
 - Security skills describe least-privilege service design, restricted virtual accounts, Session 0 isolation and DACL/ACE permissions.
-- Linux skills retain the user's basic proficiency qualifier implicitly in the label and focus on Bash, system tuning, terminal workflows and SSH; omit the Kindle anecdote.
+- Omit the standalone Linux (basic) row from the general resume; Bash remains in Languages, and the Kindle anecdote is excluded.
 - Remove weak claims such as ongoing design-pattern study and mere familiarity with profiling tools.
 - MedTech summary contains no self-disqualifying gap language and retains the accurately calculated 79% vacancy keyword-coverage link.
 - MedTech C++ skill wording does not imply an unverified range of C++ standards.
@@ -35,8 +35,8 @@ Substantial
 - [x] Improve general resume page flow | Remove low-value rows and duplicate bullets so the final role heading stays with its content.
 - [x] Polish general resume positioning, skills and experience | Remove negative or weak copy, clarify evidence and improve page flow.
 - [x] Remove vacancy-gap language and strengthen evidenced security/C++ skills in `resume-fit` | Keep all gaps in the tailoring report and preserve evidence limits.
-- [ ] Build both resumes and inspect DOCX/PDF content and layout | Check text parity, rendered pages, links and page flow.
-- [ ] Review final output against the marketing-quality gate and deliver both formats | Reject weak wording, placeholders and self-disqualifying claims.
+- [x] Build both resumes and inspect DOCX/PDF content and layout | Confirm DOCX/PDF text parity, rendered pages, links, page count and page flow.
+- [x] Review final output against the marketing-quality gate and deliver both formats | Reject weak wording, placeholders and self-disqualifying claims.
 
 ## Pull-request allocation
 
