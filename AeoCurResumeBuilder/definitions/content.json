@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++ Software Engineer with 4+ years of commercial experience since 2021, including 2.5 years in game development and recent Windows systems engineering. Worked on a Windows service and supporting C++ library using ETW, IPC, asynchronous event processing, and concurrency-focused verification. Comfortable owning technical investigations, architecture, implementation, and verification across multi-repository environments.",
+          "text": "C++ engineer with 4+ years of commercial experience across Windows systems and game development. Designed an isolated ETW library and Windows-service components using RAII, IPC, asynchronous event processing, and session recovery; led 5 major features across 3 updates for a commercial Nintendo Switch game.\nCan help the team deliver reliable C++ software by owning technical investigations from root cause through implementation and verification, designing maintainable components, finding concurrency defects and deadlocks, and strengthening testing and engineering documentation. Brings practical experience with multithreading, synchronization, GoogleTest, CMake, Conan, GitLab CI/CD, and responsible AI-assisted development.",
           "style": "body"
         }
       ]
