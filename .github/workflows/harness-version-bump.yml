@@ -46,8 +46,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git fetch origin dev
+          git submodule update --init .harness
+          git -C .harness fetch --tags origin
           dev_pinned_sha="$(git ls-tree origin/dev .harness | awk '{print $3}')"
-          latest_tag="$(git -C .harness ls-remote --tags origin >/dev/null 2>&1; git -C .harness fetch --tags origin >/dev/null; git -C .harness tag --list '[0-9]*.[0-9]*' --sort=-version:refname | head -n 1)"
+          latest_tag="$(git -C .harness tag --list '[0-9]*.[0-9]*' --sort=-version:refname | head -n 1)"
           test -n "$latest_tag" || { echo "[harness-bump] ERROR: no numeric Harness release tag found"; exit 1; }
           latest_sha="$(git -C .harness rev-parse "$latest_tag^{commit}")"
           echo "[harness-bump] dev-pinned=$dev_pinned_sha latest=$latest_tag ($latest_sha)"
