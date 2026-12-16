@@ -258,7 +258,7 @@
       ],
       "value": [
         {
-          "text": "Requirements-to-release SDLC, regular code reviews (including AI-assisted changes), RAII, dependency injection, design patterns, UML diagram reading.",
+          "text": "Requirements-to-release SDLC, regular code reviews (including AI-assisted changes), RAII, dependency injection, ongoing design-pattern study, and UML diagram reading.",
           "style": "body"
         }
       ]
@@ -359,7 +359,7 @@
       ],
       "value": [
         {
-          "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, ETW, Sleepy Profiler, static/dynamic analyzers; familiar with Valgrind and Visual Studio Profiler.",
+          "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, standalone ETW, Sleepy Profiler, static/dynamic analyzers; familiar with Valgrind and Visual Studio Profiler.",
           "style": "body"
         }
       ]
