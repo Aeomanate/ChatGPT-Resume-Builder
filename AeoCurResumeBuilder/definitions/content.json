@@ -192,7 +192,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "C++ Standards",
+          "text": "C++ & Standards",
           "style": "body_bold"
         },
         {
@@ -202,7 +202,7 @@
       ],
       "value": [
         {
-          "text": "C++98–C++26, including C++11/14/17.",
+          "text": "C++98–C++26, including C++11/14/17, OOP, STL, RAII, Boost, Protobuf.",
           "style": "body"
         }
       ]
@@ -234,7 +234,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "C++ Systems",
+          "text": "Concurrency",
           "style": "body_bold"
         },
         {
@@ -244,7 +244,7 @@
       ],
       "value": [
         {
-          "text": "OOP, STL, RAII, multithreading, mutexes, condition variables, atomics, Boost, Protobuf.",
+          "text": "Multithreading, mutexes, condition variables, atomics, synchronization.",
           "style": "body"
         }
       ]
@@ -449,7 +449,7 @@
       },
       "runs": [
         {
-          "text": "Diagnosed a focus-switch race and directed migration from Windows hooks to Microsoft-recommended ETW, retaining hooks/WMI as fallbacks.",
+          "text": "Diagnosed a focus-switch race and led migration from Windows hooks to Microsoft ETW, retaining hooks/WMI as fallbacks.",
           "style": "body"
         }
       ]
