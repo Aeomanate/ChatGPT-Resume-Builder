@@ -181,7 +181,7 @@
       ],
       "value": [
         {
-          "text": "Windows services, ETW, WMI, IPC, Session 0, restricted virtual accounts, least-privilege design, DACL/ACE.",
+          "text": "Windows services, ETW/WMI, IPC, Session 0, restricted accounts, least-privilege DACL/ACE.",
           "style": "body"
         }
       ]
