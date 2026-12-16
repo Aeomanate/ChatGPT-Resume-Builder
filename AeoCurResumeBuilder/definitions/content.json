@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "At SoftServe, designed an isolated ETW library and Windows-service components; at Gameloft, led 5 features across 3 Nintendo Switch updates. Bring concurrency debugging, automated verification, and technical documentation.",
+          "text": "At SoftServe, designed an isolated ETW library and Windows-service components; at Gameloft, led 5 features across 3 Nintendo Switch updates. Bring concurrency debugging, automated verification, technical documentation, and cross-functional collaboration.",
           "style": "body"
         }
       ]
@@ -192,7 +192,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "C++ Ecosystem",
+          "text": "C++ Standards",
           "style": "body_bold"
         },
         {
@@ -202,7 +202,7 @@
       ],
       "value": [
         {
-          "text": "C++98–C++26, OOP, STL, RAII, multithreading, mutexes, condition variables, atomics, Boost, Protobuf.",
+          "text": "C++98–C++26, including C++11/14/17.",
           "style": "body"
         }
       ]
@@ -224,6 +224,27 @@
       "value": [
         {
           "text": "Requirements-to-publishing SDLC, dependency injection, design-pattern study.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p09c",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "C++ Systems",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "OOP, STL, RAII, multithreading, mutexes, condition variables, atomics, Boost, Protobuf.",
           "style": "body"
         }
       ]
@@ -307,7 +328,7 @@
       ],
       "value": [
         {
-          "text": "WinSock2, TCP/UDP, RAII sockets, binary framing/serialization, NAT, port forwarding.",
+          "text": "WinSock2, TCP/UDP, RAII sockets, binary framing/serialization, NAT, port forwarding, firewall exclusions.",
           "style": "body"
         }
       ]
@@ -428,7 +449,7 @@
       },
       "runs": [
         {
-          "text": "Diagnosed a profile-switch race and led migration from unreliable hooks to ETW, retaining hooks/WMI as fallbacks.",
+          "text": "Diagnosed a focus-switch race and directed migration from Windows hooks to Microsoft-recommended ETW, retaining hooks/WMI as fallbacks.",
           "style": "body"
         }
       ]
