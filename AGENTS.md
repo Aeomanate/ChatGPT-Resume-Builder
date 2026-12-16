@@ -4,7 +4,7 @@
 
 1. Read this repository and its instructions before preparing a resume.
 2. Use the provided vacancy to tailor the complete professional-experience baseline through the existing generator.
-3. Prepare a cover letter in the user's style only when explicitly requested. Keep it concise and grounded in documented experience.
+3. Prepare a cover letter only when explicitly requested. Keep it concise, grounded in documented experience, and in the user's direct style. The cover letter must be plain body text in ordinary Word paragraphs using untouched default Word document settings. Do not add a title/headline, name or contact block, address/date block, subject line, header/footer, tables, logos, decorative elements, or a separate signature block; include only the letter text. Do not customize fonts, margins, paragraph spacing, or other Word defaults.
 4. Deliver the generated resume in both DOCX and PDF. Deliver a cover letter separately only when requested.
 
 ## Branch and integration workflow
