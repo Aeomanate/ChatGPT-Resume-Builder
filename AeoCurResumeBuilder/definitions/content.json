@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "Can contribute reliable C++ features, maintainable architecture, and disciplined verification. I take technical issues from root-cause investigation through implementation and testing, with hands-on experience in multithreading, synchronization, GoogleTest, CI/CD, engineering documentation, and responsible AI-assisted workflows.",
+          "text": "Can deliver maintainable C++ features, investigate concurrency defects, strengthen tests, and document engineering decisions. Experienced with GoogleTest, CI/CD, and responsible AI-assisted development.",
           "style": "body"
         }
       ]
