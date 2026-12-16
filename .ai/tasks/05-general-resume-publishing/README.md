@@ -11,23 +11,27 @@ Substantial
 ## Context and constraints
 
 - Publish the canonical general resume, not a vacancy-tailored branch.
-- Generate the PDF from the repository's authoritative semantic content and existing generator.
-- Publish one uniquely tagged GitHub Release for each push to main, attaching the generated PDF.
+- Accumulate ordinary changes on `dev`; the only planned release boundary is the `dev`-to-`main` pull request.
+- Generate the PDF from the authoritative general-resume content and existing generator.
+- Derive release notes from the first Markdown changes table in the merged `dev`-to-`main` PR body.
 - Do not change resume content, generator behavior or formatting as part of this task.
 
 ## Acceptance criteria
 
-- A workflow runs on every push to main.
+- A workflow runs only on pushes to `main`, so merges into `dev` do not publish releases.
+- The main-push workflow identifies the merged `dev`-to-`main` PR associated with the triggering commit.
+- Release notes contain the first changes table from that PR body, without substituting generic placeholder notes.
 - The workflow runs generator tests, builds and validates the DOCX, renders the PDF with the embedded fonts, and verifies the PDF exists.
-- A separate publishing job creates a unique release for the triggering main commit and uploads the PDF.
-- The workflow uses the repository's built-in GitHub token and does not require manually triggered runs or extra secrets.
+- The workflow creates or updates one uniquely tagged release for the triggering main commit and uploads the PDF.
+- The workflow uses the repository's built-in GitHub token and does not require manual dispatch or extra secrets.
 
 ## Subtasks
 
 - [x] Record task and scope | Capture the general-resume publishing requirement and acceptance criteria.
 - [x] Add release workflow | Build and publish the general resume PDF for each main commit.
-- [ ] Validate release execution | Confirm the first main push creates a release with the expected PDF asset.
+- [ ] Extract release notes from dev PR | Use the first changes table as the release notes.
+- [ ] Validate release execution | Confirm the first main push creates a release with the expected PDF asset and notes.
 
 ## Pull-request allocation
 
-- PR #15: general resume release publishing.
+- PR #15: general resume release publishing and dev-merge release notes.
