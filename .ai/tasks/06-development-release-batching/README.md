@@ -32,6 +32,7 @@ Substantial
 - [ ] Route feature PRs through dev | Make dev the integration base and release boundary.
 - [ ] Keep resume-fit based on dev | Retarget the vacancy-specific PR after its lower policy PR merges.
 - [ ] Route Harness bumps to dev | Keep automated pin updates out of main.
+- [ ] Refresh Harness pin | Map bot-authored submodule update commits to this task.
 - [ ] Validate Harness CI on dev | Confirm branch and PR checks retain the existing reusable workflow.
 - [ ] Validate release boundary | Confirm only dev-to-main publishes one release with the first changes table.
 
