@@ -1,9 +1,13 @@
 name: Resume builder
 on:
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
-    branches: [main]
+    branches: ['**']
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -17,11 +21,28 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Build DOCX
         working-directory: AeoCurResumeBuilder
-        run: python generate_resume.py
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [[ "$HEAD_REF" == "resume-fit" || "$REF_NAME" == "resume-fit" ]]; then
+            echo "[layout] strict vacancy-layout validation enabled"
+            python generate_resume.py --strict-layout
+          else
+            echo "[layout] baseline build; vacancy-only tail-fill constraints are informational"
+            python generate_resume.py
+          fi
       - name: Inspect generated package
         working-directory: AeoCurResumeBuilder
+        run: unzip -t output/resume.docx
+      - name: Install embedded resume fonts for PDF rendering
         run: |
-          unzip -t output/resume.docx
+          mkdir -p "$HOME/.local/share/fonts"
+          cp AeoCurResumeBuilder/definitions/assets/fonts/*.ttf "$HOME/.local/share/fonts/"
+          fc-cache -f "$HOME/.local/share/fonts"
+          font_file="$(fc-match -f '%{file}' 'Nunito Sans:style=Regular')"
+          test "$font_file" = "$HOME/.local/share/fonts/NunitoSans-regular.ttf"
+          echo "[pdf-font] Nunito Sans resolves to $font_file"
       - name: Convert DOCX to PDF
         working-directory: AeoCurResumeBuilder
         run: |
@@ -37,6 +58,7 @@ jobs:
             AeoCurResumeBuilder/output/resume.docx
             AeoCurResumeBuilder/output/resume.pdf
           if-no-files-found: error
+
   windows-build:
     runs-on: windows-latest
     steps:
