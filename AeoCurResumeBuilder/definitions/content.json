@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "At SoftServe, designed an isolated ETW library and Windows-service components; at Gameloft, led 5 features across 3 Nintendo Switch updates. Bring concurrency debugging, automated verification, technical documentation, and cross-functional collaboration.",
+          "text": "At SoftServe, designed an isolated ETW library and Windows-service components; at Gameloft, led 5 features across 3 Nintendo Switch updates. Bring concurrency debugging, solution architecture, automated verification, documentation, and cross-team collaboration.",
           "style": "body"
         }
       ]
@@ -213,7 +213,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "Engineering Practices",
+          "text": "Architecture & Practices",
           "style": "body_bold"
         },
         {
@@ -223,7 +223,7 @@
       ],
       "value": [
         {
-          "text": "Requirements-to-publishing SDLC, dependency injection, design-pattern study.",
+          "text": "Solution architecture, dependency injection, design-pattern study, UML reading, requirements-to-publishing SDLC.",
           "style": "body"
         }
       ]
@@ -276,7 +276,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "Reviews & Documentation",
+          "text": "Code Review & Documentation",
           "style": "body_bold"
         },
         {
@@ -287,6 +287,27 @@
       "value": [
         {
           "text": "Regular code reviews, AI-assisted change review, UML diagram reading, technical documentation.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p10b",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "AI-assisted Engineering",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "AI workflow orchestration, reusable agent roles, task-specific context, AI-assisted code review.",
           "style": "body"
         }
       ]
