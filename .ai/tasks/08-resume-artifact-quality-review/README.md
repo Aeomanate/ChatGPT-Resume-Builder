@@ -29,7 +29,9 @@ Substantial
 
 - [x] Add final artifact QA gate | Require candidate-facing and rendered-file inspection before delivery.
 - [x] Align generated-document policy | Remove the blanket inspection prohibition and point to the workflow gate.
-- [ ] Validate workflow wording | Check ownership, links, consistency and PR validation.
+- [x] Validate workflow wording | Check ownership, links, consistency and PR validation.
+- [x] Preserve baseline evidence | Restore project-size metrics and profiler stack; remove unsupported C++ range and low-value Linux row.
+- [x] Fix keyword coverage link | Point the percentage reference to the existing calculation heading on dev.
 
 ## Pull-request allocation
 
