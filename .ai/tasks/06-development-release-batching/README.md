@@ -37,6 +37,18 @@ Substantial
 - [x] Refresh Harness pin | Map bot-authored submodule update commits to this task.
 - [x] Validate Harness CI on dev | Confirm branch and PR checks retain the existing reusable workflow.
 - [ ] Validate release boundary | Confirm only dev-to-main publishes one release with the first changes table.
+- [ ] Define vacancy branch lifecycle | Use a persistent branch per company/vacancy and require domain approval before creation.
+
+## Vacancy branch lifecycle backlog
+
+- Use one persistent branch per company and vacancy; never combine separate vacancy fits on one branch.
+- Branch shape: `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
+- Before creating a branch, inspect the company's business and the vacancy's actual role domain; propose the domain tag and obtain user approval.
+- Maintain a concise domain catalogue with descriptions and selection guidance; propose new tags before adding them.
+- Closing a vacancy PR without merging preserves its tailoring branch. Only ordinary feature branches are disposable; never delete `main`, `dev`, `resume-fit` or any `resume-tailoring/*` branch.
+- For a new vacancy cycle, close the previous vacancy PR without merging, retain its branch and review the current `dev` state before starting.
+- Changes intended for `dev` arrive through focused feature PRs; never push directly to `dev`.
+- This is backlog capture only. Do not create a standalone PR for this record; create an implementation PR when the lifecycle work is taken up.
 
 ## Pull-request allocation
 
@@ -46,4 +58,5 @@ Substantial
 - PR #18: reusable summary policy and baseline career direction.
 - PR #19: versioned Harness bump-branch detection.
 - PR #20: Harness 1.2 pin update.
-- PR #5: vacancy-specific resume-fit; retargeted to dev and remains open.
+- PR #5: legacy vacancy-specific `resume-fit`; closed without merging, branch retained.
+- Vacancy branch lifecycle: backlog only; implementation PR unassigned.
