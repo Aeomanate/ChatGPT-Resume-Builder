@@ -198,27 +198,6 @@
       ]
     },
     {
-      "id": "p08",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Game Dev",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "Unreal Engine 4.27, Blueprints, Nintendo SDK, SFML, pygame.",
-          "style": "body"
-        }
-      ]
-    },
-    {
       "id": "p09",
       "kind": "skill",
       "style": "skill",
@@ -310,7 +289,7 @@
       ],
       "value": [
         {
-          "text": "AI orchestration, agentic workflows, MCP, agent harnesses, reusable skills and roles, tool integrations, hooks, context management, Claude Code, OpenAI Codex.",
+          "text": "AI orchestration, agentic workflows, MCP, reusable agent roles, tool integrations, Claude Code and Codex.",
           "style": "body"
         }
       ]
