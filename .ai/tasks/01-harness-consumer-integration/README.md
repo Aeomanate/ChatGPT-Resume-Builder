@@ -36,6 +36,7 @@ Substantial
 - [x] Expose review utilities | Document exact commands for reusable PR review checks.
 - [x] Preserve build coverage | Keep Ubuntu PDF and Windows build validation.
 - [x] Automate release bumps | Schedule consumer-owned CI to create or update a single gitlink-bump PR.
+- [ ] Configure automation token | Add HARNESS_BUMP_TOKEN to repository Actions secrets.
 - [x] Validate integration | Verify links, task metadata, CI definitions and stack topology.
 
 ## Pull-request allocation
