@@ -29,6 +29,7 @@ Substantial
 
 ## Subtasks
 
+- [x] Remove duplicated game and AI skill detail | Keep core evidence in the skills section and avoid repeating the experience stack.
 - [x] Keep education with the main resume body | Tighten the career-direction paragraph to avoid a sparse second page.
 - [x] Rebalance page flow before the Gameloft role | Keep the role heading with its bullets on the same page.
 - [x] Improve general resume page flow | Remove low-value rows and duplicate bullets so the final role heading stays with its content.
