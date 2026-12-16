@@ -29,14 +29,14 @@ Substantial
 
 ## Subtasks
 
-- [ ] Record task and scope | Capture the summary policy and generation requirements.
-- [ ] Enforce three-paragraph summary | Define fixed paragraph order and required content.
-- [ ] Define vacancy keyword coverage | Specify criteria, weights, evidence scores, formula and limitations.
-- [ ] Link keyword coverage | Require the percentage run to link directly to the calculation paragraph.
-- [ ] Document source review and questions | Require complete baseline/supporting-source review and targeted clarification before generation.
-- [ ] Remove self-disqualifying language | Keep vacancy-gap analysis outside the marketing resume and add a final quality gate.
-- [ ] Add career direction to the baseline summary | Require one positive, goal-framed sentence in paragraph 3 and preserve the distinction between aspiration and experience.
-- [ ] Fix workflow step numbering | Keep the tailoring procedure's ordered steps sequential.
+- [x] Record task and scope | Capture the summary policy and generation requirements.
+- [x] Enforce three-paragraph summary | Define fixed paragraph order and required content.
+- [x] Define vacancy keyword coverage | Specify criteria, weights, evidence scores, formula and limitations.
+- [x] Link keyword coverage | Require the percentage run to link directly to the calculation paragraph.
+- [x] Document source review and questions | Require complete baseline/supporting-source review and targeted clarification before generation.
+- [x] Remove self-disqualifying language | Keep vacancy-gap analysis outside the marketing resume and add a final quality gate.
+- [x] Add career direction to the baseline summary | Require one positive, goal-framed sentence in paragraph 3 and preserve the distinction between aspiration and experience.
+- [x] Fix workflow step numbering | Keep the tailoring procedure's ordered steps sequential.
 - [ ] Validate documentation and target checks | Markdown links, English policy, semantic inputs, changed-document repetition and CI.
 
 ## Pull-request allocation
