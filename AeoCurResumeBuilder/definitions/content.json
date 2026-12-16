@@ -57,7 +57,7 @@
       "style": "headline",
       "runs": [
         {
-          "text": "C++ Software Engineer | Windows Systems | Multithreading | Systems Architecture",
+          "text": "C++ Software Engineer | Windows Systems | Multithreading | ETW | Systems Architecture",
           "style": "body"
         }
       ]
@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++ engineer with 4+ years of commercial experience across Windows systems and game development. At SoftServe, designed an isolated ETW library and Windows-service components; at Gameloft, led 5 major features across 3 updates for a commercial Nintendo Switch game.",
+          "text": "C++ software engineer with 4+ years of commercial experience, including 3+ years in C++ roles across Windows systems and game development. At SoftServe, designed an isolated ETW library and Windows-service components; at Gameloft, led 5 major features across 3 updates for a commercial Nintendo Switch game.",
           "style": "body"
         }
       ]
@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "Can deliver maintainable C++ features, investigate concurrency defects, strengthen tests, and document engineering decisions. Experienced with GoogleTest, CI/CD, responsible AI-assisted development, and cross-functional collaboration.",
+          "text": "Can contribute to maintainable C++ systems through architecture, concurrency debugging, automated verification, and disciplined documentation. Experienced with GoogleTest, requirements-to-publishing workflows, regular code reviews (including AI-assisted changes), and cross-functional collaboration.",
           "style": "body"
         }
       ]
@@ -181,7 +181,7 @@
       ],
       "value": [
         {
-          "text": "Windows services, ETW, WMI, IPC, Session 0, DACL/ACE.",
+          "text": "Windows services, ETW, WMI, IPC, Session 0, restricted virtual accounts, least-privilege design, DACL/ACE.",
           "style": "body"
         }
       ]
@@ -202,7 +202,49 @@
       ],
       "value": [
         {
-          "text": "C++, STL, RAII, multithreading, synchronization, Protobuf, Boost, GoogleTest, CMake, Conan.",
+          "text": "C++98–C++26, OOP, STL, RAII, multithreading, mutexes, condition variables, atomics, Boost, Protobuf, Qt, CMake, Conan.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p09a",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Engineering Practices",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "Requirements-to-publishing SDLC, regular code reviews (including AI-assisted changes), dependency injection, design patterns (ongoing study), UML diagram reading, technical documentation.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p10a",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Diagnostics & Profiling",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "ETW, Sleepy Profiler, static/dynamic analyzers, concurrency and deadlock investigation.",
           "style": "body"
         }
       ]
@@ -223,7 +265,7 @@
       ],
       "value": [
         {
-          "text": "Unit testing, CLI-based verification, Git, GitLab CI/CD, technical documentation, static/dynamic analyzers.",
+          "text": "GoogleTest, unit testing, CLI-based verification, Python scripting, Git, GitLab CI/CD, multi-repository workflows.",
           "style": "body"
         }
       ]
@@ -244,7 +286,7 @@
       ],
       "value": [
         {
-          "text": "WinSock2, TCP/UDP, sockets, binary framing and serialization.",
+          "text": "WinSock2, TCP/UDP connections, RAII socket wrappers, binary message framing, parsing, serialization, NAT, port forwarding, firewall exclusions.",
           "style": "body"
         }
       ]
@@ -290,7 +332,7 @@
       "style": "experience_heading",
       "runs": [
         {
-          "text": "C++ Middle Engineer — SoftServe | Jan 2026 – Sep 2026 | C++, ETW, IPC, Protobuf, Windows services, CMake, Conan, GitLab CI/CD",
+          "text": "C++ Middle Software Engineer — SoftServe | Jan 2026 – Sep 2026 (9 months) | C++, Python, Protobuf, IPC, ETW, GitLab CI/CD, CMake, Conan",
           "style": "body"
         }
       ]
@@ -365,7 +407,7 @@
       },
       "runs": [
         {
-          "text": "Fixed a profile-switch race by replacing unreliable Windows hooks with Microsoft-recommended ETW, retaining hooks/WMI as fallbacks.",
+          "text": "Diagnosed a focus-switch race affecting profile switching and directed migration from unreliable Windows hooks to Microsoft-recommended ETW, retaining hooks/WMI as fallback paths.",
           "style": "body"
         }
       ]
@@ -436,7 +478,7 @@
       "style": "experience_heading",
       "runs": [
         {
-          "text": "C++ Game Developer — Gameloft Lviv — Sep 2021 – Mar 2024 (2 years 6 months) | C++, Unreal Engine 4.27, Nintendo SDK, memory optimization",
+          "text": "C++ Game Developer — Gameloft Lviv | Sep 2021 – Mar 2024 (2 years 6 months) | C++, Unreal Engine 4.27, Nintendo SDK, memory optimization",
           "style": "body"
         }
       ]
