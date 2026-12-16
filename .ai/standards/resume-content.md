@@ -31,6 +31,11 @@
 - Keep the three paragraphs concise, readable and vacancy-specific. The summary must complement—not duplicate—the skills rows and experience bullets.
 - Select evidence by strength and relevance: prefer demonstrated ownership, scope, outcomes and technical problems solved. A claim must be supported by the baseline or corroborated supporting material, with its original proficiency qualifier.
 - Do not invent generic traits, clichés, self-praise, unsupported claims, tool inventories or empty phrases such as "bring [list of skills]". Do not copy vacancy wording as if it were candidate evidence.
+- Treat the resume as a marketing document whose purpose is to persuade the employer to interview and hire the candidate. Use confident, positive, role-specific language that leads with demonstrated value.
+- Never put vacancy-gap analysis, missing-qualification disclosures, apologies, defensive explanations or self-disqualifying commentary in the resume. Examples to reject include "6+ years of C++ and regulated-medical experience remain gaps", "I do not meet the experience requirement" and "I lack direct industry experience".
+- Keep unsupported or partially supported criteria in the private tailoring analysis/report for the user, not in the resume. In the resume, select the strongest relevant evidence and credible transferable value; omit a weakness rather than advertising it when no truthful positive framing exists.
+- This is not permission to fabricate or inflate experience. Preserve factual accuracy and required proficiency qualifiers; never convert partial exposure into professional expertise. If a material evidence gap needs clarification, resolve it with the user before generation rather than disclosing it as a resume sentence.
+- Keep the keyword-coverage percentage labelled as keyword coverage if required by the summary format, but never append a caveat listing unmet requirements or frame the percentage as a reason not to hire the candidate.
 - The third paragraph is not a dumping ground for every omitted item. Mention only adjacent experience that could credibly broaden the candidate's usefulness; keep unrelated omissions in the tailoring report with reasons.
 
 ## Vacancy keyword coverage
