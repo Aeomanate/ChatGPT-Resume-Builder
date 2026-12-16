@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++ engineer with 4+ years of commercial software experience, including 3+ years in C++ roles, focused on Windows systems and multithreaded software. At SoftServe, designed an isolated ETW library and extended Windows-service components; automated verification exposed concurrency defects and an ETW session collision that could suppress event delivery. This experience supports building observable Windows services and diagnosing complex concurrency and integration failures.",
+          "text": "C++ engineer with 4+ years of commercial software experience, including 3+ years in C++ roles, focused on Windows systems and multithreaded software.",
           "style": "body"
         }
       ]
@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "",
+          "text": "At SoftServe, designed an isolated ETW library and extended Windows-service components; automated verification exposed concurrency defects and an ETW session collision that could suppress event delivery. This experience supports building observable Windows services and diagnosing complex concurrency and integration failures.",
           "style": "body"
         }
       ]
