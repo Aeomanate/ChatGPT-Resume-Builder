@@ -44,13 +44,13 @@
     },
     "section_heading_spaced": {
       "before": 200,
-      "after": 200,
+      "after": 0,
       "line": 240,
       "keep_with_next": true
     },
     "section_heading_after": {
       "before": 200,
-      "after": 140,
+      "after": 0,
       "line": 240,
       "keep_with_next": true
     },
@@ -67,17 +67,17 @@
     },
     "experience_heading": {
       "before": 120,
-      "after": 120,
+      "after": 0,
       "line": 240
     },
     "experience_heading_spaced": {
       "before": 200,
-      "after": 200,
+      "after": 0,
       "line": 240
     },
     "experience_heading_after": {
       "before": 120,
-      "after": 200,
+      "after": 0,
       "line": 240
     },
     "list_item": {
@@ -90,7 +90,7 @@
     },
     "list_item_end": {
       "before": 0,
-      "after": 360,
+      "after": 0,
       "line": 240,
       "alignment": "both",
       "left": 720,
@@ -98,7 +98,7 @@
     },
     "education": {
       "before": 120,
-      "after": 120,
+      "after": 0,
       "line": 240
     }
   },
