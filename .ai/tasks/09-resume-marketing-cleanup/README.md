@@ -29,10 +29,10 @@ Substantial
 
 ## Subtasks
 
-- [x] Correct general resume positioning and weak skill wording
-- [x] Remove vacancy-gap language and strengthen evidenced security/C++ skills in `resume-fit`.
-- [ ] Build both resumes and inspect DOCX/PDF content and layout.
-- [ ] Review final output against the marketing-quality gate and deliver both formats.
+- [x] Correct general resume positioning and weak skill wording | Set one headline and replace generic copy with evidenced claims.
+- [x] Remove vacancy-gap language and strengthen evidenced security/C++ skills in `resume-fit` | Keep all gaps in the tailoring report and preserve evidence limits.
+- [ ] Build both resumes and inspect DOCX/PDF content and layout | Check text parity, rendered pages, links and page flow.
+- [ ] Review final output against the marketing-quality gate and deliver both formats | Reject weak wording, placeholders and self-disqualifying claims.
 
 ## Pull-request allocation
 
