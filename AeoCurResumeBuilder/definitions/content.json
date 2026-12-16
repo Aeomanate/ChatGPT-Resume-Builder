@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "At SoftServe, I designed an isolated ETW library and extended a Windows service with RAII, asynchronous processing and least-privilege Session 0 controls. I contributed 8 architectures and 15 design documents; CLI testing uncovered concurrency defects and deadlocks. This evidence supports ",
+          "text": "At SoftServe, I designed an ETW library and extended a Windows service with RAII, asynchronous processing and least-privilege Session 0 controls. I proposed 8 architectures and documented 15 design documents; CLI verification exposed concurrency defects and deadlocks. My work supports ",
           "style": "body"
         },
         {
@@ -155,7 +155,7 @@
           "link": "https://github.com/Aeomanate/ChatGPT-Resume-Builder/blob/main/.ai/standards/resume-content.md#vacancy-keyword-coverage"
         },
         {
-          "text": " for reliability-focused C++ service engineering.",
+          "text": " for reliability-focused C++ service engineering and testing.",
           "style": "body"
         }
       ]
@@ -166,7 +166,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "I work with modern C++ features, RAII/SOLID, observer and event-sink patterns, multithreading, GoogleTest, CI/CD and technical documentation. My Python automation and teaching experience also supports internal tooling and clear knowledge transfer.",
+          "text": "I combine C++ systems work with concurrency, testing, CI/CD and technical documentation. Earlier Python automation and teaching roles add experience building internal tools and explaining technical concepts. I seek long-term engineering work, learning how teams design production-scale systems while growing toward Lead Engineer or Software Architect responsibilities.",
           "style": "body"
         }
       ]
@@ -233,7 +233,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "C++ & Standards",
+          "text": "C++",
           "style": "body_bold"
         },
         {
@@ -375,27 +375,6 @@
       ]
     },
     {
-      "id": "p12",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Networking (basic)",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "WinSock2, TCP/UDP, RAII sockets, binary framing/serialization, NAT and port forwarding.",
-          "style": "body"
-        }
-      ]
-    },
-    {
       "id": "p13a",
       "kind": "skill",
       "style": "skill",
@@ -451,7 +430,7 @@
       },
       "runs": [
         {
-          "text": "Reworked and extended core C++ system components within a Windows service and supporting library environment.",
+          "text": "Extended C++ components across a Windows service and supporting libraries, integrating ETW event tracking with IPC-based delivery.",
           "style": "body"
         }
       ]
@@ -466,7 +445,7 @@
       },
       "runs": [
         {
-          "text": "Delivered 6 proof-of-concept implementations and iterative design refinements aligned with stakeholder requirements.",
+          "text": "Delivered 6 proof-of-concept implementations, refining technical designs against stakeholder requirements.",
           "style": "body"
         }
       ]
@@ -481,7 +460,7 @@
       },
       "runs": [
         {
-          "text": "Proposed and implemented 8 solution architectures, supported by 15 iterative design research documents.",
+          "text": "Proposed 8 solution architectures and documented the design work in 15 research documents.",
           "style": "body"
         }
       ]
