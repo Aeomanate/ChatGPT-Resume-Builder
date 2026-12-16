@@ -239,8 +239,7 @@ def find_crowded_skill_values(document: Any, formatting: dict[str, Any],
 
 
 def validate_document_rows(document: Any, formatting: dict[str, Any],
-                           font_paths: dict[str, Path], *,
-                           ) -> dict[str, int]:
+                           font_paths: dict[str, Path]) -> dict[str, int]:
     rows = measure_document_rows(document, formatting, font_paths)
     rejected = {paragraph_id: size for paragraph_id, size in rows.items()
                 if not accepted_row_size(size)}
