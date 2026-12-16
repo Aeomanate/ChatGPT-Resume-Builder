@@ -3,9 +3,10 @@
 ## Required workflow
 
 1. Read this repository and its instructions before preparing a resume.
-2. Use the provided vacancy to tailor the complete professional-experience baseline through the existing generator.
-3. Prepare a cover letter in the user's style only when explicitly requested. Keep it concise and grounded in documented experience.
-4. Deliver the generated resume in both DOCX and PDF. Deliver a cover letter separately only when requested.
+2. For every vacancy, inspect the complete vacancy and build a requirement/evidence matrix. Before editing or generating any resume, ask the user targeted questions about vacancy requirements that are unclear, missing, only partially evidenced, or dependent on proficiency level. Ask even when the vacancy appears straightforward; do not skip this checkpoint between vacancies. Record the answers and mark unconfirmed items as gaps. Do not generate until the user has answered the checkpoint questions or explicitly tells you to proceed with the recorded gaps.
+3. Use the provided vacancy to tailor the complete professional-experience baseline through the existing generator. Keep newly confirmed experience details in the general baseline; keep vacancy-specific wording, cuts, motivation, and fit estimates only in the tailored copy.
+4. Prepare a cover letter in the user's style only when explicitly requested. Keep it concise and grounded in documented experience.
+5. Deliver the generated resume in both DOCX and PDF. Deliver a cover letter separately only when requested.
 
 ## Complete experience baseline
 
@@ -13,7 +14,7 @@
 - The baseline is a general software-engineering resume, not a game-development-only profile or a vacancy-targeted version. Keep its positioning broad across product development, systems, tooling, automation, and AI engineering.
 - Keep the baseline detailed and preserve the general experience order. Do not compress it to fit a fixed page count.
 - Do not remove experience, technologies, proficiency qualifiers, responsibilities, or outcomes from the baseline merely to meet a page target.
-- Use the supplied additional-knowledge notes as evidence for relevant details; do not invent employers, dates, job titles, seniority, technologies, proficiency, project scope, metrics, shipped products, or outcomes. Preserve existing numerical claims unless the user explicitly requests a change.
+- Use the supplied additional-knowledge notes and user-confirmed vacancy answers as evidence for relevant details; add newly confirmed transferable experience to the general baseline. Do not invent employers, dates, job titles, seniority, technologies, proficiency, project scope, metrics, shipped products, or outcomes. Preserve existing numerical claims unless the user explicitly requests a change.
 - Treat client identity, client product names, internal project names, and client-specific identifiers as confidential. Never include them in resume content, generated documents, examples, documentation, rules, commit messages, branch names, PR metadata, logs, or test fixtures. Describe the engagement generically.
 
 ## Vacancy-specific tailoring
