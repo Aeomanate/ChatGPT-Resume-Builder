@@ -202,7 +202,7 @@
       ],
       "value": [
         {
-          "text": "C++98–C++26, including C++11/14/17, OOP, STL, RAII, Boost, Protobuf.",
+          "text": "C++98–C++26, C, OOP, STL, RAII, Boost, Protobuf, standard-library use and modern language features.",
           "style": "body"
         }
       ]
@@ -449,7 +449,7 @@
       },
       "runs": [
         {
-          "text": "Diagnosed a profile-switch race; moved tracking to ETW, keeping hooks/WMI as fallbacks.",
+          "text": "Moved profile tracking from Windows hooks to ETW, retaining WMI as a fallback.",
           "style": "body"
         }
       ]
