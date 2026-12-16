@@ -41,4 +41,4 @@ Substantial
 
 - This task: target branch policy and Harness bump routing.
 - PR #16: main-only PDF release workflow and release-note extraction.
-- PR #14 and PR #5: migrate to dev as their dependency order permits.
+- PR #18: policy replacement merged into dev; PR #5: retarget to dev and preserve the vacancy-specific content.
