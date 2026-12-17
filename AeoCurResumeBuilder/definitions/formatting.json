@@ -68,20 +68,17 @@
     "experience_heading": {
       "before": 120,
       "after": 0,
-      "line": 240,
-      "keep_with_next": true
+      "line": 240
     },
     "experience_heading_spaced": {
       "before": 200,
       "after": 0,
-      "line": 240,
-      "keep_with_next": true
+      "line": 240
     },
     "experience_heading_after": {
       "before": 120,
       "after": 0,
-      "line": 240,
-      "keep_with_next": true
+      "line": 240
     },
     "list_item": {
       "before": 0,
