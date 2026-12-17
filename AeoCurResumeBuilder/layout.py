@@ -217,13 +217,13 @@ def measure_text_tail_fills(document: Any, formatting: dict[str, Any],
 
 def find_sparse_skill_tails(document: Any, formatting: dict[str, Any],
                             font_paths: dict[str, Path]) -> dict[str, float]:
-    """Find skill-table rows whose final visual line occupies less than half the row."""
+    """Find skill-table rows whose final visual line occupies not more than half the row."""
     return {
         paragraph_id: fill_ratio
         for paragraph_id, fill_ratio in measure_skill_row_tail_fills(
             document, formatting, font_paths
         ).items()
-        if fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
+        if fill_ratio <= MIN_SKILL_TAIL_FILL_RATIO
     }
 
 def find_crowded_skill_values(document: Any, formatting: dict[str, Any],
@@ -239,8 +239,7 @@ def find_crowded_skill_values(document: Any, formatting: dict[str, Any],
 
 
 def validate_document_rows(document: Any, formatting: dict[str, Any],
-                           font_paths: dict[str, Path], *,
-                           enforce_tail_fills: bool = True) -> dict[str, int]:
+                           font_paths: dict[str, Path]) -> dict[str, int]:
     rows = measure_document_rows(document, formatting, font_paths)
     rejected = {paragraph_id: size for paragraph_id, size in rows.items()
                 if not accepted_row_size(size)}
@@ -258,17 +257,17 @@ def validate_document_rows(document: Any, formatting: dict[str, Any],
     sparse_tails = {
         paragraph_id: fill_ratio
         for paragraph_id, fill_ratio in skill_row_fills.items()
-        if enforce_tail_fills and fill_ratio < MIN_SKILL_TAIL_FILL_RATIO
+        if fill_ratio <= MIN_SKILL_TAIL_FILL_RATIO
     }
     sparse_text_tails = {
         paragraph_id: fill_ratio
         for paragraph_id, fill_ratio in text_tail_fills.items()
-        if enforce_tail_fills and fill_ratio < MIN_TEXT_TAIL_FILL_RATIO
+        if fill_ratio <= MIN_TEXT_TAIL_FILL_RATIO
     }
     crowded_values = {
         paragraph_id: fill_ratio
         for paragraph_id, (line_count, fill_ratio) in tail_fills.items()
-        if enforce_tail_fills and line_count == 1 and fill_ratio > MAX_SKILL_SINGLE_LINE_FILL_RATIO
+        if line_count == 1 and fill_ratio > MAX_SKILL_SINGLE_LINE_FILL_RATIO
     }
     issues = []
     if rejected:
@@ -299,6 +298,6 @@ def validate_document_rows(document: Any, formatting: dict[str, Any],
         raise ValueError("[layout] FAIL: " + "; ".join(issues))
     print(
         f"[layout] {len(rows)} rows checked; maximum {max(rows.values(), default=0)} lines; "
-        f"content and whole-table final-line fill >= {MIN_TEXT_TAIL_FILL_RATIO:.0%}; pass"
+        f"content and whole-table final-line fill > {MIN_TEXT_TAIL_FILL_RATIO:.0%}; pass"
     )
     return rows
