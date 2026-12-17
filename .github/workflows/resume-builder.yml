@@ -22,7 +22,7 @@ jobs:
       - name: Build DOCX with strict layout validation
         working-directory: AeoCurResumeBuilder
         run: |
-          echo "[layout] enforcing >=50% final-line fill and <=90% single-line skill fill"
+          echo "[layout] enforcing >50% final-line fill and <=90% single-line skill fill"
           python generate_resume.py
       - name: Inspect generated package
         working-directory: AeoCurResumeBuilder
