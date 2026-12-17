@@ -241,7 +241,49 @@
       ],
       "value": [
         {
-          "text": "OOP, STL, multithreading, mutexes, condition variables, atomics, GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp.",
+          "text": "OOP, STL, Boost, Protobuf, Qt, rapidjson, reflect-cpp.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p09c",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Concurrency",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "Multithreading, mutexes, condition variables, atomics and asynchronous event processing.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p09d",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Build & Testing",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "GoogleTest, CMake, Conan and unit testing.",
           "style": "body"
         }
       ]
