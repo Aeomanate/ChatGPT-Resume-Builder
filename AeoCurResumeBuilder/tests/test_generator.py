@@ -419,12 +419,10 @@ class ResumeGeneratorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "almost-empty content rows"):
             validate_document_rows(document, self.formatting.data, self.fonts)
 
-    def test_baseline_build_can_skip_vacancy_tail_fill_constraints(self):
+    def test_general_resume_cannot_bypass_sparse_tail_validation(self):
         document, paragraph = self._summary_fixture(0.20)
-        rows = validate_document_rows(
-            document, self.formatting.data, self.fonts, enforce_tail_fills=False
-        )
-        self.assertEqual(rows[paragraph.data["id"]], 2)
+        with self.assertRaisesRegex(ValueError, "almost-empty content rows"):
+            validate_document_rows(document, self.formatting.data, self.fonts)
 
     def test_summary_checker_accepts_final_lines_at_least_half_width(self):
         document, paragraph = self._summary_fixture(0.60)
