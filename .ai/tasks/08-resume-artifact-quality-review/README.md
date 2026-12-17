@@ -35,7 +35,7 @@ Substantial
 - [x] Validate workflow wording | Check ownership, links, consistency and PR validation.
 - [x] Record source-fidelity review | Compare generated content against the user's latest attached resume.
 - [x] Preserve baseline evidence | Restore project-size metrics and verified tool stack; remove unsupported C++ range and low-value Linux row.
-- [x] Fix keyword coverage link | Point the percentage reference to the existing calculation heading on dev.
+- [x] Fix keyword coverage link | Point the percentage reference to the published calculation heading on main.
 - [x] Prevent orphaned role headings | Keep each experience heading with its first bullet across page breaks.
 - [x] Remove generic skill claims | Replace unsupported peer-review wording with evidenced Windows security work.
 - [x] Compact the skills table | Merge related categories, remove generic practice filler and tighten cell spacing.
