@@ -10,21 +10,22 @@ Additive
 
 ## Context and constraints
 
-- Harness PR #12 is merged; reusable consumer CI supports `enforce` (default), `warn` and `ignore`.
-- PR #5 was closed without merging when the user submitted an updated resume; its `resume-fit` branch is retained. PR #9 is merged.
-- Warning mode relaxes only commit-subject enforcement. Harness baseline checks, repetition checks, work-context evidence and resume-builder builds remain blocking.
+- Harness PR #12 introduced explicit `enforce`, `warn` and `ignore` modes. Harness PR #15 adds automatic per-commit integration-date handling.
+- The consumer records the first Harness integration timestamp in `.github/harness/ci.json`: `2026-12-16T13:50:53Z`.
+- Commits authored strictly before that timestamp are still checked; commit-subject violations warn by default. Commits at or after the timestamp remain blocking.
+- Set `commit_validation.pre_integration_mode` to `enforce` to make pre-integration violations blocking. The caller uses `auto`; no PR-number cutoff is used.
+- Warning-only behavior relaxes only commit-subject enforcement. Harness baseline checks, repetition checks, work-context evidence and resume-builder checks remain blocking.
 - The caller continues using the reusable workflow from `@main`; do not point it at a feature branch.
-- No open pre-Harness PR remains; all open PRs must use strict commit-subject enforcement.
-- The range checker records the first invalid subject. Aggregating every legacy violation remains tracked in Harness Task 08; do not rewrite existing PR history.
-- PR #5 was stacked on the policy branch from PR #14. Clean-history replacement PR #18 has now merged into `dev`; retarget PR #5 to `dev` and rerun full CI. Do not merge vacancy-specific content directly to `main`.
-- PR #5's earlier stacked-base CI failure was caused by GitHub's synthetic merge ref not matching the lower PR branch head; merging the lower PR into `dev` before retargeting avoids that stack dependency.
+- PR #5 was closed without merging when the user submitted an updated resume; its `resume-fit` branch is retained. PR #9 is merged.
 
 ## Acceptance criteria
 
-- Every open PR uses strict commit-subject enforcement, independent of PR number.
-- Other Harness and target CI checks remain blocking.
-- The selected mode and commit-check log are preserved in Harness CI evidence.
-- The temporary cutoff is removed after PR #5 merges into `dev`.
+- The consumer config contains the exact UTC integration timestamp and defaults pre-integration handling to `warn`.
+- The reusable workflow caller selects `auto`.
+- Every commit authored before integration receives the full subject and duplicate checks; violations warn by default.
+- Every commit authored at or after integration remains blocking.
+- Changing `pre_integration_mode` to `enforce` makes legacy violations blocking without weakening any other CI gate.
+- Warning output and the selected policy are preserved in CI evidence.
 
 ## Subtasks
 
@@ -32,22 +33,24 @@ Additive
 - [x] Validate consumer warning mode | PR #9 run 49841487143 used `warn` and passed the remaining CI gates.
 - [x] Remove legacy cutoff | Restore strict enforcement after PR #5 closed without merging.
 - [x] Record closed vacancy PR | Preserve the `resume-fit` branch while closing its obsolete PR without merge.
+- [x] Configure integration-date policy | Record the exact UTC integration timestamp and default warning mode.
+- [x] Validate integration-date behavior | Test warning mode, the enforce override and the exact timestamp boundary.
+- [x] Aggregate legacy diagnostics | Report every warning-only commit-subject violation in the selected range.
 
 ## Pull-request allocation
 
-- PR #9: consumer caller configuration and migration record; merged.
+- PR #9: original consumer caller configuration and migration record; merged.
 - PR #5: vacancy-specific resume-fit; closed without merging, branch retained.
-- Dependency: Harness PR #12 is merged to `main`; PR #9 run 49841487143 validated the caller against Harness 1.2 while the committed gitlink remains pinned to 1.1.
+- Current change: consumer integration timestamp, automatic commit policy and migration record; targets `dev`.
+- Harness dependency: PR #15 adds the timestamp-aware checker and automatic main-only version publication.
 
 ## Validation evidence
 
-- [x] Warning-only behavior | Harness consumer CI run [49841487143](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/49841487143) selected `commit-check-mode: warn`, emitted a GitHub warning for the legacy commit-subject violation, and passed workflow validation, Harness baseline, changed-file repetition review, work-context packaging, target adapter and aggregate enforcement.
-- [ ] Aggregate legacy diagnostics | Harness Task 08 tracks reporting all invalid authored commits rather than stopping at the first failure.
-- [x] Remove the temporary warning cutoff | Strict commit validation now applies to all open PRs.
+- [x] Historical warning-only behavior | Harness consumer CI run [49841487143](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/49841487143) used `commit-check-mode: warn`, emitted a GitHub warning and passed the remaining CI gates.
+- [x] Timestamp behavior | Harness PR #15 CI run [50050865077](https://github.com/Aeomanate/Harness-for-free-ChatGPT/actions/runs/50050865077) passed the complete Harness suite, including pre-integration warning, enforce override and boundary regression tests.
+- [ ] Consumer integration validation | Run the target CI against this config and confirm post-integration commits remain blocking.
 
 ## Follow-up backlog
 
-- [ ] Support stacked PR base merge refs | Harness consumer CI should validate PRs targeting an open lower PR branch without assuming the synthetic merge ref's first parent equals the lower branch head. Evidence: PR #5 run 49844921309. Current target workflow instead merges the lower PR into dev before retargeting the top PR.
-- [ ] Aggregate commit-range diagnostics | Harness Task 08 should report every invalid authored subject in warning mode instead of stopping at the first. Preserve the six legacy subjects; do not rewrite history.
+- [ ] Support stacked PR base merge refs | Harness consumer CI should validate PRs targeting an open lower PR branch without assuming the synthetic merge ref's first parent equals the lower branch head. Evidence: PR #5 run 49844921309.
 - [ ] Configure bump automation token | Follow .ai/tasks/02-configure-harness-bump-token/README.md.
-- [ ] Remove the temporary warning cutoff | After PR #5 merges into dev, make strict enforcement the only consumer mode.
