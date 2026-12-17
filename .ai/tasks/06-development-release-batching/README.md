@@ -11,7 +11,7 @@ Substantial
 ## Context and constraints
 
 - `main` is the published release branch; `dev` is the integration branch for the next release.
-- Feature and maintenance PRs target `dev`; the ongoing `resume-fit` branch is based on `dev`.
+- Feature and maintenance PRs target `dev`. Preserve the existing `resume-fit` branch on `dev`; future vacancy fits use the `resume-tailoring/` tree.
 - Only one `dev`-to-`main` PR represents a release batch.
 - Its first changes table is the canonical release-note content.
 - Keep Harness reusable CI and target checks operating on all branches and PR bases; do not add a parallel CI path.
@@ -21,7 +21,7 @@ Substantial
 ## Acceptance criteria
 
 - A persistent `dev` branch exists from `main`.
-- Target PR guidance defines feature-to-dev, resume-fit-on-dev and dev-to-main release flow.
+- Target PR guidance preserves `resume-fit`, defines the `resume-tailoring/` tree for future fits, and keeps the dev-to-main release boundary.
 - Consumer CI compares the tested revision's `.harness` gitlink with the latest numeric `major.minor` Harness tag and fails with the expected tag/SHA when stale.
 - The required pin update is committed to the same PR as its main purpose; no separate bump workflow, branch, PR or automation token exists.
 - Pushes and PRs targeting `dev` continue to use the existing Harness consumer CI and resume-builder checks.
@@ -39,6 +39,18 @@ Substantial
 - [x] Use same-PR pin updates | Add a blocking latest-release check to consumer CI and retire standalone bump PR automation.
 - [x] Validate Harness CI on dev | Confirm branch and PR checks retain the existing reusable workflow.
 - [ ] Validate release boundary | Confirm only dev-to-main publishes one release with the first changes table.
+- [ ] Define vacancy branch lifecycle | Use one persistent tree branch per company/vacancy and preserve its history.
+
+## Follow-up requirements
+
+- Every vacancy fit gets its own persistent branch; do not stack multiple companies or vacancies on one branch.
+- Branch shape: `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
+- Before branch creation, check the company's business and the vacancy's actual role domain, then propose the domain tag for user approval.
+- Maintain a short domain catalogue with descriptions and selection guidance; add a new tag only after proposing it.
+- Closing a vacancy PR must not delete its tailoring branch. Only ordinary feature branches are eligible for cleanup; never delete `main`, `dev`, `resume-fit` or any `resume-tailoring/*` branch.
+- After the user submits a resume for a new cycle, close the previous vacancy PR without merging, preserve its branch, and review the current `dev` state.
+- Changes intended for `dev` always go through focused feature PRs; never push directly to `dev`. Accumulate accepted feature PRs in `dev`, then update the existing `dev → main` release PR.
+- Check active and archived task records before creating a task; prefer adding a subtask to this branch/release workflow task when scope matches.
 
 ## Pull-request allocation
 
@@ -49,7 +61,7 @@ Substantial
 - PR #18: reusable summary policy and baseline career direction.
 - PR #19: former versioned Harness bump-branch detection; superseded by the same-PR CI gate.
 - PR #20: Harness 1.2 pin update.
-- PR #5: vacancy-specific resume-fit; retargeted to dev and remains open.
+- PR #5: vacancy-specific MedTech fit; closed without merge, with `resume-fit` preserved.
 
 ## Validation evidence
 

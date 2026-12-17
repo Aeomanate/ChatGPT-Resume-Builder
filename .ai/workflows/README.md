@@ -1,6 +1,5 @@
 # Target workflows
 
-Read every workflow listed here. Harness shared procedures remain owned by .harness/.ai/workflows/.
+Read the single target-specific agent workflow after the complete Harness mandatory reading set. Harness shared procedures remain owned by `.harness/.ai/workflows/`.
 
-- resume-generation.md — vacancy intake, evidence questions, tailoring, generation and delivery.
-- pull-request-review.md — target PR stack, Harness review progression and resume-builder-specific checks.
+- [WORKFLOW.md](WORKFLOW.md) — resume generation, vacancy tailoring, final artifact QA, target PR review and release procedures.
