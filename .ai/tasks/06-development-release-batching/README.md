@@ -62,6 +62,7 @@ Substantial
 - PR #19: former versioned Harness bump-branch detection; superseded by the same-PR CI gate.
 - PR #20: Harness 1.2 pin update.
 - PR #5: vacancy-specific MedTech fit; closed without merge, with `resume-fit` preserved.
+- PR #38: restore and define the tree-based vacancy branch lifecycle requirements.
 
 ## Validation evidence
 

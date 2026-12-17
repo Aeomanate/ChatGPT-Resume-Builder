@@ -38,6 +38,7 @@ Substantial
 - [x] Update workflow navigation | Point AGENTS, README, standards and task links to WORKFLOW.md.
 - [ ] Populate fast/full target checks | Move long Linux tests and builds into the Harness full adapter.
 - [x] Gate interim long checks | Run the separate build workflow only for non-draft PR events.
+- [x] Record PR allocation | Record the active PR and dependent Harness CI migration.
 - [ ] Preserve generated artifacts | Pass target output paths to Harness after PR #17 is merged.
 - [ ] Gate Windows build | Run the Windows build only for full non-draft PR validation.
 - [ ] Remove duplicate build workflow | Delete resume-builder.yml after migration.
@@ -45,5 +46,5 @@ Substantial
 
 ## Pull-request allocation
 
-- Current PR: consumer agent-workflow consolidation.
+- PR #38: consumer agent-workflow consolidation, stacked on PR #33.
 - Follow-up within this task: CI migration after Harness PR #17 is merged and its new release is available.

@@ -17,7 +17,7 @@ Substantial
 - PR merges remain explicitly authorized by the repository owner; do not enable automatic PR merging.
 - GitHub's **Automatically delete head branches** setting is a repository setting, not a branch-ruleset rule.
 - Use repository settings for ordinary merged-feature cleanup and branch rulesets to protect persistent branches.
-- Backlog capture only. Do not create a standalone PR for this task record; create a focused implementation PR when the task is taken up.
+- Backlog capture only. PR #38 restores this task record; implementation remains a separate focused task. Do not create a standalone PR solely for task-record changes.
 
 ## Branches identified for owner cleanup
 
