@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++-oriented Software Engineer with 4+ years of commercial experience, including 3+ years in C++ roles. I build Windows systems, product software, engineering tools and automation, with a focus on reliability and maintainable architecture.",
+          "text": "C++-oriented Software Engineer with 4+ commercial years, including 3+ years in C++ roles.",
           "style": "body"
         }
       ]
@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "I build Windows services, ETW tooling and Python automation, and investigate concurrency and reliability defects.",
+          "text": "At SoftServe, I built ETW tooling and a least-privilege Windows service, then verified concurrency and recovery behavior.",
           "style": "body"
         }
       ]
@@ -157,7 +157,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "I value long-term engineering work, production-scale systems and gradually growing technical ownership.",
+          "text": "I seek long-term engineering work, learning how different teams design, evolve and operate production-scale systems while gradually taking greater technical ownership toward Lead Engineer or Software Architect responsibilities.",
           "style": "body"
         }
       ]
@@ -182,7 +182,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "Languages",
+          "text": "Programming",
           "style": "body_bold"
         },
         {
@@ -192,7 +192,7 @@
       ],
       "value": [
         {
-          "text": "C++, Python, SQL, Bash, Luau, Protobuf, CMake, Git and CI scripting.",
+          "text": "C++, Python, SQL, Bash, Luau; multiprocessing, async, Telethon, PyVista, Django, SQLAlchemy and unittest.",
           "style": "body"
         }
       ]
@@ -269,27 +269,6 @@
       "value": [
         {
           "text": "Windows service hardening, least privilege, restricted accounts, Session 0 and DACL/ACE permissions.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p10",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Python",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "Multiprocessing, asynchrony, Telethon, PyVista, Django, SQLAlchemy, unittest.",
           "style": "body"
         }
       ]
