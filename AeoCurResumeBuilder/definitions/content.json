@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++-oriented Software Engineer with 4+ commercial years, including 3+ years in C++ roles.",
+          "text": "C++-oriented Software Engineer whose commercial career began in 2021, with 4+ years of experience across product development, Windows systems and automation. I spent 2.5 years at Gameloft contributing to a commercial Nintendo Switch game, then broadened my work into Python automation and C++ systems engineering.",
           "style": "body"
         }
       ]
@@ -146,7 +146,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "At SoftServe, I built ETW tooling and a least-privilege Windows service, then verified concurrency and recovery behavior.",
+          "text": "I contribute by taking features and technical problems from investigation through implementation and verification. At Gameloft, I owned five major features across three updates; at SoftServe, I designed ETW infrastructure and a least-privilege Windows service, while building verification tools that exposed concurrency defects and deadlocks. I also developed Python automation that reduced repetitive order-processing work by 90%. I work proactively, clarify priorities, use feedback to refine solutions and collaborate with designers, engineers and other stakeholders to deliver useful product and workflow improvements.",
           "style": "body"
         }
       ]
@@ -157,7 +157,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "I seek long-term engineering work, learning how different teams design, evolve and operate production-scale systems while gradually taking greater technical ownership toward Lead Engineer or Software Architect responsibilities.",
+          "text": "My technical path spans Unreal gameplay and UI, C++ systems and Windows services, Python automation and CI/CD, performance investigation, and AI-assisted agent orchestration. I enjoy exploring architecture and optimization problems, building tools when they make a workflow more effective, and adapting to unfamiliar codebases. I am looking for a long-term C++ engineering role where I can learn how different teams design and operate production-scale systems, take increasing technical ownership and grow toward Lead Engineer or Software Architect responsibilities.",
           "style": "body"
         }
       ]
