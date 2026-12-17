@@ -53,4 +53,3 @@ Additive
 ## Follow-up backlog
 
 - [ ] Support stacked PR base merge refs | Harness consumer CI should validate PRs targeting an open lower PR branch without assuming the synthetic merge ref's first parent equals the lower branch head. Evidence: PR #5 run 49844921309.
-- [ ] Configure bump automation token | Follow .ai/tasks/02-configure-harness-bump-token/README.md.
