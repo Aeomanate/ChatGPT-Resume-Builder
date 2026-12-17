@@ -64,7 +64,7 @@
           "type": "break"
         },
         {
-          "text": "Game | Unreal Engine | C++ Game Developer",
+          "text": "Game Development | Unreal Engine 4.27 | C++ Gameplay & UI Systems | Nintendo Switch",
           "style": "body_italic"
         }
       ]
@@ -142,7 +142,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++-oriented Software Engineer with 4+ years of commercial software experience, including 3+ years in C++ roles. I have delivered work in existing products from requirements and design through implementation, verification, and release, across product development, engineering tools, automation, and system-level software.",
+          "text": "C++-oriented Software Engineer with 4+ years of commercial experience, including 3+ years in C++ roles. Delivered product features, Windows systems, engineering tools and automation from design through implementation, verification and release.",
           "style": "body"
         }
       ]
@@ -520,7 +520,7 @@
       },
       "runs": [
         {
-          "text": "Architected an isolated ETW library with RAII-based session/provider management and event sinks (dependency injection), separating ETW lifecycle concerns from the service’s IPC/event-dispatching stack logic.",
+          "text": "Architected an isolated ETW library with RAII-based session/provider management and injectable event sinks, separating tracing lifecycle concerns from service IPC and event-dispatch logic for reuse across components.",
           "style": "body"
         }
       ]
@@ -535,7 +535,7 @@
       },
       "runs": [
         {
-          "text": "Designed asynchronous event processing, automatic ETW session recovery, and Session 0 operation under a restricted virtual account with Windows DACL/ACE security configuration.",
+          "text": "Designed asynchronous event processing and automatic ETW session recovery for a Session 0 service under a restricted virtual account, with Windows DACL/ACE permissions enforcing least privilege.",
           "style": "body"
         }
       ]
@@ -595,7 +595,7 @@
           "type": "break"
         },
         {
-          "text": "Stack:",
+          "text": "Stack: Python, Django, JetBrains AI, Google Sheets, Apps Script automation and lesson planning.",
           "style": "body_bold"
         },
         {
@@ -678,7 +678,7 @@
           "type": "break"
         },
         {
-          "text": "Stack:",
+          "text": "Stack: Roblox Studio, Luau, Google Sheets, Apps Script automation and curriculum design.",
           "style": "body_bold"
         },
         {
@@ -780,7 +780,7 @@
       },
       "runs": [
         {
-          "text": "Automated manual order processing: volume and price calculation, summarization at the end of the day.",
+          "text": "Automated order processing, including volume and price calculations and daily summaries, cutting processing time by 90%.",
           "style": "body"
         }
       ]
@@ -796,21 +796,6 @@
       "runs": [
         {
           "text": "Developed feature MVP, unit tests, and manual tests. Hot-merged via GitHub Actions runners without DoS.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p36",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "3dhub",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Achievements: cut daily order processing time by 90%.",
           "style": "body"
         }
       ]
