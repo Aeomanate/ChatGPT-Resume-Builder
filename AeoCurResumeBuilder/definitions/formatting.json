@@ -80,7 +80,8 @@
     "experience_heading_after": {
       "before": 120,
       "after": 0,
-      "line": 240
+      "line": 240,
+      "keep_with_next": true
     },
     "list_item": {
       "before": 0,
