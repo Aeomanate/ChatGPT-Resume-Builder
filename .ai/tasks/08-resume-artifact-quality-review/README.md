@@ -15,12 +15,15 @@ Substantial
 - Preserve factual accuracy and proficiency qualifiers. Marketing review must not inflate experience or conceal material facts through fabrication.
 - The QA gate applies to both general and vacancy-tailored resumes and runs before any files are sent to the user.
 - Keep the procedure in the resume-generation workflow; the content standard defines the requirement and links to that procedure.
+- Skill-table sizing is a build-time invariant for both general and vacancy-tailored resumes: prefer one visual line per cell, cap cells at two lines, require each row's final line to occupy strictly more than 50% of the complete row, and cap single-line values at 90% of the value column.
 
 ## Acceptance criteria
 
 - Every resume delivery requires inspection of both generated DOCX and PDF, including every rendered PDF page.
 - The final text receives a candidate-facing marketing review for negative gap language, internal analysis, weak/unsupported skill claims, awkward phrasing and irrelevant low-value details.
-- Skills are checked for concrete evidence, meaningful competency content and accurate proficiency qualifiers.
+- Skills are checked for concrete evidence, meaningful competency content and accurate proficiency qualifiers; unsupported generic claims are removed.
+- The skills table uses compact single spacing, one-line cells where practical, no cell beyond two visual lines, row-tail occupancy strictly above 50%, and single-line values no wider than 90% of the value column.
+- Generator validation enforces skill-table constraints on every build, including general resumes when vacancy-only paragraph tail-fill checks are disabled.
 - Layout review catches broken page flow, clipping, awkward wrapping, orphaned headings, sparse/crowded rows, inconsistent formatting and incorrect page-count claims.
 - Any defect triggers correction in the semantic source or generator, a rebuild of both formats and a repeat of the full QA gate.
 - The delivery report states what was inspected, page count, issues found and resolution; skipped checks are not reported as passed.
@@ -29,7 +32,15 @@ Substantial
 
 - [x] Add final artifact QA gate | Require candidate-facing and rendered-file inspection before delivery.
 - [x] Align generated-document policy | Remove the blanket inspection prohibition and point to the workflow gate.
-- [ ] Validate workflow wording | Check ownership, links, consistency and PR validation.
+- [x] Validate workflow wording | Check ownership, links, consistency and PR validation.
+- [x] Record source-fidelity review | Compare generated content against the user's latest attached resume.
+- [x] Preserve baseline evidence | Restore project-size metrics and verified tool stack; remove unsupported C++ range and low-value Linux row.
+- [x] Fix keyword coverage link | Point the percentage reference to the published calculation heading on main.
+- [x] Prevent orphaned role headings | Keep each experience heading with its first bullet across page breaks.
+- [x] Remove generic skill claims | Replace unsupported peer-review wording with evidenced Windows security work.
+- [x] Compact the skills table | Merge related categories, remove generic practice filler and tighten cell spacing.
+- [x] Enforce skill-table sizing | Validate cell line count, row-tail fill and single-line value width on every build.
+- [x] Test general-build enforcement | Verify that disabling vacancy-only checks does not bypass skill-table constraints.
 
 ## Pull-request allocation
 

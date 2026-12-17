@@ -57,8 +57,15 @@
       "style": "headline",
       "runs": [
         {
-          "text": "Software Engineer | C++ & Python | Windows Systems, Tools & Automation",
-          "style": "body"
+          "text": "Software | C++ | Python | Systems | Windows | AI | AI Tooling | Developer Tools | Forward Deployed Engineer",
+          "style": "body_italic"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "Game Development | Unreal Engine 4.27 | C++ Gameplay & UI Systems | Nintendo Switch",
+          "style": "body_italic"
         }
       ]
     },
@@ -135,7 +142,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++-oriented Software Engineer whose commercial career began in 2021, with 4+ years across product development, Windows systems and automation. I spent 2.5 years at Gameloft contributing to a commercial Nintendo Switch game.",
+          "text": "C++-oriented Software Engineer with 4+ years of commercial experience, including 3+ years in C++ roles. Delivered product features, Windows systems, engineering tools and automation from design through implementation, verification and release.",
           "style": "body"
         }
       ]
@@ -146,7 +153,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "I take features and technical problems from investigation through implementation and verification. At Gameloft, I owned five major features across three updates; at SoftServe, I designed ETW infrastructure and a least-privilege Windows service. I also built verification tools that exposed concurrency defects and Python automation that cut repetitive processing by 90%.",
+          "text": "I work proactively, take ownership, and turn technical challenges and ideas into practical, maintainable solutions. I contribute ideas and architectural improvements, investigate complex problems, welcome feedback, and adapt quickly to new domains. I collaborate with international, multicultural teams, communicate technical decisions clearly, and balance engineering quality with team priorities and product needs.",
           "style": "body"
         }
       ]
@@ -157,7 +164,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "My path spans Unreal gameplay and UI, C++ systems and Windows services, Python automation and CI/CD, performance investigation, and AI-assisted agent orchestration. I value initiative, clear priorities, feedback and collaborative ownership. I seek long-term C++ work, learning production-scale architecture across teams and growing toward Lead Engineer or Software Architect responsibilities.",
+          "text": "Beyond C++ and Unreal Engine, I bring Python automation, CI/CD, AI tooling and teaching experience. I seek long-term engineering work, learning production-scale system design and growing in ownership toward Lead Engineer or Software Architect roles.",
           "style": "body"
         }
       ]
@@ -182,7 +189,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "Programming",
+          "text": "Languages & Data",
           "style": "body_bold"
         },
         {
@@ -192,7 +199,7 @@
       ],
       "value": [
         {
-          "text": "C++, Python, SQL, Bash, Luau; multiprocessing, async, Telethon, PyVista, Django, SQLAlchemy and unittest.",
+          "text": "C++, Python, SQL, Bash, Luau; PostgreSQL, SQLite, MSSQL, MySQL.",
           "style": "body"
         }
       ]
@@ -213,7 +220,7 @@
       ],
       "value": [
         {
-          "text": "Unreal Engine 4.27, Blueprints, Nintendo SDK, SFML, pygame and C++ gameplay systems.",
+          "text": "Unreal Engine 4.27, Blueprints, Nintendo SDK, SFML, pygame, C++ gameplay systems.",
           "style": "body"
         }
       ]
@@ -234,41 +241,91 @@
       ],
       "value": [
         {
-          "text": "C++ (legacy and modern codebases), OOP, STL, multithreading, GTest, Boost, Protobuf, Qt, CMake, Conan.",
+          "text": "OOP, STL, RAII, dependency injection, Boost, Protobuf, Qt, rapidjson, reflect-cpp.",
           "style": "body"
         }
       ]
     },
     {
-      "id": "p09a",
+      "id": "p09c",
       "kind": "skill",
       "style": "skill",
       "label": [
         {
-          "text": "Practices: ",
+          "text": "Concurrency",
           "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
         }
       ],
       "value": [
         {
-          "text": "Requirements-to-release SDLC, peer code review, RAII, dependency injection, and UML diagram interpretation.",
+          "text": "Multithreading, mutexes, condition variables, atomics and asynchronous event processing.",
           "style": "body"
         }
       ]
     },
     {
-      "id": "p09b",
+      "id": "p09d",
       "kind": "skill",
       "style": "skill",
       "label": [
         {
-          "text": "Security: ",
+          "text": "Build & Tools",
           "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
         }
       ],
       "value": [
         {
-          "text": "Windows service hardening, least privilege, restricted accounts, Session 0 and DACL/ACE permissions.",
+          "text": "GoogleTest, CMake, Conan, Git, GitLab CI/CD, GitHub Actions, Sleepy Profiler, Visual Studio Profiler.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p09e",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Windows Systems",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "ETW, IPC, Session 0, restricted virtual accounts, DACL/ACE permissions, process tracking and session recovery.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Python",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "Multiprocessing, async processing, Telethon, PyVista, Django, SQLAlchemy, unittest.",
           "style": "body"
         }
       ]
@@ -289,18 +346,18 @@
       ],
       "value": [
         {
-          "text": "AI orchestration, agentic workflows, MCP, reusable agent roles, tool integrations, Claude Code and Codex.",
+          "text": "AI orchestration, agentic workflows, MCP, agent harnesses, Claude Code, Codex and Ollama.",
           "style": "body"
         }
       ]
     },
     {
-      "id": "p13",
+      "id": "p13a",
       "kind": "skill",
       "style": "skill",
       "label": [
         {
-          "text": "Tools",
+          "text": "Networking (basic)",
           "style": "body_bold"
         },
         {
@@ -310,7 +367,7 @@
       ],
       "value": [
         {
-          "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, ETW, Sleepy Profiler, static and dynamic analysis.",
+          "text": "WinSock2, TCP/UDP, RAII sockets, binary framing, NAT, port forwarding and firewall exclusions.",
           "style": "body"
         }
       ]
@@ -358,7 +415,37 @@
           "style": "body_bold"
         },
         {
-          "text": " C++, Python, Protobuf, ETW, Windows APIs, IPC, CMake, Conan, GitLab CI/CD",
+          "text": " C++, Python, Protobuf, IPC, ETW, GitLab CI/CD, Claude Code, Codex, Ollama, AI orchestration & agentic loops",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p15a",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Rewrote parts of the core systems as part of the SoftServe outstaffing engagement.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "softserve",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Delivered 6 PoC implementations and iterative design refinements aligned with stakeholder requirements;",
           "style": "body"
         }
       ]
@@ -373,7 +460,7 @@
       },
       "runs": [
         {
-          "text": "Proposed 8 solution architectures and documented them in 15 design research documents.",
+          "text": "Suggested and implemented 8 solution architectures, iteratively creating 15 DRDs (design research documents);",
           "style": "body"
         }
       ]
@@ -388,7 +475,7 @@
       },
       "runs": [
         {
-          "text": "Prepared 4 engineering verification test documents and maintained technical documentation across 8 repositories.",
+          "text": "Designed 4 EVT (engineering verification tests) articles and kept docs updated across an 8-repository setup;",
           "style": "body"
         }
       ]
@@ -403,7 +490,7 @@
       },
       "runs": [
         {
-          "text": "Migrated profile tracking from unreliable Windows hooks to ETW, retaining hooks and WMI as fallback paths.",
+          "text": "Diagnosed a focus-switch race affecting profile switching and directed migration from unreliable Windows hooks to Microsoft-recommended ETW, retaining hooks/WMI as fallback paths (approximately 16k code rows).",
           "style": "body"
         }
       ]
@@ -418,7 +505,7 @@
       },
       "runs": [
         {
-          "text": "Replaced per-second process polling and path resolution with ETW-driven process-state caching and snapshot-based recovery.",
+          "text": "Designed an event-driven process-state cache and snapshot-based internal consistency recovery, replacing per-second process-list requesting and path resolving with data carried directly by ETW events.",
           "style": "body"
         }
       ]
@@ -433,7 +520,7 @@
       },
       "runs": [
         {
-          "text": "Built a standalone ETW library with RAII-managed session and provider lifecycles plus injectable event sinks, decoupling tracing infrastructure from service IPC and dispatch logic for reuse across components.",
+          "text": "Architected an isolated ETW library with RAII-based session/provider management and injectable event sinks, separating tracing lifecycle concerns from service IPC and event-dispatch logic for reuse across components.",
           "style": "body"
         }
       ]
@@ -448,7 +535,7 @@
       },
       "runs": [
         {
-          "text": "Designed asynchronous event processing and automatic ETW session recovery for a Session 0 service running under a restricted virtual account. Filtered event delivery by originating Windows session and configured DACL/ACE permissions for least privilege.",
+          "text": "Designed asynchronous event processing and automatic ETW session recovery for a Session 0 service under a restricted virtual account, with Windows DACL/ACE permissions enforcing least privilege and controlled event delivery.",
           "style": "body"
         }
       ]
@@ -463,7 +550,7 @@
       },
       "runs": [
         {
-          "text": "Built an agentic AI orchestration framework for Jira, Git and GitLab, with reusable roles and consistent task context.",
+          "text": "Designed and implemented an agentic AI orchestration framework. Integrated it into daily workflows (Jira, Git, GitLab), solved the WIP-context-per-task problem. Established AI-first development (44k LOC in total).",
           "style": "body"
         }
       ]
@@ -478,7 +565,7 @@
       },
       "runs": [
         {
-          "text": "Automated CLI verification for the ETW library and service, finding concurrency defects, deadlocks and an ETW session GUID collision.",
+          "text": "Automated CLI-based verification of ETW library and service implementation exposed concurrency defects, deadlocks, and an ETW session GUID collision that could have suppressed events on some users' systems. ",
           "style": "body"
         }
       ]
@@ -489,18 +576,34 @@
       "style": "experience_heading",
       "runs": [
         {
-          "text": "Python Teacher — [Beetroot Academy] — May 2025 – Oct 2025 (6 months)",
+          "text": "Python Teacher — [",
+          "style": "body_bold"
+        },
+        {
+          "text": "Beetroot Academy",
           "style": "body"
+        },
+        {
+          "text": "] — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "May 2025 – Oct 2025 (6 months)",
+          "style": "body_italic"
         },
         {
           "type": "break"
         },
         {
-          "text": "Stack:",
+          "text": "Stack: Python, Django, JetBrains AI, Google Sheets and Apps Script automation.",
           "style": "body_bold"
         },
         {
-          "text": " Python, Django, JetBrains AI, Google Sheets and Apps Script automation",
+          "text": " ",
+          "style": "body_italic"
+        },
+        {
+          "text": "Python, Django, JetBrains AI, Google Sheets and Apps Scripts",
           "style": "body"
         }
       ]
@@ -515,7 +618,37 @@
       },
       "runs": [
         {
-          "text": "Designed 52 Python lessons and supporting slide presentations for students aged 14–40, using pair programming and group exercises.",
+          "text": "Conducted classes for students aged 14-40 using topic drafts. Created 52 presentations in Google Slides.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p27",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "beetroot_academy",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Created 52 lessons from scratch, engaging students through pair programming and group tasks.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p28",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "beetroot_academy",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Got great feedback from students; some of them moved to my group searching for a better experience.",
           "style": "body"
         }
       ]
@@ -526,18 +659,30 @@
       "style": "experience_heading_spaced",
       "runs": [
         {
-          "text": "Roblox Studio & Luau Teacher — [GoITeens] — Jan 2025 – Jan 2026 (1 year 1 month)",
+          "text": "Roblox Teacher — [",
+          "style": "body_bold"
+        },
+        {
+          "text": "GoITeens",
           "style": "body"
+        },
+        {
+          "text": "] — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "Jan 2025 – Jan 2026 (1 year 1 month)",
+          "style": "body_italic"
         },
         {
           "type": "break"
         },
         {
-          "text": "Stack:",
+          "text": "Stack: Roblox Studio, Luau, Google Sheets and Apps Script; lesson planning.",
           "style": "body_bold"
         },
         {
-          "text": " Roblox Studio, Luau, Google Sheets, Apps Script automation and lesson planning",
+          "text": " Roblox Studio, Luau, Google Sheets, Google Apps Scripts",
           "style": "body"
         }
       ]
@@ -552,7 +697,11 @@
       },
       "runs": [
         {
-          "text": "Taught Roblox Studio and Luau to children using Junior and Kids curricula, and reviewed their homework.",
+          "text": "Conducted",
+          "style": "body"
+        },
+        {
+          "text": " classes for children using Junior and Kids. Reviewed each homework thoroughly.",
           "style": "body"
         }
       ]
@@ -567,7 +716,22 @@
       },
       "runs": [
         {
-          "text": "Rebuilt 52 outdated lessons with new maps, teaching methods and assessment criteria.",
+          "text": "Overhauled 52 obsolete lessons; Per-topic unique maps, methodologies, motivation, and evaluation schemas.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p32",
+      "kind": "list_item",
+      "style": "list_item_end",
+      "list": {
+        "group": "goiteens",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Got brilliant feedback from children and their parents, a lot of suggestions to continue individual mentoring.",
           "style": "body"
         }
       ]
@@ -616,7 +780,7 @@
       },
       "runs": [
         {
-          "text": "Automated order processing, including volume calculations, pricing and daily summaries, cutting processing time by 90%.",
+          "text": "Automated order processing, including volume and price calculations and daily summaries, cutting processing time by 90%.",
           "style": "body"
         }
       ]
@@ -631,7 +795,7 @@
       },
       "runs": [
         {
-          "text": "Developed MVP features and verified each release with unit and manual tests.",
+          "text": "Developed feature MVP, unit tests, and manual tests. Hot-merged via GitHub Actions runners without DoS.",
           "style": "body"
         }
       ]
@@ -646,7 +810,22 @@
       },
       "runs": [
         {
-          "text": "Integrated a Telegram bot for 3D previews and automated pricing, cutting manual work per client from 3–5 minutes to about 10 seconds.",
+          "text": "Integrated a Telegram bot to create 3D model previews and automate pricing in the daily workflow.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p38",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Saved up to 4 hours with up to 60 clients a day. Cut a manual job per client (3–5 min → 10 sec).",
           "style": "body"
         }
       ]
@@ -661,7 +840,22 @@
       },
       "runs": [
         {
-          "text": "Built a PostgreSQL file-search system, reducing disk usage by 40% and accelerating searches.",
+          "text": "Reduced disk usage by 40% and sped up file searches. Built a PostgreSQL-based file searching system.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p40",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "3dhub",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Used multiprocessing and asynchronous handling of each order, so processing of 1 order takes ~10 sec.",
           "style": "body"
         }
       ]
@@ -672,8 +866,20 @@
       "style": "experience_heading",
       "runs": [
         {
-          "text": "C++ Game Developer — [Gameloft Lviv] — Sep 2021 – Mar 2024 (2 years 6 months)",
+          "text": "C++ Game Developer — [",
+          "style": "body_bold"
+        },
+        {
+          "text": "Gameloft Lviv",
           "style": "body"
+        },
+        {
+          "text": "] — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "Sep 2021 – Mar 2024 (2 years 6 months)",
+          "style": "body_italic"
         },
         {
           "type": "break"
@@ -698,7 +904,7 @@
       },
       "runs": [
         {
-          "text": "Led development of 5 major features across 3 updates for a commercial Nintendo Switch game.",
+          "text": "Led development of 5 major features across 3 recent updates of The Oregon Trail to the Nintendo Switch.",
           "style": "body"
         }
       ]
@@ -713,7 +919,7 @@
       },
       "runs": [
         {
-          "text": "Developed a modular character-customization menu integrated with the C++ gameplay simulation core.",
+          "text": "Developed a modular character customization menu integrated with the C++ gameplay simulation core.",
           "style": "body"
         }
       ]
@@ -728,7 +934,7 @@
       },
       "runs": [
         {
-          "text": "Converted a static weather system into a dynamic system using a custom Unreal Engine story-graph editor.",
+          "text": "Reworked a static weather system driven by a custom UE story-graph editor into a dynamic one.",
           "style": "body"
         }
       ]
@@ -743,7 +949,7 @@
       },
       "runs": [
         {
-          "text": "Built a contracts meta-game system with configurable bounty conditions for gameplay scenarios.",
+          "text": "Developed a contracts meta-game system, including bounty conditions for gameplay scenarios.",
           "style": "body"
         }
       ]
@@ -758,7 +964,7 @@
       },
       "runs": [
         {
-          "text": "Integrated game telemetry to analyze player behavior and inform update planning.",
+          "text": "Integrated Gameloft’s event telemetry to analyze player reactions and subsequently plan updates.",
           "style": "body"
         }
       ]
@@ -773,7 +979,7 @@
       },
       "runs": [
         {
-          "text": "Redesigned inventory navigation for intuitive gamepad-first interaction.",
+          "text": "Overhauled the inventory system for gamepad-first interaction, improving navigation and usability.",
           "style": "body"
         }
       ]
@@ -803,7 +1009,7 @@
       },
       "runs": [
         {
-          "text": "Optimized the Nintendo Switch port to reduce memory use within platform constraints.",
+          "text": "Optimized the Nintendo Switch port by reducing memory usage within a platform’s memory constraints.",
           "style": "body"
         }
       ]

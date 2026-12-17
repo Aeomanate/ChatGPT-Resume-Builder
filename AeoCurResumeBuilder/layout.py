@@ -12,6 +12,7 @@ from ooxml import _font_tables, _glyph_index, skill_column_widths
 MIN_SKILL_TAIL_FILL_RATIO = 0.50
 MIN_TEXT_TAIL_FILL_RATIO = 0.50
 MAX_SKILL_SINGLE_LINE_FILL_RATIO = 0.90
+MAX_SKILL_CELL_LINES = 2
 
 
 @lru_cache(maxsize=16384)
@@ -217,7 +218,7 @@ def measure_text_tail_fills(document: Any, formatting: dict[str, Any],
 
 def find_sparse_skill_tails(document: Any, formatting: dict[str, Any],
                             font_paths: dict[str, Path]) -> dict[str, float]:
-    """Find skill-table rows whose final visual line occupies not more than half the row."""
+    """Find skill-table rows whose final visual line occupies half the row or less."""
     return {
         paragraph_id: fill_ratio
         for paragraph_id, fill_ratio in measure_skill_row_tail_fills(
@@ -243,6 +244,10 @@ def validate_document_rows(document: Any, formatting: dict[str, Any],
     rows = measure_document_rows(document, formatting, font_paths)
     rejected = {paragraph_id: size for paragraph_id, size in rows.items()
                 if not accepted_row_size(size)}
+    skill_ids = {paragraph.data["id"] for paragraph in document.paragraphs
+                 if paragraph.data.get("kind") == "skill"}
+    overlong_skill_cells = {paragraph_id: rows[paragraph_id] for paragraph_id in skill_ids
+                            if rows[paragraph_id] > MAX_SKILL_CELL_LINES}
     tail_fills = measure_skill_tail_fills(document, formatting, font_paths)
     skill_row_fills = measure_skill_row_tail_fills(document, formatting, font_paths)
     text_tail_fills = measure_text_tail_fills(document, formatting, font_paths)
@@ -273,6 +278,9 @@ def validate_document_rows(document: Any, formatting: dict[str, Any],
     if rejected:
         details = ", ".join(f"{paragraph_id}={size} lines" for paragraph_id, size in rejected.items())
         issues.append(f"unsupported row heights ({details})")
+    if overlong_skill_cells:
+        details = ", ".join(f"{paragraph_id}={size} lines" for paragraph_id, size in overlong_skill_cells.items())
+        issues.append(f"skill cells exceed {MAX_SKILL_CELL_LINES} visual lines ({details}); shorten or regroup related terms")
     if sparse_tails:
         details = ", ".join(
             f"{paragraph_id} final table-row line={fill_ratio:.1%} "
@@ -298,6 +306,7 @@ def validate_document_rows(document: Any, formatting: dict[str, Any],
         raise ValueError("[layout] FAIL: " + "; ".join(issues))
     print(
         f"[layout] {len(rows)} rows checked; maximum {max(rows.values(), default=0)} lines; "
-        f"content and whole-table final-line fill > {MIN_TEXT_TAIL_FILL_RATIO:.0%}; pass"
+        f"skill cells <= {MAX_SKILL_CELL_LINES} lines, row tails > {MIN_SKILL_TAIL_FILL_RATIO:.0%}, "
+        f"single-line values <= {MAX_SKILL_SINGLE_LINE_FILL_RATIO:.0%}; pass"
     )
     return rows
