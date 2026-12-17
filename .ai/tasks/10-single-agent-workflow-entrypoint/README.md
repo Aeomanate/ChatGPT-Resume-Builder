@@ -24,7 +24,7 @@ Substantial
 - `.ai/workflows/WORKFLOW.md` is the only consumer workflow document listed by `.ai/workflows/README.md`.
 - Resume generation and target PR/release procedures remain complete in their respective sections.
 - Consumer `ci.yml` continues to call Harness reusable CI for fast and full modes; no parallel consumer CI entry point is introduced.
-- Fast target checks run on pushes and draft PRs; long target checks run through Harness full mode on non-draft PRs.
+- Fast target checks run through Harness on pushes and draft PRs. Until the PR #17 dependency is available, the separate long-build workflow runs only on non-draft PRs; the final state moves those checks into Harness full mode.
 - Full mode runs generator tests, strict DOCX build, package inspection and PDF conversion.
 - The Windows build is gated to full non-draft PR validation rather than every push/draft update.
 - DOCX/PDF outputs remain available as CI artifacts through Harness `target-artifact-paths`.
@@ -37,6 +37,7 @@ Substantial
 - [x] Consolidate agent workflows | Combine resume generation and PR review into WORKFLOW.md.
 - [x] Update workflow navigation | Point AGENTS, README, standards and task links to WORKFLOW.md.
 - [ ] Populate fast/full target checks | Move long Linux tests and builds into the Harness full adapter.
+- [x] Gate interim long checks | Run the separate build workflow only for non-draft PR events.
 - [ ] Preserve generated artifacts | Pass target output paths to Harness after PR #17 is merged.
 - [ ] Gate Windows build | Run the Windows build only for full non-draft PR validation.
 - [ ] Remove duplicate build workflow | Delete resume-builder.yml after migration.
