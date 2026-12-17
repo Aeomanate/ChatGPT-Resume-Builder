@@ -241,7 +241,7 @@
       ],
       "value": [
         {
-          "text": "C++98–C++26, OOP, STL, multithreading, mutexes, condition variables, atomics, GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp.",
+          "text": "OOP, STL, multithreading, mutexes, condition variables, atomics, GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp.",
           "style": "body"
         }
       ]
@@ -386,27 +386,6 @@
       ]
     },
     {
-      "id": "p13b",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Linux (basic)",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "Ubuntu, Mint, Debian, Bash scripting, system parameter tuning, terminal-only workflows, Vim, Kindle firmware reinstall, SSH access, and file synchronization.",
-          "style": "body"
-        }
-      ]
-    },
-    {
       "id": "p14",
       "kind": "section_heading",
       "style": "section_heading_after",
@@ -524,7 +503,7 @@
       },
       "runs": [
         {
-          "text": "Diagnosed a focus-switch race affecting profile switching and directed migration from unreliable Windows hooks to Microsoft-recommended ETW, retaining hooks/WMI as fallback paths.",
+          "text": "Diagnosed a focus-switch race affecting profile switching and directed migration from unreliable Windows hooks to Microsoft-recommended ETW, retaining hooks/WMI as fallback paths (approximately 16k code rows).",
           "style": "body"
         }
       ]
@@ -584,7 +563,7 @@
       },
       "runs": [
         {
-          "text": "Designed and implemented an agentic AI orchestration framework. Integrated it into daily workflows (Jira, Git, GitLab), solved the WIP-context-per-task problem. Established AI-first development.",
+          "text": "Designed and implemented an agentic AI orchestration framework. Integrated it into daily workflows (Jira, Git, GitLab), solved the WIP-context-per-task problem. Established AI-first development (44k LOC in total).",
           "style": "body"
         }
       ]
@@ -938,7 +917,7 @@
           "style": "body_bold"
         },
         {
-          "text": " C++, UE 4.27, Python, Bash, Nintendo SDK, GitLab, SVN",
+          "text": " C++, Unreal Engine 4.27, Blueprints, Nintendo Switch SDK, Microsoft Visual Studio Profiler, GitLab, SVN",
           "style": "body"
         }
       ]
