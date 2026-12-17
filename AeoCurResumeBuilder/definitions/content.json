@@ -306,6 +306,27 @@
       ]
     },
     {
+      "id": "p09e",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "Windows Systems",
+          "style": "body_bold"
+        },
+        {
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
+        {
+          "text": "ETW, Windows APIs, IPC, event-driven process tracking, Session 0 services and automatic ETW session recovery.",
+          "style": "body"
+        }
+      ]
+    },
+    {
       "id": "p09b",
       "kind": "skill",
       "style": "skill",
@@ -401,7 +422,7 @@
       ],
       "value": [
         {
-          "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, standalone ETW, Sleepy Profiler, static/dynamic analyzers; familiar with Valgrind and Visual Studio Profiler.",
+          "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, Sleepy Profiler, static/dynamic analyzers; familiar with Valgrind and Visual Studio Profiler.",
           "style": "body"
         }
       ]
