@@ -358,7 +358,7 @@
           "style": "body_bold"
         },
         {
-          "text": " C++, Python, Protobuf, IPC, ETW, GitLab CI/CD, Claude Code, Codex, Ollama, AI orchestration & agentic loops",
+          "text": " C++, Python, Protobuf, ETW, Windows APIs, IPC, CMake, Conan, GitLab CI/CD",
           "style": "body"
         }
       ]
@@ -683,7 +683,7 @@
           "style": "body_bold"
         },
         {
-          "text": " C++, Unreal Engine 4.27, Python, Bash, Nintendo SDK and gameplay optimization",
+          "text": " C++, Unreal Engine 4.27, Blueprints, Nintendo Switch SDK, Microsoft Visual Studio Profiler, GitLab, SVN",
           "style": "body"
         }
       ]
