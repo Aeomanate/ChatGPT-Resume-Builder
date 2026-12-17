@@ -33,6 +33,7 @@ Substantial
 - [x] Record source-fidelity review | Compare generated content against the user's latest attached resume.
 - [x] Preserve baseline evidence | Restore project-size metrics and verified tool stack; remove unsupported C++ range and low-value Linux row.
 - [x] Fix keyword coverage link | Point the percentage reference to the existing calculation heading on dev.
+- [x] Prevent orphaned role headings | Keep each experience heading with its first bullet across page breaks.
 
 ## Pull-request allocation
 
