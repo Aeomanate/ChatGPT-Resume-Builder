@@ -189,7 +189,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "Languages",
+          "text": "Languages & Data",
           "style": "body_bold"
         },
         {
@@ -199,7 +199,7 @@
       ],
       "value": [
         {
-          "text": "C++, Python, SQL, Bash, Luau.",
+          "text": "C++, Python, SQL, Bash, Luau; PostgreSQL, SQLite, MSSQL, MySQL.",
           "style": "body"
         }
       ]
@@ -220,7 +220,7 @@
       ],
       "value": [
         {
-          "text": "Unreal Engine 4.27, Blueprints, Nintendo SDK, SFML, pygame.",
+          "text": "Unreal Engine 4.27, Blueprints, Nintendo SDK, SFML, pygame, C++ gameplay systems.",
           "style": "body"
         }
       ]
@@ -241,7 +241,7 @@
       ],
       "value": [
         {
-          "text": "OOP, STL, Boost, Protobuf, Qt, rapidjson, reflect-cpp.",
+          "text": "OOP, STL, RAII, dependency injection, Boost, Protobuf, Qt, rapidjson, reflect-cpp.",
           "style": "body"
         }
       ]
@@ -273,7 +273,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "Build & Testing",
+          "text": "Build & Tools",
           "style": "body_bold"
         },
         {
@@ -283,24 +283,7 @@
       ],
       "value": [
         {
-          "text": "GoogleTest, CMake, Conan and unit testing.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p09a",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Practices: ",
-          "style": "body_bold"
-        }
-      ],
-      "value": [
-        {
-          "text": "Requirements-to-release SDLC, regular code reviews (including AI-assisted changes), RAII, dependency injection, ongoing design-pattern study, and UML diagram reading.",
+          "text": "GoogleTest, CMake, Conan, Git, GitLab CI/CD, GitHub Actions, Sleepy Profiler, Visual Studio Profiler.",
           "style": "body"
         }
       ]
@@ -321,24 +304,7 @@
       ],
       "value": [
         {
-          "text": "ETW, Windows APIs, IPC, event-driven process tracking, Session 0 services and automatic ETW session recovery.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p09b",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Security: ",
-          "style": "body_bold"
-        }
-      ],
-      "value": [
-        {
-          "text": "Least-privilege Windows service design and Windows DACL/ACE configuration; secure coding practices reinforced through peer review.",
+          "text": "ETW, IPC, Session 0, restricted virtual accounts, DACL/ACE permissions, process tracking and session recovery.",
           "style": "body"
         }
       ]
@@ -359,28 +325,7 @@
       ],
       "value": [
         {
-          "text": "Multiprocessing, asynchrony, Telethon, PyVista, Django, SQLAlchemy, unittest.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p11",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Databases",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "PostgreSQL, SQLite, MSSQL, MySQL.",
+          "text": "Multiprocessing, async processing, Telethon, PyVista, Django, SQLAlchemy, unittest.",
           "style": "body"
         }
       ]
@@ -401,28 +346,7 @@
       ],
       "value": [
         {
-          "text": "AI orchestration, agentic workflows, MCP, agent harnesses, reusable skills and roles, tool integrations, hooks, context management, Claude Code, OpenAI Codex.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p13",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "Tools",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, Sleepy Profiler, static/dynamic analyzers; familiar with Valgrind and Visual Studio Profiler.",
+          "text": "AI orchestration, agentic workflows, MCP, agent harnesses, Claude Code, Codex and Ollama.",
           "style": "body"
         }
       ]
@@ -443,7 +367,7 @@
       ],
       "value": [
         {
-          "text": "WinSock2, TCP/UDP connections, RAII socket wrappers, binary message framing (headers, parsing, serialization), NAT, port forwarding, and firewall exclusions.",
+          "text": "WinSock2, TCP/UDP, RAII sockets, binary framing, NAT, port forwarding and firewall exclusions.",
           "style": "body"
         }
       ]
