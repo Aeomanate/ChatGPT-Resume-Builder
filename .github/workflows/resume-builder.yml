@@ -19,19 +19,11 @@ jobs:
       - name: Run generator tests
         working-directory: AeoCurResumeBuilder
         run: python -m unittest discover -s tests -v
-      - name: Build DOCX
+      - name: Build DOCX with strict layout validation
         working-directory: AeoCurResumeBuilder
-        env:
-          HEAD_REF: ${{ github.head_ref }}
-          REF_NAME: ${{ github.ref_name }}
         run: |
-          if [[ "$HEAD_REF" == "resume-fit" || "$REF_NAME" == "resume-fit" ]]; then
-            echo "[layout] strict vacancy-layout validation enabled"
-            python generate_resume.py --strict-layout
-          else
-            echo "[layout] baseline build; vacancy-only tail-fill constraints are informational"
-            python generate_resume.py
-          fi
+          echo "[layout] enforcing >50% final-line fill and <=90% single-line skill fill"
+          python generate_resume.py
       - name: Inspect generated package
         working-directory: AeoCurResumeBuilder
         run: unzip -t output/resume.docx
