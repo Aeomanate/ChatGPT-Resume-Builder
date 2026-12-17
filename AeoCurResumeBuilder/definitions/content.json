@@ -192,7 +192,7 @@
       ],
       "value": [
         {
-          "text": "C++, Python, SQL, Bash, Luau, Protobuf, CMake and Git.",
+          "text": "C++, Python, SQL, Bash, Luau, Protobuf, CMake, Git and CI scripting.",
           "style": "body"
         }
       ]
@@ -454,7 +454,7 @@
       },
       "runs": [
         {
-          "text": "Built a standalone ETW library using RAII-managed sessions and providers, with event sinks that decouple tracing from service IPC and dispatch for maintainable process monitoring.",
+          "text": "Built a standalone ETW library with RAII-managed session and provider lifecycles plus injectable event sinks, decoupling tracing infrastructure from service IPC and dispatch logic for reuse across components.",
           "style": "body"
         }
       ]
@@ -554,7 +554,7 @@
           "type": "break"
         },
         {
-          "text": "Stack:",
+          "text": " Google Sheets, Apps Script automation and lesson planning",
           "style": "body_bold"
         },
         {
