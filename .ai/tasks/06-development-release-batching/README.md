@@ -35,18 +35,24 @@ Substantial
 - [x] Route feature PRs through dev | Make dev the integration base and release boundary.
 - [x] Keep resume-fit based on dev | Retarget the vacancy-specific PR after its lower policy PR merges.
 - [x] Route Harness bumps to dev | Keep automated pin updates out of main.
-- [x] Refresh Harness pin | Map the existing Harness 1.3 submodule update into the current integration history.
-- [ ] Use same-PR pin updates | Add a blocking latest-release check to consumer CI and retire standalone bump PR automation.
+- [x] Refresh Harness pin | Keep the active consumer PR pinned to the latest immutable Harness release (1.4).
+- [x] Use same-PR pin updates | Add a blocking latest-release check to consumer CI and retire standalone bump PR automation.
 - [x] Validate Harness CI on dev | Confirm branch and PR checks retain the existing reusable workflow.
 - [ ] Validate release boundary | Confirm only dev-to-main publishes one release with the first changes table.
 
 ## Pull-request allocation
 
 - This task: target branch policy and same-PR Harness pin freshness enforcement.
-- PR #37: historical standalone Harness 1.3 bump; merged before PR #33 and retired as a workflow pattern.
+- PR #37: historical standalone Harness 1.3 bump; merged before PR #33 and retired as a workflow pattern. PR #33 carries the 1.4 pin update alongside its resume work.
 - PR #16: main-only PDF release workflow and release-note extraction.
 - PR #17: dev integration and single-release-boundary guidance.
 - PR #18: reusable summary policy and baseline career direction.
 - PR #19: former versioned Harness bump-branch detection; superseded by the same-PR CI gate.
 - PR #20: Harness 1.2 pin update.
 - PR #5: vacancy-specific resume-fit; retargeted to dev and remains open.
+
+## Validation evidence
+
+- [x] Latest-release gate | Harness consumer CI run [50119128047](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50119128047) passed the pin freshness check against Harness 1.4.
+- [x] Same-PR correction | PR #33 updated `.harness` to 1.4 (`14637c9871b1c8b66a225bf6ea73c335c7ad9b32`) after CI identified the stale 1.3 pin.
+- [x] Consumer validation | Harness CI [50119128047](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50119128047) and resume-builder CI [50119126958](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50119126958) passed all jobs.
