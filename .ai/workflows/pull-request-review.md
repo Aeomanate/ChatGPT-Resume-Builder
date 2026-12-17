@@ -5,7 +5,7 @@
 - The complete review progression, evidence requirements, pass-to-pass comparison and handoff are owned by [.harness/.ai/workflows/WORKFLOW.md](../../.harness/.ai/workflows/WORKFLOW.md).
 - Task records, commit subjects and PR descriptions follow [.harness/.ai/workflows/TASKS_AND_COMMITS.md](../../.harness/.ai/workflows/TASKS_AND_COMMITS.md).
 - This file owns only the target-specific branch/release flow, resume-generator constraints and consumer review commands.
-- For resume-generator changes, follow [.ai/standards/resume-content.md](../standards/resume-content.md). Never inspect generated DOCX/PDF content automatically.
+- For resume-generator code review, inspect the semantic source, generator, tests and diagnostics; generated DOCX/PDF inspection is not a substitute for source review. Before delivering a resume to the user, follow the mandatory DOCX/PDF artifact QA in [.ai/workflows/resume-generation.md](resume-generation.md).
 
 ## Branch and release flow
 
