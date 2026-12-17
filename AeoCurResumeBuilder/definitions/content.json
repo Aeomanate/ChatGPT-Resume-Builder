@@ -135,7 +135,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++-oriented Software Engineer with 4+ years of commercial experience, including 3+ years in C++ roles, building Windows systems, product software, engineering tools and automation.",
+          "text": "C++-oriented Software Engineer with 4+ years of commercial experience, including 3+ years in C++ roles. I build Windows systems, product software, engineering tools and automation, with a focus on reliability and maintainable architecture.",
           "style": "body"
         }
       ]
@@ -192,7 +192,7 @@
       ],
       "value": [
         {
-          "text": "C++, Python, SQL, Bash, Luau, CMake and Git.",
+          "text": "C++, Python, SQL, Bash, Luau, Protobuf, CMake and Git.",
           "style": "body"
         }
       ]
@@ -454,7 +454,7 @@
       },
       "runs": [
         {
-          "text": "Built an isolated ETW library with RAII-managed sessions, providers and event sinks, separating ETW lifecycle from service IPC and event dispatch.",
+          "text": "Built a standalone ETW library using RAII-managed sessions and providers, with event sinks that decouple tracing from service IPC and dispatch for maintainable process monitoring.",
           "style": "body"
         }
       ]
@@ -547,7 +547,7 @@
       "style": "experience_heading_spaced",
       "runs": [
         {
-          "text": "Roblox Teacher — [GoITeens] — Jan 2025 – Jan 2026 (1 year 1 month)",
+          "text": "Roblox Studio & Luau Teacher — [GoITeens] — Jan 2025 – Jan 2026 (1 year 1 month)",
           "style": "body"
         },
         {
@@ -652,7 +652,7 @@
       },
       "runs": [
         {
-          "text": "Developed MVP features and verified them with unit and manual tests.",
+          "text": "Developed MVP features and verified each release with unit and manual tests.",
           "style": "body"
         }
       ]
@@ -704,7 +704,7 @@
           "style": "body_bold"
         },
         {
-          "text": " C++, Unreal Engine 4.27, Python, Bash and Nintendo SDK",
+          "text": " C++, Unreal Engine 4.27, Python, Bash, Nintendo SDK and gameplay optimization",
           "style": "body"
         }
       ]
