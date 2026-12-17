@@ -535,7 +535,7 @@
       },
       "runs": [
         {
-          "text": "Designed asynchronous event processing and automatic ETW session recovery for a Session 0 service under a restricted virtual account, with Windows DACL/ACE permissions enforcing least privilege.",
+          "text": "Designed asynchronous event processing and automatic ETW session recovery for a Session 0 service under a restricted virtual account, with Windows DACL/ACE permissions enforcing least privilege and controlled event delivery.",
           "style": "body"
         }
       ]
@@ -595,7 +595,7 @@
           "type": "break"
         },
         {
-          "text": "Stack: Python, Django, JetBrains AI, Google Sheets, Apps Script automation and lesson planning.",
+          "text": "Stack: Python, Django, JetBrains AI, Google Sheets and Apps Script automation.",
           "style": "body_bold"
         },
         {
@@ -678,7 +678,7 @@
           "type": "break"
         },
         {
-          "text": "Stack: Roblox Studio, Luau, Google Sheets, Apps Script automation and curriculum design.",
+          "text": "Stack: Roblox Studio, Luau, Google Sheets and Apps Script; lesson planning.",
           "style": "body_bold"
         },
         {
