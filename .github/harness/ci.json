@@ -26,7 +26,47 @@
       ]
     }
   ],
-  "full": [],
+  "full": [
+    {
+      "name": "run generator tests",
+      "working_directory": "AeoCurResumeBuilder",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ]
+    },
+    {
+      "name": "build DOCX with strict layout validation",
+      "working_directory": "AeoCurResumeBuilder",
+      "command": [
+        "python3",
+        "generate_resume.py"
+      ]
+    },
+    {
+      "name": "inspect generated DOCX package",
+      "working_directory": "AeoCurResumeBuilder",
+      "command": [
+        "unzip",
+        "-t",
+        "output/resume.docx"
+      ]
+    },
+    {
+      "name": "render PDF with embedded fonts",
+      "working_directory": "AeoCurResumeBuilder",
+      "command": [
+        "bash",
+        "-lc",
+        "set -Eeuo pipefail; sudo apt-get update; sudo apt-get install -y libreoffice-writer; mkdir -p \"$HOME/.local/share/fonts\"; cp definitions/assets/fonts/*.ttf \"$HOME/.local/share/fonts/\"; fc-cache -f \"$HOME/.local/share/fonts\"; font_file=\"$(fc-match -f '%{file}' 'Nunito Sans:style=Regular')\"; test \"$font_file\" = \"$HOME/.local/share/fonts/NunitoSans-regular.ttf\"; echo \"[pdf-font] Nunito Sans resolves to $font_file\"; libreoffice --headless --convert-to pdf --outdir output output/resume.docx; test -s output/resume.pdf"
+      ]
+    }
+  ],
   "pr": [],
   "commit_validation": {
     "integration_date": "2026-12-16T13:50:53Z",
