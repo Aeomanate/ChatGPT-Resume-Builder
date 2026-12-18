@@ -14,7 +14,7 @@ Substantial
 - The semantic resume source remains authoritative; correct content or layout there and rebuild rather than patching generated OOXML.
 - Preserve factual accuracy and proficiency qualifiers. Marketing review must not inflate experience or conceal material facts through fabrication.
 - The QA gate applies to both general and vacancy-tailored resumes and runs before any files are sent to the user.
-- Keep the procedure in the [resume-generation section of WORKFLOW.md](../../workflows/WORKFLOW.md#resume-generation); the content standard defines the requirement and links to that procedure.
+- Keep the procedure in the resume-generation workflow; the content standard defines the requirement and links to that procedure.
 - Skill-table sizing is a build-time invariant for both general and vacancy-tailored resumes: prefer one visual line per cell, cap cells at two lines, require each row's final line to occupy strictly more than 50% of the complete row, and cap single-line values at 90% of the value column.
 
 ## Acceptance criteria
