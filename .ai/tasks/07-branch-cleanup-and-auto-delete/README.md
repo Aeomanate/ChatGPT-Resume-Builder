@@ -25,24 +25,23 @@ See [the 2026-12-17 branch inventory](artefacts/branch-inventory-2026-12-17.md).
 
 ## Acceptance criteria
 
-- [x] Inventory branch refs | Snapshot all 42 branches and compare nonpersistent branches with `dev`.
-- [ ] Review unique work | Review the 22 ahead branches and preserve or transfer useful changes before deletion.
-- [ ] Delete behind-only candidates | Delete the 15 behind-only branches after owner confirmation and tool access.
-- [ ] Review the seven superseded branches for unique work, then delete only those with no recovery value.
-- [ ] Review `layout-spacing` and preserve or transfer unique work before deciding its fate.
-- [ ] Keep `main`, `dev`, `resume-fit` and every `resume-tailoring/*` branch present and protected from deletion.
-- [ ] Configure branch protections against deletion and force-pushes for persistent branches.
-- [ ] Enable **Automatically delete head branches** only after persistent-branch protection is verified.
-- [ ] Verify automatic cleanup applies only to ordinary feature branches.
-- [ ] Require PR-based changes to `main` and `dev`; do not enable auto-merge.
-- [ ] Verify the final branch inventory retains all persistent branches and active feature branches.
+- Permanent branches are limited to `main`, `dev`, `resume-fit` and any `resume-tailoring/*` branches.
+- Temporary feature branches exist only while an active PR owns them.
+- All 22 branches with commits ahead of `dev` are reviewed; unique useful work is preserved or transferred before deletion.
+- All 15 behind-only candidates and confirmed-superseded branches are deleted after owner authorization.
+- Persistent branches are protected against deletion and force-pushes.
+- Automatic head-branch deletion applies only to ordinary merged feature branches.
+- PR merges remain explicit owner decisions; auto-merge is disabled.
+- Final branch inventory contains only permanent branches and active PR branches.
 
 ## Subtasks
 
-- [ ] Inventory and classify branches | Confirm merged, superseded, active and preservation-required branches.
+- [x] Inventory and classify branches | Snapshot 42 refs and compare every nonpersistent branch with `dev`.
+- [ ] Review unique work | Review 22 ahead branches, including resume content, policies, release changes and layout-spacing.
+- [ ] Remove obsolete branches | Delete behind-only and confirmed-superseded refs after owner authorization and tool access.
 - [ ] Protect persistent branches | Add deletion and force-push protection for main, dev, resume-fit and resume-tailoring/*.
 - [ ] Configure feature cleanup | Enable automatic deletion only after persistent-branch protection is verified.
-- [ ] Verify final branch inventory | Confirm persistent and active branches remain intact.
+- [ ] Verify final branch inventory | Confirm only permanent and active-PR branches remain.
 
 ## Scope boundary
 
