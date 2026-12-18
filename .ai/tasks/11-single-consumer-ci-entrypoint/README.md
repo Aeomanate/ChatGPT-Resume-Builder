@@ -35,13 +35,13 @@ Substantial
 
 ## Subtasks
 
-- [ ] Restore separate agent workflow documents | Restore resume generation and PR review documents.
-- [ ] Restore workflow navigation | Keep both documents indexed and update entrypoint links.
-- [ ] Route full Linux checks through Harness | Populate the target full adapter.
+- [x] Restore separate agent workflow documents | Restore resume generation and PR review documents.
+- [x] Restore workflow navigation | Keep both documents indexed and update entrypoint links.
+- [x] Route full Linux checks through Harness | Populate the target full adapter.
 - [ ] Preserve DOCX/PDF artifacts | Pass output paths to Harness artifact handoff.
-- [ ] Move Windows validation into the CI caller | Add a gated job to `ci.yml`.
-- [ ] Remove duplicate CI workflow | Delete `resume-builder.yml` after migration.
-- [ ] Update agent CI instructions | Point to the single `ci.yml` entrypoint.
+- [x] Move Windows validation into the CI caller | Add a gated job to `ci.yml`.
+- [x] Remove duplicate CI workflow | Delete `resume-builder.yml` after migration.
+- [x] Update agent CI instructions | Point to the single `ci.yml` entrypoint.
 - [ ] Verify CI behavior | Validate fast/full routing and artifact outputs on a real runner.
 
 ## Pull-request allocation
