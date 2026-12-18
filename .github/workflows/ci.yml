@@ -53,3 +53,21 @@ jobs:
     with:
       harness-dir: .harness
       commit-check-mode: auto
+
+  windows-build:
+    name: Windows resume build
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Run Windows build
+        working-directory: AeoCurResumeBuilder
+        shell: cmd
+        run: call build.bat
+      - name: Inspect generated package
+        working-directory: AeoCurResumeBuilder
+        shell: cmd
+        run: python -m zipfile -t output\\resume.docx
