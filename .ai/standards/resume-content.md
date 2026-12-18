@@ -62,6 +62,6 @@
 
 ## Generated documents
 
-- The user reviews generated documents. Before delivery, the [resume-generation section of WORKFLOW.md](../workflows/WORKFLOW.md#resume-generation) requires a final content, marketing and rendered-artifact QA pass on both DOCX and PDF; follow that section for the exact procedure.
+- The user reviews generated documents. Before delivery, the resume-generation workflow requires a final content, marketing and rendered-artifact QA pass on both DOCX and PDF; follow that workflow for the exact procedure.
 - Do not patch generated OOXML manually as a substitute for editing semantic content and rebuilding.
 - A visual or content issue identified during QA or by the user is corrected in the canonical semantic source or generator, then both formats are rebuilt and rechecked.
