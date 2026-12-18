@@ -6,7 +6,8 @@ A semantic, editable DOCX resume generator. The maintained implementation is Aeo
 
 - Read INDEX.md before repository work.
 - .ai/standards/resume-content.md owns baseline, evidence, confidentiality and document-style requirements.
-- .ai/workflows/WORKFLOW.md is the single target-specific agent workflow; use `#resume-generation` for vacancy work and `#pull-request-review` for repository/PR work.
+- .ai/workflows/resume-generation.md owns vacancy intake, tailoring and delivery.
+- .ai/workflows/pull-request-review.md composes the reusable Harness review process with target-specific checks.
 
 ## Source of truth
 
