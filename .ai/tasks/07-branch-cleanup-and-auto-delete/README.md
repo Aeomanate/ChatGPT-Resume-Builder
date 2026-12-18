@@ -19,38 +19,15 @@ Substantial
 - Use repository settings for ordinary merged-feature cleanup and branch rulesets to protect persistent branches.
 - Backlog capture only. PR #38 restores this task record; implementation remains a separate focused task. Do not create a standalone PR solely for task-record changes.
 
-## Branches identified for owner cleanup
+## Current inventory
 
-Merged into `dev`; delete only after final confirmation:
-
-- `automation/bump-harness-1-2`
-- `baseline-enrichment`
-- `dev-release-policy`
-- `general-resume-publishing`
-- `harness/consumer-integration-20261216`
-- `harness-bump-fix`
-- `pr-stack-policy`
-- `release-task-records`
-- `resume-summary-guidance`
-- `summary-policy-dev`
-
-Superseded or closed work; verify no recovery value before deletion:
-
-- `automation/bump-harness`
-- `general-resume-releases`
-- `general-resume-releases-clean`
-- `release-batching`
-- `resume-summary-contract`
-- `resume-summary-policy`
-- `resume-summary-policy-clean`
-
-Requires a separate preservation decision:
-
-- `layout-spacing` — eight commits ahead of `dev`, including resume formatting, generator tests and documentation changes. Review unique work before any deletion.
+See [the 2026-12-17 branch inventory](artefacts/branch-inventory-2026-12-17.md). It records 42 branches, the persistent and active-PR exceptions, 15 behind-only candidates and 22 branches with unique commits requiring review.
 
 ## Acceptance criteria
 
-- [ ] Confirm and delete the ten merged branches listed above.
+- [x] Inventory branch refs | Snapshot all 42 branches and compare nonpersistent branches with `dev`.
+- [ ] Review unique work | Review the 22 ahead branches and preserve or transfer useful changes before deletion.
+- [ ] Delete behind-only candidates | Delete the 15 behind-only branches after owner confirmation and tool access.
 - [ ] Review the seven superseded branches for unique work, then delete only those with no recovery value.
 - [ ] Review `layout-spacing` and preserve or transfer unique work before deciding its fate.
 - [ ] Keep `main`, `dev`, `resume-fit` and every `resume-tailoring/*` branch present and protected from deletion.
@@ -75,4 +52,4 @@ Requires a separate preservation decision:
 
 ## Evidence
 
-Branch inventory and PR history reviewed on 2026-12-17. The recorded branch list is a prior snapshot, not the current complete inventory. Refresh the branch list and compare every non-resume branch against `dev`; preserve unique work before deletion. The `MainProtect` ruleset currently protects `main`; `dev` and resume-branch protection still require verification.
+Branch inventory and PR history reviewed on 2026-12-17; see the dated artefact. No branches were deleted. `MainProtect` covers only `main`; `delete_branch_on_merge` is false. The connector currently exposes no branch deletion, ruleset-write or repository-settings-write action.
