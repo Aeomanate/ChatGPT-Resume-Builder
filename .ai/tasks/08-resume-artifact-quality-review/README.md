@@ -39,6 +39,7 @@ Substantial
 - [x] Fix keyword coverage link | Point the percentage reference to the published calculation heading on main.
 - [x] Prevent orphaned role headings | Keep each experience heading with its first bullet across page breaks.
 - [x] Correct skill evidence | Keep supported concurrency, build, Python and Windows claims; remove unverified specifics.
+- [x] Correct skill row balance | Keep evidence-supported values above the strict 50% final-line threshold.
 - [x] Compact the skills table | Merge related categories, remove generic practice filler and tighten cell spacing.
 - [x] Correct summary and headline | Replace generic self-praise with evidence-led proof points and one general identity.
 - [x] Remove duplicate stack runs | Keep each teacher role stack exactly once.

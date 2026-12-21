@@ -262,7 +262,7 @@
       ],
       "value": [
         {
-          "text": "Multithreading and asynchronous event processing.",
+          "text": "Multithreading and asynchronous event processing in service components.",
           "style": "body"
         }
       ]
@@ -283,7 +283,7 @@
       ],
       "value": [
         {
-          "text": "CMake, Conan 1/2, Git and GitLab CI/CD.",
+          "text": "CMake, Conan 1/2, Git, GitLab CI/CD and multi-repository workflows.",
           "style": "body"
         }
       ]
@@ -304,7 +304,7 @@
       ],
       "value": [
         {
-          "text": "ETW, IPC, Windows services and limited-permission environments.",
+          "text": "ETW, IPC and limited-permission Windows service components.",
           "style": "body"
         }
       ]
