@@ -46,9 +46,16 @@ Substantial
 - [x] Correct summary and headline | Replace generic self-praise with evidence-led proof points and one general identity.
 - [x] Remove duplicate stack runs | Keep each teacher role stack exactly once.
 - [x] Scope vacancy coverage | Exempt the general baseline from vacancy-derived percentages and links.
-- [ ] Recheck rendered pages | Inspect the rebuilt PDF and resolve any sparse page or overflow issues.
+- [x] Recheck rendered pages | Final exact-head CI produced a clean one-page PDF; DOCX/PDF integrity, embedded fonts and page flow were verified.
 - [x] Enforce skill-table sizing | Validate cell line count, row-tail fill and single-line value width on every build.
 - [x] Test general-build enforcement | Verify that disabling vacancy-only checks does not bypass skill-table constraints.
+
+## Final artifact evidence
+
+- Exact-head PR validation: [build run 50792250420](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50792250420) and [Harness target run 50792250783](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50792250783) both passed.
+- Preserved artifact `current-resume` (artifact 17433569436): `resume.docx` passed ZIP integrity; `resume.pdf` is one page at the existing 10 × 14 inch layout.
+- PDF embeds Nunito Sans Regular, Bold and Italic; DejaVu Sans is also embedded. The unsupported-claim scan is clean.
+- The page is naturally balanced after removing unsupported claims and duplicate stack text. No font-size or margin reduction was used to force a one-page result.
 
 ## Pull-request allocation
 
