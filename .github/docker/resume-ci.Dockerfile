@@ -15,6 +15,7 @@ RUN apt-get update \
         jq \
         libreoffice-writer \
         python3 \
+        poppler-utils \
         unzip \
         zip \
     && rm -rf /var/lib/apt/lists/*

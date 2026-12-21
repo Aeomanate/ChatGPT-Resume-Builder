@@ -45,6 +45,7 @@ Substantial
 - [x] Build isolated runtime image | Include LibreOffice, fontconfig and bundled Nunito Sans.
 - [x] Publish immutable runtime image | Publish the GHCR image and record its digest.
 - [ ] Enable public image pulls | Change package visibility to public for anonymous Harness pulls.
+- [ ] Smoke test isolated image | Run DOCX/PDF conversion and verify embedded Nunito Sans under non-root read-only settings.
 - [ ] Verify isolated full CI | Pass the image digest and verify PDF rendering, embedded fonts and artifacts.
 - [x] Verify CI behavior | Validate fast/full routing and artifact outputs on a real runner.
 
