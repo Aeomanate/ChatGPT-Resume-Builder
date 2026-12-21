@@ -43,14 +43,16 @@ Substantial
 - [x] Remove duplicate CI workflow | Delete `resume-builder.yml` after migration.
 - [x] Update agent CI instructions | Point to the single `ci.yml` entrypoint.
 - [x] Build isolated runtime image | Include LibreOffice, fontconfig and bundled Nunito Sans.
-- [ ] Publish immutable runtime image | Publish the GHCR image and record its digest.
+- [x] Publish immutable runtime image | Publish the GHCR image and record its digest.
 - [ ] Enable public image pulls | Change package visibility to public for anonymous Harness pulls.
-- [ ] Smoke test isolated image | Run DOCX/PDF conversion and verify embedded Nunito Sans under non-root read-only settings.
+- [x] Smoke test isolated image | Run DOCX/PDF conversion and verify embedded Nunito Sans under non-root read-only settings.
 - [ ] Verify isolated full CI | Pass the image digest and verify PDF rendering, embedded fonts and artifacts.
 - [x] Verify CI behavior | Validate fast/full routing and artifact outputs on a real runner.
 
 ## Runtime image evidence
 
+- Validated immutable image: `ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:d8c573f5c9d14cf2ceb71b00435978f1fd3956e5ef92647e072c63d3c9cea258`.
+- Final build/publish/sandbox smoke-test run: [50782028486](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50782028486) passed. It generated DOCX, converted PDF under a non-root read-only/network-off container, and `pdffonts` confirmed embedded Nunito Sans.
 - Immutable image: `ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:5e465b9cb7a919884ee5a55c4f216c84b3146f781094fa722aceeb75637ae1fa`.
 - Build/publish run: [50779622595](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50779622595) passed.
 - Full consumer run with DOCX/PDF artifact handoff: [50779633570](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50779633570) passed and uploaded `target-build-6f2d86c86240fad8bf4167a94b3931ed6d720161`.
@@ -59,6 +61,7 @@ Substantial
 - Follow-up build [run 50781379125](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50781379125) used an explicit writable profile but failed when pulling the just-published tag (`manifest unknown`). Do not use its digest `sha256:1c2e66d8be14858c2f21961aaaecf7708fe16f342623152d73eddde5bbb3d268`.
 - Follow-up [run 50781724828](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50781724828) passed the isolated smoke test and pushed the image, but digest extraction failed because Docker prefixes the digest line with the image tag. The push returned `sha256:84c56cd7dc3490b874dc7539fed45342274fcd20bb0e94d7df3b285bddbc3399`; the workflow did not report it, so it is not the accepted release reference.
 - Fixes: use `/tmp/libreoffice-profile` on writable tmpfs, build locally and smoke-test before pushing, then parse the third field of Docker's `tag: digest: sha256:...` output. This removes the registry pull race and prevents publishing an unverified image.
+- Residual reproducibility risk: the Dockerfile uses the mutable `ubuntu:24.04` base tag and resolves apt packages at build time; the consumer pins the resulting image digest. Pinning the base manifest and apt versions would improve rebuild reproducibility but adds update/maintenance work.
 - GHCR visibility has not been verified; new packages default to private. Public visibility is required before the Harness runner can pull this image anonymously.
 
 ## Pull-request allocation
