@@ -40,6 +40,8 @@ Substantial
 - [x] Prevent orphaned role headings | Keep each experience heading with its first bullet across page breaks.
 - [x] Correct skill evidence | Keep supported concurrency, build, Python and Windows claims; remove unverified specifics.
 - [x] Correct skill row balance | Keep evidence-supported values above the strict 50% final-line threshold.
+- [x] Balance content rows | Reflow the summary and experience bullets to satisfy the strict final-line fill rule without adding unsupported claims.
+- [x] Polish experience wording | Improve teaching, automation and gameplay bullets without changing their claims.
 - [x] Compact the skills table | Merge related categories, remove generic practice filler and tighten cell spacing.
 - [x] Correct summary and headline | Replace generic self-praise with evidence-led proof points and one general identity.
 - [x] Remove duplicate stack runs | Keep each teacher role stack exactly once.

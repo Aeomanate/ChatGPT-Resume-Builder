@@ -153,7 +153,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "At Gameloft, I led five major features across three updates for a commercial Nintendo Switch game. At SoftServe, I designed Windows service components and an isolated ETW library, and built CLI verification that exposed concurrency defects and deadlocks. I also built Python automation that cut order-processing time by 90%.",
+          "text": "At Gameloft, I led five major features across three Nintendo Switch updates. At SoftServe, I designed Windows service components and an isolated ETW library, and built CLI verification that exposed concurrency defects and deadlocks. My Python automation cut order processing by 90%, reducing a per-client task from 3–5 minutes to about 10 seconds through volume and price calculations and daily summaries.",
           "style": "body"
         }
       ]
@@ -490,7 +490,7 @@
       },
       "runs": [
         {
-          "text": "Architected an isolated ETW library with RAII-based session/provider management, separating tracing lifecycle concerns from service IPC and event-dispatch logic for reuse across components.",
+          "text": "Architected an isolated ETW library with RAII-based session/provider management, separating tracing lifecycle from service IPC and event dispatch, with reusable components for asynchronous event processing across Windows service components.",
           "style": "body"
         }
       ]
@@ -505,7 +505,7 @@
       },
       "runs": [
         {
-          "text": "Designed asynchronous event processing for a Windows service using ETW and IPC under limited permissions.",
+          "text": "Integrated ETW and IPC event delivery into a Windows service operating under limited permissions.",
           "style": "body"
         }
       ]
@@ -584,7 +584,7 @@
       },
       "runs": [
         {
-          "text": "Conducted classes for students aged 14-40 using topic drafts. Created 52 presentations in Google Slides.",
+          "text": "Taught students aged 14–40 and created 52 Google Slides presentations.",
           "style": "body"
         }
       ]
@@ -614,7 +614,7 @@
       },
       "runs": [
         {
-          "text": "Got great feedback from students; some of them moved to my group searching for a better experience.",
+          "text": "Received positive feedback from students; some transferred to my group for a better learning experience.",
           "style": "body"
         }
       ]
@@ -663,11 +663,7 @@
       },
       "runs": [
         {
-          "text": "Conducted",
-          "style": "body"
-        },
-        {
-          "text": " classes for children using Junior and Kids. Reviewed each homework thoroughly.",
+          "text": "Taught Junior and Kids classes and reviewed student assignments in detail.",
           "style": "body"
         }
       ]
@@ -776,7 +772,7 @@
       },
       "runs": [
         {
-          "text": "Reduced disk usage by 40% and sped up file searches. Built a PostgreSQL-based file searching system.",
+          "text": "Reduced disk usage by 40% and improved file-search speed with a PostgreSQL-based search system.",
           "style": "body"
         }
       ]
@@ -791,7 +787,7 @@
       },
       "runs": [
         {
-          "text": "Used multiprocessing and asynchronous handling of each order, so processing of 1 order takes ~10 sec.",
+          "text": "Used multiprocessing and asynchronous processing to complete each order in about 10 seconds.",
           "style": "body"
         }
       ]
@@ -900,7 +896,7 @@
       },
       "runs": [
         {
-          "text": "Integrated Gameloft’s event telemetry to analyze player reactions and subsequently plan updates.",
+          "text": "Integrated event telemetry to analyze player behavior and inform subsequent updates.",
           "style": "body"
         }
       ]
