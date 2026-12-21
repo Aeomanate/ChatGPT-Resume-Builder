@@ -57,15 +57,8 @@
       "style": "headline",
       "runs": [
         {
-          "text": "Software Engineer | C++ & Python | Systems, Tools & Automation",
-          "style": "body_italic"
-        },
-        {
-          "type": "break"
-        },
-        {
-          "text": "Game Development | Unreal Engine 4.27 | C++ Gameplay & UI Systems | Nintendo Switch",
-          "style": "body_italic"
+          "text": "Software Engineer | C++ & Python | Systems, Product Development, Tools & Automation",
+          "style": "body"
         }
       ]
     },
@@ -569,7 +562,7 @@
           "style": "body_bold"
         },
         {
-          "text": " Python, JetBrains AI, Google Sheets and Apps Script automation",
+          "text": " Python, JetBrains AI, Google Sheets and Apps Script automation for lesson delivery",
           "style": "body"
         }
       ]
@@ -712,7 +705,7 @@
           "style": "body_bold"
         },
         {
-          "text": " Python, PyVista, VTK, PostgreSQL, SQLAlchemy and ruff",
+          "text": " Python, PyVista, VTK, PostgreSQL, SQLAlchemy, ruff, Git and manual testing",
           "style": "body"
         }
       ]
