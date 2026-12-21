@@ -43,7 +43,7 @@ Substantial
 - [x] Remove duplicate CI workflow | Delete `resume-builder.yml` after migration.
 - [x] Update agent CI instructions | Point to the single `ci.yml` entrypoint.
 - [x] Build isolated runtime image | Include LibreOffice, fontconfig and bundled Nunito Sans.
-- [x] Publish immutable runtime image | Publish the GHCR image and record its digest.
+- [ ] Publish immutable runtime image | Publish the GHCR image and record its digest.
 - [ ] Enable public image pulls | Change package visibility to public for anonymous Harness pulls.
 - [ ] Smoke test isolated image | Run DOCX/PDF conversion and verify embedded Nunito Sans under non-root read-only settings.
 - [ ] Verify isolated full CI | Pass the image digest and verify PDF rendering, embedded fonts and artifacts.
@@ -54,8 +54,10 @@ Substantial
 - Immutable image: `ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:5e465b9cb7a919884ee5a55c4f216c84b3146f781094fa722aceeb75637ae1fa`.
 - Build/publish run: [50779622595](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50779622595) passed.
 - Full consumer run with DOCX/PDF artifact handoff: [50779633570](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50779633570) passed and uploaded `target-build-6f2d86c86240fad8bf4167a94b3931ed6d720161`.
-- First hardened image build [run 50780917287](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50780917287) published digest `sha256:03ff670c1d020d149630795356d2cc79fd58c1f3b78980a7f201d1a5acd24fa0`, but its smoke test failed because LibreOffice could not create its default profile with a read-only root. Do not use this digest.
-- Fix: place LibreOffice's user profile in `/tmp/libreoffice-profile`, which is on the target container's writable tmpfs; keep the root filesystem read-only and network disabled.
+- Baseline image digest `sha256:5e465b9cb7a919884ee5a55c4f216c84b3146f781094fa722aceeb75637ae1fa` predates the hardened smoke test and is superseded; do not use it.
+- Hardened build [run 50780917287](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50780917287) published digest `sha256:03ff670c1d020d149630795356d2cc79fd58c1f3b78980a7f201d1a5acd24fa0`, but the smoke test failed because LibreOffice could not create its default profile with a read-only root. Do not use this digest.
+- Follow-up build [run 50781379125](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50781379125) used an explicit writable profile but failed when pulling the just-published tag (`manifest unknown`). Do not use its digest `sha256:1c2e66d8be14858c2f21961aaaecf7708fe16f342623152d73eddde5bbb3d268`.
+- Fixes: use `/tmp/libreoffice-profile` on writable tmpfs, and build locally, smoke-test under isolation, then push only after the smoke test passes. This removes the registry pull race and prevents publishing an unverified image.
 - GHCR visibility has not been verified; new packages default to private. Public visibility is required before the Harness runner can pull this image anonymously.
 
 ## Pull-request allocation
