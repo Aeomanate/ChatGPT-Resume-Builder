@@ -57,7 +57,8 @@ Substantial
 - Baseline image digest `sha256:5e465b9cb7a919884ee5a55c4f216c84b3146f781094fa722aceeb75637ae1fa` predates the hardened smoke test and is superseded; do not use it.
 - Hardened build [run 50780917287](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50780917287) published digest `sha256:03ff670c1d020d149630795356d2cc79fd58c1f3b78980a7f201d1a5acd24fa0`, but the smoke test failed because LibreOffice could not create its default profile with a read-only root. Do not use this digest.
 - Follow-up build [run 50781379125](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50781379125) used an explicit writable profile but failed when pulling the just-published tag (`manifest unknown`). Do not use its digest `sha256:1c2e66d8be14858c2f21961aaaecf7708fe16f342623152d73eddde5bbb3d268`.
-- Fixes: use `/tmp/libreoffice-profile` on writable tmpfs, and build locally, smoke-test under isolation, then push only after the smoke test passes. This removes the registry pull race and prevents publishing an unverified image.
+- Follow-up [run 50781724828](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50781724828) passed the isolated smoke test and pushed the image, but digest extraction failed because Docker prefixes the digest line with the image tag. The push returned `sha256:84c56cd7dc3490b874dc7539fed45342274fcd20bb0e94d7df3b285bddbc3399`; the workflow did not report it, so it is not the accepted release reference.
+- Fixes: use `/tmp/libreoffice-profile` on writable tmpfs, build locally and smoke-test before pushing, then parse the third field of Docker's `tag: digest: sha256:...` output. This removes the registry pull race and prevents publishing an unverified image.
 - GHCR visibility has not been verified; new packages default to private. Public visibility is required before the Harness runner can pull this image anonymously.
 
 ## Pull-request allocation

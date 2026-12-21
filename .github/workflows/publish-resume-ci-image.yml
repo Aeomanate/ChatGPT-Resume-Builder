@@ -89,7 +89,7 @@ jobs:
           set -Eeuo pipefail
           push_log="$(docker push "$IMAGE" 2>&1)"
           printf '%s\n' "$push_log"
-          digest="$(awk '$1 == "digest:" && $2 ~ /^sha256:/ { print $2; exit }' <<< "$push_log")"
+          digest="$(awk '$2 == "digest:" && $3 ~ /^sha256:/ { print $3; exit }' <<< "$push_log")"
           [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "[resume-ci-image] ERROR: docker push returned no digest" >&2; exit 2; }
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
       - name: Report immutable image reference
