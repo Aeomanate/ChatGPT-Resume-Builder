@@ -42,10 +42,18 @@ Substantial
 - [x] Move Windows validation into the CI caller | Add a gated job to `ci.yml`.
 - [x] Remove duplicate CI workflow | Delete `resume-builder.yml` after migration.
 - [x] Update agent CI instructions | Point to the single `ci.yml` entrypoint.
-- [ ] Build isolated runtime image | Include LibreOffice, fontconfig and bundled Nunito Sans.
-- [ ] Publish immutable runtime image | Publish the GHCR image and record its digest.
+- [x] Build isolated runtime image | Include LibreOffice, fontconfig and bundled Nunito Sans.
+- [x] Publish immutable runtime image | Publish the GHCR image and record its digest.
+- [ ] Enable public image pulls | Change package visibility to public for anonymous Harness pulls.
 - [ ] Verify isolated full CI | Pass the image digest and verify PDF rendering, embedded fonts and artifacts.
-- [ ] Verify CI behavior | Validate fast/full routing and artifact outputs on a real runner.
+- [x] Verify CI behavior | Validate fast/full routing and artifact outputs on a real runner.
+
+## Runtime image evidence
+
+- Immutable image: `ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:5e465b9cb7a919884ee5a55c4f216c84b3146f781094fa722aceeb75637ae1fa`.
+- Build/publish run: [50779622595](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50779622595) passed.
+- Full consumer run with DOCX/PDF artifact handoff: [50779633570](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50779633570) passed and uploaded `target-build-6f2d86c86240fad8bf4167a94b3931ed6d720161`.
+- GHCR visibility has not been verified; new packages default to private. Public visibility is required before the Harness runner can pull this image anonymously.
 
 ## Pull-request allocation
 
