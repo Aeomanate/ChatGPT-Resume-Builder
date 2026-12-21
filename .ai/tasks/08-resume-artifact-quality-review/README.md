@@ -14,6 +14,7 @@ Substantial
 - The semantic resume source remains authoritative; correct content or layout there and rebuild rather than patching generated OOXML.
 - Preserve factual accuracy and proficiency qualifiers. Marketing review must not inflate experience or conceal material facts through fabrication.
 - The QA gate applies to both general and vacancy-tailored resumes and runs before any files are sent to the user.
+- Resume claims must match source corrections from the user; remove unverified technical specifics and derived metrics rather than preserving unsupported wording.
 - Keep the procedure in the resume-generation workflow; the content standard defines the requirement and links to that procedure.
 - Skill-table sizing is a build-time invariant for both general and vacancy-tailored resumes: prefer one visual line per cell, cap cells at two lines, require each row's final line to occupy strictly more than 50% of the complete row, and cap single-line values at 90% of the value column.
 
@@ -34,11 +35,15 @@ Substantial
 - [x] Align generated-document policy | Remove the blanket inspection prohibition and point to the workflow gate.
 - [x] Validate workflow wording | Check ownership, links, consistency and PR validation.
 - [x] Record source-fidelity review | Compare generated content against the user's latest attached resume.
-- [x] Preserve baseline evidence | Restore project-size metrics and verified tool stack; remove unsupported C++ range and low-value Linux row.
+- [x] Reconcile source evidence | Restore supported wording and remove unsupported metrics, tools and Windows-specific claims.
 - [x] Fix keyword coverage link | Point the percentage reference to the published calculation heading on main.
 - [x] Prevent orphaned role headings | Keep each experience heading with its first bullet across page breaks.
-- [x] Remove generic skill claims | Replace unsupported peer-review wording with evidenced Windows security work.
+- [x] Correct skill evidence | Keep supported concurrency, build, Python and Windows claims; remove unverified specifics.
 - [x] Compact the skills table | Merge related categories, remove generic practice filler and tighten cell spacing.
+- [x] Correct summary and headline | Replace generic self-praise with evidence-led proof points and one general identity.
+- [x] Remove duplicate stack runs | Keep each teacher role stack exactly once.
+- [x] Scope vacancy coverage | Exempt the general baseline from vacancy-derived percentages and links.
+- [ ] Recheck rendered pages | Inspect the rebuilt PDF and resolve any sparse page or overflow issues.
 - [x] Enforce skill-table sizing | Validate cell line count, row-tail fill and single-line value width on every build.
 - [x] Test general-build enforcement | Verify that disabling vacancy-only checks does not bypass skill-table constraints.
 

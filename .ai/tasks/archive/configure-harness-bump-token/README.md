@@ -30,3 +30,7 @@ Additive
 ## Pull-request allocation
 
 - Follow-up configuration task for the consumer repository; no implementation PR is required unless the workflow contract changes.
+
+## Disposition
+
+**Superseded.** PR #33 replaces standalone Harness bump automation with a same-PR pin-freshness gate. The consumer updates the Harness gitlink on the PR being validated; no separate bump workflow, branch, PR or Actions token is required. No token or secret was created.
