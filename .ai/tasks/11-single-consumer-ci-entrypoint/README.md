@@ -51,8 +51,8 @@ Substantial
 
 ## Runtime image evidence
 
-- Validated immutable image: `ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:d8c573f5c9d14cf2ceb71b00435978f1fd3956e5ef92647e072c63d3c9cea258`.
-- Final build/publish/sandbox smoke-test run: [50782028486](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50782028486) passed. It generated DOCX, converted PDF under a non-root read-only/network-off container, and `pdffonts` confirmed embedded Nunito Sans.
+- Validated immutable image: `ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:bb9c30878f56c09b8a66547de2d3affead3a6d7f4b514470eb801ae3b2655c08`.
+- Final build/publish/sandbox smoke-test run: [50782516118](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50782516118) passed. It generated DOCX, converted PDF under a non-root read-only/network-off container, and `pdffonts` confirmed embedded Nunito Sans.
 - Immutable image: `ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:5e465b9cb7a919884ee5a55c4f216c84b3146f781094fa722aceeb75637ae1fa`.
 - Build/publish run: [50779622595](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50779622595) passed.
 - Full consumer run with DOCX/PDF artifact handoff: [50779633570](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50779633570) passed and uploaded `target-build-6f2d86c86240fad8bf4167a94b3931ed6d720161`.
