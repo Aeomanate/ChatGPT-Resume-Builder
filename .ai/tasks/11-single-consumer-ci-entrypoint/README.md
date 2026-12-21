@@ -24,7 +24,7 @@ Substantial
 - `.ai/workflows/resume-generation.md` and `.ai/workflows/pull-request-review.md` remain separate and are both indexed.
 - Each agent workflow contains its own rules and procedure; neither absorbs the other's domain.
 - `.github/workflows/ci.yml` is the only consumer CI workflow.
-- `ci.yml` calls `Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@main` exactly once.
+- `ci.yml` calls the Harness reusable workflow exactly once. Acceptance temporarily pins PR #51 at `2a500a886faa2260ad9b09b019b76157f4943bad`; restore `@main` after PR #51 merges.
 - Fast target checks run through Harness on branch pushes and draft PRs.
 - Full Linux tests/build/PDF conversion run through the Harness full adapter on non-draft PRs.
 - Harness uploads DOCX/PDF artifacts after full target checks.
@@ -47,14 +47,14 @@ Substantial
 - [x] Publish immutable runtime image | Publish the GHCR image and record its digest.
 - [x] Enable public image pulls | GHCR package visibility confirmed public by the user; anonymous pull is verified by the isolated CI run.
 - [x] Smoke test isolated image | Run DOCX/PDF conversion and verify embedded Nunito Sans under non-root read-only settings.
-- [ ] Verify isolated full CI | Run the PR #51 candidate at its exact commit SHA with the immutable image; verify anonymous pull, network-disabled execution, PDF rendering, embedded fonts and DOCX/PDF artifacts.
+- [x] Verify isolated full CI | PR #51 candidate passed with anonymous image pull, network-disabled execution, PDF rendering, embedded fonts and DOCX/PDF artifacts.
 - [x] Verify CI behavior | Validate fast/full routing and artifact outputs on a real runner.
 
 ## Runtime image evidence
 
 - Validated immutable image: `ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:bb9c30878f56c09b8a66547de2d3affead3a6d7f4b514470eb801ae3b2655c08`.
 - Final build/publish/sandbox smoke-test run: [50782516118](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50782516118) passed. It generated DOCX, converted PDF under a non-root read-only/network-off container, and `pdffonts` confirmed embedded Nunito Sans.
-- Immutable image: `ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:5e465b9cb7a919884ee5a55c4f216c84b3146f781094fa722aceeb75637ae1fa`.
+- Superseded baseline image: `ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:5e465b9cb7a919884ee5a55c4f216c84b3146f781094fa722aceeb75637ae1fa`.
 - Build/publish run: [50779622595](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50779622595) passed.
 - Full consumer run with DOCX/PDF artifact handoff: [50779633570](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50779633570) passed and uploaded `target-build-6f2d86c86240fad8bf4167a94b3931ed6d720161`.
 - Baseline image digest `sha256:5e465b9cb7a919884ee5a55c4f216c84b3146f781094fa722aceeb75637ae1fa` predates the hardened smoke test and is superseded; do not use it.
@@ -63,7 +63,10 @@ Substantial
 - Follow-up [run 50781724828](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50781724828) passed the isolated smoke test and pushed the image, but digest extraction failed because Docker prefixes the digest line with the image tag. The push returned `sha256:84c56cd7dc3490b874dc7539fed45342274fcd20bb0e94d7df3b285bddbc3399`; the workflow did not report it, so it is not the accepted release reference.
 - Fixes: use `/tmp/libreoffice-profile` on writable tmpfs, build locally and smoke-test before pushing, then parse the third field of Docker's `tag: digest: sha256:...` output. This removes the registry pull race and prevents publishing an unverified image.
 - Residual reproducibility risk: the Dockerfile uses the mutable `ubuntu:24.04` base tag and resolves apt packages at build time; the consumer pins the resulting image digest. Pinning the base manifest and apt versions would improve rebuild reproducibility but adds update/maintenance work.
-- GHCR package visibility was confirmed public by the user on 2026-12-21. The isolated runner's anonymous pull remains part of the full-CI acceptance check.
+- GHCR package visibility was confirmed public by the user on 2026-12-21. Anonymous pull was verified in full CI run [50786082847](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50786082847).
+- Isolated full-CI acceptance: [run 50786082847](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50786082847) used Harness PR #51 commit `2a500a886faa2260ad9b09b019b76157f4943bad` and the pinned image digest above. Docker pulled the image anonymously; target execution used `--network none`, `--cap-drop ALL`, `--security-opt no-new-privileges`, `--read-only`, a workspace-only bind mount and writable `/tmp` tmpfs. Container probes confirmed GitHub tokens, runtime tokens, command files and private Harness evidence were unavailable.
+- The full resume-builder adapter completed 4 checks with 0 skipped and 0 failed. PDF conversion passed the embedded Nunito Sans check. Windows build and Harness baseline validation also passed.
+- Artifacts: [DOCX/PDF build](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50786082847) (`target-build-61e13d36e913b6f3ca20b1e4c0a36f36151c5501`); Harness evidence (`harness-evidence-61e13d36e913b6f3ca20b1e4c0a36f36151c5501`). The downloaded DOCX ZIP passed integrity checks; the two-page PDF embeds Nunito Sans Bold, Regular and Italic.
 
 ## Pull-request allocation
 
