@@ -54,6 +54,8 @@ Substantial
 - Immutable image: `ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:5e465b9cb7a919884ee5a55c4f216c84b3146f781094fa722aceeb75637ae1fa`.
 - Build/publish run: [50779622595](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50779622595) passed.
 - Full consumer run with DOCX/PDF artifact handoff: [50779633570](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50779633570) passed and uploaded `target-build-6f2d86c86240fad8bf4167a94b3931ed6d720161`.
+- First hardened image build [run 50780917287](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50780917287) published digest `sha256:03ff670c1d020d149630795356d2cc79fd58c1f3b78980a7f201d1a5acd24fa0`, but its smoke test failed because LibreOffice could not create its default profile with a read-only root. Do not use this digest.
+- Fix: place LibreOffice's user profile in `/tmp/libreoffice-profile`, which is on the target container's writable tmpfs; keep the root filesystem read-only and network disabled.
 - GHCR visibility has not been verified; new packages default to private. Public visibility is required before the Harness runner can pull this image anonymously.
 
 ## Pull-request allocation
