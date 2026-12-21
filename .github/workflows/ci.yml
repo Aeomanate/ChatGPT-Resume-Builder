@@ -53,6 +53,9 @@ jobs:
     with:
       harness-dir: .harness
       commit-check-mode: auto
+      target-artifact-paths: |
+        AeoCurResumeBuilder/output/resume.docx
+        AeoCurResumeBuilder/output/resume.pdf
 
   windows-build:
     name: Windows resume build

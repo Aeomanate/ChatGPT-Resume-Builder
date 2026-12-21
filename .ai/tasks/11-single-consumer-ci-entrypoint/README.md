@@ -38,10 +38,13 @@ Substantial
 - [x] Restore separate agent workflow documents | Restore resume generation and PR review documents.
 - [x] Restore workflow navigation | Keep both documents indexed and update entrypoint links.
 - [x] Route full Linux checks through Harness | Populate the target full adapter.
-- [ ] Preserve DOCX/PDF artifacts | Pass output paths to Harness artifact handoff.
+- [x] Preserve DOCX/PDF artifacts | Pass output paths to Harness artifact handoff.
 - [x] Move Windows validation into the CI caller | Add a gated job to `ci.yml`.
 - [x] Remove duplicate CI workflow | Delete `resume-builder.yml` after migration.
 - [x] Update agent CI instructions | Point to the single `ci.yml` entrypoint.
+- [ ] Build isolated runtime image | Include LibreOffice, fontconfig and bundled Nunito Sans.
+- [ ] Publish immutable runtime image | Publish the GHCR image and record its digest.
+- [ ] Verify isolated full CI | Pass the image digest and verify PDF rendering, embedded fonts and artifacts.
 - [ ] Verify CI behavior | Validate fast/full routing and artifact outputs on a real runner.
 
 ## Pull-request allocation
