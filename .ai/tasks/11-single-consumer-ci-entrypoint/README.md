@@ -42,6 +42,7 @@ Substantial
 - [x] Move Windows validation into the CI caller | Add a gated job to `ci.yml`.
 - [x] Remove duplicate CI workflow | Delete `resume-builder.yml` after migration.
 - [x] Update agent CI instructions | Point to the single `ci.yml` entrypoint.
+- [x] Update CI documentation | Point the README at the sole caller and remove duplicated CI policy from resume-generation.
 - [x] Build isolated runtime image | Include LibreOffice, fontconfig and bundled Nunito Sans.
 - [x] Publish immutable runtime image | Publish the GHCR image and record its digest.
 - [ ] Enable public image pulls | Change package visibility to public for anonymous Harness pulls.

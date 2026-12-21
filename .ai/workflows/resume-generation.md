@@ -71,9 +71,3 @@ python3 verify.py
 python3 -m unittest discover -s tests -v
 python3 generate_resume.py
 ~~~
-
-
-## CI handoff
-
-- The sole consumer CI entrypoint is `.github/workflows/ci.yml`; it invokes Harness reusable CI for fast and full validation.
-- Do not create, call or manually dispatch a second CI workflow. Pushes and pull-request events own CI execution.

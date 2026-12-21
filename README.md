@@ -29,5 +29,6 @@ The user reviews generated documents. Automated checks do not render or inspect 
 
 ## CI
 
-- .github/workflows/ci.yml runs shared repository checks, target adapter checks, repetition review and exact-revision work-context packaging.
-- .github/workflows/resume-builder.yml builds on Ubuntu and Windows and verifies PDF conversion and DOCX package integrity.
+- `.github/workflows/ci.yml` is the sole consumer CI entrypoint. It calls the reusable Harness workflow for fast and full validation; non-draft PRs also run the Windows build in this same caller.
+- The Harness full adapter generates DOCX/PDF outputs and uploads both artifacts after successful checks.
+- `publish-general-resume.yml` is a separate main-only release publisher, not a CI workflow.
