@@ -31,6 +31,8 @@ Substantial
 - Final QA catches clipping, overflow, awkward wrapping, orphaned headings, broken links, bad page breaks and inconsistent typography.
 - The automated resume build runs on Ubuntu only; no duplicate Windows CI build is required.
 - The handoff reports the actual PDF page count and clearly identifies any skipped visual checks.
+- Bullet markers remain compact and visually subordinate to body text; experience bullets use natural left alignment without stretched word spacing.
+- Editorial wording is consistent, grammatical and concise without changing the meaning, technical claims or metrics.
 
 ## Subtasks
 
@@ -39,7 +41,9 @@ Substantial
 - [x] Validate workflow ownership | Keep content policy in the standard and procedure in the workflow.
 - [x] Read the latest source resume | Inspect the supplied two-page DOCX and supporting notes.
 - [x] Restore original semantic baseline | Preserve source roles, bullets, skills, metrics and ordering.
-- [x] Polish source wording | Fix isolated line wraps without removing evidence.
+- [x] Polish source wording | Fix awkward phrasing, inconsistent terminology and duplicated claims without removing evidence.
+- [x] Normalize bullet typography | Replace oversized filled-circle markers and remove justified spacing from list items.
+- [x] Correct resume editorial style | Align role bullets, skill labels, technical terminology and tense.
 - [x] Restore three-paragraph summary policy | Preserve professional story, evidence-based hiring case and long-term Team Lead/Tech Lead or Architect direction.
 - [x] Restore neutral summary policy | Historical source correction; superseded by the clarified three-paragraph requirement.
 - [x] Restore A4 page geometry | Match the source page size and margins.
@@ -49,14 +53,14 @@ Substantial
 - [x] Validate exact-head build | Run tests and inspect the generated DOCX/PDF artifact.
 - [x] Inspect final artifacts | Review the exact-head DOCX and every PDF page after CI.
 
-## Final QA result
+## Previous baseline QA
 
-- Ubuntu generator tests: 34 passed.
-- DOCX package integrity: passed.
-- PDF conversion: passed.
-- PDF: 2 A4 pages.
-- Both pages visually inspected; no clipping, orphaned headings or isolated one-word line wraps found.
-- The page count and content match the supplied two-page baseline.
+- The pre-editorial baseline passed 34 Ubuntu generator tests, DOCX package integrity and PDF conversion.
+- Its two-page A4 PDF was visually inspected before the current editorial and bullet-style changes.
+
+## Current revision QA
+
+- Pending exact-head CI, PDF conversion and visual inspection after the editorial and typography changes.
 
 ## Source comparison
 
