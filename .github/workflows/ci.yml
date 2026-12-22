@@ -16,8 +16,33 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
     steps:
+      - name: Route duplicate branch pushes
+        id: route
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            if (context.eventName !== 'push') {
+              core.setOutput('run', 'true');
+              return;
+            }
+            const branch = context.ref.replace(/^refs\\/heads\\//, '');
+            const owner = context.repo.owner;
+            const repository = owner + '/' + context.repo.repo;
+            const { data: pullRequests } = await github.rest.pulls.list({
+              owner, repo: context.repo.repo, state: 'open',
+              head: owner + ':' + branch, per_page: 100,
+            });
+            const associated = pullRequests.some(pr =>
+              pr.head.ref === branch && pr.head.repo && pr.head.repo.full_name === repository
+            );
+            core.setOutput('run', associated ? 'false' : 'true');
+            if (associated) core.info('[harness-pin] skip duplicate push check; pull-request event owns validation');
+
       - name: Checkout target revision and pinned Harness submodule
+        if: steps.route.outputs.run == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
@@ -26,6 +51,7 @@ jobs:
           persist-credentials: false
 
       - name: Require the latest immutable Harness release pin
+        if: steps.route.outputs.run == 'true'
         shell: bash
         run: |
           set -Eeuo pipefail
