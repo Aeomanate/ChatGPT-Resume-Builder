@@ -208,12 +208,6 @@
       ],
       "value": [
         {
-          "text": "C++, Python, SQL, Bash, Luau.",
-          "style": "body"
-        }
-      ],
-      "runs": [
-        {
           "text": "Python, C++, SQL, Bash.",
           "style": "body"
         }
@@ -225,7 +219,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "Game Dev",
+          "text": "Game Development",
           "style": "body_bold"
         },
         {
@@ -234,12 +228,6 @@
         }
       ],
       "value": [
-        {
-          "text": "Unreal Engine 4.27, Blueprints, Nintendo SDK, SFML, pygame.",
-          "style": "body"
-        }
-      ],
-      "runs": [
         {
           "text": "Unreal Engine 4.27, Blueprints, Nintendo SDK.",
           "style": "body"
@@ -252,7 +240,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "C++ Ecosystem",
+          "text": "C++ Systems",
           "style": "body_bold"
         },
         {
@@ -261,12 +249,6 @@
         }
       ],
       "value": [
-        {
-          "text": "C++98–C++26, OOP, STL, multithreading, mutexes, condition variables, atomics, GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp.",
-          "style": "body"
-        }
-      ],
-      "runs": [
         {
           "text": "C++98–C++26, OOP, STL, multithreading, mutexes, condition variables, atomics, Protobuf, Qt, CMake, Conan.",
           "style": "body"
@@ -279,17 +261,15 @@
       "style": "skill",
       "label": [
         {
-          "text": "Practices: ",
+          "text": "Engineering Practices",
           "style": "body_bold"
-        }
-      ],
-      "value": [
+        },
         {
-          "text": "Requirements-to-release SDLC, regular code reviews (including AI-assisted changes), RAII, dependency injection, ongoing design-pattern study, and UML diagram reading.",
+          "text": ": ",
           "style": "body"
         }
       ],
-      "runs": [
+      "value": [
         {
           "text": "Requirements-to-release SDLC, RAII, dependency injection, code reviews, technical documentation, UML diagram reading.",
           "style": "body"
@@ -302,17 +282,15 @@
       "style": "skill",
       "label": [
         {
-          "text": "Security: ",
+          "text": "Security",
           "style": "body_bold"
-        }
-      ],
-      "value": [
+        },
         {
-          "text": "Least-privilege Windows service design and Windows DACL/ACE configuration; secure coding practices reinforced through peer review.",
+          "text": ": ",
           "style": "body"
         }
       ],
-      "runs": [
+      "value": [
         {
           "text": "Least-privilege Windows service design, DACL/ACE configuration.",
           "style": "body"
@@ -335,13 +313,7 @@
       ],
       "value": [
         {
-          "text": "Multiprocessing, asynchrony, Telethon, PyVista, Django, SQLAlchemy, unittest.",
-          "style": "body"
-        }
-      ],
-      "runs": [
-        {
-          "text": "Python automation, multiprocessing, asynchronous processing, Telethon, PyVista, VTK, Django, SQLAlchemy, unittest.",
+          "text": "Automation, multiprocessing, asynchronous processing, Telethon, PyVista, VTK, Django, SQLAlchemy, unittest.",
           "style": "body"
         }
       ]
@@ -365,12 +337,6 @@
           "text": "PostgreSQL, SQLite, MSSQL, MySQL.",
           "style": "body"
         }
-      ],
-      "runs": [
-        {
-          "text": "PostgreSQL, SQLite, MSSQL, MySQL.",
-          "style": "body"
-        }
       ]
     },
     {
@@ -379,7 +345,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "AI",
+          "text": "Local LLM & AI Tooling",
           "style": "body_bold"
         },
         {
@@ -388,12 +354,6 @@
         }
       ],
       "value": [
-        {
-          "text": "AI orchestration, agentic workflows, MCP, agent harnesses, reusable skills and roles, tool integrations, hooks, context management, Claude Code, OpenAI Codex.",
-          "style": "body"
-        }
-      ],
-      "runs": [
         {
           "text": "Ollama, local Llama-family model experimentation, AI-assisted development workflows.",
           "style": "body"
@@ -406,7 +366,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "Tools",
+          "text": "Tools & Testing",
           "style": "body_bold"
         },
         {
@@ -415,12 +375,6 @@
         }
       ],
       "value": [
-        {
-          "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, standalone ETW, Sleepy Profiler, static/dynamic analyzers; familiar with Valgrind and Visual Studio Profiler.",
-          "style": "body"
-        }
-      ],
-      "runs": [
         {
           "text": "Git, GitLab CI/CD, GitHub Actions, SVN, Jira, ETW, static/dynamic analyzers, Sleepy Profiler, ruff.",
           "style": "body"
@@ -443,12 +397,6 @@
       ],
       "value": [
         {
-          "text": "WinSock2, TCP/UDP connections, RAII socket wrappers, binary message framing (headers, parsing, serialization), NAT, port forwarding, and firewall exclusions.",
-          "style": "body"
-        }
-      ],
-      "runs": [
-        {
           "text": "WinSock2, TCP/UDP, RAII socket wrappers, binary message framing, NAT, port forwarding, firewall exclusions.",
           "style": "body"
         }
@@ -469,12 +417,6 @@
         }
       ],
       "value": [
-        {
-          "text": "Ubuntu, Mint, Debian, Bash scripting, system parameter tuning, terminal-only workflows, Vim, Kindle firmware reinstall, SSH access, and file synchronization.",
-          "style": "body"
-        }
-      ],
-      "runs": [
         {
           "text": "Ubuntu, Mint, Debian, Bash scripting, system parameter tuning, terminal workflows, Vim.",
           "style": "body"
