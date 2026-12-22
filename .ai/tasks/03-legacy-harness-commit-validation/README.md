@@ -48,9 +48,8 @@ Additive
 
 - [x] Historical warning-only behavior | Harness consumer CI run [49841487143](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/49841487143) used `commit-check-mode: warn`, emitted a GitHub warning and passed the remaining CI gates.
 - [x] Timestamp behavior | Harness PR #15 CI run [50050865077](https://github.com/Aeomanate/Harness-for-free-ChatGPT/actions/runs/50050865077) passed the complete Harness suite, including pre-integration warning, enforce override and boundary regression tests.
-- [ ] Consumer integration validation | Run the target CI against this config and confirm post-integration commits remain blocking.
+- [x] Consumer integration validation | PR #33 Harness run [50119340972](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50119340972) selected `auto`, loaded the integration timestamp and passed commit-subject validation on the tested PR revision.
 
 ## Follow-up backlog
 
 - [ ] Support stacked PR base merge refs | Harness consumer CI should validate PRs targeting an open lower PR branch without assuming the synthetic merge ref's first parent equals the lower branch head. Evidence: PR #5 run 49844921309.
-- [ ] Configure bump automation token | Follow .ai/tasks/02-configure-harness-bump-token/README.md.

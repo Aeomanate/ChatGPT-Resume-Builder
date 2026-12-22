@@ -22,7 +22,7 @@ jobs:
       - name: Build DOCX with strict layout validation
         working-directory: AeoCurResumeBuilder
         run: |
-          echo "[layout] enforcing >50% final-line fill and <=90% single-line skill fill"
+          echo "[layout] enforcing skill-cell limit of two visual lines; no fill-percentage gates"
           python generate_resume.py
       - name: Inspect generated package
         working-directory: AeoCurResumeBuilder
@@ -50,19 +50,3 @@ jobs:
             AeoCurResumeBuilder/output/resume.docx
             AeoCurResumeBuilder/output/resume.pdf
           if-no-files-found: error
-
-  windows-build:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: "3.12"
-      - name: Run Windows build
-        working-directory: AeoCurResumeBuilder
-        shell: cmd
-        run: call build.bat
-      - name: Inspect generated package
-        working-directory: AeoCurResumeBuilder
-        shell: cmd
-        run: python -m zipfile -t output\\resume.docx

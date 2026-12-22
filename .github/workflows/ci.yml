@@ -11,6 +11,43 @@ permissions:
   pull-requests: write
 
 jobs:
+  harness-pin:
+    name: Check Harness pin freshness
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout target revision and pinned Harness submodule
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          submodules: true
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Require the latest immutable Harness release pin
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          pinned_sha="$(git ls-tree "$GITHUB_SHA" .harness | awk '$1 == "160000" { print $3 }')"
+          if [[ -z "$pinned_sha" ]]; then
+            echo "[harness-pin] ERROR: .harness is missing or is not a direct submodule gitlink" >&2
+            exit 1
+          fi
+          git -C .harness fetch --tags origin
+          latest_tag="$(git -C .harness tag --list | grep -E '^[0-9]+\.[0-9]+$' | sort -V | tail -n 1)"
+          if [[ -z "$latest_tag" ]]; then
+            echo "[harness-pin] ERROR: no numeric major.minor release tag found" >&2
+            exit 1
+          fi
+          latest_sha="$(git -C .harness rev-parse "$latest_tag^{commit}")"
+          printf '[harness-pin] pinned=%s latest=%s (%s)\n' "$pinned_sha" "$latest_tag" "$latest_sha"
+          if [[ "$pinned_sha" != "$latest_sha" ]]; then
+            echo "::error::Harness pin is stale. Update .harness to $latest_tag ($latest_sha) on this same PR branch; do not create a separate bump PR."
+            exit 1
+          fi
+          echo "[harness-pin] latest release pin verified"
+
   harness:
     uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@main
     with:

@@ -5,7 +5,7 @@
 - The complete review progression, evidence requirements, pass-to-pass comparison and handoff are owned by [.harness/.ai/workflows/WORKFLOW.md](../../.harness/.ai/workflows/WORKFLOW.md).
 - Task records, commit subjects and PR descriptions follow [.harness/.ai/workflows/TASKS_AND_COMMITS.md](../../.harness/.ai/workflows/TASKS_AND_COMMITS.md).
 - This file owns only the target-specific branch/release flow, resume-generator constraints and consumer review commands.
-- For resume-generator changes, follow [.ai/standards/resume-content.md](../standards/resume-content.md). Never inspect generated DOCX/PDF content automatically.
+- For resume-generator code review, inspect the semantic source, generator, tests and diagnostics; generated DOCX/PDF inspection is not a substitute for source review. Before delivering a resume to the user, follow the mandatory DOCX/PDF artifact QA in [.ai/workflows/resume-generation.md](resume-generation.md).
 
 ## Branch and release flow
 
@@ -18,7 +18,7 @@
 - Open one `dev`-to-`main` PR only when the accumulated integration branch is ready for a release. That PR is the sole release boundary; do not merge individual feature PRs into `main`.
 - The first Markdown table in the `dev`-to-`main` PR body is the release-note source. Keep it as the first table, use the established `Severity | Original tasks` structure, and list every accumulated user-visible change.
 - The general-resume publishing workflow runs only on pushes to `main`. It reads the first table from the merged `dev`-to-`main` PR; pushes and PR merges into `dev` must not publish releases.
-- The automated Harness pin-bump workflow also targets `dev`; it must never open a PR directly to `main`.
+- The existing consumer CI requires the `.harness` gitlink to match the latest numeric Harness release tag. If stale, update the pin on the same feature/maintenance PR being validated; never create a standalone Harness bump branch or PR.
 - Existing Harness consumer CI and resume-builder checks run on every branch push and PR, including PRs targeting `dev`. Do not add a separate dev-only CI path or weaken existing gates.
 
 ## Consumer review commands
