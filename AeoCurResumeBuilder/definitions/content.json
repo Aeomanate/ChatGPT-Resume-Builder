@@ -267,7 +267,7 @@
       "style": "skill",
       "label": [
         {
-          "text": "AI",
+          "text": "AI tools",
           "style": "body_bold"
         },
         {
@@ -277,14 +277,28 @@
       ],
       "value": [
         {
-          "text": "Claude Code, OpenAI Codex, MCP, Agentic loops, harness;",
+          "text": "Claude Code, OpenAI Codex, MCP, AI integrations.",
           "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p12a",
+      "kind": "skill",
+      "style": "skill",
+      "label": [
+        {
+          "text": "AI workflows",
+          "style": "body_bold"
         },
         {
-          "type": "break"
-        },
+          "text": ": ",
+          "style": "body"
+        }
+      ],
+      "value": [
         {
-          "text": "AI integrations, hooks, context management.",
+          "text": "Agentic loops, harness, hooks, context management.",
           "style": "body"
         }
       ]

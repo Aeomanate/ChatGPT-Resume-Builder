@@ -10,7 +10,7 @@
 
 - Identity and headline: the source's “Senior AI-Native Engineer” headline and remote-only identity.
 - Summary: the source's two paragraphs, preserving the candidate's first-person voice and factual working approach.
-- Skills: all seven original groups, including GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp, Telethon, PyVista, Django, SQLAlchemy, unittest, databases, AI tools and the original tools list.
+- Skills: all original groups and terms, including GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp, Telethon, PyVista, Django, SQLAlchemy, unittest, databases and AI tools. The AI group is split into tools/workflows rows for readability.
 - SoftServe: all nine original bullets, including six PoC implementations, eight suggested/implemented architectures, 15 DRDs, four EVT articles, eight repositories, ETW migration, process-state cache, ETW library, Windows service security/permissions, AI orchestration and CLI verification.
 - Beetroot Academy: all three original bullets and the 52-presentation/52-lesson evidence.
 - GoITeens: all three original bullets and the 52-lesson overhaul.
