@@ -50,6 +50,7 @@ Substantial
 - [x] Smoke test isolated image | Run DOCX/PDF conversion and verify embedded Nunito Sans under non-root read-only settings.
 - [x] Verify isolated full CI | PR #51 candidate passed with anonymous image pull, network-disabled execution, PDF rendering, embedded fonts and DOCX/PDF artifacts.
 - [x] Verify CI behavior | Validate fast/full routing and artifact outputs on a real runner.
+- [x] Avoid duplicate pin checks | Skip caller pin freshness when an open PR owns branch validation.
 
 ## Runtime image evidence
 
