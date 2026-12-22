@@ -22,21 +22,18 @@
 - Keep the general experience order while adjusting detail and emphasis. For game-development vacancies, summarize systems work where appropriate; for systems/software vacancies, summarize game-development work where appropriate.
 - Compress wording and merge related evidence without distorting retained claims or removing relevant metrics, responsibilities, technologies, qualifiers, contributions or outcomes.
 
-## Summary quality
+## Summary
 
-- The summary is a three-paragraph opening value proposition. Keep exactly three distinct paragraphs in this order; do not merge them or add a fourth summary paragraph.
-- Paragraph 1 — **Who I am:** state the candidate's professional identity, target-relevant specialization and verified experience level/duration where useful. Lead with the role identity, not a generic adjective or a bare years-of-experience claim.
-- Paragraph 2 — **Why hire me:** connect the strongest one or two documented proof points to the role's main needs and state the concrete contribution those experiences enable. Include a calculated vacancy keyword-coverage percentage only for vacancy-tailored resumes; the general baseline has no vacancy denominator and must not include a percentage or link.
-- Paragraph 3 — **Skills, adjacent experience and career direction:** summarize the most relevant skill groups in natural prose without reproducing the skills section. Briefly mention selected roles or experience omitted/compressed elsewhere when they provide transferable value for plausible adjacent or future assignments; explain the relevance rather than restoring a full career chronology. When the candidate has a stated career-direction preference, this paragraph must also contain one concise, positive sentence expressing it. For this baseline, communicate interest in long-term engineering work, learning how different teams design, evolve and operate production-scale systems, and gradually taking greater technical ownership toward Lead Engineer or Software Architect responsibilities. Present this strictly as a goal, never as experience or authority already held; do not mention fear of layoffs or job insecurity.
-- Keep the three paragraphs concise, readable and vacancy-specific. The summary must complement—not duplicate—the skills rows and experience bullets.
-- Select evidence by strength and relevance: prefer demonstrated ownership, scope, outcomes and technical problems solved. A claim must be supported by the baseline or corroborated supporting material, with its original proficiency qualifier.
-- Do not invent generic traits, clichés, self-praise, unsupported claims, tool inventories or empty phrases such as "bring [list of skills]". Do not copy vacancy wording as if it were candidate evidence.
-- Treat the resume as a marketing document whose purpose is to persuade the employer to interview and hire the candidate. Use confident, positive, role-specific language that leads with demonstrated value.
-- Never put vacancy-gap analysis, missing-qualification disclosures, apologies, defensive explanations or self-disqualifying commentary in the resume. Examples to reject include "6+ years of C++ and regulated-medical experience remain gaps", "I do not meet the experience requirement" and "I lack direct industry experience".
-- Keep unsupported or partially supported criteria in the private tailoring analysis/report for the user, not in the resume. In the resume, select the strongest relevant evidence and credible transferable value; omit a weakness rather than advertising it when no truthful positive framing exists.
-- This is not permission to fabricate or inflate experience. Preserve factual accuracy and required proficiency qualifiers; never convert partial exposure into professional expertise. If a material evidence gap needs clarification, resolve it with the user before generation rather than disclosing it as a resume sentence.
-- For vacancy-tailored resumes, label the percentage as keyword coverage. The general baseline has no vacancy-derived percentage or link. Never append a caveat listing unmet requirements or frame a percentage as a reason not to hire the candidate.
-- The third paragraph is not a dumping ground for every omitted item. Mention only adjacent experience that could credibly broaden the candidate's usefulness; keep unrelated omissions in the tailoring report with reasons.
+- The general baseline uses the user's original two-paragraph summary structure. Preserve that structure unless the user explicitly requests a different format.
+- Paragraph 1 states professional identity and the scope of experience in direct, factual language.
+- Paragraph 2 describes the candidate's working approach and relevant experience in the candidate's own voice, without repeating the skills list or experience bullets.
+- The summary is a factual overview, not an advertisement or sales pitch. Do not use selling/marketing/persuasion framing or phrases such as "selling", "marketing", "sell", "sales pitch", "Why hire me", "value proposition" or "persuade" in summary content.
+- Do not frame the summary as an employer-directed argument, a promise of future performance, a list of generic traits, or an exercise in self-praise.
+- Do not force a career-direction sentence into the general summary. Include career goals only when the user explicitly asks or the source material places them there.
+- Do not put vacancy-gap analysis, missing-qualification disclosures, apologies, defensive explanations or self-disqualifying commentary in the resume.
+- Keep unsupported or partially supported criteria in the private tailoring analysis/report for the user, not in the resume. Do not invent or inflate experience; preserve factual accuracy and required proficiency qualifiers.
+- The general baseline has no vacancy denominator and must not contain a vacancy keyword-coverage percentage or link.
+- A vacancy-tailored resume may include a keyword-coverage percentage in its summary only when the active tailoring task explicitly requires it. Label it accurately and keep its calculation/evidence breakdown in the tailoring report.
 
 ## Vacancy keyword coverage
 
@@ -59,12 +56,10 @@
 - Keep every skill category label concise and on one line. Never split a category name to preserve a long label.
 - Keep the measured label column within 30% of available content width. Prefer shortening a label over reducing value text or widening the column.
 - Limit skill values to two visual lines. Do not require minimum final-line occupancy or cap single-line values by an arbitrary fill percentage. Natural wrapping is acceptable when it preserves readable content.
-- Prefer one-line skill cells and reject any skill cell that wraps beyond two visual lines. Use compact 1.0 line spacing for skill cells. Reject single-line skill values occupying more than 90% of the available value-column width to preserve rendering headroom. Shorten redundant wording while preserving relevant technologies and proficiency qualifiers; do not widen columns or reduce font size.
-- When a final line is sparse, regroup related skill terms within a row or compact the paragraph without filler, font reduction, page-geometry changes or column widening. Add a separate skill row only for a meaningful category.
 - Do not delete relevant bullets solely to improve row count or page count.
 
 ## Generated documents
 
-- The user reviews generated documents. Before delivery, the resume-generation workflow requires a final content, marketing and rendered-artifact QA pass on both DOCX and PDF; follow that workflow for the exact procedure.
+- The user reviews generated documents. Before delivery, the resume-generation workflow requires a final factual/editorial and rendered-artifact QA pass on both DOCX and PDF; follow that workflow for the exact procedure.
 - Do not patch generated OOXML manually as a substitute for editing semantic content and rebuilding.
 - A visual or content issue identified during QA or by the user is corrected in the canonical semantic source or generator, then both formats are rebuilt and rechecked.
