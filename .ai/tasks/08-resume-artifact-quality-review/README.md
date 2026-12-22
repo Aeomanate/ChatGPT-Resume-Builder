@@ -45,8 +45,17 @@ Substantial
 - [x] Remove paragraph tail-fill enforcement | Keep skill-cell overflow checks only.
 - [x] Remove artificial skill-row fill gates | Preserve source-supported terms without occupancy percentages.
 - [x] Keep one CI platform | Run the complete automated build on Ubuntu 24.04 only.
-- [ ] Validate exact-head build | Run tests and inspect the generated DOCX/PDF artifact.
-- [ ] Inspect final artifacts | Review the exact-head DOCX and every PDF page after CI.
+- [x] Validate exact-head build | Run tests and inspect the generated DOCX/PDF artifact.
+- [x] Inspect final artifacts | Review the exact-head DOCX and every PDF page after CI.
+
+## Final QA result
+
+- Ubuntu generator tests: 34 passed.
+- DOCX package integrity: passed.
+- PDF conversion: passed.
+- PDF: 2 A4 pages.
+- Both pages visually inspected; no clipping, orphaned headings or isolated one-word line wraps found.
+- The page count and content match the supplied two-page baseline.
 
 ## Source comparison
 
