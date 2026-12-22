@@ -496,22 +496,7 @@
       },
       "runs": [
         {
-          "text": "Delivered 6 proof-of-concept implementations and iterative design refinements against stakeholder requirements.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p17",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "softserve",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Proposed and implemented 8 solution architectures, documenting the work in 15 design research documents.",
+          "text": "Delivered 6 proof-of-concept implementations, proposed 8 solution architectures and documented the designs in 15 research documents.",
           "style": "body"
         }
       ]
@@ -587,21 +572,6 @@
       "runs": [
         {
           "text": "Designed asynchronous event processing and automatic ETW session recovery in Session 0 under a restricted virtual account, configuring Windows DACL/ACE controls for least privilege.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p23",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "softserve",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Used AI-assisted development workflows as an engineering aid; implementation decisions and verification remained grounded in source code, tests and technical review.",
           "style": "body"
         }
       ]
@@ -729,7 +699,7 @@
       },
       "runs": [
         {
-          "text": "Automated manual order processing, including volume and price calculations and end-of-day summaries.",
+          "text": "Automated order calculations and daily summaries, integrating a Telegram bot for 3D model previews and pricing.",
           "style": "body"
         }
       ]
@@ -759,37 +729,7 @@
       },
       "runs": [
         {
-          "text": "Cut daily order-processing time by 90%.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p37",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "3dhub",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Integrated a Telegram bot to generate 3D model previews and automate pricing in the daily workflow.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p38",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "3dhub",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Saved up to 4 hours per day for workloads of up to 60 clients; reduced a per-client manual task from 3–5 minutes to about 10 seconds.",
+          "text": "Cut daily order-processing time by 90%, saving up to 4 hours per day for up to 60 clients and reducing a per-client task from 3–5 minutes to about 10 seconds.",
           "style": "body"
         }
       ]
@@ -805,21 +745,6 @@
       "runs": [
         {
           "text": "Built PostgreSQL-based file search, improving search speed and reducing disk usage by 40%.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p40",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "3dhub",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Used multiprocessing and asynchronous order handling to bring processing time to about 10 seconds per order.",
           "style": "body"
         }
       ]
@@ -868,52 +793,7 @@
       },
       "runs": [
         {
-          "text": "Led development of five major features across three updates for a commercial Nintendo Switch game.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p43",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "gameloft",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Developed a modular character-customization menu integrated with the C++ gameplay simulation core.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p44",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "gameloft",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Reworked a static weather system into a dynamic implementation using a custom Unreal Engine story-graph editor.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p45",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "gameloft",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Developed a contracts meta-game system with bounty conditions for gameplay scenarios.",
+          "text": "Led five major features across three updates, including character customization, dynamic weather and a contracts meta-game system.",
           "style": "body"
         }
       ]
