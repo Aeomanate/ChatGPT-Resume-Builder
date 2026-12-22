@@ -40,7 +40,7 @@ Substantial
 - [x] Use same-PR pin updates | Add a blocking latest-release check to consumer CI and retire standalone bump PR automation.
 - [x] Validate Harness CI on dev | Confirm branch and PR checks retain the existing reusable workflow.
 - [ ] Validate release boundary | Confirm only dev-to-main publishes one release with the first changes table.
-- [ ] Define vacancy branch lifecycle | Use one persistent tree branch per company/vacancy and preserve its history.
+- [x] Define vacancy branch lifecycle | Use one persistent tree branch per company/vacancy and preserve its history.
 
 ## Follow-up requirements
 
