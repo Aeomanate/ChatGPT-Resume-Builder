@@ -16,7 +16,7 @@ Run from this directory:
 - python3 -m unittest discover -s tests -v runs generator tests.
 - python3 generate_resume.py builds the DOCX and emits layout diagnostics.
 
-The repository-level build scripts run tests before generating the DOCX. The user reviews generated documents; the generator and CI do not render them, extract their text, count their elements or perform visual/page-count checks.
+The repository-level build script runs tests before generating the DOCX. CI runs on Ubuntu, checks DOCX package integrity and converts the result to PDF; it does not visually inspect rendered pages. The user-facing QA workflow owns that inspection.
 
 ## Engineering boundaries
 
@@ -32,7 +32,7 @@ The repository-level build scripts run tests before generating the DOCX. The use
 - Character styles own font, size, color, bold, italic and underline.
 - Lists are real Word numbering paragraphs, not typed bullet glyphs.
 - Skills use a borderless two-column Word table. The label column is measured from embedded Nunito Sans glyph metrics; the value column uses the remaining content width.
-- Layout diagnostics report final-line occupancy for summary and experience paragraphs plus complete skill-table rows. Every build enforces skill cells at no more than two visual lines, table-row tails strictly above 50%, and single-line values at no more than 90% of their value-cell width. Every build also enforces final text-line occupancy strictly above 50%.
+- Layout diagnostics enforce skill-table constraints only: skill cells at no more than two visual lines, table-row tails strictly above 50%, and single-line values at no more than 90% of their value-cell width. Summary and experience paragraphs are not rejected for natural final-line wrapping.
 - Hyperlinks and bookmarks are generated from semantic document metadata.
 - Embedded TrueType fonts use OOXML font obfuscation, font keys and matching package relationships.
 - Input schemas and references are validated before generation; unsupported numbering levels, malformed list references, missing styles, invalid links and incomplete font definitions fail with actionable errors.

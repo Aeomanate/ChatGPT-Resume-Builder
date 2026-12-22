@@ -10,53 +10,46 @@ Substantial
 
 ## Context and constraints
 
-- Resume output is a candidate-facing marketing document, not an ATS audit or private vacancy-gap report.
-- The semantic resume source remains authoritative; correct content or layout there and rebuild rather than patching generated OOXML.
-- Preserve factual accuracy and proficiency qualifiers. Marketing review must not inflate experience or conceal material facts through fabrication.
-- The QA gate applies to both general and vacancy-tailored resumes and runs before any files are sent to the user.
-- Resume claims must match source corrections from the user; remove unverified technical specifics and derived metrics rather than preserving unsupported wording.
-- Keep the procedure in the resume-generation workflow; the content standard defines the requirement and links to that procedure.
-- Skill-table sizing is a build-time invariant for both general and vacancy-tailored resumes: prefer one visual line per cell, cap cells at two lines, require each row's final line to occupy strictly more than 50% of the complete row, and cap single-line values at 90% of the value column.
+- `AeoCurResumeBuilder/definitions/content.json` is the authoritative semantic source; correct it and rebuild rather than patching generated OOXML.
+- The user's supplied two-page A4 resume is the general-baseline source for existing claims, roles, metrics and ordering.
+- Preserve the user's factual wording and meaningful evidence. Do not replace detailed experience with generic value statements or remove it to fit one page.
+- The summary uses the original two-paragraph structure and factual voice. It must not contain selling/marketing/persuasion framing or a “Why hire me” pitch.
+- The general baseline has no page-count target. A two-page output is not a defect.
+- Skill-table sizing remains a build-time invariant. Paragraph tail-fill ratios are not a content or layout acceptance criterion.
+- Automated CI uses one platform: Ubuntu 24.04. It runs tests, builds DOCX, converts PDF and checks package integrity. Visual inspection remains a separate QA step.
 
 ## Acceptance criteria
 
-- Every resume delivery requires inspection of both generated DOCX and PDF, including every rendered PDF page.
-- The final text receives a candidate-facing marketing review for negative gap language, internal analysis, weak/unsupported skill claims, awkward phrasing and irrelevant low-value details.
-- Skills are checked for concrete evidence, meaningful competency content and accurate proficiency qualifiers; unsupported generic claims are removed.
-- The skills table uses compact single spacing, one-line cells where practical, no cell beyond two visual lines, row-tail occupancy strictly above 50%, and single-line values no wider than 90% of the value column.
-- Generator validation enforces skill-table constraints on every build, including general resumes when vacancy-only paragraph tail-fill checks are disabled.
-- Layout review catches broken page flow, clipping, awkward wrapping, orphaned headings, sparse/crowded rows, inconsistent formatting and incorrect page-count claims.
-- Any defect triggers correction in the semantic source or generator, a rebuild of both formats and a repeat of the full QA gate.
-- The delivery report states what was inspected, page count, issues found and resolution; skipped checks are not reported as passed.
+- Every resume delivery requires inspection of generated DOCX and PDF, including every rendered PDF page.
+- The general baseline preserves the source's two-page A4 geometry and meaningful experience content.
+- The summary preserves two neutral paragraphs; no selling/marketing/persuasion framing, “Why hire me” label or forced career-direction sentence.
+- The general baseline contains no vacancy-derived percentage or link.
+- Source-supported roles, bullet details, tools and metrics are not removed merely to reduce page count or improve line fill.
+- Unsupported additions absent from the source are not introduced; client product names remain generic under the confidentiality rule.
+- Skill cells do not exceed two visual lines; skill-row tails exceed 50%; single-line values do not exceed 90% of the value column.
+- Generator validation does not reject summary or experience paragraphs based on final-line occupancy.
+- Final QA catches clipping, overflow, awkward wrapping, orphaned headings, broken links, bad page breaks and inconsistent typography.
+- The automated resume build runs on Ubuntu only; no duplicate Windows CI build is required.
+- The handoff reports the actual PDF page count and clearly identifies any skipped visual checks.
 
 ## Subtasks
 
-- [x] Add final artifact QA gate | Require candidate-facing and rendered-file inspection before delivery.
-- [x] Align generated-document policy | Remove the blanket inspection prohibition and point to the workflow gate.
-- [x] Validate workflow wording | Check ownership, links, consistency and PR validation.
-- [x] Record source-fidelity review | Compare generated content against the user's latest attached resume.
-- [x] Reconcile source evidence | Restore supported wording and remove unsupported metrics, tools and Windows-specific claims.
-- [x] Fix keyword coverage link | Point the percentage reference to the published calculation heading on main.
-- [x] Prevent orphaned role headings | Keep each experience heading with its first bullet across page breaks.
-- [x] Correct skill evidence | Keep supported concurrency, build, Python and Windows claims; remove unverified specifics.
-- [x] Correct skill row balance | Keep evidence-supported values above the strict 50% final-line threshold.
-- [x] Balance content rows | Reflow the summary and experience bullets to satisfy the strict final-line fill rule without adding unsupported claims.
-- [x] Polish experience wording | Improve teaching, automation and gameplay bullets without changing their claims.
-- [x] Compact the skills table | Merge related categories, remove generic practice filler and tighten cell spacing.
-- [x] Correct summary and headline | Replace generic self-praise with evidence-led proof points and one general identity.
-- [x] Remove duplicate stack runs | Keep each teacher role stack exactly once.
-- [x] Scope vacancy coverage | Exempt the general baseline from vacancy-derived percentages and links.
-- [x] Recheck rendered pages | Final exact-head CI produced a clean one-page PDF; DOCX/PDF integrity, embedded fonts and page flow were verified.
-- [x] Enforce skill-table sizing | Validate cell line count, row-tail fill and single-line value width on every build.
-- [x] Test general-build enforcement | Verify that disabling vacancy-only checks does not bypass skill-table constraints.
+- [x] Add final artifact QA gate | Require DOCX/PDF inspection before delivery.
+- [x] Align generated-document policy | Keep the user review gate explicit.
+- [x] Validate workflow ownership | Keep content policy in the standard and procedure in the workflow.
+- [x] Read the latest source resume | Inspect the supplied two-page DOCX and supporting notes.
+- [x] Restore original semantic baseline | Preserve source roles, bullets, skills, metrics and ordering.
+- [x] Restore neutral summary policy | Use two factual paragraphs without sales framing.
+- [x] Restore A4 page geometry | Match the source page size and margins.
+- [x] Remove paragraph tail-fill enforcement | Keep skill-table constraints only.
+- [x] Keep one CI platform | Run the complete automated build on Ubuntu 24.04 only.
+- [ ] Validate exact-head build | Run tests and inspect the generated DOCX/PDF artifact.
+- [ ] Inspect final artifacts | Review the exact-head DOCX and every PDF page after CI.
 
-## Final artifact evidence
+## Source comparison
 
-- Exact-head PR validation: [build run 50792250420](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50792250420) and [Harness target run 50792250783](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50792250783) both passed.
-- Preserved artifact `current-resume` (artifact 17433569436): `resume.docx` passed ZIP integrity; `resume.pdf` is one page at the existing 10 × 14 inch layout.
-- PDF embeds Nunito Sans Regular, Bold and Italic; DejaVu Sans is also embedded. The unsupported-claim scan is clean.
-- The page is naturally balanced after removing unsupported claims and duplicate stack text. No font-size or margin reduction was used to force a one-page result.
+See [the source-fidelity review](artefacts/original-source-comparison.md) for the restored content inventory and explicit exclusions.
 
 ## Pull-request allocation
 
-- This task: final DOCX/PDF quality gate and matching document policy.
+- This task: final DOCX/PDF quality gate, source fidelity and baseline document policy.

@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
   "default_font": "Nunito Sans",
-  "default_size": 20,
+  "default_size": 22,
   "default_color": "171717",
   "default_tab_stop": 720,
   "page": {
-    "width": 14400,
-    "height": 20160,
+    "width": 11906,
+    "height": 16838,
     "orientation": "portrait",
     "margins": {
-      "top": 540,
-      "right": 480,
-      "bottom": 720,
-      "left": 480,
-      "header": 540,
-      "footer": 540
+      "top": 567,
+      "right": 540,
+      "bottom": 975,
+      "left": 567,
+      "header": 720,
+      "footer": 720
     }
   },
   "paragraph_styles": {
@@ -63,7 +63,7 @@
     "skill": {
       "before": 0,
       "after": 0,
-      "line": 200
+      "line": 240
     },
     "experience_heading": {
       "before": 120,
@@ -108,18 +108,18 @@
   "run_styles": {
     "body": {
       "font": "Nunito Sans",
-      "size": 20,
+      "size": 22,
       "color": "171717"
     },
     "body_bold": {
       "font": "Nunito Sans",
-      "size": 20,
+      "size": 22,
       "color": "171717",
       "bold": true
     },
     "body_italic": {
       "font": "Nunito Sans",
-      "size": 20,
+      "size": 22,
       "color": "171717",
       "italic": true
     },
@@ -131,7 +131,7 @@
     },
     "link": {
       "font": "Nunito Sans",
-      "size": 20,
+      "size": 22,
       "color": "1155cc",
       "underline": "single"
     },
@@ -146,7 +146,7 @@
     },
     "identity_bold_small": {
       "font": "Nunito Sans",
-      "size": 20,
+      "size": 22,
       "bold": true
     },
     "identity_default": {
@@ -154,7 +154,7 @@
     },
     "identity_small": {
       "font": "Nunito Sans",
-      "size": 20
+      "size": 22
     }
   },
   "numbering": {
