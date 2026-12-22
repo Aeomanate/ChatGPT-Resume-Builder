@@ -24,7 +24,7 @@ Substantial
 - `.ai/workflows/resume-generation.md` and `.ai/workflows/pull-request-review.md` remain separate and are both indexed.
 - Each agent workflow contains its own rules and procedure; neither absorbs the other's domain.
 - `.github/workflows/ci.yml` is the only consumer CI workflow.
-- `ci.yml` calls the Harness reusable workflow exactly once. Acceptance temporarily pins PR #51 at `2a500a886faa2260ad9b09b019b76157f4943bad`; restore `@main` after PR #51 merges.
+- `ci.yml` calls the Harness reusable workflow exactly once. Pin the exact merged Harness PR #51 commit `2bf0dd10a4b6ba3a89e36478e7b7398e514068b9`, which contains the required container inputs. Do not switch to `@main` until that workflow contract is promoted there and validated.
 - Fast target checks run through Harness on branch pushes and draft PRs.
 - Full Linux tests/build/PDF conversion run through the Harness full adapter on non-draft PRs.
 - Harness uploads DOCX/PDF artifacts after full target checks.
