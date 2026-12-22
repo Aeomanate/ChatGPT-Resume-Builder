@@ -41,6 +41,7 @@ Substantial
 - [x] Restore original semantic baseline | Preserve source roles, bullets, skills, metrics and ordering.
 - [x] Polish source wording | Fix isolated line wraps without removing evidence.
 - [x] Restore three-paragraph summary policy | Preserve professional story, evidence-based hiring case and long-term Team Lead/Tech Lead or Architect direction.
+- [x] Restore neutral summary policy | Historical source correction; superseded by the clarified three-paragraph requirement.
 - [x] Restore A4 page geometry | Match the source page size and margins.
 - [x] Remove paragraph tail-fill enforcement | Keep skill-cell overflow checks only.
 - [x] Remove artificial skill-row fill gates | Preserve source-supported terms without occupancy percentages.
