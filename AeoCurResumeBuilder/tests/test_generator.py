@@ -375,9 +375,9 @@ class ResumeGeneratorTests(unittest.TestCase):
                     "left",
                 )
 
-    def test_general_baseline_uses_a4_page_geometry(self):
+    def test_general_baseline_uses_original_10_by_14_inch_page_geometry(self):
         page = self.formatting.data["page"]
-        self.assertEqual((page["width"],page["height"]),(11906,16838))
+        self.assertEqual((page["width"],page["height"]),(14400,20160))
 
     def test_skill_cells_stay_within_two_visual_lines(self):
         rows = measure_document_rows(self.document, self.formatting.data, self.fonts)
