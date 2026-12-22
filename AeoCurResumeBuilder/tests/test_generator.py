@@ -332,17 +332,20 @@ class ResumeGeneratorTests(unittest.TestCase):
         self.assertLessEqual(max(rows[item] for item in skill_ids), MAX_SKILL_CELL_LINES)
 
 
-    def test_baseline_summary_has_two_neutral_paragraphs(self):
+    def test_baseline_summary_has_three_required_paragraphs(self):
         summaries = [p for p in self.document.paragraphs if p.data.get("kind") == "summary"]
-        self.assertEqual(len(summaries), 2)
-        summary_text = " ".join(
-            run["text"] for paragraph in summaries for run in paragraph.data["runs"]
-            if "text" in run
-        ).casefold()
-        for forbidden in ("selling", "marketing", "sell", "sales pitch",
-                          "why hire me", "value proposition", "persuade"):
-            with self.subTest(forbidden=forbidden):
-                self.assertNotIn(forbidden, summary_text)
+        self.assertEqual(len(summaries), 3)
+        paragraphs = [
+            " ".join(run["text"] for run in paragraph.data["runs"] if "text" in run)
+            for paragraph in summaries
+        ]
+        self.assertIn("career", paragraphs[0].casefold())
+        self.assertTrue(any(term in paragraphs[1].casefold()
+                            for term in ("architecture", "technical decisions", "design")))
+        self.assertTrue(any(term in paragraphs[2].casefold()
+                            for term in ("team lead", "tech lead", "architect")))
+        self.assertTrue(any(term in paragraphs[2].casefold()
+                            for term in ("production systems", "customers")))
 
     def test_baseline_preserves_original_role_bullet_counts(self):
         expected = {"softserve":9,"beetroot_academy":3,"goiteens":3,"python_bot":7,"gameloft":8}
