@@ -25,7 +25,7 @@ Requires Python 3.10+ and no third-party Python dependencies.
 - Linux/macOS: AeoCurResumeBuilder/build.sh
 - Output: AeoCurResumeBuilder/output/resume.docx
 
-The user reviews generated documents. Automated checks do not render or inspect generated DOCX/PDF content.
+The user reviews generated documents. Automated CI checks validate the DOCX package, render the PDF and verify embedded fonts; they do not visually inspect rendered pages or assess the document's content.
 
 ## CI
 
