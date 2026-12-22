@@ -25,9 +25,10 @@ Requires Python 3.10+ and no third-party Python dependencies.
 - Linux/macOS: AeoCurResumeBuilder/build.sh
 - Output: AeoCurResumeBuilder/output/resume.docx
 
-The automated build runs on Ubuntu 24.04, checks DOCX package integrity and converts the DOCX to PDF. It does not visually inspect rendered pages; the user-facing QA workflow owns that review.
+The user reviews generated documents. Automated checks do not render or inspect generated DOCX/PDF content.
 
 ## CI
 
-- .github/workflows/ci.yml runs shared repository checks, target adapter checks, repetition review and exact-revision work-context packaging.
-- .github/workflows/resume-builder.yml runs the complete automated build on Ubuntu 24.04, including PDF conversion and DOCX package integrity. No Windows CI build is run.
+- `.github/workflows/ci.yml` is the sole consumer CI entrypoint. It calls the reusable Harness workflow for fast and full validation; non-draft PRs also run the Windows build in this same caller.
+- The Harness full adapter generates DOCX/PDF outputs and uploads both artifacts after successful checks.
+- `publish-general-resume.yml` is a separate main-only release publisher, not a CI workflow.

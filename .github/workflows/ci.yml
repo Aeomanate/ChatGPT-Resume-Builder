@@ -49,7 +49,29 @@ jobs:
           echo "[harness-pin] latest release pin verified"
 
   harness:
-    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@main
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@2a500a886faa2260ad9b09b019b76157f4943bad
     with:
       harness-dir: .harness
+      target-container-image: ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:bb9c30878f56c09b8a66547de2d3affead3a6d7f4b514470eb801ae3b2655c08
       commit-check-mode: auto
+      target-artifact-paths: |
+        AeoCurResumeBuilder/output/resume.docx
+        AeoCurResumeBuilder/output/resume.pdf
+
+  windows-build:
+    name: Windows resume build
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Run Windows build
+        working-directory: AeoCurResumeBuilder
+        shell: cmd
+        run: call build.bat
+      - name: Inspect generated package
+        working-directory: AeoCurResumeBuilder
+        shell: cmd
+        run: python -m zipfile -t output\\resume.docx

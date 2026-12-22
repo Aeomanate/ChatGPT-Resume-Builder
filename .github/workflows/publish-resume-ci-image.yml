@@ -1,0 +1,111 @@
+name: Publish resume CI image
+
+on:
+  push:
+    branches:
+      - workflow/single-entrypoint
+      - dev
+      - main
+    paths:
+      - .github/docker/resume-ci.Dockerfile
+      - AeoCurResumeBuilder/definitions/assets/fonts/**
+      - .github/workflows/publish-resume-ci-image.yml
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: resume-ci-image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Build and publish isolated resume toolchain
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout image sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Authenticate to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build immutable image locally for smoke test
+        id: image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: .github/docker/resume-ci.Dockerfile
+          platforms: linux/amd64
+          load: true
+          tags: ghcr.io/aeomanate/chatgpt-resume-builder-ci:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/Aeomanate/ChatGPT-Resume-Builder
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke test image in the target sandbox
+        env:
+          IMAGE: ghcr.io/aeomanate/chatgpt-resume-builder-ci:${{ github.sha }}
+        run: |
+          set -Eeuo pipefail
+          docker run --rm --network none \
+            --cap-drop ALL --security-opt no-new-privileges --read-only \
+            --volume "$GITHUB_WORKSPACE:/workspace" \
+            --tmpfs /tmp:rw,nosuid,size=512m \
+            --workdir /workspace \
+            --user "$(id -u):$(id -g)" \
+            --env HOME=/tmp/harness-target-home \
+            --env TMPDIR=/tmp \
+            "$IMAGE" bash -Eeuo pipefail -c '
+              set -Eeuo pipefail
+              mkdir -p "$HOME" /tmp/libreoffice-profile
+              chmod 700 "$HOME" /tmp/libreoffice-profile
+              bash AeoCurResumeBuilder/build.sh
+              font_file="$(fc-match -f "%{file}" "Nunito Sans:style=Regular")"
+              test "$font_file" = "/usr/local/share/fonts/truetype/nunito-sans/NunitoSans-regular.ttf"
+              libreoffice -env:UserInstallation=file:///tmp/libreoffice-profile --headless --convert-to pdf --outdir AeoCurResumeBuilder/output AeoCurResumeBuilder/output/resume.docx
+              test -s AeoCurResumeBuilder/output/resume.pdf
+              pdffonts AeoCurResumeBuilder/output/resume.pdf | awk "NR > 2 && /NunitoSans/ && \$4 == \"yes\" { found=1 } END { exit !found }"
+              echo "[pdf-font] embedded Nunito Sans verified"
+            '
+      - name: Publish smoke-tested image
+        id: publish
+        env:
+          IMAGE: ghcr.io/aeomanate/chatgpt-resume-builder-ci:${{ github.sha }}
+        run: |
+          set -Eeuo pipefail
+          push_log="$(docker push "$IMAGE" 2>&1)"
+          printf '%s\n' "$push_log"
+          digest="$(awk '$2 == "digest:" && $3 ~ /^sha256:/ { print $3; exit }' <<< "$push_log")"
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "[resume-ci-image] ERROR: docker push returned no digest" >&2; exit 2; }
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Report immutable image reference
+        shell: bash
+        env:
+          IMAGE: ghcr.io/aeomanate/chatgpt-resume-builder-ci
+          DIGEST: ${{ steps.publish.outputs.digest }}
+        run: |
+          set -Eeuo pipefail
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "[resume-ci-image] ERROR: invalid image digest: $DIGEST" >&2; exit 2; }
+          image_ref="${IMAGE}@${DIGEST}"
+          echo "[resume-ci-image] immutable image reference: $image_ref"
+          {
+            echo "## Isolated resume CI image"
+            echo
+            echo "\`\`\`text"
+            echo "$image_ref"
+            echo "\`\`\`"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -26,7 +26,47 @@
       ]
     }
   ],
-  "full": [],
+  "full": [
+    {
+      "name": "run generator tests",
+      "working_directory": "AeoCurResumeBuilder",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ]
+    },
+    {
+      "name": "build DOCX with strict layout validation",
+      "working_directory": "AeoCurResumeBuilder",
+      "command": [
+        "python3",
+        "generate_resume.py"
+      ]
+    },
+    {
+      "name": "inspect generated DOCX package",
+      "working_directory": "AeoCurResumeBuilder",
+      "command": [
+        "unzip",
+        "-t",
+        "output/resume.docx"
+      ]
+    },
+    {
+      "name": "render PDF with embedded fonts",
+      "working_directory": "AeoCurResumeBuilder",
+      "command": [
+        "bash",
+        "-lc",
+        "set -Eeuo pipefail; mkdir -p \"$HOME\" /tmp/libreoffice-profile; chmod 700 \"$HOME\" /tmp/libreoffice-profile; font_file=\"$(fc-match -f '%{file}' 'Nunito Sans:style=Regular')\"; test \"$font_file\" = '/usr/local/share/fonts/truetype/nunito-sans/NunitoSans-regular.ttf'; echo \"[pdf-font] Nunito Sans resolves to $font_file\"; libreoffice -env:UserInstallation=file:///tmp/libreoffice-profile --headless --convert-to pdf --outdir output output/resume.docx; test -s output/resume.pdf; pdffonts output/resume.pdf | awk 'NR > 2 && /NunitoSans/ && $4 == \"yes\" { found=1 } END { exit !found }'; echo '[pdf-font] embedded Nunito Sans verified'"
+      ]
+    }
+  ],
   "pr": [],
   "commit_validation": {
     "integration_date": "2026-12-16T13:50:53Z",
