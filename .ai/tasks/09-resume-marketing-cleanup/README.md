@@ -19,7 +19,7 @@ Substantial
 ## Acceptance criteria
 
 - General headline presents one coherent software-engineering identity.
-- Summary preserves the source's two-paragraph factual wording and avoids sales framing.
+- Summary follows the canonical three-paragraph policy: professional identity/path, evidence-based employer hiring case and long-term Team Lead/Tech Lead or Architect direction.
 - Windows-system skills preserve the original resume's ETW, IPC, Session 0, restricted virtual account and DACL/ACE claims without adding unsupported details.
 - Omit low-value standalone Linux/networking rows from the general resume; retain Bash in Languages.
 - Experience bullets are concise, factual and free of internal jargon, duplicated claims, awkward fragments and unsupported self-praise.
