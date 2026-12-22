@@ -137,7 +137,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "My work extends beyond implementation. I have proposed and implemented system architectures, documented technical decisions, investigated difficult failures and improved development workflows. This includes eight solution architectures, 15 design-research documents, feature ownership and automation that reduced repetitive processing time. I use AI to accelerate research and routine engineering work, while checking its output and evaluating technical trade-offs.",
+          "text": "My work extends beyond implementation. I have proposed and implemented system architectures, documented technical decisions, investigated difficult failures and improved development workflows. My contributions include architecture design, technical documentation, feature ownership and automation that reduced repetitive processing time. I use AI to accelerate research and routine engineering work, while checking its output and evaluating technical trade-offs.",
           "style": "body"
         }
       ]
@@ -810,7 +810,7 @@
       },
       "runs": [
         {
-          "text": "Used multiprocessing and asynchronous order handling to process each order in approximately 10 seconds.",
+          "text": "Applied multiprocessing and asynchronous processing to handle independent orders concurrently and keep the bot responsive during busy periods.",
           "style": "body"
         }
       ]
