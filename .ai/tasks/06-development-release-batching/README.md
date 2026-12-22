@@ -15,16 +15,16 @@ Substantial
 - Only one `dev`-to-`main` PR represents a release batch.
 - Its first changes table is the canonical release-note content.
 - Keep Harness reusable CI and target checks operating on all branches and PR bases; do not add a parallel CI path.
-- The existing consumer CI checks the `.harness` gitlink against the latest numeric Harness release tag on every push and PR.
-- When the pin is stale, update `.harness` on the same feature/maintenance PR being validated. Never create a standalone bump branch or PR; no bot write token is required.
+- The existing consumer CI checks the `.harness` gitlink against the latest numeric stable Harness release tag on every push and PR; supported tags have two or three numeric components (for example, `1.10.0`).
+- When the pin is stale, update `.harness` on the same feature/maintenance PR being validated. Do not create submodule-only bump PRs. A dedicated automation maintenance PR is allowed only when the freshness gate itself needs correction and the repository owner has enabled/approved Actions PR creation; it must include both the gate correction and the pin update.
 
 ## Acceptance criteria
 
 - A persistent `dev` branch exists from `main`.
 - Target PR guidance preserves `resume-fit`, defines the `resume-tailoring/` tree for future fits, and keeps the dev-to-main release boundary.
 - The domain catalogue contains only user-approved tags, each with a concise description and selection guidance.
-- Consumer CI compares the tested revision's `.harness` gitlink with the latest numeric `major.minor` Harness tag and fails with the expected tag/SHA when stale.
-- The required pin update is committed to the same PR as its main purpose; no separate bump workflow, branch, PR or automation token exists.
+- Consumer CI compares the tested revision's `.harness` gitlink with the latest numeric stable Harness tag using two- or three-component version numbers, and fails with the expected tag/SHA when stale.
+- A stale pin is updated on the feature/maintenance PR under validation. A dedicated automation PR is permitted only for a freshness-gate correction and must include that correction plus the pin update; submodule-only bump PRs remain prohibited.
 - Pushes and PRs targeting `dev` continue to use the existing Harness consumer CI and resume-builder checks.
 - Only a merged `dev`-to-`main` PR triggers the main-only release workflow; its first changes table supplies release notes.
 - Existing branch history is preserved; no rebase, reset or force-push is used.
@@ -36,8 +36,10 @@ Substantial
 - [x] Route feature PRs through dev | Make dev the integration base and release boundary.
 - [x] Keep resume-fit based on dev | Retarget the vacancy-specific PR after its lower policy PR merges.
 - [x] Route Harness bumps to dev | Keep automated pin updates out of main.
-- [x] Refresh Harness pin | Keep the active consumer PR pinned to the latest immutable Harness release (1.4).
-- [x] Use same-PR pin updates | Add a blocking latest-release check to consumer CI and retire standalone bump PR automation.
+- [x] Refresh Harness pin | Keep the consumer pinned to the latest immutable numeric stable Harness release.
+- [x] Use same-PR pin updates | Add a blocking latest-release check to consumer CI and retire submodule-only bump PR automation.
+- [x] Recognize current stable tags | Include three-component numeric stable tags such as `1.10.0` in version selection.
+- [ ] Validate latest stable pin | Confirm consumer CI accepts the exact `1.10.0` tag commit after Actions approval.
 - [x] Validate Harness CI on dev | Confirm branch and PR checks retain the existing reusable workflow.
 - [ ] Validate release boundary | Confirm only dev-to-main publishes one release with the first changes table.
 - [x] Define vacancy branch lifecycle | Use one persistent tree branch per company/vacancy and preserve its history.
@@ -63,6 +65,7 @@ Substantial
 - PR #20: Harness 1.2 pin update.
 - PR #5: vacancy-specific MedTech fit; closed without merge, with `resume-fit` preserved.
 - PR #38: restore and define the tree-based vacancy branch lifecycle requirements.
+- PR #40: correct stable-tag selection to include `1.10.0` and align the consumer gitlink with that exact stable tag; this is the documented freshness-gate correction exception.
 
 ## Validation evidence
 
