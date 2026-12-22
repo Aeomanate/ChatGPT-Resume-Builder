@@ -9,7 +9,7 @@
 ## Restored baseline
 
 - Identity and headline: the source's “Senior AI-Native Engineer” headline and remote-only identity.
-- Summary: the source's two paragraphs, preserving the candidate's first-person voice and factual working approach.
+- Summary: the user clarified that the general resume must contain three paragraphs: professional identity and career path; an evidence-based employer hiring case; and long-term ambition toward Team Lead/Tech Lead or Software Architect. This explicit clarification supersedes the two-paragraph source structure.
 - Skills: all original groups and terms, including GTest, Boost, Protobuf, Qt, CMake, Conan, rapidjson, reflect-cpp, Telethon, PyVista, Django, SQLAlchemy, unittest, databases and AI tools. The AI group is split into tools/workflows rows for readability.
 - SoftServe: all nine original bullets, including six PoC implementations, eight suggested/implemented architectures, 15 DRDs, four EVT articles, eight repositories, ETW migration, process-state cache, ETW library, Windows service security/permissions, AI orchestration and CLI verification.
 - Beetroot Academy: all three original bullets and the 52-presentation/52-lesson evidence.
@@ -30,6 +30,6 @@
 ## Policy corrections
 
 - The general baseline is restored to A4 with the source margins and no one-page target.
-- The summary is two paragraphs and must not use selling/marketing/persuasion framing or a “Why hire me” pitch.
+- The summary has three required paragraphs. The employer-facing paragraph must interpret documented evidence rather than use generic self-praise; the third paragraph preserves the user's long-term leadership/architecture direction.
 - Paragraph and skill-row fill thresholds no longer apply. Skill cells remain limited to two visual lines.
 - Automated CI uses Ubuntu 24.04 only; the duplicate Windows build job is removed.
