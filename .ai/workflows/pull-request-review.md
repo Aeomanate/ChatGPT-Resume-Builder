@@ -13,10 +13,8 @@
 - All feature, maintenance, CI, repository-rule, agent-instruction and documentation PRs target `dev`; do not open ordinary change PRs directly to `main`.
 - Merge focused PRs into `dev` after their own checks pass. Keep independent changes in separate PRs; use merge commits and preserve branch history.
 - Keep generic experience facts and reusable engineering changes on feature branches targeting `dev`.
-- Preserve the existing `resume-fit` branch as legacy vacancy history on `dev`; do not repurpose it for new vacancies, delete it or recreate it.
-- Create one persistent branch per company/vacancy using `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`. Never combine multiple companies or vacancies on one branch; each vacancy PR targets `dev`, never `main`.
-- Before creating a vacancy branch, assess both the company's business and the vacancy's actual role domain. Propose the domain tag, concise description and rationale; reuse an approved tag or obtain user approval before adding a new tag to the [domain catalogue](../resume-tailoring/domains.md).
-- When the user submits a resume for a new cycle, close the previous vacancy PR without merging, preserve its branch, and review the current `dev` state before starting the next fit.
+- Preserve the existing `resume-fit` branch as legacy vacancy history; do not repurpose it for new vacancies, delete it or recreate it.
+- Follow the [Task 06 vacancy-branch lifecycle](../tasks/06-development-release-batching/README.md#follow-up-requirements) for per-vacancy branch naming, isolation, domain approval, PR closure and branch retention. The [domain catalogue](../resume-tailoring/domains.md) owns tag descriptions and selection guidance.
 - Never delete `main`, `dev`, `resume-fit` or any `resume-tailoring/*` branch. Only ordinary temporary feature branches are eligible for cleanup.
 - Open one `dev`-to-`main` PR only when the accumulated integration branch is ready for a release. That PR is the sole release boundary; do not merge individual feature PRs into `main`.
 - The first Markdown table in the `dev`-to-`main` PR body is the release-note source. Keep it as the first table, use the established `Severity | Original tasks` structure, and list every accumulated user-visible change.
