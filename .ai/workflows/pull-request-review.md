@@ -13,8 +13,11 @@
 - All feature, maintenance, CI, repository-rule, agent-instruction and documentation PRs target `dev`; do not open ordinary change PRs directly to `main`.
 - Merge focused PRs into `dev` after their own checks pass. Keep independent changes in separate PRs; use merge commits and preserve branch history.
 - Keep generic experience facts and reusable engineering changes on feature branches targeting `dev`.
-- Keep vacancy-specific resume content on the ongoing `resume-fit` branch. Its PR targets `dev`, never `main`.
-- When `dev` advances while `resume-fit` is open, merge `dev` into `resume-fit` with a merge commit and rerun its checks. Never rebase, reset or force-push; do not delete or recreate `resume-fit` between vacancies.
+- Preserve the existing `resume-fit` branch as legacy vacancy history on `dev`; do not repurpose it for new vacancies, delete it or recreate it.
+- Create one persistent branch per company/vacancy using `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`. Never combine multiple companies or vacancies on one branch; each vacancy PR targets `dev`, never `main`.
+- Before creating a vacancy branch, assess both the company's business and the vacancy's actual role domain. Propose the domain tag, concise description and rationale; reuse an approved tag or obtain user approval before adding a new tag to the [domain catalogue](../resume-tailoring/domains.md).
+- When the user submits a resume for a new cycle, close the previous vacancy PR without merging, preserve its branch, and review the current `dev` state before starting the next fit.
+- Never delete `main`, `dev`, `resume-fit` or any `resume-tailoring/*` branch. Only ordinary temporary feature branches are eligible for cleanup.
 - Open one `dev`-to-`main` PR only when the accumulated integration branch is ready for a release. That PR is the sole release boundary; do not merge individual feature PRs into `main`.
 - The first Markdown table in the `dev`-to-`main` PR body is the release-note source. Keep it as the first table, use the established `Severity | Original tasks` structure, and list every accumulated user-visible change.
 - The general-resume publishing workflow runs only on pushes to `main`. It reads the first table from the merged `dev`-to-`main` PR; pushes and PR merges into `dev` must not publish releases.
