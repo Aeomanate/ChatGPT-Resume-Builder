@@ -87,7 +87,7 @@
       "before": 0,
       "after": 0,
       "line": 240,
-      "alignment": "both",
+      "alignment": "left",
       "left": 720,
       "hanging": 360
     },
@@ -95,7 +95,7 @@
       "before": 0,
       "after": 0,
       "line": 240,
-      "alignment": "both",
+      "alignment": "left",
       "left": 720,
       "hanging": 360
     },
@@ -159,8 +159,8 @@
   },
   "numbering": {
     "format": "bullet",
-    "text": "●",
-    "font": "Nunito Sans",
+    "text": "•",
+    "font": "Arial",
     "left": 720,
     "hanging": 360
   },
