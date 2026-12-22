@@ -39,6 +39,7 @@ Substantial
 - [x] Validate workflow ownership | Keep content policy in the standard and procedure in the workflow.
 - [x] Read the latest source resume | Inspect the supplied two-page DOCX and supporting notes.
 - [x] Restore original semantic baseline | Preserve source roles, bullets, skills, metrics and ordering.
+- [x] Polish source wording | Fix isolated line wraps without removing evidence.
 - [x] Restore neutral summary policy | Use two factual paragraphs without sales framing.
 - [x] Restore A4 page geometry | Match the source page size and margins.
 - [x] Remove paragraph tail-fill enforcement | Keep skill-cell overflow checks only.
