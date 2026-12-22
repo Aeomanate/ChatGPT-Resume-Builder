@@ -10,7 +10,7 @@ Substantial
 
 ## Status
 
-Superseded by the user's explicit clarification on 2026-12-17. “One workflow” refers to the CI entrypoint, not agent workflow documents. The earlier consolidation of resume generation and PR review was incorrect and is being reversed. The corrected CI-only task is [Task 11](../11-single-consumer-ci-entrypoint/README.md).
+Superseded by the user's explicit clarification on 2026-12-17. “One workflow” refers to the CI entrypoint, not agent workflow documents. The earlier consolidation of resume generation and PR review was incorrect and was reverted by PR #38. The corrected CI-only task is [Task 11](../11-single-consumer-ci-entrypoint/README.md).
 
 ## Historical implementation
 
