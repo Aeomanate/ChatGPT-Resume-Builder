@@ -356,6 +356,17 @@ class ResumeGeneratorTests(unittest.TestCase):
                 actual[group] = actual.get(group,0)+1
         self.assertEqual(actual,expected)
 
+    def test_resume_bullets_use_compact_left_aligned_numbering(self):
+        numbering = self.formatting.data["numbering"]
+        self.assertEqual(numbering["text"], "•")
+        self.assertEqual(numbering["font"], "Arial")
+        for style_name in ("list_item", "list_item_end"):
+            with self.subTest(style=style_name):
+                self.assertEqual(
+                    self.formatting.data["paragraph_styles"][style_name]["alignment"],
+                    "left",
+                )
+
     def test_general_baseline_uses_a4_page_geometry(self):
         page = self.formatting.data["page"]
         self.assertEqual((page["width"],page["height"]),(11906,16838))
