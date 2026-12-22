@@ -39,7 +39,7 @@ Substantial
 - [x] Refresh Harness pin | Keep the consumer pinned to the latest immutable numeric stable Harness release.
 - [x] Use same-PR pin updates | Add a blocking latest-release check to consumer CI and retire submodule-only bump PR automation.
 - [x] Recognize current stable tags | Include three-component numeric stable tags such as `1.10.0` in version selection.
-- [ ] Validate latest stable pin | Confirm consumer CI accepts the exact `1.10.0` tag commit after Actions approval.
+- [x] Validate latest stable pin | Confirm consumer CI accepts the exact `1.10.0` tag commit after Actions approval.
 - [x] Validate Harness CI on dev | Confirm branch and PR checks retain the existing reusable workflow.
 - [ ] Validate release boundary | Confirm only dev-to-main publishes one release with the first changes table.
 - [x] Define vacancy branch lifecycle | Use one persistent tree branch per company/vacancy and preserve its history.
@@ -72,3 +72,4 @@ Substantial
 - [x] Latest-release gate | Harness consumer CI run [50119128047](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50119128047) passed the pin freshness check against Harness 1.4.
 - [x] Same-PR correction | PR #33 updated `.harness` to 1.4 (`14637c9871b1c8b66a225bf6ea73c335c7ad9b32`) after CI identified the stale 1.3 pin.
 - [x] Consumer validation | Harness CI [50119128047](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50119128047) and resume-builder CI [50119126958](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50119126958) passed all jobs.
+- [x] Stable pin correction | PR #40 exact-head consumer CI [51199950986](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51199950986) passed the numeric stable-tag freshness check against Harness 1.10.0, commit validation, workflow definitions, Harness baseline and full repetition checks, isolated target checks and the Windows build.
