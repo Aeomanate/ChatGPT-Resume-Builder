@@ -29,7 +29,7 @@
 
 ## Policy corrections
 
-- The general baseline is restored to A4 with the source margins and no one-page target.
+- The supplied DOCX attachment is A4, but the user confirmed that the established generated-resume format is 10 × 14 inches (14400 × 20160 twips). The baseline uses those confirmed output dimensions; it has no one-page target.
 - The summary has three required paragraphs. The employer-facing paragraph must interpret documented evidence rather than use generic self-praise; the third paragraph preserves the user's long-term leadership/architecture direction.
 - Paragraph and skill-row fill thresholds no longer apply. Skill cells remain limited to two visual lines.
 - Automated CI uses Ubuntu 24.04 only; the duplicate Windows build job is removed.
