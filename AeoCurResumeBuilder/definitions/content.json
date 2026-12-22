@@ -164,16 +164,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "At SoftServe, developed and verified Windows service components and supporting tools, designed event-driven processing, and investigated concurrency and reliability defects. Keyword coverage: ",
-          "style": "body"
-        },
-        {
-          "text": "41%",
-          "style": "link",
-          "link": "https://github.com/Aeomanate/ChatGPT-Resume-Builder/blob/main/.ai/standards/resume-content.md#vacancy-keyword-coverage"
-        },
-        {
-          "text": ".",
+          "text": "At SoftServe, developed and verified Windows service components and supporting tools, designed event-driven processing, and investigated concurrency and reliability defects.",
           "style": "body"
         }
       ]
