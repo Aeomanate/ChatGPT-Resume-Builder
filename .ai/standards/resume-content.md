@@ -52,7 +52,7 @@
 
 - Preserve the established document style. Ordinary vacancy tailoring edits semantic content and uses existing named styles; it does not change page geometry, margins, typography, colors, spacing, indentation, numbering or table layout.
 - Use AeoCurResumeBuilder/definitions/content.json for semantic content and AeoCurResumeBuilder/definitions/formatting.json for named styles and page layout.
-- The general baseline uses A4 page geometry and the original source margins. Do not change it to a large custom page to force one page.
+- The general baseline uses the established 10 × 14-inch custom page size (14400 × 20160 twips). Preserve its page geometry during ordinary vacancy tailoring; do not substitute A4 or change dimensions to force a one-page layout.
 - Keep every skill category label concise and on one line. Never split a category name to preserve a long label.
 - Use a compact standard bullet glyph (`•`) rather than a heavy filled-circle glyph. Keep bullet marks visually subordinate to body text and use left-aligned list paragraphs so word spacing remains natural.
 - Keep the measured label column within 30% of available content width. Prefer shortening a label over reducing value text or widening the column.
