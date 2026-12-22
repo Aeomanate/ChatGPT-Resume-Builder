@@ -24,12 +24,12 @@
 
 ## Summary
 
-- The general baseline uses the user's original two-paragraph summary structure. Preserve that structure unless the user explicitly requests a different format.
-- Paragraph 1 states professional identity and the scope of experience in direct, factual language.
-- Paragraph 2 describes the candidate's working approach and relevant experience in the candidate's own voice, without repeating the skills list or experience bullets.
-- The summary is a factual overview, not an advertisement or sales pitch. Do not use selling/marketing/persuasion framing or phrases such as "selling", "marketing", "sell", "sales pitch", "Why hire me", "value proposition" or "persuade" in summary content.
-- Do not frame the summary as an employer-directed argument, a promise of future performance, a list of generic traits, or an exercise in self-praise.
-- Do not force a career-direction sentence into the general summary. Include career goals only when the user explicitly asks or the source material places them there.
+- The general baseline uses exactly three summary paragraphs.
+- Paragraph 1 connects the candidate's professional identity and major career stages into one concise engineering story.
+- Paragraph 2 makes the employer-facing hiring case through concrete, documented contributions, technical decisions, ownership and outcomes. Interpret the evidence; do not merely repeat role bullets or the skills list.
+- Paragraph 3 states the candidate's long-term direction: growing toward Team Lead/Tech Lead or Software Architect, with broad knowledge of production systems and the ability to select effective solutions for customers. This is a stable part of the general resume, not vacancy-specific filler.
+- A vacancy-tailored summary preserves the underlying career direction while adjusting its emphasis and relevance to the role.
+- Keep all three paragraphs factual and in the candidate's voice. Avoid generic self-praise, unsupported claims, exaggerated promises and empty marketing language; an evidence-based hiring case is required, not a sales slogan.
 - Do not put vacancy-gap analysis, missing-qualification disclosures, apologies, defensive explanations or self-disqualifying commentary in the resume.
 - Keep unsupported or partially supported criteria in the private tailoring analysis/report for the user, not in the resume. Do not invent or inflate experience; preserve factual accuracy and required proficiency qualifiers.
 - The general baseline has no vacancy denominator and must not contain a vacancy keyword-coverage percentage or link.
