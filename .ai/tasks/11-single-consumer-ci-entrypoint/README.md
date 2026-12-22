@@ -17,6 +17,7 @@ Substantial
 - Target Linux tests, DOCX/PDF generation and artifact output run through the Harness full adapter and artifact handoff.
 - The Windows-specific build is a job in the same `ci.yml`, gated to non-draft PR validation.
 - Do not create a second consumer CI workflow or manually dispatch Actions.
+- Skip the caller's pin-freshness check on branch pushes already covered by an open PR; the PR event owns validation for that revision.
 - Keep `publish-general-resume.yml` separate because it is a release publisher, not CI.
 
 ## Acceptance criteria
