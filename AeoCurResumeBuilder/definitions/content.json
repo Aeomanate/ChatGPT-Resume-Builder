@@ -22,8 +22,11 @@
           "style": "identity_bold_small"
         },
         {
-          "text": "Upper-Intermediate (B2) | ",
+          "text": "Upper-Intermediate (B2)",
           "style": "identity_small"
+        },
+        {
+          "type": "break"
         },
         {
           "text": "Location: ",
@@ -274,7 +277,14 @@
       ],
       "value": [
         {
-          "text": "Claude Code, OpenAI Codex, MCP, Agentic loops, harness, AI integrations, hooks, context management.",
+          "text": "Claude Code, OpenAI Codex, MCP, Agentic loops, harness;",
+          "style": "body"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "AI integrations, hooks, context management.",
           "style": "body"
         }
       ]
@@ -527,7 +537,7 @@
       },
       "runs": [
         {
-          "text": "Conducted classes for students aged 14-40 using topic drafts. Created 52 presentations in Google Slides.",
+          "text": "Taught students aged 14–40 using topic drafts; created 52 Google Slides presentations.",
           "style": "body"
         }
       ]
@@ -621,7 +631,7 @@
       },
       "runs": [
         {
-          "text": "Overhauled 52 obsolete lessons; Per-topic unique maps, methodologies, motivation, and evaluation schemas.",
+          "text": "Rebuilt 52 outdated lessons with topic-specific maps, teaching methods, motivation and assessment schemas.",
           "style": "body"
         }
       ]
@@ -636,7 +646,7 @@
       },
       "runs": [
         {
-          "text": "Got brilliant feedback from children and their parents, a lot of suggestions to continue individual mentoring.",
+          "text": "Received great feedback from children and parents, including many requests for continued individual mentoring.",
           "style": "body"
         }
       ]
@@ -670,7 +680,7 @@
           "style": "body_bold"
         },
         {
-          "text": " Python, Telethon, PyVista, VTK, PostgreSQL, SQLAlchemy, GitHub, ruff, CI/CD (GitHub Actions Runners)",
+          "text": " Python, Telethon, PyVista, VTK, PostgreSQL, SQLAlchemy, GitHub Actions, ruff, CI/CD",
           "style": "body"
         }
       ]
@@ -700,7 +710,7 @@
       },
       "runs": [
         {
-          "text": "Developed feature MVP, unit tests, and manual tests. Hot-merged via GitHub Actions runners without DoS.",
+          "text": "Built feature MVPs with unit and manual tests; hot-merged via GitHub Actions runners without DoS.",
           "style": "body"
         }
       ]
