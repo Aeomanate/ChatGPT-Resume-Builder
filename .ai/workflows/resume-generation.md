@@ -27,7 +27,7 @@
 7. Keep gap analysis and unsupported/partial criterion details in the tailoring report, never in the resume. Do not invent or inflate qualifications; preserve proficiency qualifiers and resolve material ambiguity with the user before generation.
 8. Compare a semantic inventory against the complete baseline and vacancy. Classify each meaningful item as retained, compressed/combined or omitted; every meaningful omission needs a vacancy-based reason. Identify adjacent omitted experience worth surfacing only when it is genuinely relevant.
 9. Treat one page as optional. Never remove relevant evidence merely to meet a page target.
-10. Read the complete layout diagnostic and resolve skill-table issues. Skill cells should remain one line where practical and never exceed two visual lines; table-row tails must exceed 50%, and single-line values must not exceed 90% of the value column. Do not enforce paragraph tail-fill ratios on summaries or experience bullets.
+10. Read the complete layout diagnostic and resolve skill-table issues. Keep skill cells within two visual lines. Do not enforce artificial row-tail or single-line occupancy percentages; preserve all source-supported skill terms.
 
 ## Final artifact QA (mandatory before delivery)
 

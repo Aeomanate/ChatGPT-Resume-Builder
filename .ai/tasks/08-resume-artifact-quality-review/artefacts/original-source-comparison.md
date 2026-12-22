@@ -31,5 +31,5 @@
 
 - The general baseline is restored to A4 with the source margins and no one-page target.
 - The summary is two paragraphs and must not use selling/marketing/persuasion framing or a “Why hire me” pitch.
-- Paragraph tail-fill thresholds no longer apply to summary or experience text. Skill-table geometry checks remain.
+- Paragraph and skill-row fill thresholds no longer apply. Skill cells remain limited to two visual lines.
 - Automated CI uses Ubuntu 24.04 only; the duplicate Windows build job is removed.

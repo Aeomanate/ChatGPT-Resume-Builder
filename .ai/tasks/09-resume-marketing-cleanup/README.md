@@ -31,7 +31,7 @@ Substantial
 ## Subtasks
 
 - [x] Polish general resume | Align positioning, skills and experience with evidenced engineering work; remove weak wording and page-flow defects.
-- [x] Enforce skill-table row occupancy | Reject skill-row final-line fills at or below 50%; test the exact boundary.
+- [x] Keep skill cells readable | Limit skill cells to two visual lines without deleting source terms.
 - [x] Rephrase summary and skill grouping | Remove repeated generic claims and group programming languages with their Python ecosystem.
 - [x] Update MedTech resume-fit | Remove gap language and make Windows-system/C++ skills concrete without overstating evidence.
 - [x] Correct baseline evidence | Preserve the original source's Windows security details without adding unsupported claims.

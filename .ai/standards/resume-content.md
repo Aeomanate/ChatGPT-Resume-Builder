@@ -58,7 +58,7 @@
 - The general baseline uses A4 page geometry and the original source margins. Do not change it to a large custom page to force one page.
 - Keep every skill category label concise and on one line. Never split a category name to preserve a long label.
 - Keep the measured label column within 30% of available content width. Prefer shortening a label over reducing value text or widening the column.
-- Reject skill-table rows whose final visual line occupies 50% or less of the complete row width; when label and value share the first line, measure both cells together. Enforce this for general and vacancy-tailored builds. Do not apply final-line fill thresholds to headlines, summary paragraphs, experience headings, bullets or education.
+- Limit skill values to two visual lines. Do not require minimum final-line occupancy or cap single-line values by an arbitrary fill percentage. Natural wrapping is acceptable when it preserves readable content.
 - Prefer one-line skill cells and reject any skill cell that wraps beyond two visual lines. Use compact 1.0 line spacing for skill cells. Reject single-line skill values occupying more than 90% of the available value-column width to preserve rendering headroom. Shorten redundant wording while preserving relevant technologies and proficiency qualifiers; do not widen columns or reduce font size.
 - When a final line is sparse, regroup related skill terms within a row or compact the paragraph without filler, font reduction, page-geometry changes or column widening. Add a separate skill row only for a meaningful category.
 - Do not delete relevant bullets solely to improve row count or page count.

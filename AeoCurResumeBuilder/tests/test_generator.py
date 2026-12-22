@@ -15,17 +15,11 @@ from package_builder import build_package
 from resume_content import ResumeDocument
 from verify import validate_inputs
 from layout import (
-    MAX_SKILL_SINGLE_LINE_FILL_RATIO,
     MAX_SKILL_CELL_LINES,
-    MIN_SKILL_TAIL_FILL_RATIO,
     accepted_row_size,
-    find_crowded_skill_values,
-    find_sparse_skill_tails,
     measure_document_rows,
     measure_run_line_widths,
     measure_run_rows,
-    measure_skill_row_tail_fills,
-    measure_skill_tail_fills,
     validate_document_rows,
 )
 
@@ -363,20 +357,13 @@ class ResumeGeneratorTests(unittest.TestCase):
         page = self.formatting.data["page"]
         self.assertEqual((page["width"],page["height"]),(11906,16838))
 
-    def test_skill_table_is_compact_and_balanced_for_every_build(self):
-        skills = [paragraph for paragraph in self.document.paragraphs
-                  if paragraph.data.get("kind") == "skill"]
+    def test_skill_cells_stay_within_two_visual_lines(self):
         rows = measure_document_rows(self.document, self.formatting.data, self.fonts)
-        row_fills = measure_skill_row_tail_fills(self.document, self.formatting.data, self.fonts)
-        value_fills = measure_skill_tail_fills(self.document, self.formatting.data, self.fonts)
-        for paragraph in skills:
-            paragraph_id = paragraph.data["id"]
-            with self.subTest(paragraph=paragraph_id):
-                self.assertLessEqual(rows[paragraph_id], MAX_SKILL_CELL_LINES)
-                self.assertGreater(row_fills[paragraph_id], MIN_SKILL_TAIL_FILL_RATIO)
-                line_count, value_fill = value_fills[paragraph_id]
-                if line_count == 1:
-                    self.assertLessEqual(value_fill, MAX_SKILL_SINGLE_LINE_FILL_RATIO)
+        for paragraph in self.document.paragraphs:
+            if paragraph.data.get("kind") == "skill":
+                with self.subTest(paragraph=paragraph.id):
+                    self.assertLessEqual(rows[paragraph.id], MAX_SKILL_CELL_LINES)
+
 
     def test_row_size_bands_and_long_row_detection(self):
         for size in (0.5, 1, 1.5 + 0.01, 2, 2.5 + 0.01, 3):
@@ -391,17 +378,16 @@ class ResumeGeneratorTests(unittest.TestCase):
         )
 
 
-    def _sparse_skill_fixture(self, final_line_fraction):
+    def _skill_cell_fixture(self):
         paragraph = SimpleNamespace(data={
-            "id": "test_skill",
-            "kind": "skill",
-            "style": "skill",
-            "label": [
-                {"text": "C++ Ecosystem", "style": "body_bold"},
-                {"text": ":", "style": "body"},
-            ],
-            "value": [{"text": "placeholder", "style": "body"}],
+            "id": "test_skill", "kind": "skill", "style": "skill",
+            "label": [{"text": "C++", "style": "body_bold"}, {"text": ":", "style": "body"}],
+            "value": [{"text": "C++", "style": "body"}],
         })
+        return SimpleNamespace(paragraphs=[paragraph]), paragraph
+
+    def test_skill_cells_cannot_exceed_two_visual_lines(self):
+        document, paragraph = self._skill_cell_fixture()
         _, value_width = skill_column_widths([paragraph], self.formatting.data, self.fonts)
         glyph_width = measure_run_line_widths(
             [{"text": "W", "style": "body"}], value_width * 2,
@@ -409,80 +395,24 @@ class ResumeGeneratorTests(unittest.TestCase):
             self.formatting.data, self.fonts,
         )[0]
         full_line_chars = int(value_width // glyph_width)
-        tail_chars = max(1, round(full_line_chars * final_line_fraction))
-        paragraph.data["value"] = [{
-            "text": "W" * (full_line_chars + tail_chars),
-            "style": "body",
-        }]
-        return SimpleNamespace(paragraphs=[paragraph]), paragraph, value_width
-
-    def test_skill_table_checker_rejects_almost_empty_final_line(self):
-        document, paragraph, value_width = self._sparse_skill_fixture(0.05)
-        fill = find_sparse_skill_tails(document, self.formatting.data, self.fonts)
-        self.assertIn(paragraph.data["id"], fill)
-        self.assertLess(fill[paragraph.data["id"]], MIN_SKILL_TAIL_FILL_RATIO)
-        with self.assertRaisesRegex(ValueError, "almost-empty skill-table rows"):
+        paragraph.data["value"] = [{"text": "W" * (full_line_chars * 2 + 2), "style": "body"}]
+        with self.assertRaisesRegex(ValueError, "skill cells exceed 2 visual lines"):
             validate_document_rows(document, self.formatting.data, self.fonts)
 
-    def test_skill_table_checker_accepts_meaningfully_filled_final_line(self):
-        document, paragraph, value_width = self._sparse_skill_fixture(0.75)
-        fill = find_sparse_skill_tails(document, self.formatting.data, self.fonts)
-        self.assertNotIn(paragraph.data["id"], fill)
+    def test_short_skill_rows_are_not_rejected_for_low_occupancy(self):
+        document, paragraph = self._skill_cell_fixture()
         rows = validate_document_rows(document, self.formatting.data, self.fonts)
-        self.assertEqual(rows[paragraph.data["id"]], 2)
-
-    def test_skill_table_checker_reports_single_line_values_without_rejecting_them(self):
-        document, paragraph, _ = self._sparse_skill_fixture(0.30)
-        paragraph.data["value"] = [{"text": "C++", "style": "body"}]
-        fill = find_sparse_skill_tails(document, self.formatting.data, self.fonts)
-        self.assertIn(paragraph.data["id"], fill)
-        self.assertLess(fill[paragraph.data["id"]], MIN_SKILL_TAIL_FILL_RATIO)
-        with self.assertRaisesRegex(ValueError, "almost-empty skill-table rows"):
-            validate_document_rows(document, self.formatting.data, self.fonts)
-
-    def _summary_fixture(self, final_line_fraction):
-        width = (self.formatting.data["page"]["width"]
-                 - self.formatting.data["page"]["margins"]["left"]
-                 - self.formatting.data["page"]["margins"]["right"])
-        style = self.formatting.data["paragraph_styles"]["summary"]
-        glyph_width = measure_run_line_widths(
-            [{"text": "W", "style": "body"}], width * 2,
-            style, self.formatting.data, self.fonts,
-        )[0]
-        full_line_chars = int(width // glyph_width)
-        tail_chars = max(1, round(full_line_chars * final_line_fraction))
-        paragraph = SimpleNamespace(data={
-            "id": "test_summary", "kind": "summary", "style": "summary",
-            "runs": [{"text": "W" * (full_line_chars + tail_chars), "style": "body"}],
-        })
-        return SimpleNamespace(paragraphs=[paragraph]), paragraph
+        self.assertEqual(rows[paragraph.data["id"]], 1)
 
     def test_content_paragraph_tail_fill_is_not_a_build_gate(self):
-        document, paragraph = self._summary_fixture(0.20)
-        rows = validate_document_rows(document, self.formatting.data, self.fonts)
-        self.assertIn(paragraph.data["id"], rows)
-
-    def test_skill_table_occupancy_uses_combined_row_width(self):
-        document, paragraph, _ = self._sparse_skill_fixture(0.80)
-        fill = measure_skill_row_tail_fills(document, self.formatting.data, self.fonts)
-        self.assertGreater(fill[paragraph.data["id"]], MIN_SKILL_TAIL_FILL_RATIO)
-    def test_skill_table_checker_rejects_single_line_values_near_column_edge(self):
-        document, paragraph, value_width = self._sparse_skill_fixture(0.30)
-        style = self.formatting.data["paragraph_styles"]["skill"]
-        glyph_width = measure_run_line_widths(
-            [{"text": "W", "style": "body"}], value_width * 2,
-            style, self.formatting.data, self.fonts,
-        )[0]
-        chars = int(value_width * 0.98 // glyph_width) + 1
-        paragraph.data["value"] = [{"text": "W" * chars, "style": "body"}]
-        crowded = find_crowded_skill_values(document, self.formatting.data, self.fonts)
-        self.assertIn(paragraph.data["id"], crowded)
-        self.assertGreater(
-            crowded[paragraph.data["id"]],
-            MAX_SKILL_SINGLE_LINE_FILL_RATIO,
+        paragraph = SimpleNamespace(data={
+            "id": "test_summary", "kind": "summary", "style": "summary",
+            "runs": [{"text": "Short summary.", "style": "body"}],
+        })
+        rows = validate_document_rows(
+            SimpleNamespace(paragraphs=[paragraph]), self.formatting.data, self.fonts
         )
-        with self.assertRaisesRegex(ValueError, "crowded skill-table values"):
-            validate_document_rows(document, self.formatting.data, self.fonts)
+        self.assertEqual(rows["test_summary"], 1)
 
 
 if __name__ == "__main__":

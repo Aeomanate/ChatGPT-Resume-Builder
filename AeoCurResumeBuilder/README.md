@@ -32,7 +32,7 @@ The repository-level build script runs tests before generating the DOCX. CI runs
 - Character styles own font, size, color, bold, italic and underline.
 - Lists are real Word numbering paragraphs, not typed bullet glyphs.
 - Skills use a borderless two-column Word table. The label column is measured from embedded Nunito Sans glyph metrics; the value column uses the remaining content width.
-- Layout diagnostics enforce skill-table constraints only: skill cells at no more than two visual lines, table-row tails strictly above 50%, and single-line values at no more than 90% of their value-cell width. Summary and experience paragraphs are not rejected for natural final-line wrapping.
+- Layout diagnostics enforce only skill-cell overflow: each skill value must fit within two visual lines. Short final lines and sparse rows are allowed; they are not reasons to remove source-supported terms.
 - Hyperlinks and bookmarks are generated from semantic document metadata.
 - Embedded TrueType fonts use OOXML font obfuscation, font keys and matching package relationships.
 - Input schemas and references are validated before generation; unsupported numbering levels, malformed list references, missing styles, invalid links and incomplete font definitions fail with actionable errors.

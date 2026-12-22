@@ -15,7 +15,7 @@ Substantial
 - Preserve the user's factual wording and meaningful evidence. Do not replace detailed experience with generic value statements or remove it to fit one page.
 - The summary uses the original two-paragraph structure and factual voice. It must not contain selling/marketing/persuasion framing or a “Why hire me” pitch.
 - The general baseline has no page-count target. A two-page output is not a defect.
-- Skill-table sizing remains a build-time invariant. Paragraph tail-fill ratios are not a content or layout acceptance criterion.
+- Skill-cell overflow remains a build-time invariant (maximum two visual lines). Artificial row-tail and single-line occupancy percentages are not acceptance criteria.
 - Automated CI uses one platform: Ubuntu 24.04. It runs tests, builds DOCX, converts PDF and checks package integrity. Visual inspection remains a separate QA step.
 
 ## Acceptance criteria
@@ -26,7 +26,7 @@ Substantial
 - The general baseline contains no vacancy-derived percentage or link.
 - Source-supported roles, bullet details, tools and metrics are not removed merely to reduce page count or improve line fill.
 - Unsupported additions absent from the source are not introduced; client product names remain generic under the confidentiality rule.
-- Skill cells do not exceed two visual lines; skill-row tails exceed 50%; single-line values do not exceed 90% of the value column.
+- Skill cells do not exceed two visual lines; natural wrapping and short final lines are allowed.
 - Generator validation does not reject summary or experience paragraphs based on final-line occupancy.
 - Final QA catches clipping, overflow, awkward wrapping, orphaned headings, broken links, bad page breaks and inconsistent typography.
 - The automated resume build runs on Ubuntu only; no duplicate Windows CI build is required.
@@ -41,7 +41,8 @@ Substantial
 - [x] Restore original semantic baseline | Preserve source roles, bullets, skills, metrics and ordering.
 - [x] Restore neutral summary policy | Use two factual paragraphs without sales framing.
 - [x] Restore A4 page geometry | Match the source page size and margins.
-- [x] Remove paragraph tail-fill enforcement | Keep skill-table constraints only.
+- [x] Remove paragraph tail-fill enforcement | Keep skill-cell overflow checks only.
+- [x] Remove artificial skill-row fill gates | Preserve source-supported terms without occupancy percentages.
 - [x] Keep one CI platform | Run the complete automated build on Ubuntu 24.04 only.
 - [ ] Validate exact-head build | Run tests and inspect the generated DOCX/PDF artifact.
 - [ ] Inspect final artifacts | Review the exact-head DOCX and every PDF page after CI.
