@@ -14,7 +14,7 @@ Superseded by the user's explicit clarification on 2026-12-17. â€œOne workflowâ€
 
 ## Historical implementation
 
-PR #38 merged resume generation and PR/release review into one agent workflow document. That change is being reverted. The existing consumer CI caller and Harness reusable workflow remain the intended CI architecture.
+PR #38 merged resume generation and PR/release review into one agent workflow document. That change was reverted in PR #38. The existing consumer CI caller and Harness reusable workflow remain the intended CI architecture.
 
 ## Disposition
 
