@@ -16,8 +16,33 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
     steps:
+      - name: Route duplicate branch pushes
+        id: route
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            if (context.eventName !== 'push') {
+              core.setOutput('run', 'true');
+              return;
+            }
+            const branch = context.ref.replace(/^refs\/heads\//, '');
+            const owner = context.repo.owner;
+            const repository = owner + '/' + context.repo.repo;
+            const { data: pullRequests } = await github.rest.pulls.list({
+              owner, repo: context.repo.repo, state: 'open',
+              head: owner + ':' + branch, per_page: 100,
+            });
+            const associated = pullRequests.some(pr =>
+              pr.head.ref === branch && pr.head.repo && pr.head.repo.full_name === repository
+            );
+            core.setOutput('run', associated ? 'false' : 'true');
+            if (associated) core.info('[harness-pin] skip duplicate push check; pull-request event owns validation');
+
       - name: Checkout target revision and pinned Harness submodule
+        if: steps.route.outputs.run == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
@@ -26,6 +51,7 @@ jobs:
           persist-credentials: false
 
       - name: Require the latest immutable Harness release pin
+        if: steps.route.outputs.run == 'true'
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -49,7 +75,29 @@ jobs:
           echo "[harness-pin] latest release pin verified"
 
   harness:
-    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@main
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@2bf0dd10a4b6ba3a89e36478e7b7398e514068b9
     with:
       harness-dir: .harness
+      target-container-image: ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:bb9c30878f56c09b8a66547de2d3affead3a6d7f4b514470eb801ae3b2655c08
       commit-check-mode: auto
+      target-artifact-paths: |
+        AeoCurResumeBuilder/output/resume.docx
+        AeoCurResumeBuilder/output/resume.pdf
+
+  windows-build:
+    name: Windows resume build
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Run Windows build
+        working-directory: AeoCurResumeBuilder
+        shell: cmd
+        run: call build.bat
+      - name: Inspect generated package
+        working-directory: AeoCurResumeBuilder
+        shell: cmd
+        run: python -m zipfile -t output\\resume.docx
