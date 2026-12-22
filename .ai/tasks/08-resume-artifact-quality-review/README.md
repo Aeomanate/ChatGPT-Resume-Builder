@@ -13,7 +13,7 @@ Substantial
 - `AeoCurResumeBuilder/definitions/content.json` is the authoritative semantic source; correct it and rebuild rather than patching generated OOXML.
 - The user's supplied two-page A4 resume is the general-baseline source for existing claims, roles, metrics and ordering.
 - Preserve the user's factual wording and meaningful evidence. Do not replace detailed experience with generic value statements or remove it to fit one page.
-- The summary uses the original two-paragraph structure and factual voice. It must not contain selling/marketing/persuasion framing or a “Why hire me” pitch.
+- The summary has three paragraphs: professional identity and career path; an evidence-based employer hiring case; and long-term direction toward Team Lead/Tech Lead or Software Architect. Keep the user's ambition in the general resume, not only tailored versions.
 - The general baseline has no page-count target. A two-page output is not a defect.
 - Skill-cell overflow remains a build-time invariant (maximum two visual lines). Artificial row-tail and single-line occupancy percentages are not acceptance criteria.
 - Automated CI uses one platform: Ubuntu 24.04. It runs tests, builds DOCX, converts PDF and checks package integrity. Visual inspection remains a separate QA step.
@@ -22,7 +22,7 @@ Substantial
 
 - Every resume delivery requires inspection of generated DOCX and PDF, including every rendered PDF page.
 - The general baseline preserves the source's two-page A4 geometry and meaningful experience content.
-- The summary preserves two neutral paragraphs; no selling/marketing/persuasion framing, “Why hire me” label or forced career-direction sentence.
+- The summary preserves all three required paragraphs: identity/path, evidence-based hiring case and long-term career direction. Tailoring may adjust emphasis but must not remove the underlying ambition.
 - The general baseline contains no vacancy-derived percentage or link.
 - Source-supported roles, bullet details, tools and metrics are not removed merely to reduce page count or improve line fill.
 - Unsupported additions absent from the source are not introduced; client product names remain generic under the confidentiality rule.
@@ -40,7 +40,7 @@ Substantial
 - [x] Read the latest source resume | Inspect the supplied two-page DOCX and supporting notes.
 - [x] Restore original semantic baseline | Preserve source roles, bullets, skills, metrics and ordering.
 - [x] Polish source wording | Fix isolated line wraps without removing evidence.
-- [x] Restore neutral summary policy | Use two factual paragraphs without sales framing.
+- [x] Restore three-paragraph summary policy | Preserve professional story, evidence-based hiring case and long-term Team Lead/Tech Lead or Architect direction.
 - [x] Restore A4 page geometry | Match the source page size and margins.
 - [x] Remove paragraph tail-fill enforcement | Keep skill-cell overflow checks only.
 - [x] Remove artificial skill-row fill gates | Preserve source-supported terms without occupancy percentages.
