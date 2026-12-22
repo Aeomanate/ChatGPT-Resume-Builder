@@ -46,8 +46,7 @@ Substantial
 
 - Every vacancy fit gets its own persistent branch; do not stack multiple companies or vacancies on one branch.
 - Branch shape: `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
-- Before branch creation, check the company's business and the vacancy's actual role domain, then propose the domain tag for user approval.
-- Maintain the [domain catalogue](../../resume-tailoring/domains.md) with descriptions and selection guidance; add a new tag only after proposing it.
+- Before branch creation, follow the [domain catalogue's selection and approval process](../../resume-tailoring/domains.md#selection-and-approval); propose any new tag for user approval before adding it.
 - Closing a vacancy PR must not delete its tailoring branch. Only ordinary feature branches are eligible for cleanup; never delete `main`, `dev`, `resume-fit` or any `resume-tailoring/*` branch.
 - After the user submits a resume for a new cycle, close the previous vacancy PR without merging, preserve its branch, and review the current `dev` state.
 - Changes intended for `dev` always go through focused feature PRs; never push directly to `dev`. Accumulate accepted feature PRs in `dev`, then update the existing `dev → main` release PR.
