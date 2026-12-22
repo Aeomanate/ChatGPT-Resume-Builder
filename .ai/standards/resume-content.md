@@ -54,6 +54,7 @@
 - Use AeoCurResumeBuilder/definitions/content.json for semantic content and AeoCurResumeBuilder/definitions/formatting.json for named styles and page layout.
 - The general baseline uses A4 page geometry and the original source margins. Do not change it to a large custom page to force one page.
 - Keep every skill category label concise and on one line. Never split a category name to preserve a long label.
+- Use a compact standard bullet glyph (`•`) rather than a heavy filled-circle glyph. Keep bullet marks visually subordinate to body text and use left-aligned list paragraphs so word spacing remains natural.
 - Keep the measured label column within 30% of available content width. Prefer shortening a label over reducing value text or widening the column.
 - Limit skill values to two visual lines. Do not require minimum final-line occupancy or cap single-line values by an arbitrary fill percentage. Natural wrapping is acceptable when it preserves readable content.
 - Do not delete relevant bullets solely to improve row count or page count.
