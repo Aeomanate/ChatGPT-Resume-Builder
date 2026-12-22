@@ -374,11 +374,11 @@
           "type": "break"
         },
         {
-          "text": "Stack: C++, Python, Protobuf, IPC, ETW, GitLab CI/CD, Claude Code, Codex, Ollama, AI orchestration",
+          "text": "Stack:",
           "style": "body_bold"
         },
         {
-          "text": " C++, Python, Protobuf, IPC, ETW, GitLab CI/CD, Claude Code, Codex, Ollama, AI orchestration & agentic loops",
+          "text": " C++, Python, Protobuf, IPC, ETW, GitLab CI/CD, Claude Code, Codex, Ollama, AI orchestration and agentic loops",
           "style": "body"
         }
       ]
