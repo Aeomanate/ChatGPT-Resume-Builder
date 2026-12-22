@@ -11,7 +11,7 @@ Substantial
 ## Context and constraints
 
 - `AeoCurResumeBuilder/definitions/content.json` is the authoritative semantic source; correct it and rebuild rather than patching generated OOXML.
-- The user's supplied two-page A4 resume is the general-baseline source for existing claims, roles, metrics and ordering.
+- The user's supplied two-page resume is the general-baseline source for existing claims, roles, metrics and ordering. Its attachment page size does not override the established 10 × 14-inch output format.
 - Preserve the user's factual wording and meaningful evidence. Do not replace detailed experience with generic value statements or remove it to fit one page.
 - The summary has three paragraphs: professional identity and career path; an evidence-based employer hiring case; and long-term direction toward Team Lead/Tech Lead or Software Architect. Keep the user's ambition in the general resume, not only tailored versions.
 - The general baseline has no page-count target. A two-page output is not a defect.
@@ -21,7 +21,7 @@ Substantial
 ## Acceptance criteria
 
 - Every resume delivery requires inspection of generated DOCX and PDF, including every rendered PDF page.
-- The general baseline preserves the source's two-page A4 geometry and meaningful experience content.
+- The general baseline uses the established 10 × 14-inch page size and preserves meaningful experience content.
 - The summary preserves all three required paragraphs: identity/path, evidence-based hiring case and long-term career direction. Tailoring may adjust emphasis but must not remove the underlying ambition.
 - The general baseline contains no vacancy-derived percentage or link.
 - Source-supported roles, bullet details, tools and metrics are not removed merely to reduce page count or improve line fill.
@@ -46,7 +46,7 @@ Substantial
 - [x] Correct resume editorial style | Align role bullets, skill labels, technical terminology and tense.
 - [x] Restore three-paragraph summary policy | Preserve professional story, evidence-based hiring case and long-term Team Lead/Tech Lead or Architect direction.
 - [x] Restore neutral summary policy | Historical source correction; superseded by the clarified three-paragraph requirement.
-- [x] Restore A4 page geometry | Match the source page size and margins.
+- [x] Restore original 10 × 14-inch page size | Match the established output dimensions.
 - [x] Remove paragraph tail-fill enforcement | Keep skill-cell overflow checks only.
 - [x] Remove artificial skill-row fill gates | Preserve source-supported terms without occupancy percentages.
 - [x] Keep one CI platform | Run the complete automated build on Ubuntu 24.04 only.
