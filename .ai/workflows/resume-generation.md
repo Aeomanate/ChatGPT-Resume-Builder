@@ -19,11 +19,12 @@
 1. Start from the complete general baseline. Never use a vacancy-tailored branch as the source for another vacancy.
 2. Tailor the headline, summary, skills emphasis and role-specific wording according to the vacancy and resume-content standard.
 3. Calculate vacancy keyword coverage using the exact criteria, weights and evidence scores defined in the [resume-content standard](../standards/resume-content.md). Keep a criterion-to-evidence table, category totals, unsupported/partial gaps and final percentage in the tailoring report.
-4. Preserve the baseline's two-paragraph summary structure by default:
-   - **Paragraph 1 — Professional identity:** role identity, relevant specialization and verified experience context.
-   - **Paragraph 2 — Work and evidence:** concise description of relevant documented work and the candidate's working approach. Include a keyword-coverage percentage/link only when the active tailoring task explicitly requires it.
-5. Do not use "Why hire me", "value proposition", selling/marketing language, persuasion framing, employer-directed claims or generic self-praise in the summary. Keep the writing factual and in the candidate's established voice.
-6. Do not force a third paragraph or an artificial career-direction sentence. Add another paragraph only when the user explicitly requests it or the source content requires it.
+4. Preserve the baseline's three-paragraph summary structure:
+   - **Paragraph 1 — Professional identity and path:** connect the candidate's identity and major career stages into a coherent engineering story.
+   - **Paragraph 2 — Employer's hiring case:** interpret concrete contributions, technical decisions, ownership and outcomes as evidence of what the candidate brings to an employer. Do not merely repeat experience bullets or skills.
+   - **Paragraph 3 — Long-term direction:** retain the candidate's ambition to grow toward Team Lead/Tech Lead or Software Architect, with broad knowledge of production systems and the ability to select effective solutions for customers. This ambition is part of the general profile, not a vacancy-specific goal.
+   - Tailoring may adjust the emphasis and wording of all three paragraphs, but must preserve the underlying career direction. Include a keyword-coverage percentage/link only when the active tailoring task explicitly requires it.
+5. Keep the hiring case evidence-based and in the candidate's established voice. Avoid empty marketing slogans, generic self-praise, unsupported claims and exaggerated promises; do not remove the employer-facing interpretation of documented evidence.
 7. Keep gap analysis and unsupported/partial criterion details in the tailoring report, never in the resume. Do not invent or inflate qualifications; preserve proficiency qualifiers and resolve material ambiguity with the user before generation.
 8. Compare a semantic inventory against the complete baseline and vacancy. Classify each meaningful item as retained, compressed/combined or omitted; every meaningful omission needs a vacancy-based reason. Identify adjacent omitted experience worth surfacing only when it is genuinely relevant.
 9. Treat one page as optional. Never remove relevant evidence merely to meet a page target.
