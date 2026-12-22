@@ -356,6 +356,14 @@ class ResumeGeneratorTests(unittest.TestCase):
                 actual[group] = actual.get(group,0)+1
         self.assertEqual(actual,expected)
 
+    def test_numbering_font_can_differ_from_default_font(self):
+        raw = json.loads((DEFINITIONS / "formatting.json").read_text(encoding="utf-8"))
+        raw["numbering"]["font"] = "Arial"
+        FormattingSet._validate(raw)
+        raw["numbering"]["font"] = "  "
+        with self.assertRaisesRegex(ValueError, "numbering.font must be a non-empty font family"):
+            FormattingSet._validate(raw)
+
     def test_resume_bullets_use_compact_left_aligned_numbering(self):
         numbering = self.formatting.data["numbering"]
         self.assertEqual(numbering["text"], "•")
