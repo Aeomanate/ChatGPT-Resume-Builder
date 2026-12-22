@@ -28,7 +28,7 @@ jobs:
               core.setOutput('run', 'true');
               return;
             }
-            const branch = context.ref.replace(/^refs\\/heads\\//, '');
+            const branch = context.ref.replace(/^refs\/heads\//, '');
             const owner = context.repo.owner;
             const repository = owner + '/' + context.repo.repo;
             const { data: pullRequests } = await github.rest.pulls.list({
