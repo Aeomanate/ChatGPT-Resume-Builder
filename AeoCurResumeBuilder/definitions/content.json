@@ -126,7 +126,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "C++ Software Engineer with 4+ years of commercial experience in game development, Windows services, and automation in Python. I enjoy investigating difficult problems, building reliable systems, and turning frequent practical ideas into improvements that help users and teams.",
+          "text": "C++ Software Engineer with 4+ years of commercial experience across game development, Python automation and Windows systems engineering. My career has moved from owning game features and UI improvements to building automation and working on Windows services, event tracing and AI-assisted engineering.",
           "style": "body"
         }
       ]
@@ -137,7 +137,18 @@
       "style": "summary",
       "runs": [
         {
-          "text": "I take initiative in architecture, debugging, testing, and AI-assisted engineering. I use AI to accelerate research and repetitive work, then verify results myself. I value open team communication and discuss the costs and priorities of improvements with managers before committing extra time.",
+          "text": "I have contributed beyond implementation: proposing and evaluating system architectures, documenting technical decisions, investigating difficult failures and improving development workflows. My work includes eight architecture proposals, 15 design documents, feature ownership and automation that reduced repetitive processing time. I use AI to accelerate research and repeatable work, while verifying its output and discussing trade-offs with the team.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p05b",
+      "kind": "summary",
+      "style": "summary",
+      "runs": [
+        {
+          "text": "I want to grow toward a Team Lead/Tech Lead role or become a Software Architect who understands a broad range of production systems and can choose effective solutions for each customer's needs. I am building that direction through deeper system design knowledge, wider technical ownership and experience across different engineering domains.",
           "style": "body"
         }
       ]
