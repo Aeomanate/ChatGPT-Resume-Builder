@@ -61,9 +61,9 @@ jobs:
             exit 1
           fi
           git -C .harness fetch --tags origin
-          latest_tag="$(git -C .harness tag --list | grep -E '^[0-9]+\.[0-9]+$' | sort -V | tail -n 1)"
+          latest_tag="$(git -C .harness tag --list | grep -E '^[0-9]+(\.[0-9]+){1,2}$' | sort -V | tail -n 1)"
           if [[ -z "$latest_tag" ]]; then
-            echo "[harness-pin] ERROR: no numeric major.minor release tag found" >&2
+            echo "[harness-pin] ERROR: no numeric stable release tag with two or three components found" >&2
             exit 1
           fi
           latest_sha="$(git -C .harness rev-parse "$latest_tag^{commit}")"
