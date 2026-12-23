@@ -39,6 +39,10 @@ Substantial
 - [x] Refresh Harness pin | Keep the consumer pinned to the latest immutable numeric stable Harness release.
 - [x] Use same-PR pin updates | Add a blocking latest-release check to consumer CI and retire submodule-only bump PR automation.
 - [x] Recognize current stable tags | Include three-component numeric stable tags such as `1.10.0` in version selection.
+- [ ] Refresh stable Harness 1.12.0 pin | Update `.harness` to the exact immutable commit for the latest stable release after Harness promotion; validate the consumer CI freshness gate and Windows build/package checks.
+- [ ] Align reusable workflow revision with stable pin | Update the consumer `uses:` SHA to the exact Harness stable commit so CI runs the same release as `.harness`.
+- [x] Record user-requested Harness 1.12.0 pin refresh | Capture the explicit pin-update request and acceptance plan before changing the gitlink.
+- [x] Refresh Harness stable pin | Move `.harness` to the exact published stable commit and preserve the original pin-update commit.
 - [x] Validate latest stable pin | Confirm consumer CI accepts the exact `1.10.0` tag commit after Actions approval.
 - [x] Validate Harness CI on dev | Confirm branch and PR checks retain the existing reusable workflow.
 - [ ] Validate release boundary | Confirm only dev-to-main publishes one release with the first changes table.
@@ -101,3 +105,31 @@ Substantial
 - Consumer PR #41 is ready. Exact-head CI [run 51304222860](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51304222860) passed Harness pin freshness, full target repetition inventory, target validation and Windows build/package inspection.
 - Consumer release PR #39 remains draft because the history mapping from #41 and the new Harness SHA-specific history validator from #89 are not yet integrated into the required shared branches. Re-run its exact-head checks after those integrations; do not merge without user authorization.
 - No consumer shared branch was modified directly and no PR was merged.
+
+
+## User-approved follow-up — stable pin refresh (2026-12-23)
+
+- The user explicitly requested a dedicated PR to update the consumer pin when no such PR is open. PR #40 corrected the stable-tag matcher and the 1.10.0 pin, but it is merged and predates Harness stable 1.12.0. No open pin-update PR exists.
+- Create a focused PR from `dev` to update only the `.harness` gitlink to Harness stable 1.12.0 at `141dd06f51d374377086e6ef2e4e0bc8e29f18d5`.
+- This user-directed exception supersedes the same-PR-only pin update preference for this release. Preserve the existing task history and use a new commit; do not rewrite history.
+- Acceptance: exact `.harness` gitlink SHA matches stable tag 1.12.0; consumer CI passes stable-pin freshness, Harness workflow validation, target checks, and Windows build/package inspection; PR targets `dev` and remains separate from release PR #39.
+
+
+### Append-only commit validation repair
+
+- The task-record commit `0dd938487e160d3da4e9abb7f8e507ba9de90680` and pin commit `f37139fad2bb2173ca8be6819acdd7d5050e51e1` were created before the exact commit-subject labels were cross-checked. Their subjects are preserved; the two completed checklist labels above provide the unique exact task/subtask resolution required by Harness late-repair validation.
+- Exact-SHA mappings below disambiguate both assistant-authored commits because their subjects contain non-canonical labels; they preserve the original commit subjects and task ownership without rewriting history.
+- No commit was amended, rebased, reset or force-pushed. The correction is a new task-record commit.
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| 0dd938487e160d3da4e9abb7f8e507ba9de90680 | Development release batching | Record user-requested Harness 1.12.0 pin refresh | The task capture was committed with a non-canonical subject label; preserve the commit and identify its exact request-capture subtask. |
+| f37139fad2bb2173ca8be6819acdd7d5050e51e1 | Development release batching | Refresh Harness stable pin | The gitlink update was committed with a non-canonical subject label; preserve the commit and identify its exact pin-refresh subtask. |
+
+
+### Reusable workflow revision alignment
+
+- The current consumer workflow still references Harness reusable workflow commit `2bf0dd10a4b6ba3a89e36478e7b7398e514068b9` (baseline 1.4), even after `.harness` is pinned to stable 1.12.0. The reusable workflow deliberately checks out its own referenced SHA before running commit validation, so the old reference bypasses the 1.12.0 append-only task repair behavior and fails the pin PR's task-subject validation.
+- Acceptance: `.github/workflows/ci.yml` references `Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@141dd06f51d374377086e6ef2e4e0bc8e29f18d5`; workflow contract validation passes; the PR commit checker uses the 1.12.0 task-repair behavior; all existing caller inputs remain supported.
