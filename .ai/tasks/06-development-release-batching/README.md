@@ -40,6 +40,8 @@ Substantial
 - [x] Use same-PR pin updates | Add a blocking latest-release check to consumer CI and retire submodule-only bump PR automation.
 - [x] Recognize current stable tags | Include three-component numeric stable tags such as `1.10.0` in version selection.
 - [ ] Refresh stable Harness 1.12.0 pin | Update `.harness` to the exact immutable commit for the latest stable release after Harness promotion; validate the consumer CI freshness gate and Windows build/package checks.
+- [x] Record user-requested Harness 1.12.0 pin refresh | Capture the explicit pin-update request and acceptance plan before changing the gitlink.
+- [x] Refresh Harness stable pin | Move `.harness` to the exact published stable commit and preserve the original pin-update commit.
 - [x] Validate latest stable pin | Confirm consumer CI accepts the exact `1.10.0` tag commit after Actions approval.
 - [x] Validate Harness CI on dev | Confirm branch and PR checks retain the existing reusable workflow.
 - [ ] Validate release boundary | Confirm only dev-to-main publishes one release with the first changes table.
@@ -110,3 +112,9 @@ Substantial
 - Create a focused PR from `dev` to update only the `.harness` gitlink to Harness stable 1.12.0 at `141dd06f51d374377086e6ef2e4e0bc8e29f18d5`.
 - This user-directed exception supersedes the same-PR-only pin update preference for this release. Preserve the existing task history and use a new commit; do not rewrite history.
 - Acceptance: exact `.harness` gitlink SHA matches stable tag 1.12.0; consumer CI passes stable-pin freshness, Harness workflow validation, target checks, and Windows build/package inspection; PR targets `dev` and remains separate from release PR #39.
+
+
+### Append-only commit validation repair
+
+- The task-record commit `0dd938487e160d3da4e9abb7f8e507ba9de90680` and pin commit `f37139fad2bb2173ca8be6819acdd7d5050e51e1` were created before the exact commit-subject labels were cross-checked. Their subjects are preserved; the two completed checklist labels above provide the unique exact task/subtask resolution required by Harness late-repair validation.
+- No commit was amended, rebased, reset or force-pushed. The correction is a new task-record commit.
