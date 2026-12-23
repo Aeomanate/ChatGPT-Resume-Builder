@@ -173,8 +173,8 @@ class FormattingSet:
             raise ValueError("numbering.format is unsupported")
         if not isinstance(numbering["text"], str) or not numbering["text"]:
             raise ValueError("numbering.text must be a non-empty string")
-        if numbering.get("font", default_font) != default_font:
-            raise ValueError("numbering.font must reference default_font")
+        if "font" in numbering and (not isinstance(numbering["font"], str) or not numbering["font"].strip()):
+            raise ValueError("numbering.font must be a non-empty font family")
         _integer(numbering["left"], "numbering.left", minimum=1)
         _integer(numbering["hanging"], "numbering.hanging")
         if numbering["hanging"] > numbering["left"]:

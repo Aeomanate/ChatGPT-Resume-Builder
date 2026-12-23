@@ -5,7 +5,7 @@
 - The complete review progression, evidence requirements, pass-to-pass comparison and handoff are owned by [.harness/.ai/workflows/WORKFLOW.md](../../.harness/.ai/workflows/WORKFLOW.md).
 - Task records, commit subjects and PR descriptions follow [.harness/.ai/workflows/TASKS_AND_COMMITS.md](../../.harness/.ai/workflows/TASKS_AND_COMMITS.md).
 - This file owns only the target-specific branch/release flow, resume-generator constraints and consumer review commands.
-- For resume-generator changes, follow [.ai/standards/resume-content.md](../standards/resume-content.md). Never inspect generated DOCX/PDF content automatically.
+- For resume-generator code review, inspect the semantic source, generator, tests and diagnostics; generated DOCX/PDF inspection is not a substitute for source review. Before delivering a resume to the user, follow the mandatory DOCX/PDF artifact QA in [.ai/workflows/resume-generation.md](resume-generation.md).
 
 ## Branch and release flow
 
@@ -13,13 +13,21 @@
 - All feature, maintenance, CI, repository-rule, agent-instruction and documentation PRs target `dev`; do not open ordinary change PRs directly to `main`.
 - Merge focused PRs into `dev` after their own checks pass. Keep independent changes in separate PRs; use merge commits and preserve branch history.
 - Keep generic experience facts and reusable engineering changes on feature branches targeting `dev`.
-- Keep vacancy-specific resume content on the ongoing `resume-fit` branch. Its PR targets `dev`, never `main`.
-- When `dev` advances while `resume-fit` is open, merge `dev` into `resume-fit` with a merge commit and rerun its checks. Never rebase, reset or force-push; do not delete or recreate `resume-fit` between vacancies.
+- Preserve the existing `resume-fit` branch as legacy vacancy history; do not repurpose it for new vacancies, delete it or recreate it.
+- Follow the [Task 06 vacancy-branch lifecycle](../tasks/06-development-release-batching/README.md#follow-up-requirements) for per-vacancy branch naming, isolation, domain approval, PR closure and branch retention. The [domain catalogue](../resume-tailoring/domains.md) owns tag descriptions and selection guidance.
+- Never delete `main`, `dev`, `resume-fit` or any `resume-tailoring/*` branch. Only ordinary temporary feature branches are eligible for cleanup.
 - Open one `dev`-to-`main` PR only when the accumulated integration branch is ready for a release. That PR is the sole release boundary; do not merge individual feature PRs into `main`.
 - The first Markdown table in the `dev`-to-`main` PR body is the release-note source. Keep it as the first table, use the established `Severity | Original tasks` structure, and list every accumulated user-visible change.
 - The general-resume publishing workflow runs only on pushes to `main`. It reads the first table from the merged `dev`-to-`main` PR; pushes and PR merges into `dev` must not publish releases.
-- The automated Harness pin-bump workflow also targets `dev`; it must never open a PR directly to `main`.
-- Existing Harness consumer CI and resume-builder checks run on every branch push and PR, including PRs targeting `dev`. Do not add a separate dev-only CI path or weaken existing gates.
+- Follow [Task 06's same-PR Harness pin rule](../tasks/06-development-release-batching/README.md#follow-up-requirements); never create a standalone Harness bump branch or PR.
+- `.github/workflows/ci.yml` is the sole consumer CI entrypoint. It calls Harness reusable CI once: fast target checks run on branch pushes and draft PRs; full Linux target checks run through the Harness adapter on non-draft PRs. The Windows build is a job in the same caller and runs only on non-draft PRs. The caller passes the generated DOCX/PDF paths to the selected Harness reusable workflow for artifact handoff.
+
+## CI ownership
+
+- The sole consumer CI entrypoint is `.github/workflows/ci.yml`; it invokes Harness reusable CI exactly once for fast and full validation.
+- Use that one entrypoint for all consumer CI. Do not add or dispatch another CI workflow.
+- CI runs from its configured push and pull-request events; never trigger Actions manually.
+- `publish-general-resume.yml` is a separate main-only release publisher, not a CI workflow.
 
 ## Consumer review commands
 

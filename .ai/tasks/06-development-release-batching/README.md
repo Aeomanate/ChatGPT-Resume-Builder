@@ -11,18 +11,20 @@ Substantial
 ## Context and constraints
 
 - `main` is the published release branch; `dev` is the integration branch for the next release.
-- Feature and maintenance PRs target `dev`; the ongoing `resume-fit` branch is based on `dev`.
+- Feature and maintenance PRs target `dev`. Preserve the existing `resume-fit` branch on `dev`; future vacancy fits use the `resume-tailoring/` tree.
 - Only one `dev`-to-`main` PR represents a release batch.
 - Its first changes table is the canonical release-note content.
 - Keep Harness reusable CI and target checks operating on all branches and PR bases; do not add a parallel CI path.
-- Harness pin automation must target `dev`, not bypass the release boundary by opening PRs to `main`.
-- Current repository settings deny GITHUB_TOKEN pull-request creation; complete Task 02 (enable the Actions permission or configure HARNESS_BUMP_TOKEN) before the next automatic bump PR.
+- The existing consumer CI checks the `.harness` gitlink against the latest numeric stable Harness release tag on every push and PR; supported tags have two or three numeric components (for example, `1.10.0`).
+- When the pin is stale, update `.harness` on the same feature/maintenance PR being validated. Do not create submodule-only bump PRs. A dedicated automation maintenance PR is allowed only when the freshness gate itself needs correction and the repository owner has enabled/approved Actions PR creation; it must include both the gate correction and the pin update.
 
 ## Acceptance criteria
 
 - A persistent `dev` branch exists from `main`.
-- Target PR guidance defines feature-to-dev, resume-fit-on-dev and dev-to-main release flow.
-- When repository Actions permission allows PR creation or HARNESS_BUMP_TOKEN is configured, Harness bump automation compares the actual `dev` gitlink and opens a version-specific PR against `dev`, even when an older automation branch already has the latest pin.
+- Target PR guidance preserves `resume-fit`, defines the `resume-tailoring/` tree for future fits, and keeps the dev-to-main release boundary.
+- The domain catalogue contains only user-approved tags, each with a concise description and selection guidance.
+- Consumer CI compares the tested revision's `.harness` gitlink with the latest numeric stable Harness tag using two- or three-component version numbers, and fails with the expected tag/SHA when stale.
+- A stale pin is updated on the feature/maintenance PR under validation. A dedicated automation PR is permitted only for a freshness-gate correction and must include that correction plus the pin update; submodule-only bump PRs remain prohibited.
 - Pushes and PRs targeting `dev` continue to use the existing Harness consumer CI and resume-builder checks.
 - Only a merged `dev`-to-`main` PR triggers the main-only release workflow; its first changes table supplies release notes.
 - Existing branch history is preserved; no rebase, reset or force-push is used.
@@ -34,16 +36,100 @@ Substantial
 - [x] Route feature PRs through dev | Make dev the integration base and release boundary.
 - [x] Keep resume-fit based on dev | Retarget the vacancy-specific PR after its lower policy PR merges.
 - [x] Route Harness bumps to dev | Keep automated pin updates out of main.
-- [x] Refresh Harness pin | Map bot-authored submodule update commits to this task.
+- [x] Refresh Harness pin | Keep the consumer pinned to the latest immutable numeric stable Harness release.
+- [x] Use same-PR pin updates | Add a blocking latest-release check to consumer CI and retire submodule-only bump PR automation.
+- [x] Recognize current stable tags | Include three-component numeric stable tags such as `1.10.0` in version selection.
+- [ ] Refresh stable Harness 1.12.0 pin | Update `.harness` to the exact immutable commit for the latest stable release after Harness promotion; validate the consumer CI freshness gate and Windows build/package checks.
+- [ ] Align reusable workflow revision with stable pin | Update the consumer `uses:` SHA to the exact Harness stable commit so CI runs the same release as `.harness`.
+- [x] Record user-requested Harness 1.12.0 pin refresh | Capture the explicit pin-update request and acceptance plan before changing the gitlink.
+- [x] Refresh Harness stable pin | Move `.harness` to the exact published stable commit and preserve the original pin-update commit.
+- [x] Validate latest stable pin | Confirm consumer CI accepts the exact `1.10.0` tag commit after Actions approval.
 - [x] Validate Harness CI on dev | Confirm branch and PR checks retain the existing reusable workflow.
 - [ ] Validate release boundary | Confirm only dev-to-main publishes one release with the first changes table.
+- [x] Define vacancy branch lifecycle | Use one persistent tree branch per company/vacancy and preserve its history.
+- [x] Complete open-PR readiness review | Review all open consumer PRs, correct task/PR-format/readiness defects, and preserve the release boundary.
+
+## Follow-up requirements
+
+- Every vacancy fit gets its own persistent branch; do not stack multiple companies or vacancies on one branch.
+- Branch shape: `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
+- Before branch creation, follow the [domain catalogue's selection and approval process](../../resume-tailoring/domains.md#selection-and-approval); propose any new tag for user approval before adding it.
+- Closing a vacancy PR must not delete its tailoring branch. Only ordinary feature branches are eligible for cleanup; never delete `main`, `dev`, `resume-fit` or any `resume-tailoring/*` branch.
+- After the user submits a resume for a new cycle, close the previous vacancy PR without merging, preserve its branch, and review the current `dev` state.
+- Changes intended for `dev` always go through focused feature PRs; never push directly to `dev`. Accumulate accepted feature PRs in `dev`, then update the existing `dev → main` release PR.
+- Check active and archived task records before creating a task; prefer adding a subtask to this branch/release workflow task when scope matches.
 
 ## Pull-request allocation
 
-- This task: target branch policy and Harness bump routing.
+- This task: target branch policy and same-PR Harness pin freshness enforcement.
+- PR #37: historical standalone Harness 1.3 bump; merged before PR #33 and retired as a workflow pattern. PR #33 carries the 1.4 pin update alongside its resume work.
 - PR #16: main-only PDF release workflow and release-note extraction.
 - PR #17: dev integration and single-release-boundary guidance.
 - PR #18: reusable summary policy and baseline career direction.
-- PR #19: versioned Harness bump-branch detection.
+- PR #19: former versioned Harness bump-branch detection; superseded by the same-PR CI gate.
 - PR #20: Harness 1.2 pin update.
-- PR #5: vacancy-specific resume-fit; retargeted to dev and remains open.
+- PR #5: vacancy-specific MedTech fit; closed without merge, with `resume-fit` preserved.
+- PR #38: restore and define the tree-based vacancy branch lifecycle requirements.
+- PR #40: correct stable-tag selection to include `1.10.0` and align the consumer gitlink with that exact stable tag; this is the documented freshness-gate correction exception.
+
+## Validation evidence
+
+- [x] Latest-release gate | Harness consumer CI run [50119128047](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50119128047) passed the pin freshness check against Harness 1.4.
+- [x] Same-PR correction | PR #33 updated `.harness` to 1.4 (`14637c9871b1c8b66a225bf6ea73c335c7ad9b32`) after CI identified the stale 1.3 pin.
+- [x] Consumer validation | Harness CI [50119128047](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50119128047) and resume-builder CI [50119126958](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50119126958) passed all jobs.
+- [x] Stable pin correction | PR #40 exact-head consumer CI [51199950986](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51199950986) passed the numeric stable-tag freshness check against Harness 1.10.0, commit validation, workflow definitions, Harness baseline and full repetition checks, isolated target checks and the Windows build.
+
+
+## Follow-up request (2026-12-23)
+
+> Continue obvious work until you have no new findings after review passes. Make all requested prs ready.
+
+### Review plan
+
+- [ ] Inventory every open consumer PR; record its base/head, draft state, dependency chain and exact-head checks.
+- [ ] Review each PR diff, task ownership, commit subjects, body structure, mergeability, reviews and unresolved review threads.
+- [ ] Fix evidence-backed PR defects without pushing directly to dev or main, rewriting user-authored commits or merging without authorization.
+- [ ] Keep .harness aligned with the latest numeric stable Harness tag required by this task; do not substitute a development pre-release.
+- [ ] Re-run exact-head checks after changes; keep PRs blocked or draft when required checks need user approval or prerequisites are not integrated.
+- [ ] Record final readiness and remaining user-action blockers.
+
+### Task-state correction
+
+- The latest automation commit 64393243f48ce20217fe17da2807140c0d66d527 changed .harness from the validated stable pin to the Harness development head 85670eea8bdb89288a003b57093fe8d2127a9081 (tagged 1.10.5-dev). This conflicts with the stable-tag freshness contract above. The earlier stable-pin validation [run 51199950986](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51199950986) applies to commit 0440e9c02608b78f6ca3fb57e261069eb5e9782b, not the current head.
+- Latest numeric stable tag is 1.10.0, resolving to commit b2e59b6f90dd3e7d961f2b82ee4fbb60ce18348d; the current branch pin must be restored to that commit before it can pass the stable-pin gate.
+
+
+## Review results (2026-12-23)
+
+- Consumer PR #40 is ready. Its current head restores .harness to stable tag 1.10.0 at b2e59b6f90dd3e7d961f2b82ee4fbb60ce18348d. Exact-head CI [run 51332840199](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51332840199) passed the stable-pin check, Harness and target workflow validation, full target repetition inventory, isolated target checks and Windows build/package inspection.
+- Consumer PR #41 is ready. Exact-head CI [run 51304222860](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51304222860) passed Harness pin freshness, full target repetition inventory, target validation and Windows build/package inspection.
+- Consumer release PR #39 remains draft because the history mapping from #41 and the new Harness SHA-specific history validator from #89 are not yet integrated into the required shared branches. Re-run its exact-head checks after those integrations; do not merge without user authorization.
+- No consumer shared branch was modified directly and no PR was merged.
+
+
+## User-approved follow-up — stable pin refresh (2026-12-23)
+
+- The user explicitly requested a dedicated PR to update the consumer pin when no such PR is open. PR #40 corrected the stable-tag matcher and the 1.10.0 pin, but it is merged and predates Harness stable 1.12.0. No open pin-update PR exists.
+- Create a focused PR from `dev` to update only the `.harness` gitlink to Harness stable 1.12.0 at `141dd06f51d374377086e6ef2e4e0bc8e29f18d5`.
+- This user-directed exception supersedes the same-PR-only pin update preference for this release. Preserve the existing task history and use a new commit; do not rewrite history.
+- Acceptance: exact `.harness` gitlink SHA matches stable tag 1.12.0; consumer CI passes stable-pin freshness, Harness workflow validation, target checks, and Windows build/package inspection; PR targets `dev` and remains separate from release PR #39.
+
+
+### Append-only commit validation repair
+
+- The task-record commit `0dd938487e160d3da4e9abb7f8e507ba9de90680` and pin commit `f37139fad2bb2173ca8be6819acdd7d5050e51e1` were created before the exact commit-subject labels were cross-checked. Their subjects are preserved; the two completed checklist labels above provide the unique exact task/subtask resolution required by Harness late-repair validation.
+- Exact-SHA mappings below disambiguate both assistant-authored commits because their subjects contain non-canonical labels; they preserve the original commit subjects and task ownership without rewriting history.
+- No commit was amended, rebased, reset or force-pushed. The correction is a new task-record commit.
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| 0dd938487e160d3da4e9abb7f8e507ba9de90680 | Development release batching | Record user-requested Harness 1.12.0 pin refresh | The task capture was committed with a non-canonical subject label; preserve the commit and identify its exact request-capture subtask. |
+| f37139fad2bb2173ca8be6819acdd7d5050e51e1 | Development release batching | Refresh Harness stable pin | The gitlink update was committed with a non-canonical subject label; preserve the commit and identify its exact pin-refresh subtask. |
+
+
+### Reusable workflow revision alignment
+
+- The current consumer workflow still references Harness reusable workflow commit `2bf0dd10a4b6ba3a89e36478e7b7398e514068b9` (baseline 1.4), even after `.harness` is pinned to stable 1.12.0. The reusable workflow deliberately checks out its own referenced SHA before running commit validation, so the old reference bypasses the 1.12.0 append-only task repair behavior and fails the pin PR's task-subject validation.
+- Acceptance: `.github/workflows/ci.yml` references `Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@141dd06f51d374377086e6ef2e4e0bc8e29f18d5`; workflow contract validation passes; the PR commit checker uses the 1.12.0 task-repair behavior; all existing caller inputs remain supported.

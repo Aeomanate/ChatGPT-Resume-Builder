@@ -15,9 +15,8 @@ Run from this directory:
 - python3 verify.py validates semantic content and formatting definitions without inspecting generated documents.
 - python3 -m unittest discover -s tests -v runs generator tests.
 - python3 generate_resume.py builds the DOCX and emits layout diagnostics.
-- python3 generate_resume.py --strict-layout enables strict vacancy-layout constraints.
 
-The repository-level build scripts run tests before generating the DOCX. The user reviews generated documents; the generator and CI do not render them, extract their text, count their elements or perform visual/page-count checks.
+The repository-level build script runs tests before generating the DOCX. CI runs on Ubuntu, checks DOCX package integrity and converts the result to PDF; it does not visually inspect rendered pages. The user-facing QA workflow owns that inspection.
 
 ## Engineering boundaries
 
@@ -33,7 +32,7 @@ The repository-level build scripts run tests before generating the DOCX. The use
 - Character styles own font, size, color, bold, italic and underline.
 - Lists are real Word numbering paragraphs, not typed bullet glyphs.
 - Skills use a borderless two-column Word table. The label column is measured from embedded Nunito Sans glyph metrics; the value column uses the remaining content width.
-- Layout diagnostics report final-line occupancy for summary and experience paragraphs plus complete skill-table rows. They reject final lines below 50% of available row width and single-line skill values above 90% of their value-cell width.
+- Layout diagnostics enforce only skill-cell overflow: each skill value must fit within two visual lines. Short final lines and sparse rows are allowed; they are not reasons to remove source-supported terms.
 - Hyperlinks and bookmarks are generated from semantic document metadata.
 - Embedded TrueType fonts use OOXML font obfuscation, font keys and matching package relationships.
 - Input schemas and references are validated before generation; unsupported numbering levels, malformed list references, missing styles, invalid links and incomplete font definitions fail with actionable errors.

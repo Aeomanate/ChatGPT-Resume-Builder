@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "default_font": "Nunito Sans",
-  "default_size": 20,
+  "default_size": 22,
   "default_color": "171717",
   "default_tab_stop": 720,
   "page": {
@@ -9,12 +9,12 @@
     "height": 20160,
     "orientation": "portrait",
     "margins": {
-      "top": 540,
-      "right": 480,
-      "bottom": 720,
-      "left": 480,
-      "header": 540,
-      "footer": 540
+      "top": 567,
+      "right": 540,
+      "bottom": 975,
+      "left": 567,
+      "header": 720,
+      "footer": 720
     }
   },
   "paragraph_styles": {
@@ -68,23 +68,26 @@
     "experience_heading": {
       "before": 120,
       "after": 0,
-      "line": 240
+      "line": 240,
+      "keep_with_next": true
     },
     "experience_heading_spaced": {
       "before": 200,
       "after": 0,
-      "line": 240
+      "line": 240,
+      "keep_with_next": true
     },
     "experience_heading_after": {
       "before": 120,
       "after": 0,
-      "line": 240
+      "line": 240,
+      "keep_with_next": true
     },
     "list_item": {
       "before": 0,
       "after": 0,
       "line": 240,
-      "alignment": "both",
+      "alignment": "left",
       "left": 720,
       "hanging": 360
     },
@@ -92,7 +95,7 @@
       "before": 0,
       "after": 0,
       "line": 240,
-      "alignment": "both",
+      "alignment": "left",
       "left": 720,
       "hanging": 360
     },
@@ -105,18 +108,18 @@
   "run_styles": {
     "body": {
       "font": "Nunito Sans",
-      "size": 20,
+      "size": 22,
       "color": "171717"
     },
     "body_bold": {
       "font": "Nunito Sans",
-      "size": 20,
+      "size": 22,
       "color": "171717",
       "bold": true
     },
     "body_italic": {
       "font": "Nunito Sans",
-      "size": 20,
+      "size": 22,
       "color": "171717",
       "italic": true
     },
@@ -128,7 +131,7 @@
     },
     "link": {
       "font": "Nunito Sans",
-      "size": 20,
+      "size": 22,
       "color": "1155cc",
       "underline": "single"
     },
@@ -143,7 +146,7 @@
     },
     "identity_bold_small": {
       "font": "Nunito Sans",
-      "size": 20,
+      "size": 22,
       "bold": true
     },
     "identity_default": {
@@ -151,13 +154,13 @@
     },
     "identity_small": {
       "font": "Nunito Sans",
-      "size": 20
+      "size": 22
     }
   },
   "numbering": {
     "format": "bullet",
-    "text": "●",
-    "font": "Nunito Sans",
+    "text": "•",
+    "font": "Arial",
     "left": 720,
     "hanging": 360
   },
