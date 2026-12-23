@@ -117,4 +117,12 @@ Substantial
 ### Append-only commit validation repair
 
 - The task-record commit `0dd938487e160d3da4e9abb7f8e507ba9de90680` and pin commit `f37139fad2bb2173ca8be6819acdd7d5050e51e1` were created before the exact commit-subject labels were cross-checked. Their subjects are preserved; the two completed checklist labels above provide the unique exact task/subtask resolution required by Harness late-repair validation.
+- Exact-SHA mappings below disambiguate both assistant-authored commits because their subjects contain non-canonical labels; they preserve the original commit subjects and task ownership without rewriting history.
 - No commit was amended, rebased, reset or force-pushed. The correction is a new task-record commit.
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| 0dd938487e160d3da4e9abb7f8e507ba9de90680 | Development release batching | Record user-requested Harness 1.12.0 pin refresh | The task capture was committed with a non-canonical subject label; preserve the commit and identify its exact request-capture subtask. |
+| f37139fad2bb2173ca8be6819acdd7d5050e51e1 | Development release batching | Refresh Harness stable pin | The gitlink update was committed with a non-canonical subject label; preserve the commit and identify its exact pin-refresh subtask. |
