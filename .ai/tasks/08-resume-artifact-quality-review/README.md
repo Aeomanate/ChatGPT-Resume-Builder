@@ -67,12 +67,14 @@ Substantial
 See [the source-fidelity review](artefacts/original-source-comparison.md) for the restored content inventory and explicit exclusions.
 
 - [x] Reconcile historical commit label | Record exact SHA mapping without rewriting the user-authored commit.
+- [x] Reconcile bullet typography commit mapping | Add an exact SHA mapping for the list-formatting commit without rewriting its history.
 
 ## Historical commit mappings
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
 | ed9551e4b05b074210a30df56421a2c266f66440 | Add final resume artifact quality review | Restore three-paragraph summary policy | The commit subject references this subtask, while its own task tree still contains only the neutral-summary label. Preserve both historical labels and the original commit unchanged. |
+| 19595ba2b6b116dd1b8d00dcd0257fb5ad24edd3 | Add final resume artifact quality review | Normalize bullet typography | The commit changes list alignment and bullet marker typography; preserve its exact task ownership without rewriting the existing commit. |
 
 ## Pull-request allocation
 
