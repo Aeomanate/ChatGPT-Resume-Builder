@@ -87,12 +87,12 @@ Substantial
 
 ### Review plan
 
-- [ ] Inventory every open consumer PR; record its base/head, draft state, dependency chain and exact-head checks.
-- [ ] Review each PR diff, task ownership, commit subjects, body structure, mergeability, reviews and unresolved review threads.
-- [ ] Fix evidence-backed PR defects without pushing directly to dev or main, rewriting user-authored commits or merging without authorization.
-- [ ] Keep .harness aligned with the latest numeric stable Harness tag required by this task; do not substitute a development pre-release.
-- [ ] Re-run exact-head checks after changes; keep PRs blocked or draft when required checks need user approval or prerequisites are not integrated.
-- [ ] Record final readiness and remaining user-action blockers.
+- [x] Inventory every open consumer PR; record its base/head, draft state, dependency chain and exact-head checks.
+- [x] Review each PR diff, task ownership, commit subjects, body structure, mergeability, reviews and unresolved review threads.
+- [x] Fix evidence-backed PR defects without pushing directly to dev or main, rewriting user-authored commits or merging without authorization.
+- [x] Keep .harness aligned with the latest numeric stable Harness tag required by this task; do not substitute a development pre-release.
+- [x] Re-run exact-head checks after changes; keep PRs blocked or draft when required checks need user approval or prerequisites are not integrated.
+- [x] Record final readiness and remaining user-action blockers.
 
 ### Task-state correction
 
