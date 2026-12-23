@@ -40,6 +40,7 @@ Substantial
 - [x] Use same-PR pin updates | Add a blocking latest-release check to consumer CI and retire submodule-only bump PR automation.
 - [x] Recognize current stable tags | Include three-component numeric stable tags such as `1.10.0` in version selection.
 - [ ] Refresh stable Harness 1.12.0 pin | Update `.harness` to the exact immutable commit for the latest stable release after Harness promotion; validate the consumer CI freshness gate and Windows build/package checks.
+- [ ] Align reusable workflow revision with stable pin | Update the consumer `uses:` SHA to the exact Harness stable commit so CI runs the same release as `.harness`.
 - [x] Record user-requested Harness 1.12.0 pin refresh | Capture the explicit pin-update request and acceptance plan before changing the gitlink.
 - [x] Refresh Harness stable pin | Move `.harness` to the exact published stable commit and preserve the original pin-update commit.
 - [x] Validate latest stable pin | Confirm consumer CI accepts the exact `1.10.0` tag commit after Actions approval.
@@ -126,3 +127,9 @@ Substantial
 |---|---|---|---|
 | 0dd938487e160d3da4e9abb7f8e507ba9de90680 | Development release batching | Record user-requested Harness 1.12.0 pin refresh | The task capture was committed with a non-canonical subject label; preserve the commit and identify its exact request-capture subtask. |
 | f37139fad2bb2173ca8be6819acdd7d5050e51e1 | Development release batching | Refresh Harness stable pin | The gitlink update was committed with a non-canonical subject label; preserve the commit and identify its exact pin-refresh subtask. |
+
+
+### Reusable workflow revision alignment
+
+- The current consumer workflow still references Harness reusable workflow commit `2bf0dd10a4b6ba3a89e36478e7b7398e514068b9` (baseline 1.4), even after `.harness` is pinned to stable 1.12.0. The reusable workflow deliberately checks out its own referenced SHA before running commit validation, so the old reference bypasses the 1.12.0 append-only task repair behavior and fails the pin PR's task-subject validation.
+- Acceptance: `.github/workflows/ci.yml` references `Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@141dd06f51d374377086e6ef2e4e0bc8e29f18d5`; workflow contract validation passes; the PR commit checker uses the 1.12.0 task-repair behavior; all existing caller inputs remain supported.
