@@ -43,6 +43,7 @@ Substantial
 - [x] Validate Harness CI on dev | Confirm branch and PR checks retain the existing reusable workflow.
 - [ ] Validate release boundary | Confirm only dev-to-main publishes one release with the first changes table.
 - [x] Define vacancy branch lifecycle | Use one persistent tree branch per company/vacancy and preserve its history.
+- [ ] Complete open-PR readiness review | Review all open consumer PRs, correct task/PR-format/readiness defects, and preserve the release boundary.
 
 ## Follow-up requirements
 
@@ -73,3 +74,22 @@ Substantial
 - [x] Same-PR correction | PR #33 updated `.harness` to 1.4 (`14637c9871b1c8b66a225bf6ea73c335c7ad9b32`) after CI identified the stale 1.3 pin.
 - [x] Consumer validation | Harness CI [50119128047](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50119128047) and resume-builder CI [50119126958](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/50119126958) passed all jobs.
 - [x] Stable pin correction | PR #40 exact-head consumer CI [51199950986](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51199950986) passed the numeric stable-tag freshness check against Harness 1.10.0, commit validation, workflow definitions, Harness baseline and full repetition checks, isolated target checks and the Windows build.
+
+
+## Follow-up request (2026-12-23)
+
+> Continue obvious work until you have no new findings after review passes. Make all requested prs ready.
+
+### Review plan
+
+- [ ] Inventory every open consumer PR; record its base/head, draft state, dependency chain and exact-head checks.
+- [ ] Review each PR diff, task ownership, commit subjects, body structure, mergeability, reviews and unresolved review threads.
+- [ ] Fix evidence-backed PR defects without pushing directly to dev or main, rewriting user-authored commits or merging without authorization.
+- [ ] Keep .harness aligned with the latest numeric stable Harness tag required by this task; do not substitute a development pre-release.
+- [ ] Re-run exact-head checks after changes; keep PRs blocked or draft when required checks need user approval or prerequisites are not integrated.
+- [ ] Record final readiness and remaining user-action blockers.
+
+### Task-state correction
+
+- The latest automation commit 64393243f48ce20217fe17da2807140c0d66d527 changed .harness from the validated stable pin to the Harness development head 85670eea8bdb89288a003b57093fe8d2127a9081 (tagged 1.10.5-dev). This conflicts with the stable-tag freshness contract above. The earlier stable-pin validation [run 51199950986](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51199950986) applies to commit 0440e9c02608b78f6ca3fb57e261069eb5e9782b, not the current head.
+- Latest numeric stable tag is 1.10.0, resolving to commit b2e59b6f90dd3e7d961f2b82ee4fbb60ce18348d; the current branch pin must be restored to that commit before it can pass the stable-pin gate.
