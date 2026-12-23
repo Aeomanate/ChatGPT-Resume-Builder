@@ -66,6 +66,14 @@ Substantial
 
 See [the source-fidelity review](artefacts/original-source-comparison.md) for the restored content inventory and explicit exclusions.
 
+- [x] Reconcile historical commit label | Record exact SHA mapping without rewriting the user-authored commit.
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| ed9551e4b05b074210a30df56421a2c266f66440 | Add final resume artifact quality review | Restore three-paragraph summary policy | The commit subject references this subtask, while its own task tree still contains only the neutral-summary label. Preserve both historical labels and the original commit unchanged. |
+
 ## Pull-request allocation
 
 - This task: final DOCX/PDF quality gate, source fidelity and baseline document policy.
