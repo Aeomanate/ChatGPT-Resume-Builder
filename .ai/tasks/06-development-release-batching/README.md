@@ -43,7 +43,7 @@ Substantial
 - [x] Validate Harness CI on dev | Confirm branch and PR checks retain the existing reusable workflow.
 - [ ] Validate release boundary | Confirm only dev-to-main publishes one release with the first changes table.
 - [x] Define vacancy branch lifecycle | Use one persistent tree branch per company/vacancy and preserve its history.
-- [ ] Complete open-PR readiness review | Review all open consumer PRs, correct task/PR-format/readiness defects, and preserve the release boundary.
+- [x] Complete open-PR readiness review | Review all open consumer PRs, correct task/PR-format/readiness defects, and preserve the release boundary.
 
 ## Follow-up requirements
 
@@ -93,3 +93,11 @@ Substantial
 
 - The latest automation commit 64393243f48ce20217fe17da2807140c0d66d527 changed .harness from the validated stable pin to the Harness development head 85670eea8bdb89288a003b57093fe8d2127a9081 (tagged 1.10.5-dev). This conflicts with the stable-tag freshness contract above. The earlier stable-pin validation [run 51199950986](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51199950986) applies to commit 0440e9c02608b78f6ca3fb57e261069eb5e9782b, not the current head.
 - Latest numeric stable tag is 1.10.0, resolving to commit b2e59b6f90dd3e7d961f2b82ee4fbb60ce18348d; the current branch pin must be restored to that commit before it can pass the stable-pin gate.
+
+
+## Review results (2026-12-23)
+
+- Consumer PR #40 is ready. Its current head restores .harness to stable tag 1.10.0 at b2e59b6f90dd3e7d961f2b82ee4fbb60ce18348d. Exact-head CI [run 51332840199](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51332840199) passed the stable-pin check, Harness and target workflow validation, full target repetition inventory, isolated target checks and Windows build/package inspection.
+- Consumer PR #41 is ready. Exact-head CI [run 51304222860](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51304222860) passed Harness pin freshness, full target repetition inventory, target validation and Windows build/package inspection.
+- Consumer release PR #39 remains draft because the history mapping from #41 and the new Harness SHA-specific history validator from #89 are not yet integrated into the required shared branches. Re-run its exact-head checks after those integrations; do not merge without user authorization.
+- No consumer shared branch was modified directly and no PR was merged.
