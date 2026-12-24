@@ -78,7 +78,7 @@ Substantial
 - API errors, missing PR context or malformed file data fail closed and produce an actionable log.
 - A file list at GitHub's 3,000-file API cap fails closed because the result may be truncated.
 - Unit tests cover build-input paths, workflow changes, unrelated docs, renames, empty lists and malformed inputs.
-- The Windows job depends on the classifier output and runs only when it is `true`.
+- The Windows job skips only when classification succeeds and the output is explicitly `false`; missing or unexpected outputs run Windows as a fail-closed fallback.
 - Exact-head ready-for-review CI proves both a skip case and a required-build case, without weakening other CI gates.
 
 #### Ordered subtasks
@@ -90,22 +90,24 @@ Substantial
 - [x] Validate both routing outcomes | Prove Windows skip and run cases while Harness checks remain enabled.
 - [x] Record PR file-list limit handling | Capture the GitHub API truncation limit and safe fallback.
 - [x] Review CI resource impact | Confirm unrelated PRs avoid Windows runner allocation and record any further workflow improvements.
+- [ ] Record missing-output fail-closed rule | Require an explicit false output before skipping Windows validation.
 - [x] Record implementation PR allocation | Link PR #52 and its exact branch/head.
 
 
 #### Implementation result
 
-- Added `.github/scripts/windows-build-scope.js` and seven Node built-in regression tests.
+- Added `.github/scripts/windows-build-scope.js` and eight Node built-in regression tests.
 - The classifier examines every changed PR path and both sides of renames. It requires Windows validation for `AeoCurResumeBuilder/**` and `.github/workflows/ci.yml`.
 - The Ubuntu gate fetches all changed PR files through the paginated GitHub API and runs the regression tests.
 - The classifier rejects responses containing 3,000 or more entries because GitHub's endpoint may have truncated the list; the fail-closed Windows fallback still runs.
 - If classification fails, the gate fails and the Windows job runs as a fail-closed fallback; the overall workflow remains failed until the classifier issue is fixed.
-- Local test result: 7 passed, 0 failed. Exact-head CI routing validation remains pending.
+- Local test result: 8 passed, 0 failed. Ready-for-review routing and full target validation passed; see the exact-head run below.
 
 
 #### Exact-head ready-for-review validation
 
 - Ready-for-review CI [run 51566474065](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51566474065) passed all jobs.
+- Follow-up exact-head CI [run 51566756652](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51566756652) also passed all jobs after the validation result was recorded.
 - The path classifier enumerated all four PR files and returned `required=true` because `.github/workflows/ci.yml` changed.
 - All eight classifier tests passed, including the task/documentation-only false result and the 3,000-file fail-closed case.
 - Windows build and generated DOCX ZIP integrity inspection passed.
