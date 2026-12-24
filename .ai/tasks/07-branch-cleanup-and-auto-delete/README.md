@@ -419,3 +419,9 @@ Original request (2026-12-24):
 | Rewrite the historical commit subject | Could satisfy the current checker. | Rewrites preserved history; rejected. |
 
 **Disposition:** Retain the already-approved archive-only `warn` exception for PR #64. It is the smallest change that preserves all 21 branch histories without adding new Harness behavior or rewriting commits. Keep every other CI gate blocking; remove the exception after this archive PR is complete.
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| 54be4caf02508594ee3629cecd2f94349994ea0c | Branch cleanup and automatic post-merge deletion | Record archive-only warning exception | Preserve the exact task label used by the comparison-record commit without rewriting its subject. |
