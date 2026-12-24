@@ -203,11 +203,11 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 
 ## Recover Task 05 publishing history (#5)
 
-**Trigger:** Review of `general-resume-releases-clean` found that its publisher workflow is byte-identical to current `dev`, but the branch contains the original Task 05 publishing request and acceptance record, which is absent from canonical `dev` task history.
+**Trigger:** Review of `general-resume-releases-clean` found that its publisher workflow is byte-identical to current `dev`, but the branch contains the fuller original Task 05 publishing history. Canonical Task 05 already exists on `dev`; it lacks the original PR #15 allocation and exact five-commit mapping table.
 
 ### Problem
 
-The publisher is active and has successfully produced stable releases, but its original task record is stranded on a retained branch. Deleting that branch without recovering the task record would lose the original request, acceptance criteria and task/commit ownership.
+The publisher is active and has successfully produced stable releases, but its original task record is stranded on a retained branch. Deleting that branch without reconciling the missing history would lose the original PR #15 allocation, explicit no-placeholder release-note criterion and exact source commit ownership.
 
 ### Scope and constraints
 
