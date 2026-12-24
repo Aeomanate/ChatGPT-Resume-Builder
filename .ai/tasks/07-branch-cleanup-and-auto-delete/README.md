@@ -94,6 +94,7 @@ Original request (2026-12-24):
 
 ### Ordered subtasks
 
+- [x] Reduce permanent branches to main dev and resume | Capture the request and define the preservation-first retirement plan.
 - [x] Record dead-branch cleanup request | Preserve this request and define safe deletion criteria.
 - [x] Record requested dead-branch cleanup | Preserve the exact subtask label used by the first task-capture commit.
 - [x] Refresh current branch inventory | Compare every branch with main/dev and active PRs.
@@ -199,3 +200,55 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 - Final branch inventory: 24 refs, zero open PRs, 20 retained unique-work branches, plus main/dev, persistent `resume-fit` and active vacancy branch `resume/globallogic-python-ai-irc310427`.
 - The 20 retained branches remain untouched because none is fully reachable from main/dev. No cleanup manifest change or deletion was made.
 - Post-merge consumer CI [run 51586589245](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51586589245) passed Harness pin freshness, repository utility tests and Harness/target validation; Windows was correctly skipped for the task-only changes.
+
+
+## Permanent branch layout: main, dev and resume branches (#6)
+
+**Request (2026-12-24):** Reduce the repository's permanent branch set to `main`, `dev` and resume branches only. Temporary work branches may exist while an active PR owns them; after merge, the existing automatic head-branch deletion should remove them.
+
+### Problem
+
+The repository currently has many non-resume branches, including branches containing unique commits. The previous cleanup stopped at 24/25 refs because it treated every unique commit as a reason to retain a named branch indefinitely. That does not meet the intended branch lifecycle.
+
+### Desired end state
+
+- Permanent: `main`, `dev`, `resume-fit`, and active/persistent `resume/*` branches.
+- Temporary: a branch may exist while its focused PR is open; it should be deleted automatically after merge.
+- No permanent `task/*`, `backlog/*`, `general-resume-*`, `branch-cleanup-*`, `layout-*`, or `release-*` refs.
+- Preserve useful work and task history in the appropriate permanent branch or resume branch before deleting its source ref.
+- Never discard a unique user resume version or active vacancy work merely to meet the branch count.
+
+### Scope and safety rules
+
+- Refresh all branch heads, open PRs, task ownership, commit ancestry and changed paths.
+- Keep the existing open PR #62 branch while it remains active; do not delete an open PR head.
+- Classify every non-resume branch as: merge into dev, transfer to a resume branch, superseded by specific merged work, task/backlog-only (preserve records in dev), or unresolved.
+- For unique general resume content/policies/layout work, compare actual content against current canonical resume and standards. Merge only useful changes; do not blindly merge stale alternatives.
+- For task/backlog branches, preserve all useful task records and exact commit mappings in canonical `.ai/tasks` on dev before deleting the branch.
+- Preserve historical source SHAs in canonical task records where the commits themselves will become unreachable.
+- Keep any uncertain or conflicting work until resolved. The end-state goal is not permission to discard data.
+- Use focused PRs targeting dev; do not combine unrelated feature changes. Merge each only after exact-head checks pass.
+- Keep `main` synchronized from `dev` through the normal release process; do not promote cleanup-only work to main unless required by release policy.
+- Use the existing automatic head-branch deletion setting for merged PR branches. Do not add a second branch-deletion mechanism or weaken the guarded cleanup workflow.
+- The GitHub connector has no direct branch deletion operation; only the existing guarded workflow may delete verified refs. If its manifest cannot safely represent an approved retirement after preservation, update that workflow through a separate reviewed PR.
+
+### Acceptance criteria
+
+- Final refs are exactly `main`, `dev`, `resume-fit`, active `resume/*` branches, and temporary branches belonging to currently open PRs.
+- Every non-resume branch is either merged/transferred, demonstrably superseded with evidence, or explicitly unresolved with a reason; no unique work is lost.
+- Every task/backlog record and original task-to-commit mapping is preserved on dev.
+- All non-resume branches with no active PR are deleted after preservation.
+- Open PR #62 is completed or explicitly closed after its useful task-history changes are merged; its source branch must not be removed while the PR is active.
+- The final branch list is fetched again from GitHub and compared with the expected allowlist.
+- Branch deletion protections cover main, dev, resume-fit and resume/*; automatic post-merge deletion remains enabled for temporary PR heads.
+
+### Ordered subtasks
+
+- [ ] Refresh branch and PR inventory | Capture exact heads, protection, active PR ownership and current main/dev ancestry.
+- [ ] Inspect every non-resume branch | Compare unique commits, changed paths, task files and resume content.
+- [ ] Define preservation destinations | Map each unique useful change to dev, an active resume branch, or an existing merged equivalent.
+- [ ] Preserve unique useful work | Use focused PRs and canonical task records; retain exact source SHAs and mappings.
+- [ ] Retire superseded branches | Extend the guarded cleanup manifest only after positive preservation evidence; keep it fail-closed.
+- [ ] Complete open task-history PRs | Merge or close #62 only after its exact-head validation and review.
+- [ ] Protect permanent resume refs | Add deletion/force-push protection for resume-fit and resume/*.
+- [ ] Verify exact final branch set | Confirm only main/dev/resume refs plus active PR heads remain.
