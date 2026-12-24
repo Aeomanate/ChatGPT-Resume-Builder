@@ -52,6 +52,47 @@ Substantial
 - [x] Verify CI behavior | Validate fast/full routing and artifact outputs on a real runner.
 - [x] Avoid duplicate pin checks | Skip caller pin freshness when an open PR owns branch validation.
 
+### Follow-up — path-aware Windows build gating
+
+**Continuation authorization:** The user said “Continue” after the handoff recommended path-aware Windows build gating as the next task. This authorizes implementing that recommendation; it is not a new quoted product requirement.
+
+**Observed problem:** The current `windows-build` job runs for every non-draft pull request, including changes limited to task records, documentation or CI-independent metadata.
+
+**Scope:** Keep the single CI entrypoint and existing Harness fast/full validation unchanged. Add a lightweight Ubuntu path-classification job that decides whether the Windows runner is needed.
+
+**Constraints:**
+- Do not add a second CI workflow or manually dispatch Actions.
+- Do not use workflow-level path filters; they would skip the Harness checks for documentation-only PRs.
+- Use the GitHub Connector API to enumerate all changed PR files, including pagination and rename source paths.
+- Fail closed: if the file list cannot be read or classified, do not silently skip the Windows build.
+- Run Windows validation for every change under `AeoCurResumeBuilder/` and for changes to `.github/workflows/ci.yml`; the latter exercises the gate itself.
+- Leave push behavior, Harness reusable CI, Linux target checks, publishing and branch cleanup unchanged.
+
+#### Acceptance criteria
+
+- Non-draft PRs always retain the existing Harness validation, regardless of changed paths.
+- A small Ubuntu job classifies changed PR paths without allocating a Windows runner.
+- The Windows build runs when any changed path is under `AeoCurResumeBuilder/` or is `.github/workflows/ci.yml`.
+- Task-only, documentation-only and unrelated repository changes skip only the Windows job.
+- Renames are classified using both current and previous paths.
+- API errors, missing PR context or malformed file data fail closed and produce an actionable log.
+- Unit tests cover build-input paths, workflow changes, unrelated docs, renames, empty lists and malformed inputs.
+- The Windows job depends on the classifier output and runs only when it is `true`.
+- Exact-head ready-for-review CI proves both a skip case and a required-build case, without weakening other CI gates.
+
+#### Ordered subtasks
+
+- [ ] Record path-aware Windows gating plan | Capture scope, dependencies and acceptance criteria before implementation.
+- [ ] Implement reusable Windows path classifier | Classify changed paths and fail closed on invalid input.
+- [ ] Add classifier regression tests | Cover build paths, workflow paths, docs, renames and malformed inputs.
+- [ ] Gate the Windows runner | Add the Ubuntu classifier dependency to the existing CI entrypoint.
+- [ ] Validate both routing outcomes | Prove Windows skip and run cases while Harness checks remain enabled.
+- [ ] Review CI resource impact | Confirm unrelated PRs avoid Windows runner allocation and record any further workflow improvements.
+
+#### PR allocation
+
+- Pending implementation PR targeting `dev`; this follow-up remains within Task 11.
+
 ## Runtime image evidence
 
 - Validated immutable image: `ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:bb9c30878f56c09b8a66547de2d3affead3a6d7f4b514470eb801ae3b2655c08`.
