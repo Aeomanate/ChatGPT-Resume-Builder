@@ -131,3 +131,40 @@ Original request (2026-12-24):
 - The cleanup PR head was also removed automatically by the existing `delete_branch_on_merge=true` repository setting.
 - Main is now an ancestor of dev; `main...dev` reports 13 commits ahead and 0 behind.
 - Remaining follow-ups: review the 20 unique branches before any further deletion, and add deletion protection for `resume-fit` and `resume-tailoring/*` because `MainProtect` currently covers only main/dev.
+
+
+## Review remaining unique-work branches (#3)
+
+**Continuation request (2026-12-24):** Continue the approved dead-branch cleanup by reviewing the 20 branches retained because they appeared to contain unique unmerged work.
+
+### Problem
+
+The first cleanup removed 19 safely integrated refs, but retained 20 branches with unique commits or unclear ownership. Their continued existence is not proof that they are still useful; each needs a current content and history review.
+
+### Scope and constraints
+
+- Review the 20 branches in the 2026-12-24 cleanup report, plus any new nonpersistent inactive branches discovered in the refreshed inventory.
+- Compare each branch against current `main` and `dev`; inspect its closed PR, task records and unique file changes.
+- Preserve user resume content, active vacancy work, persistent branches and anything with unclear ownership.
+- Delete only branches whose entire useful content is already integrated or explicitly superseded by a later merged change, with evidence recorded.
+- Do not delete merely because a PR is closed unmerged, because a branch is behind, or because another branch has a similar name.
+- Use the existing guarded cleanup manifest/workflow; no manual dispatch and no direct branch deletion.
+- Do not change repository settings or protection rules in this subtask.
+
+### Acceptance criteria
+
+- Refresh exact branch heads, PR associations and current main/dev ancestry.
+- Classify each candidate as protected/active, already integrated, demonstrably superseded, unique work to preserve, or manual review required.
+- For every deletion candidate, record the exact head SHA, relevant PR/task evidence and why no unique content is lost.
+- Add only proven-safe refs to a separate cleanup manifest update; retain every uncertain branch.
+- Run the guarded cleanup workflow through its approved dev-push path and verify all results.
+- Update the dated inventory and preserve all branch history; no rebasing, force-pushing or rewriting.
+
+### Ordered subtasks
+
+- [ ] Refresh branch and PR inventory | Capture current refs, exact heads, PR states and main/dev ancestry.
+- [ ] Review each retained branch | Compare unique commits, file changes, task ownership and superseding merged work.
+- [ ] Classify deletion candidates | Require positive evidence that useful content is already represented elsewhere.
+- [ ] Update guarded cleanup manifest | Include only exact verified heads and preserve uncertain refs.
+- [ ] Validate and execute cleanup | Use the existing workflow and confirm every deletion/skip.
+- [ ] Update branch inventory and evidence | Record exact outcomes and remaining manual-review items.
