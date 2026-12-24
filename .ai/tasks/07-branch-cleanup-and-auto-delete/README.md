@@ -250,13 +250,13 @@ The publisher is active and has successfully produced stable releases, but its o
 - The branch ref remains until PR #64 merges and the guarded cleanup workflow verifies exact-head ancestry and absence of an open PR.
 
 
-## Permanent branch layout: main, dev and resume branches (#6)
+## Permanent branch layout: main, dev and resume-tailoring branches (#6)
 
 **Request (2026-12-24):** Reduce the repository's permanent branch set to `main`, `dev` and resume branches only. Temporary work branches may exist while an active PR owns them; after merge, the existing automatic head-branch deletion should remove them.
 
 ### Problem
 
-The repository currently has many non-resume branches, including branches containing unique commits. The previous cleanup stopped at 24/25 refs because it treated every unique commit as a reason to retain a named branch indefinitely. That does not meet the intended branch lifecycle.
+The repository currently has many temporary non-tailoring branches, including branches containing unique commits. The previous cleanup stopped at 24/25 refs because it treated every unique commit as a reason to retain a named branch indefinitely. That does not meet the intended branch lifecycle.
 
 ### Desired end state
 
@@ -270,7 +270,7 @@ The repository currently has many non-resume branches, including branches contai
 
 - Refresh all branch heads, open PRs, task ownership, commit ancestry and changed paths.
 - Keep the existing open PR #62 branch while it remains active; do not delete an open PR head.
-- Classify every non-resume branch as: merge into dev, transfer to a resume branch, superseded by specific merged work, task/backlog-only (preserve records in dev), or unresolved.
+- Classify every non-tailoring branch as: merge into dev, transfer to a resume branch, superseded by specific merged work, task/backlog-only (preserve records in dev), or unresolved.
 - For unique general resume content/policies/layout work, compare actual content against current canonical resume and standards. Merge only useful changes; do not blindly merge stale alternatives.
 - For task/backlog branches, preserve all useful task records and exact commit mappings in canonical `.ai/tasks` on dev before deleting the branch.
 - Preserve historical source SHAs in canonical task records where the commits themselves will become unreachable.
@@ -283,9 +283,9 @@ The repository currently has many non-resume branches, including branches contai
 ### Acceptance criteria
 
 - Final refs are exactly `main`, `dev`, active `resume-tailoring/*` branches, and temporary branches belonging to currently open PRs.
-- Every non-resume branch is either merged/transferred, demonstrably superseded with evidence, or explicitly unresolved with a reason; no unique work is lost.
+- Every temporary non-tailoring branch is either merged/transferred, demonstrably superseded with evidence, or explicitly unresolved with a reason; no unique work is lost.
 - Every task/backlog record and original task-to-commit mapping is preserved on dev.
-- All non-resume branches with no active PR are deleted after preservation.
+- All temporary non-tailoring branches with no active PR are deleted after preservation.
 - Open PR #62 is completed or explicitly closed after its useful task-history changes are merged; its source branch must not be removed while the PR is active.
 - The final branch list is fetched again from GitHub and compared with the expected allowlist.
 - Branch deletion protections cover main, dev and resume-tailoring/*; automatic post-merge deletion remains enabled for temporary PR heads.
