@@ -162,6 +162,7 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 
 ### Ordered subtasks
 
+- [x] Review remaining branches | Capture exact branch heads and preserve unique work before cleanup.
 - [x] Refresh branch and PR inventory | Capture current refs, exact heads, PR states and main/dev ancestry.
 - [x] Review each retained branch | Compare unique commits, file changes, task ownership and superseding merged work.
 - [x] Classify deletion candidates | Require positive evidence that useful content is already represented elsewhere.
