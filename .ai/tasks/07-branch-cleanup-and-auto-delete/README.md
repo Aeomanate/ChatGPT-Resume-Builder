@@ -353,9 +353,9 @@ Original request (2026-12-24):
 ### Ordered subtasks
 
 - [x] Record branch policy correction | Preserve the exact request and define the tailoring-only branch policy.
-- [ ] Remove non-current branch exemptions | Restrict cleanup protection to main, dev and resume-tailoring/*.
+- [x] Remove non-current branch exemptions | Restrict cleanup protection to main, dev and resume-tailoring/*.
 - [x] Test tailoring-only protection | Verify only main, dev and resume-tailoring/* are protected.
 - [x] Align branch lifecycle guidance | Remove resume-fit and resume/* from active persistent-branch instructions.
-- [ ] Update inventory and PR summary | Report the current persistent set without deleting unique refs.
+- [x] Update inventory and PR summary | Report the current persistent set without deleting unique refs.
 - [ ] Validate cleanup policy | Run the cleanup tests and exact-head consumer CI.
-- [ ] Record owner decision boundary | Keep destructive deletion or active-branch renaming outside this PR.
+- [x] Record owner decision boundary | Keep destructive deletion or active-branch renaming outside this PR.
