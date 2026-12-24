@@ -248,8 +248,8 @@ The repository currently has many non-resume branches, including branches contai
 - [x] Inspect every non-resume branch | Compare unique commits, changed paths, task files and resume content.
 - [x] Define preservation destinations | Preserve every unique branch history in dev without importing stale branch trees.
 - [x] Preserve unique useful work | Preserve exact source branch heads as additional parents of a no-content-change archive commit.
-- [ ] Record stable Harness compatibility dependency | Capture stable release 1.14.0 requirement before pinning the archive branch.
-- [ ] Refresh stable Harness pin for branch archive | Pin stable Harness 1.14.0 with pre-task-tree compatibility.
+- [x] Record stable Harness compatibility dependency | Capture stable release 1.14.0 requirement before pinning the archive branch.
+- [x] Refresh stable Harness pin for branch archive | Pin stable Harness 1.14.0 with pre-task-tree compatibility.
 - [ ] Retire superseded branches | Extend the guarded cleanup manifest only after positive preservation evidence; keep it fail-closed.
 - [ ] Complete open task-history PRs | Merge or close #62 only after its exact-head validation and review.
 - [ ] Protect permanent resume refs | Add deletion/force-push protection for resume-fit and resume/*.
@@ -264,3 +264,11 @@ The repository currently has many non-resume branches, including branches contai
 - Consequently, every archived branch head becomes reachable from dev after the archive PR merges. The existing cleanup workflow can then delete the exact refs using its unchanged integrated-ancestry and open-PR checks.
 - The exact heads, categories and preservation rationale are recorded in [the branch history archive](artefacts/branch-history-archive-2026-12-24.md).
 - Current resume content, generator configuration, CI workflows and release publisher remain unchanged by the archive; their original versions remain inspectable through the preserved commit ancestry.
+
+
+### Stable Harness compatibility pin
+
+- Harness PR #102 merged to dev as `c2cdab169792d25b497fb27e3b1fc7bedf495ea0`; exact-head CI [run 51595660012](https://github.com/Aeomanate/Harness-for-free-ChatGPT/actions/runs/51595660012) and version validation [run 51595660041](https://github.com/Aeomanate/Harness-for-free-ChatGPT/actions/runs/51595660041) passed.
+- Stable promotion PR #103 merged to main as `435edc8a064b09ab10b68047cf271f98327246ee`; stable [Harness 1.14.0](https://github.com/Aeomanate/Harness-for-free-ChatGPT/releases/tag/1.14.0) was published successfully by run [51596417394](https://github.com/Aeomanate/Harness-for-free-ChatGPT/actions/runs/51596417394).
+- Main-to-dev synchronization PR #104 merged as `3961e5426e38778bb24c14b2961f859b4a40503f`; exact-head CI [run 51596674427](https://github.com/Aeomanate/Harness-for-free-ChatGPT/actions/runs/51596674427) and version validation [run 51596674550](https://github.com/Aeomanate/Harness-for-free-ChatGPT/actions/runs/51596674550) passed.
+- Updated the archive branch's `.harness` gitlink to the exact stable 1.14.0 target commit `435edc8a064b09ab10b68047cf271f98327246ee`; no Harness development or untagged pin is used.
