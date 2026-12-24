@@ -13,9 +13,9 @@
 - All feature, maintenance, CI, repository-rule, agent-instruction and documentation PRs target `dev`; do not open ordinary change PRs directly to `main`.
 - Merge focused PRs into `dev` after their own checks pass. Keep independent changes in separate PRs; use merge commits and preserve branch history.
 - Keep generic experience facts and reusable engineering changes on feature branches targeting `dev`.
-- Preserve the existing `resume-fit` branch as legacy vacancy history; do not repurpose it for new vacancies, delete it or recreate it.
+- New vacancy branches must use `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>` as defined by Task 06; do not create `resume-fit` or `resume/*` branches.
 - Follow the [Task 06 vacancy-branch lifecycle](../tasks/06-development-release-batching/README.md#follow-up-requirements) for per-vacancy branch naming, isolation, domain approval, PR closure and branch retention. The [domain catalogue](../resume-tailoring/domains.md) owns tag descriptions and selection guidance.
-- Never delete `main`, `dev`, `resume-fit` or any `resume-tailoring/*` branch. Only ordinary temporary feature branches are eligible for cleanup.
+- Never delete `main`, `dev` or any `resume-tailoring/*` branch. Only ordinary temporary feature branches are eligible for cleanup.
 - Open one `dev`-to-`main` PR only when the accumulated integration branch is ready for a release. That PR is the sole release boundary; do not merge individual feature PRs into `main`.
 - The first Markdown table in the `dev`-to-`main` PR body is the release-note source. Keep it as the first table, use the established `Severity | Original tasks` structure, and list every accumulated user-visible change.
 - The general-resume publishing workflow runs only on pushes to `main`. It reads the first table from the merged `dev`-to-`main` PR; pushes and PR merges into `dev` must not publish releases.
