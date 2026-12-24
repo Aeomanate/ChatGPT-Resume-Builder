@@ -2,7 +2,7 @@
 
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { cleanupIntegratedBranches } = require('./cleanup-integrated-branches');
+const { cleanupIntegratedBranches, isProtectedBranch } = require('./cleanup-integrated-branches');
 
 const owner = 'Aeomanate';
 const targetRepo = 'ChatGPT-Resume-Builder';
@@ -149,7 +149,7 @@ test('never deletes persistent resume branches', async function () {
       github: mock.github,
       context,
       core,
-      manifest: makeManifest({ name: 'resume-fit', sha: 'a'.repeat(40), kind: 'integrated' }),
+      manifest: makeManifest({ name: 'resume-tailoring/company/role', sha: 'a'.repeat(40), kind: 'integrated' }),
     }),
     /Protected branch/,
   );
@@ -305,13 +305,11 @@ test('refuses to run from a branch other than dev', async function () {
   assert.deepEqual(mock.deleted, []);
 });
 
-test('protects main, dev, resume-fit, resume-tailoring and active resume refs', async function () {
+test('protects main, dev and tailoring branches', async function () {
   const protectedNames = [
     'main',
     'dev',
-    'resume-fit',
     'resume-tailoring/company/role',
-    'resume/active-vacancy',
   ];
   for (const name of protectedNames) {
     const mock = makeMock();
@@ -326,6 +324,13 @@ test('protects main, dev, resume-fit, resume-tailoring and active resume refs', 
     );
     assert.deepEqual(mock.deleted, []);
   }
+});
+
+
+test('does not protect branch prefixes outside the current tailoring pattern', function () {
+  assert.equal(isProtectedBranch('resume-fit'), false);
+  assert.equal(isProtectedBranch('resume/active-vacancy'), false);
+  assert.equal(isProtectedBranch('resume-tailoring/company/role'), true);
 });
 
 test('preflights every candidate before deleting the first branch', async function () {

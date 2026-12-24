@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "observed_main_sha": "22d268adf851f03d6175f385893753f570900194",
-  "observed_dev_sha": "b7c139bc43e81dfedccf8541be06b0b332a5f8fe",
+  "observed_main_sha": "d997f7f627e1edd383e72a01960805d3b27bd8fa",
+  "observed_dev_sha": "dfe8f4fbe52f7f3764887ebc85a62d0710f46537",
   "harness_repository": "Aeomanate/Harness-for-free-ChatGPT",
-  "current_harness_sha": "141dd06f51d374377086e6ef2e4e0bc8e29f18d5",
+  "current_harness_sha": "435edc8a064b09ab10b68047cf271f98327246ee",
   "branches": [
     {
       "name": "automation/bump-harness-1-2",
@@ -103,6 +103,111 @@
       "sha": "56379faa35f12d147a7cc58328053cfd310e13c5",
       "kind": "superseded-harness-pin",
       "expected_harness_sha": "b2e59b6f90dd3e7d961f2b82ee4fbb60ce18348d"
+    },
+    {
+      "name": "backlog/branch-cleanup",
+      "sha": "fcd35c04fab52e825579363eee40d72f1d38faf2",
+      "kind": "integrated"
+    },
+    {
+      "name": "backlog/vacancy-branch-lifecycle",
+      "sha": "cb612787325b5b0fd340a1135a6d1a070be14e37",
+      "kind": "integrated"
+    },
+    {
+      "name": "branch-cleanup-backlog",
+      "sha": "11901117cef4d8df2193f50db807ffbf3359bb82",
+      "kind": "integrated"
+    },
+    {
+      "name": "branch-cleanup-policy-v2",
+      "sha": "57845c2cf52e320c7bc47636fe40eba4073cf868",
+      "kind": "integrated"
+    },
+    {
+      "name": "branch-cleanup-policy-v3",
+      "sha": "5cd430b682ff499034441f953e50b4696fbe9cd3",
+      "kind": "integrated"
+    },
+    {
+      "name": "general-resume-fidelity",
+      "sha": "65643af1f15cb63cab9453421e59f1b69d9cb1ed",
+      "kind": "integrated"
+    },
+    {
+      "name": "general-resume-marketing-clean",
+      "sha": "148f290d334b5b3f2cae40abaf9b90d06ec95119",
+      "kind": "integrated"
+    },
+    {
+      "name": "general-resume-marketing-final",
+      "sha": "f02c5f3d72f490100d93d294f5d8c484224d1d2a",
+      "kind": "integrated"
+    },
+    {
+      "name": "general-resume-marketing-fix",
+      "sha": "8b12cb672d9dd43584e491fede8458b0caf5943f",
+      "kind": "integrated"
+    },
+    {
+      "name": "general-resume-marketing-review",
+      "sha": "362c419eb496922e6513c30b30895c5dfb4618db",
+      "kind": "integrated"
+    },
+    {
+      "name": "general-resume-releases",
+      "sha": "e1dce9f0c8197a0c1d95925144855c4c054c7bb1",
+      "kind": "integrated"
+    },
+    {
+      "name": "general-resume-releases-clean",
+      "sha": "1450e8595669b932ba3077d3d3cbb96849e41a7f",
+      "kind": "integrated"
+    },
+    {
+      "name": "general-resume-source-fidelity",
+      "sha": "7641514db47edbdc2e2efc3fc09c4b5d908019ad",
+      "kind": "integrated"
+    },
+    {
+      "name": "layout-spacing",
+      "sha": "aa63df9fb673ba39fde3e115669780da8253824e",
+      "kind": "integrated"
+    },
+    {
+      "name": "release-batching",
+      "sha": "50a73d6878671c0f8a97f078b7206e01dcdae846",
+      "kind": "integrated"
+    },
+    {
+      "name": "resume-summary-contract",
+      "sha": "cf5de95de2a5d7b0121f5a01a60c8f73e2f739ce",
+      "kind": "integrated"
+    },
+    {
+      "name": "resume-summary-policy",
+      "sha": "8b4237803ee6a194625f2aafa7e6b882683f7541",
+      "kind": "integrated"
+    },
+    {
+      "name": "resume-summary-policy-clean",
+      "sha": "0dd0767794f484b110a19cc4d1a0e7edecb591c9",
+      "kind": "integrated"
+    },
+    {
+      "name": "task/recover-general-resume-publishing-history-20261224",
+      "sha": "ecb7ed8f599b89e42c4333e2b1d4f5285c8f8c16",
+      "kind": "integrated"
+    },
+    {
+      "name": "vacancy-branch-lifecycle",
+      "sha": "b114e2b5b1592f8ff6206cc238e1e08b78e91f99",
+      "kind": "integrated"
+    },
+    {
+      "name": "vacancy-branch-lifecycle-backlog",
+      "sha": "e18d986266e1c6ce5bcbcb411f61443d0e6ad435",
+      "kind": "integrated"
     }
   ]
 }

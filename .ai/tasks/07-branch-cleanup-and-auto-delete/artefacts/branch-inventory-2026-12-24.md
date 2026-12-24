@@ -75,13 +75,22 @@ All branches below contain commits not reachable from either `main` or `dev`. Th
 ## Preserve
 
 - `main` and `dev`: release/integration branches.
-- `resume-fit`: persistent vacancy history; 133 commits ahead of current `dev`.
-- `resume/globallogic-python-ai-irc310427`: active vacancy branch; 5 commits ahead of current `dev`.
+- `resume-fit`: existing branch ref; 133 commits ahead of current `dev`, but not an approved working or persistent branch pattern.
+- `resume/globallogic-python-ai-irc310427`: existing active ref; 4 commits ahead of current `dev`, but not an approved pattern for new work.
 - `task/cleanup-dead-branches-20261224`: active cleanup work; 1 commit ahead of current `dev`.
 
 ## Repository settings and safety
 
 - `delete_branch_on_merge=true`: future merged PR heads are automatically deleted.
 - Ruleset `MainProtect` matches the default branch and `dev`, with deletion and non-fast-forward protection.
-- `resume-fit` and `resume-tailoring/*` are not covered by that ruleset; protection must be extended before relying on global auto-delete for persistent vacancy refs.
+- `MainProtect` covers `main` and `dev`. Additional protection is required only for the current persistent vacancy pattern, `resume-tailoring/*`.
 - No branches were deleted during inventory. The cleanup workflow must fail closed on a changed head, open PR, protected name, failed ancestry check or non-matching superseded-pin diff.
+
+
+## Branch policy correction (2026-12-24)
+
+The inventory above is a dated evidence snapshot. The current persistent branch allowlist is `main`, `dev` and `resume-tailoring/*` only.
+
+- `resume-fit` is not a working or persistent branch pattern. Its existing ref has 133 commits ahead of `dev`, is not in the cleanup manifest and is not deleted by this PR. Deleting it requires an explicit decision because it contains unique unmerged history.
+- `resume/globallogic-python-ai-irc310427` is an existing active ref, not a pattern for new work. New vacancy branches use `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
+- The persistent-branch protection request applies to `main`, `dev` and `resume-tailoring/*` only. No `resume-fit` or `resume/*` protection exemption remains in the cleanup helper.

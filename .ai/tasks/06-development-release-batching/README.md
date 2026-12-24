@@ -11,7 +11,7 @@ Substantial
 ## Context and constraints
 
 - `main` is the published release branch; `dev` is the integration branch for the next release.
-- Feature and maintenance PRs target `dev`. Preserve the existing `resume-fit` branch on `dev`; future vacancy fits use the `resume-tailoring/` tree.
+- Feature and maintenance PRs target `dev`. All vacancy work uses the `resume-tailoring/` tree; do not create or preserve `resume-fit` as a working branch.
 - Only one `dev`-to-`main` PR represents a release batch.
 - Its first changes table is the canonical release-note content.
 - Keep Harness reusable CI and target checks operating on all branches and PR bases; do not add a parallel CI path.
@@ -21,7 +21,7 @@ Substantial
 ## Acceptance criteria
 
 - A persistent `dev` branch exists from `main`.
-- Target PR guidance preserves `resume-fit`, defines the `resume-tailoring/` tree for future fits, and keeps the dev-to-main release boundary.
+- Target PR guidance uses only the `resume-tailoring/` tree for vacancy branches and keeps the dev-to-main release boundary.
 - The domain catalogue contains only user-approved tags, each with a concise description and selection guidance.
 - Consumer CI compares the tested revision's `.harness` gitlink with the latest numeric stable Harness tag using two- or three-component version numbers, and fails with the expected tag/SHA when stale.
 - A stale pin is updated on the feature/maintenance PR under validation. A dedicated automation PR is permitted only for a freshness-gate correction and must include that correction plus the pin update; submodule-only bump PRs remain prohibited.
@@ -55,7 +55,7 @@ Substantial
 - Every vacancy fit gets its own persistent branch; do not stack multiple companies or vacancies on one branch.
 - Branch shape: `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
 - Before branch creation, follow the [domain catalogue's selection and approval process](../../resume-tailoring/domains.md#selection-and-approval); propose any new tag for user approval before adding it.
-- Closing a vacancy PR must not delete its tailoring branch. Only ordinary feature branches are eligible for cleanup; never delete `main`, `dev`, `resume-fit` or any `resume-tailoring/*` branch.
+- Closing a vacancy PR must not delete its tailoring branch. Only ordinary feature branches are eligible for cleanup; never delete `main`, `dev` or any `resume-tailoring/*` branch.
 - After the user submits a resume for a new cycle, close the previous vacancy PR without merging, preserve its branch, and review the current `dev` state.
 - Changes intended for `dev` always go through focused feature PRs; never push directly to `dev`. Accumulate accepted feature PRs in `dev`, then update the existing `dev → main` release PR.
 - Check active and archived task records before creating a task; prefer adding a subtask to this branch/release workflow task when scope matches.
@@ -131,6 +131,7 @@ Substantial
 | 00845686e33e0098e005f249276d3066b562faeb | Development release batching | Record merged-PR-only release table validation | Task capture for PR #56; the request and plan were recorded before implementation. |
 | 7f6b69bc9107ff42bc35ef992190b559149f4652 | Development release batching | Add merged-PR release table checker | Introduces the standalone checker for merged PR-number validation. |
 | 2e52ae3d815c9fcb3a23d6dbd3b6da0ba0864a04 | Development release batching | Test merged-PR release table validation | Adds offline regression tests for merge status and editorial summaries. |
+| e18d986266e1c6ce5bcbcb411f61443d0e6ad435 | Development release batching | Define vacancy branch lifecycle | Legacy subject used the generic “Backlog item” label; this exact commit adds the vacancy branch lifecycle requirements to this subtask. |
 | 8f792f6818c46c9734839eb980bef5c01ae58fcf | Development release batching | Accept plain PR numbers in release table | Extends accepted PR-number cell syntax without adding description checks. |
 | ce62e1ead11347b3f442166428550c0b064b3b25 | Development release batching | Validate merged PR numbers before publishing release notes | Integrates the check into the main-only publisher. |
 | ecef061840d2482234a63dfe94c7d4d80693e500 | Development release batching | Support linked and plain PR number cells | Repairs parser handling for both linked and plain PR-number cells. |
@@ -138,6 +139,8 @@ Substantial
 | c66182bc4b7ea586500443b5c50b6b745630ab9a | Development release batching | Clarify that release summaries are unrestricted | Aligns the task record with the user's clarification that summary text is unrestricted. |
 | c07a4b69f17a38ed67830c3c1555390b0fdb0ef2 | Development release batching | Record exact commit mappings for PR #56 | Repairs task metadata for the preceding append-only mapping commit. |
 
+
+| 12e7c085b58ec2a3afe49974f243ceaaf5583d13 | Development release batching | Keep resume-fit based on dev | This historical commit adds the former vacancy-branch workflow and its synchronization constraints; retain the original ownership without restoring that policy as current guidance. |
 
 ### Reusable workflow revision alignment
 
@@ -329,3 +332,32 @@ The checker answers one question: **“Was this PR merged?”** It does not answ
 - Main-only publisher [run 51585420709](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51585420709) passed and published `general-resume-5` with `resume.pdf`; the live release-table checker accepted merged PRs #55 and #56.
 - `main` is an ancestor of `dev`; the comparison reports 1 development merge commit ahead and 0 commits behind.
 - `.harness` remains pinned to stable Harness 1.13.0 at `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
+
+
+## Follow-up request (2026-12-24) — use tailoring branches only
+
+> Resume-fit shouldn't be used. We use tailoring now.
+
+### Scope and constraints
+
+- Use `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>` for every new vacancy branch.
+- Do not create or repurpose `resume-fit` or use the `resume/*` prefix for new vacancy work.
+- Keep the existing `resume-tailoring/*` lifecycle: one branch per company/vacancy, based on the current `dev` state, with its own PR and preserved history.
+- The existing `resume-fit` ref contains unique commits not reachable from `dev`; this request does not authorize deleting that ref or renaming an active vacancy branch.
+
+### Acceptance criteria
+
+- Current branch guidance names only `resume-tailoring/*` as the persistent vacancy branch pattern.
+- Cleanup protection and tests match that pattern; no `resume-fit` or `resume/*` exemption remains.
+- Existing vacancy lifecycle, domain approval and per-vacancy isolation remain unchanged.
+- No existing branch is deleted or renamed by this documentation/policy correction.
+
+### Ordered subtasks
+
+- [x] Record tailoring-only branch request | Preserve the exact request and define the current branch pattern.
+- [x] Update vacancy branch guidance | Make resume-tailoring the only new-work pattern.
+- [x] Align cleanup protection | Protect only main, dev and resume-tailoring/*.
+- [x] Validate branch lifecycle | Confirm tests and consumer CI pass without changing active vacancy content.
+
+
+- Tailoring-only branch policy validation passed in consumer CI [run 51608885589](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51608885589); the cleanup regression tests and Harness baseline/target checks passed.

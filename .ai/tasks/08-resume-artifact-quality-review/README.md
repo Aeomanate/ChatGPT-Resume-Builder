@@ -53,6 +53,11 @@ Substantial
 - [x] Validate exact-head build | Run tests and inspect the generated DOCX/PDF artifact.
 - [x] Inspect final artifacts | Review the exact-head DOCX and every PDF page after CI.
 
+- [x] Preserve baseline evidence | Restore source-fidelity acceptance evidence and correct unsupported claims.
+- [x] Fix keyword coverage link | Point the percentage reference to the existing calculation heading on dev.
+
+- [x] Preserve baseline facts | Restore project-size metrics and the verified tool stack from source evidence.
+- [x] Record source-fidelity review | Track QA corrections and their source-comparison evidence.
 ## Previous baseline QA
 
 - The pre-editorial baseline passed 34 Ubuntu generator tests, DOCX package integrity and PDF conversion.
@@ -74,6 +79,8 @@ See [the source-fidelity review](artefacts/original-source-comparison.md) for th
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
+| 8d88f9b278d586819e74a62261ef7f0a267d928c | Add final resume artifact quality review | Fix keyword coverage link | Corrects the canonical keyword-coverage anchor to the published development policy. |
+| 7641514db47edbdc2e2efc3fc09c4b5d908019ad | Add final resume artifact quality review | Preserve baseline evidence | Restores source-fidelity acceptance evidence and records the link correction in Task 08. |
 | ed9551e4b05b074210a30df56421a2c266f66440 | Add final resume artifact quality review | Restore three-paragraph summary policy | The commit subject references this subtask, while its own task tree still contains only the neutral-summary label. Preserve both historical labels and the original commit unchanged. |
 | 19595ba2b6b116dd1b8d00dcd0257fb5ad24edd3 | Add final resume artifact quality review | Normalize bullet typography | The commit changes list alignment and bullet marker typography; preserve its exact task ownership without rewriting the existing commit. |
 | 1d9769baf7ca1fd8b30b70d43040deeaee85cea1 | Add final resume artifact quality review | Correct resume editorial style | The commit refines the identity line and summary wording as part of the reviewed editorial corrections. |
