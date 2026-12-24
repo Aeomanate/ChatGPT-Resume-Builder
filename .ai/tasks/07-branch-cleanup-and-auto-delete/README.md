@@ -228,6 +228,12 @@ The publisher is active and has successfully produced stable releases, but its o
 
 ### Ordered subtasks
 
-- [ ] Recover Task 05 task history | Preserve the original publisher request, acceptance criteria and five source commit mappings.
-- [ ] Validate recovered task history | Confirm commit mapping and task ownership checks pass in consumer CI.
-- [ ] Record the recovery result | Link the PR, exact CI run and general-resume-5 release evidence.
+- [x] Recover Task 05 task history | Preserve the original publisher request, acceptance criteria and five source commit mappings.
+- [x] Validate recovered task history | Confirm commit mapping and task ownership checks pass in consumer CI.
+- [x] Record the recovery result | Link the PR, exact CI run and general-resume-5 release evidence.
+
+### Task 05 recovery result
+
+- [PR #62](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/62) restores the original PR #15 allocation, explicit no-placeholder release-note criterion and exact five source commit mappings in the existing Task 05 record.
+- Exact-head CI [run 51587434838](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51587434838) passed all five jobs, including task/commit validation for all four authored commits.
+- The current publisher workflow and general-resume-5 release assets were not changed; the source branch remains retained because its commits are not reachable from dev.
