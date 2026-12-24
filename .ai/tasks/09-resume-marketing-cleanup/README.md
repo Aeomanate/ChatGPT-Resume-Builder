@@ -63,6 +63,8 @@ Substantial
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
+| 0028cf1775f4132bc420b899d38f9aa2eda014c8 | Resume marketing cleanup | Record historical MedTech tailoring commits | Earlier removal of duplicated inline technology lists; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| ee0884f7734b12b6404cd6f64f2436b872d41e4e | Resume marketing cleanup | Record historical MedTech tailoring commits | Earlier project stack row organization; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
 | 28e8cd9879564bdb02dd588bb46973d66daa7554 | Resume marketing cleanup | Polish general resume | Replaces weak general-resume positioning and skill claims with source-grounded wording. |
 | 362c419eb496922e6513c30b30895c5dfb4618db | Resume marketing cleanup | Record task and scope | Adds the canonical Task 09 request, scope and acceptance criteria after implementation began. |
 | eaa45f04d864f87569571c8cc20772e9b2e55cb2 | Resume marketing cleanup | Add a continuation cue for the split Gameloft entry | The commit adds the continuation cue for the Gameloft role on page two. |
