@@ -88,7 +88,7 @@ Substantial
 - [x] Add classifier regression tests | Cover build paths, workflow paths, docs, renames and malformed inputs.
 - [x] Gate the Windows runner | Add the Ubuntu classifier dependency to the existing CI entrypoint.
 - [ ] Validate both routing outcomes | Prove Windows skip and run cases while Harness checks remain enabled.
-- [ ] Record PR file-list limit handling | Capture the GitHub API truncation limit and safe fallback.
+- [x] Record PR file-list limit handling | Capture the GitHub API truncation limit and safe fallback.
 - [ ] Review CI resource impact | Confirm unrelated PRs avoid Windows runner allocation and record any further workflow improvements.
 
 
@@ -97,6 +97,7 @@ Substantial
 - Added `.github/scripts/windows-build-scope.js` and seven Node built-in regression tests.
 - The classifier examines every changed PR path and both sides of renames. It requires Windows validation for `AeoCurResumeBuilder/**` and `.github/workflows/ci.yml`.
 - The Ubuntu gate fetches all changed PR files through the paginated GitHub API and runs the regression tests.
+- The classifier rejects responses containing 3,000 or more entries because GitHub's endpoint may have truncated the list; the fail-closed Windows fallback still runs.
 - If classification fails, the gate fails and the Windows job runs as a fail-closed fallback; the overall workflow remains failed until the classifier issue is fixed.
 - Local test result: 7 passed, 0 failed. Exact-head CI routing validation remains pending.
 

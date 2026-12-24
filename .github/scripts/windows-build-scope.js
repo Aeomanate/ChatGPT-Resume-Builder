@@ -2,6 +2,7 @@
 
 const WINDOWS_BUILD_ROOT = 'AeoCurResumeBuilder/';
 const WINDOWS_CI_WORKFLOW = '.github/workflows/ci.yml';
+const GITHUB_PULL_REQUEST_FILE_LIMIT = 3000;
 
 function isWindowsBuildPath(path) {
   return path === WINDOWS_CI_WORKFLOW || path.startsWith(WINDOWS_BUILD_ROOT);
@@ -10,6 +11,10 @@ function isWindowsBuildPath(path) {
 function classifyChangedFiles(changedFiles) {
   if (!Array.isArray(changedFiles)) {
     throw new TypeError('changed files must be an array returned by the GitHub pull-request files API');
+  }
+
+  if (changedFiles.length >= GITHUB_PULL_REQUEST_FILE_LIMIT) {
+    throw new RangeError('GitHub returned ' + changedFiles.length + ' files; the 3,000-file API limit may have truncated the list');
   }
 
   const paths = [];

@@ -47,6 +47,13 @@ test('accepts an empty changed-file list as no build inputs', function () {
   assert.deepEqual(result.inspectedPaths, []);
 });
 
+test('fails closed when the GitHub 3,000-file response limit is reached', function () {
+  const cappedFiles = Array.from({ length: 3000 }, function (_, index) {
+    return { filename: 'docs/file-' + index + '.md' };
+  });
+  assert.throws(() => classifyChangedFiles(cappedFiles), /3,000-file API limit/);
+});
+
 test('rejects a missing or malformed changed-file list', function () {
   assert.throws(() => classifyChangedFiles(undefined), /must be an array/);
   assert.throws(() => classifyChangedFiles([null]), /valid filename/);
