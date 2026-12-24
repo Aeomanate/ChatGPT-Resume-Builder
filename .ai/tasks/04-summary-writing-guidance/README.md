@@ -29,6 +29,8 @@ Substantial
 
 ## Subtasks
 
+- [x] Record historical summary-quality commits | Preserve exact ownership of earlier commits for audit history only; this does not restore previous resume content, layout rules or generator behavior.
+
 - [x] Record task and scope | Capture the summary policy and generation requirements.
 - [x] Enforce three-paragraph summary | Define fixed paragraph order and required content.
 - [x] Define vacancy keyword coverage | Specify criteria, weights, evidence scores, formula and limitations.
@@ -55,3 +57,9 @@ Substantial
 
 - PR #18: reusable summary policy, generation workflow and concise general-baseline career direction.
 - PR #5: vacancy-specific resume-fit remains separate and is retargeted to dev after this policy PR merges.
+| 0cc63cf8cc6b202273bc49592b6601c4b4363876 | Summary writing guidance | Record historical summary-quality commits | C++ summary rewrite from the earlier vacancy-tailoring iteration; provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| 3cf6072e9448dbb932d249fbb0782b68f5f7bc8f | Summary writing guidance | Record historical summary-quality commits | Separated positioning and contribution evidence in the earlier summary iteration; provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| be4ab80d655fb6c71c5ed64b6ec3f34a16b547a0 | Summary writing guidance | Record historical summary-quality commits | Restored the summary task record without unrelated changes; provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| 7c6b55cdbc757783b72efdebc377657e9847df8a | Summary writing guidance | Record historical summary-quality commits | Adjusted summary paragraph layout in the earlier iteration; provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| d6efb8807bce17f7d5afbb4f878cc5b50890e5e3 | Summary writing guidance | Record historical summary-quality commits | Rebalanced summary paragraphs in the earlier iteration; provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| 85da4927ee691b8a52b33469d97064ed5d1be805 | Summary writing guidance | Record historical summary-quality commits | Tightened MedTech summary proof points and coverage layout; provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
