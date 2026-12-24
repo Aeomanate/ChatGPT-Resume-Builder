@@ -228,3 +228,46 @@ Substantial
 - Exact-head CI [run 51568653911](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51568653911) passed all Harness checks. The classifier inspected zero changed files, returned `required=false`, and the Windows job was skipped.
 - `main` is an ancestor of `dev`; the comparison reports 1 development merge commit ahead and 0 commits behind.
 - `.harness` remains pinned to stable Harness 1.13.0 at `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
+
+
+## Consumer release-table merged-PR validation (#18)
+
+**User clarification (2026-12-24):** The release-table checker must validate only that each listed PR number refers to a merged PR. A description may be a concise PR summary; it must not be compared with the source PR title or body.
+
+### Problem
+
+The main-only publisher extracts the first Markdown table from the merged dev-to-main PR. A typo, closed-unmerged PR, open PR or unrelated PR number can therefore be presented as part of the stable release notes. Descriptions are intentionally editorial summaries and must remain flexible.
+
+### Scope and constraints
+
+- Add one focused checker for the first release table in the dev-to-main PR body.
+- Validate each listed PR number against GitHub and require `merged_at != null`.
+- Do not require the PR title, description, summary or body text to match the source PR.
+- Do not enforce exact wording, summary quality, PR ordering, source branch, or a particular set of expected PRs.
+- Preserve the existing table structure and release-note extraction behavior.
+- Fail with a concise actionable error identifying the invalid PR number and its merge status.
+- Keep the checker testable without live GitHub API access; use a small fixture or injected lookup interface.
+- Do not add another workflow. Run the checker in the existing main-only publisher before release creation.
+- Do not block release-table rows whose descriptions are rewritten summaries.
+
+### Acceptance criteria
+
+- Every non-header data row with a PR reference is checked for a valid PR number and merged state.
+- A PR that is open, closed without merge, missing, malformed or inaccessible is rejected.
+- A merged PR with any non-empty human-written summary is accepted, even when it differs from the PR title/body.
+- Empty descriptions and malformed table rows are rejected as structural errors only.
+- Tests cover merged PR with rewritten summary, open PR, closed-unmerged PR, missing PR, malformed number and GitHub lookup failure.
+- Publisher runs this validation before release-note extraction/publication; existing PDF build and release behavior remains unchanged.
+- No commit history is rewritten.
+
+### Ordered subtasks
+
+- [ ] Implement a focused release-table PR-number checker | Validate only that referenced PRs exist and are merged; keep summary text editorial.
+- [ ] Add offline regression tests | Cover merged, open, closed-unmerged, missing, malformed and lookup-failure cases.
+- [ ] Integrate checker into main-only publisher | Fail before release creation when a listed PR is not merged.
+- [ ] Validate with representative release-table fixtures and CI | Confirm summaries can differ from source PR titles.
+- [ ] Record exact implementation and validation evidence | Preserve task-to-commit traceability.
+
+### Design decision
+
+The checker answers one question: **“Was this PR merged?”** It does not answer whether the summary is accurate or well-written. That distinction is deliberate and is part of the acceptance criteria.
