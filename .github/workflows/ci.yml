@@ -75,7 +75,7 @@ jobs:
           echo "[harness-pin] latest release pin verified"
 
   harness:
-    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@141dd06f51d374377086e6ef2e4e0bc8e29f18d5
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@c4457c1cccee15c17b9fe28d2e9086e0f09f8944
     with:
       harness-dir: .harness
       target-container-image: ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:bb9c30878f56c09b8a66547de2d3affead3a6d7f4b514470eb801ae3b2655c08
@@ -84,6 +84,17 @@ jobs:
         AeoCurResumeBuilder/output/resume.docx
         AeoCurResumeBuilder/output/resume.pdf
 
+  branch-cleanup-tests:
+    name: Branch cleanup safety tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Run branch cleanup safety tests
+        run: node --test .github/scripts/cleanup-integrated-branches.test.js
   windows-build:
     name: Windows resume build
     if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
