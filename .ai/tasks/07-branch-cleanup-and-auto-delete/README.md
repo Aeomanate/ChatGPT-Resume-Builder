@@ -52,3 +52,37 @@ See [the 2026-12-17 branch inventory](artefacts/branch-inventory-2026-12-17.md).
 ## Evidence
 
 Branch inventory and PR history reviewed on 2026-12-17; see the dated artefact. No branches were deleted. `MainProtect` covers only `main`; `delete_branch_on_merge` is false. The connector currently exposes no branch deletion, ruleset-write or repository-settings-write action.
+
+
+## Follow-up request — clean up dead branches
+
+Original request (2026-12-24):
+
+> Proceed with cleanup of dead branches.
+
+### Scope and constraints
+
+- Preserve `main`, `dev`, `resume-fit` and every `resume-tailoring/*` branch.
+- Preserve branches with an open PR, unmerged unique commits, active vacancy work or unclear ownership.
+- Delete only branches whose complete commit history is already reachable from the current `main` or `dev` and whose purpose is not a persistent user workflow.
+- Do not delete a branch merely because it is behind `dev`; verify its commits are represented in a protected branch and that it has no unique useful state.
+- Branch deletion is destructive but explicitly authorized by this request for safely classified dead branches. Do not change repository settings or protection rules without a separate reviewed implementation.
+- Update the stale inventory from current refs; preserve a dated evidence report with classifications and exact heads.
+
+### Acceptance criteria
+
+- Current branch inventory is captured from the latest repository state.
+- Every nonpersistent branch is classified as protected, active, safely integrated, or requiring manual review.
+- Only safely integrated, inactive branches are deleted.
+- No unmerged unique commit, vacancy history, active PR head or uncertain work is lost.
+- Final branch list and deleted branch list are verified from GitHub after cleanup.
+- Record any branches retained and why; record any connector limitation that prevents deletion.
+
+### Ordered subtasks
+
+- [ ] Record dead-branch cleanup request | Preserve this request and define safe deletion criteria.
+- [ ] Refresh current branch inventory | Compare every branch with main/dev and active PRs.
+- [ ] Classify branches by reachability and purpose | Separate safe integrated refs from unique or protected work.
+- [ ] Delete verified dead branches | Delete only inactive refs fully represented in main/dev.
+- [ ] Verify final branch inventory | Re-fetch refs and confirm protected/active branches remain.
+- [ ] Review cleanup automation | Identify a safe repeatable cleanup script or settings change without deleting persistent branches.
