@@ -248,6 +248,8 @@ The repository currently has many non-resume branches, including branches contai
 - [x] Inspect every non-resume branch | Compare unique commits, changed paths, task files and resume content.
 - [x] Define preservation destinations | Preserve every unique branch history in dev without importing stale branch trees.
 - [x] Preserve unique useful work | Preserve exact source branch heads as additional parents of a no-content-change archive commit.
+- [ ] Record stable Harness compatibility dependency | Capture stable release 1.14.0 requirement before pinning the archive branch.
+- [ ] Refresh stable Harness pin for branch archive | Pin stable Harness 1.14.0 with pre-task-tree compatibility.
 - [ ] Retire superseded branches | Extend the guarded cleanup manifest only after positive preservation evidence; keep it fail-closed.
 - [ ] Complete open task-history PRs | Merge or close #62 only after its exact-head validation and review.
 - [ ] Protect permanent resume refs | Add deletion/force-push protection for resume-fit and resume/*.
