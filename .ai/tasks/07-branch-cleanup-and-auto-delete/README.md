@@ -357,5 +357,12 @@ Original request (2026-12-24):
 - [x] Test tailoring-only protection | Verify only main, dev and resume-tailoring/* are protected.
 - [x] Align branch lifecycle guidance | Remove resume-fit and resume/* from active persistent-branch instructions.
 - [x] Update inventory and PR summary | Report the current persistent set without deleting unique refs.
-- [ ] Validate cleanup policy | Run the cleanup tests and exact-head consumer CI.
+- [x] Validate cleanup policy | Run the cleanup tests and exact-head consumer CI.
 - [x] Record owner decision boundary | Keep destructive deletion or active-branch renaming outside this PR.
+
+
+### Tailoring-only policy validation
+
+- Consumer CI [run 51608885589](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51608885589) passed on the exact branch-policy implementation: cleanup utility regression tests, Harness pin freshness, commit validation, workflow definitions, Harness baseline and target checks.
+- Windows build was correctly skipped because this change does not affect the resume build.
+- The cleanup helper protects only `main`, `dev` and `resume-tailoring/*`; tests confirm `resume-fit` and `resume/*` are not protected patterns.
