@@ -176,3 +176,29 @@ Substantial
 
 - Consumer CI [run 51535024564](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51535024564) passed stable Harness 1.13.0 pin freshness, task/commit validation, workflow definitions, full target repetition inventory, isolated target checks, Windows build and package inspection.
 - The tested `.harness` gitlink and reusable workflow SHA both equal `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
+
+## Consumer main-to-dev synchronization after general-resume-3 (2026-12-24)
+
+**Original requirement:** After every stable consumer promotion, merge `main` back into `dev` before starting the next feature batch.
+
+**Trigger:** Consumer release PR #49 published `general-resume-3` from main commit `472296eb437cffa7d3c62c43a03fc0ecad40574e`.
+
+### Acceptance criteria
+
+- Use a merge-only PR from the exact main head into dev; preserve both histories.
+- Verify main is an ancestor of dev after merge.
+- Keep the consumer pinned to stable Harness 1.13.0 at `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
+- Preserve the 24-branch inventory and do not re-run the one-time cleanup manifest.
+
+### Ordered subtasks
+
+- [x] Record consumer main-to-dev sync | Capture the stable-release synchronization requirement and exact main head.
+- [x] Merge main into dev after general-resume-3 | Merge PR #50 without rebasing or rewriting history.
+- [x] Verify consumer synchronization | Confirm main is an ancestor of dev and the stable Harness pin remains 1.13.0.
+
+### Synchronization result
+
+- PR #50 merged as `b2929db28ec8c59a8c822e56a77380366ad69bb0`.
+- Exact-head CI [run 51536268099](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51536268099) passed pin freshness, branch-cleanup safety tests, workflow validation, full target repetition inventory, isolated target checks and Windows build/package inspection.
+- `main...dev` now reports 1 commit ahead and 0 behind; main is an ancestor of dev.
+- `.harness` remains pinned to stable Harness 1.13.0 at `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
