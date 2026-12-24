@@ -202,3 +202,29 @@ Substantial
 - Exact-head CI [run 51536268099](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51536268099) passed pin freshness, branch-cleanup safety tests, workflow validation, full target repetition inventory, isolated target checks and Windows build/package inspection.
 - `main...dev` now reports 1 commit ahead and 0 behind; main is an ancestor of dev.
 - `.harness` remains pinned to stable Harness 1.13.0 at `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
+
+## Consumer main-to-dev synchronization after general-resume-4 (2026-12-24)
+
+**Original requirement:** After every stable consumer promotion, merge `main` back into `dev` before starting the next feature batch.
+
+**Trigger:** Promotion PR #53 published [general-resume-4](https://github.com/Aeomanate/ChatGPT-Resume-Builder/releases/tag/general-resume-4) from main commit `8453302b1bae90765c5b5f016f4f7dc586655383`.
+
+### Acceptance criteria
+
+- Use a merge-only PR from the exact main head into dev; preserve both histories.
+- Verify main is an ancestor of dev after merge.
+- Keep the consumer pinned to stable Harness 1.13.0 at `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
+- Do not rerun the one-time branch cleanup manifest.
+
+### Ordered subtasks
+
+- [x] Merge main into dev after general-resume-4 | Merge PR #54 without rebasing or rewriting history.
+- [x] Verify consumer synchronization | Confirm main is an ancestor of dev and the stable Harness pin remains 1.13.0.
+- [x] Record main-to-dev sync after general-resume-4 | Capture PR #54, release and exact CI evidence.
+
+### Synchronization result
+
+- PR #54 merged as `e4f18e02cbc4cab04edd06ac7082bdd2afafd8e2`.
+- Exact-head CI [run 51568653911](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51568653911) passed all Harness checks. The classifier inspected zero changed files, returned `required=false`, and the Windows job was skipped.
+- `main` is an ancestor of `dev`; the comparison reports 1 development merge commit ahead and 0 commits behind.
+- `.harness` remains pinned to stable Harness 1.13.0 at `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
