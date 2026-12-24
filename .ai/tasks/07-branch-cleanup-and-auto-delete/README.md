@@ -244,11 +244,21 @@ The repository currently has many non-resume branches, including branches contai
 
 ### Ordered subtasks
 
-- [ ] Refresh branch and PR inventory | Capture exact heads, protection, active PR ownership and current main/dev ancestry.
-- [ ] Inspect every non-resume branch | Compare unique commits, changed paths, task files and resume content.
-- [ ] Define preservation destinations | Map each unique useful change to dev, an active resume branch, or an existing merged equivalent.
-- [ ] Preserve unique useful work | Use focused PRs and canonical task records; retain exact source SHAs and mappings.
+- [x] Refresh branch and PR inventory | Capture exact heads, protection, active PR ownership and current main/dev ancestry.
+- [x] Inspect every non-resume branch | Compare unique commits, changed paths, task files and resume content.
+- [x] Define preservation destinations | Preserve every unique branch history in dev without importing stale branch trees.
+- [x] Preserve unique useful work | Preserve exact source branch heads as additional parents of a no-content-change archive commit.
 - [ ] Retire superseded branches | Extend the guarded cleanup manifest only after positive preservation evidence; keep it fail-closed.
 - [ ] Complete open task-history PRs | Merge or close #62 only after its exact-head validation and review.
 - [ ] Protect permanent resume refs | Add deletion/force-push protection for resume-fit and resume/*.
 - [ ] Verify exact final branch set | Confirm only main/dev/resume refs plus active PR heads remain.
+
+
+## Non-resume branch history archive (#6 execution)
+
+- Task-capture PR [#63](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/63) merged into dev as `dfe8f4fbe52f7f3764887ebc85a62d0710f46537`; its exact-head ready-for-review CI [run 51592094626](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51592094626) passed all five jobs.
+- Task-history PR #62 recovered Task 05 and its exact five PR #15 commit mappings; its exact-head CI [run 51587694640](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51587694640) passed. Its merge attempt conflicted after PR #63 changed Task 07. The archive PR copies its Task 05 record and reconciles Task 07; #62 is closed as superseded only after the archive PR is open and retains its head as a parent.
+- The preservation commit has current dev as its first parent and all 21 non-resume branch heads as additional parents. Its tree keeps the current dev content, adds the recovered Task 05 record and this archive evidence, and updates Task 07. It does not import any historical resume, generator or workflow tree.
+- Consequently, every archived branch head becomes reachable from dev after the archive PR merges. The existing cleanup workflow can then delete the exact refs using its unchanged integrated-ancestry and open-PR checks.
+- The exact heads, categories and preservation rationale are recorded in [the branch history archive](artefacts/branch-history-archive-2026-12-24.md).
+- Current resume content, generator configuration, CI workflows and release publisher remain unchanged by the archive; their original versions remain inspectable through the preserved commit ancestry.
