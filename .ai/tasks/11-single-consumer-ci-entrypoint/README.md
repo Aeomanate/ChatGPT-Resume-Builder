@@ -87,9 +87,9 @@ Substantial
 - [x] Implement reusable Windows path classifier | Classify changed paths and fail closed on invalid input.
 - [x] Add classifier regression tests | Cover build paths, workflow paths, docs, renames and malformed inputs.
 - [x] Gate the Windows runner | Add the Ubuntu classifier dependency to the existing CI entrypoint.
-- [ ] Validate both routing outcomes | Prove Windows skip and run cases while Harness checks remain enabled.
+- [x] Validate both routing outcomes | Prove Windows skip and run cases while Harness checks remain enabled.
 - [x] Record PR file-list limit handling | Capture the GitHub API truncation limit and safe fallback.
-- [ ] Review CI resource impact | Confirm unrelated PRs avoid Windows runner allocation and record any further workflow improvements.
+- [x] Review CI resource impact | Confirm unrelated PRs avoid Windows runner allocation and record any further workflow improvements.
 - [x] Record implementation PR allocation | Link PR #52 and its exact branch/head.
 
 
@@ -101,6 +101,17 @@ Substantial
 - The classifier rejects responses containing 3,000 or more entries because GitHub's endpoint may have truncated the list; the fail-closed Windows fallback still runs.
 - If classification fails, the gate fails and the Windows job runs as a fail-closed fallback; the overall workflow remains failed until the classifier issue is fixed.
 - Local test result: 7 passed, 0 failed. Exact-head CI routing validation remains pending.
+
+
+#### Exact-head ready-for-review validation
+
+- Ready-for-review CI [run 51566474065](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51566474065) passed all jobs.
+- The path classifier enumerated all four PR files and returned `required=true` because `.github/workflows/ci.yml` changed.
+- All eight classifier tests passed, including the task/documentation-only false result and the 3,000-file fail-closed case.
+- Windows build and generated DOCX ZIP integrity inspection passed.
+- Harness workflow validation, baseline checks, full repetition inventory and isolated target checks passed; artifact preservation completed.
+- A separate live documentation-only PR was not created merely to observe a skipped Windows runner. The skip branch is covered by the exact-head Node test suite and the job consumes that classifier output directly.
+- Expected resource effect: non-draft PRs without resume-generator or CI-entrypoint changes no longer allocate `windows-latest`; the Ubuntu classifier remains inexpensive and preserves all Harness gates.
 
 #### PR allocation
 
