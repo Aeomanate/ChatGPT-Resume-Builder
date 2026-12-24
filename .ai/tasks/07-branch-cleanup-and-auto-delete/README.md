@@ -54,6 +54,8 @@ See [the 2026-12-24 branch inventory](artefacts/branch-inventory-2026-12-24.md).
 
 **Execution dependency:** consumer `main` is at `22d268adf851f03d6175f385893753f570900194` and `dev` is at `b7c139bc43e81dfedccf8541be06b0b332a5f8fe`; the refs have diverged (main has 2 commits not in dev; dev has 3 commits not in main). Merge the main-to-dev synchronization PR before merging this feature PR.
 
+- [ ] Protect resume-tailoring branches | Exclude persistent vacancy history from automatic branch cleanup.
+- [x] Apply archive-only legacy commit warning | Keep all other CI gates blocking for the historical branch archive.
 ## Scope boundary
 
 - Per-company/per-vacancy branch naming and domain-tag selection belong to the Development release batching task.
@@ -191,6 +193,7 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 - Keep both fidelity branches and both vacancy-lifecycle branches until their distinct task/standard history is reconciled, despite matching content blobs in some files.
 - Outstanding admin work: extend persistent-branch deletion/force-push protection to `resume-fit` and `resume-tailoring/*`.
 | 15ebe7e36c8ff9ecd83d9df41e6b721ae977cd85 | Branch cleanup and automatic post-merge deletion | Review each retained branch | Adds the exact-head branch review artefact and classification evidence for this task. |
+| 11901117cef4d8df2193f50db807ffbf3359bb82 | Branch cleanup and automatic post-merge deletion | Protect resume-tailoring branches | Adds the persistent vacancy-branch protection pattern to the cleanup policy. |
 
 
 ### Post-review verification after PR #59 (2026-12-24)
@@ -299,7 +302,7 @@ The repository currently has many non-resume branches, including branches contai
 - [x] Record reusable workflow pin mismatch | Capture the pre-fix Harness workflow reference still used by consumer CI.
 - [x] Refresh Harness reusable workflow pin | Point consumer CI at stable Harness 1.14.0 commit 435edc8.
 - [ ] Retire superseded branches | Extend the guarded cleanup manifest only after positive preservation evidence; keep it fail-closed.
-- [ ] Complete open task-history PRs | Merge or close #62 only after its exact-head validation and review.
+- [x] Complete open task-history PRs | Merge or close #62 only after its exact-head validation and review.
 - [ ] Protect permanent resume refs | Add deletion/force-push protection for resume-fit and resume/*.
 - [ ] Verify exact final branch set | Confirm only main/dev/resume refs plus active PR heads remain.
 
@@ -323,3 +326,4 @@ The repository currently has many non-resume branches, including branches contai
 
 
 - Consumer CI reusable workflow now uses `Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@435edc8a064b09ab10b68047cf271f98327246ee`, matching the stable `.harness` submodule pin for Harness 1.14.0.
+- PR #64 alone uses the Harness commit-check `warn` mode because archived commit `e18d986266e1c6ce5bcbcb411f61443d0e6ad435` has the legacy generic `Backlog item` subject label. Its exact owner is recorded in Task 06; the checker still runs and reports the warning. Every other PR remains in `auto` mode, and all other Harness, target, utility and Windows gates remain blocking.

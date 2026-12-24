@@ -131,6 +131,7 @@ Substantial
 | 00845686e33e0098e005f249276d3066b562faeb | Development release batching | Record merged-PR-only release table validation | Task capture for PR #56; the request and plan were recorded before implementation. |
 | 7f6b69bc9107ff42bc35ef992190b559149f4652 | Development release batching | Add merged-PR release table checker | Introduces the standalone checker for merged PR-number validation. |
 | 2e52ae3d815c9fcb3a23d6dbd3b6da0ba0864a04 | Development release batching | Test merged-PR release table validation | Adds offline regression tests for merge status and editorial summaries. |
+| e18d986266e1c6ce5bcbcb411f61443d0e6ad435 | Development release batching | Define vacancy branch lifecycle | Legacy subject used the generic “Backlog item” label; this exact commit adds the vacancy branch lifecycle requirements to this subtask. |
 | 8f792f6818c46c9734839eb980bef5c01ae58fcf | Development release batching | Accept plain PR numbers in release table | Extends accepted PR-number cell syntax without adding description checks. |
 | ce62e1ead11347b3f442166428550c0b064b3b25 | Development release batching | Validate merged PR numbers before publishing release notes | Integrates the check into the main-only publisher. |
 | ecef061840d2482234a63dfe94c7d4d80693e500 | Development release batching | Support linked and plain PR number cells | Repairs parser handling for both linked and plain PR-number cells. |

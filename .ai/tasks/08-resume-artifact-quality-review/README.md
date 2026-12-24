@@ -56,6 +56,8 @@ Substantial
 - [x] Preserve baseline evidence | Restore source-fidelity acceptance evidence and correct unsupported claims.
 - [x] Fix keyword coverage link | Point the percentage reference to the existing calculation heading on dev.
 
+- [x] Preserve baseline facts | Restore project-size metrics and the verified tool stack from source evidence.
+- [x] Record source-fidelity review | Track QA corrections and their source-comparison evidence.
 ## Previous baseline QA
 
 - The pre-editorial baseline passed 34 Ubuntu generator tests, DOCX package integrity and PDF conversion.
