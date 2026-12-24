@@ -21,7 +21,7 @@ Substantial
 
 ## Current inventory
 
-See [the 2026-12-24 branch inventory](artefacts/branch-inventory-2026-12-24.md). It records 44 refs, 19 safely classifiable cleanup candidates, 20 branches with unique unmerged content, and the persistent/active exceptions.
+See [the 2026-12-24 branch inventory](artefacts/branch-inventory-2026-12-24.md). It preserves the initial 44-ref evidence snapshot and the final post-PR #64 inventory: 4 refs remain after 21 live deletions and 19 already-absent manifest entries.
 
 ## Acceptance criteria
 
