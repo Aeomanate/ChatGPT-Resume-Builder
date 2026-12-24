@@ -11,8 +11,8 @@ Substantial
 ## Context and constraints
 
 - Keep `main` as the release branch and `dev` as the integration branch.
-- Preserve `resume-fit` and every `resume-tailoring/*` branch as persistent vacancy-specific history. The user's desired permanent branch set is `main`, `dev` and those resume branches; other branches should exist only while their PR is active.
-- Never delete or automatically delete `main`, `dev`, `resume-fit` or any `resume-tailoring/*` branch.
+- Preserve every `resume-tailoring/*` branch as persistent vacancy-specific history. The permanent branch set is `main`, `dev` and those tailoring branches; other branches should exist only while their PR is active.
+- Never delete or automatically delete `main`, `dev` or any `resume-tailoring/*` branch.
 - Feature and maintenance PRs target `dev`; the single release PR targets `main`.
 - PR merges remain explicitly authorized by the repository owner; do not enable automatic PR merging.
 - GitHub's **Automatically delete head branches** setting is a repository setting, not a branch-ruleset rule.
@@ -25,7 +25,7 @@ See [the 2026-12-24 branch inventory](artefacts/branch-inventory-2026-12-24.md).
 
 ## Acceptance criteria
 
-- Permanent branches are limited to `main`, `dev`, `resume-fit` and any `resume-tailoring/*` branches.
+- Permanent branches are limited to `main`, `dev` and any `resume-tailoring/*` branches.
 - Temporary feature branches exist only while an active PR owns them.
 - All 22 branches with commits ahead of `dev` are reviewed; unique useful work is preserved or transferred before deletion.
 - All 15 behind-only candidates and confirmed-superseded branches are deleted after owner authorization.
@@ -40,7 +40,7 @@ See [the 2026-12-24 branch inventory](artefacts/branch-inventory-2026-12-24.md).
 - [x] Review unique work | Review 20 retained branches; the two additional ahead refs are protected/active resume branches.
 - [x] Capture original branch-cleanup request | Preserve the initial owner request and its branch-lifecycle acceptance criteria.
 - [ ] Remove obsolete branches | Delete behind-only and confirmed-superseded refs after owner authorization and tool access.
-- [ ] Protect persistent branches | Add deletion and force-push protection for main, dev, resume-fit and resume-tailoring/*.
+- [ ] Protect persistent branches | Add deletion and force-push protection for main, dev and resume-tailoring/*.
 - [ ] Configure feature cleanup | Enable automatic deletion only after persistent-branch protection is verified.
 - [x] Verify final branch inventory | Confirm only permanent and active-PR branches remain.
 
@@ -75,7 +75,7 @@ Original request (2026-12-24):
 
 ### Scope and constraints
 
-- Preserve `main`, `dev`, `resume-fit` and every `resume-tailoring/*` branch.
+- Preserve `main`, `dev` and every `resume-tailoring/*` branch.
 - Preserve branches with an open PR, unmerged unique commits, active vacancy work or unclear ownership.
 - Delete only branches whose complete commit history is already reachable from the current `main` or `dev` and whose purpose is not a persistent user workflow.
 - Do not delete a branch merely because it is behind `dev`; verify its commits are represented in a protected branch and that it has no unique useful state.
@@ -327,3 +327,34 @@ The repository currently has many non-resume branches, including branches contai
 
 - Consumer CI reusable workflow now uses `Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@435edc8a064b09ab10b68047cf271f98327246ee`, matching the stable `.harness` submodule pin for Harness 1.14.0.
 - PR #64 alone uses the Harness commit-check `warn` mode because archived commit `e18d986266e1c6ce5bcbcb411f61443d0e6ad435` has the legacy generic `Backlog item` subject label. Its exact owner is recorded in Task 06; the checker still runs and reports the warning. Every other PR remains in `auto` mode, and all other Harness, target, utility and Windows gates remain blocking.
+
+
+## Follow-up request — use tailoring branches only
+
+Original request (2026-12-24):
+
+> Resume-fit shouldn't be used. We use tailoring now.
+
+### Scope and constraints
+
+- The only persistent vacancy branch pattern is `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`, as defined by Task 06.
+- Do not create, protect or treat `resume-fit` or `resume/*` as persistent working branches.
+- Keep `main`, `dev` and `resume-tailoring/*` as the persistent branch set.
+- Do not delete an existing branch with unique unmerged commits or rename an active branch without explicit owner approval. This request changes the working policy; it does not authorize destructive ref operations.
+
+### Acceptance criteria
+
+- The cleanup helper protects only `main`, `dev` and `resume-tailoring/*`.
+- Tests verify that `resume-fit` and `resume/*` are not protected patterns.
+- Target branch guidance and the PR description use only the current tailoring pattern.
+- The branch inventory distinguishes persistent patterns from existing refs that are not approved for new work.
+- Existing unique branch history is not deleted or rewritten.
+
+### Ordered subtasks
+
+- [x] Record branch policy correction | Preserve the exact request and define the tailoring-only branch policy.
+- [ ] Remove non-current branch exemptions | Restrict cleanup protection to main, dev and resume-tailoring/*.
+- [ ] Align branch lifecycle guidance | Remove resume-fit and resume/* from active persistent-branch instructions.
+- [ ] Update inventory and PR summary | Report the current persistent set without deleting unique refs.
+- [ ] Validate cleanup policy | Run the cleanup tests and exact-head consumer CI.
+- [ ] Record owner decision boundary | Keep destructive deletion or active-branch renaming outside this PR.
