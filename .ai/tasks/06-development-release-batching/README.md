@@ -300,3 +300,32 @@ The checker answers one question: **“Was this PR merged?”** It does not answ
 - The existing consumer CI utility-test job runs the checker tests.
 - Exact-head ready-for-review CI [run 51583828221](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51583828221) passed all five jobs: utility regression tests, Harness pin freshness, Harness/target validation, Windows path classification and Windows build.
 - Task/commit validation passed after append-only SHA mapping repairs; no commit was rewritten.
+
+
+## Consumer main-to-dev synchronization after general-resume-5 (#19)
+
+**Original requirement:** After every stable consumer promotion, merge `main` back into `dev` before starting the next feature batch.
+
+**Trigger:** Promotion PR #57 published [general-resume-5](https://github.com/Aeomanate/ChatGPT-Resume-Builder/releases/tag/general-resume-5) from main commit `d997f7f627e1edd383e72a01960805d3b27bd8fa`.
+
+### Acceptance criteria
+
+- Use a merge-only PR from the exact main head into dev; preserve both histories.
+- Verify main is an ancestor of dev after merge.
+- Keep the consumer pinned to stable Harness 1.13.0 at `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
+- Do not rerun the one-time branch cleanup manifest.
+
+### Ordered subtasks
+
+- [x] Merge main into dev after general-resume-5 | Merge PR #58 without rebasing or rewriting history.
+- [x] Verify consumer synchronization | Confirm main is an ancestor of dev and the stable Harness pin remains 1.13.0.
+- [x] Record main-to-dev sync after general-resume-5 | Capture PR #58, release and exact CI evidence.
+
+### Synchronization result
+
+- PR #58 merged as `dcaa4f36a99f8153f458963a07c839ad6b43ab8a`.
+- Exact-head CI [run 51585676116](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51585676116) passed all five jobs. The zero-file synchronization correctly skipped Windows while retaining Harness and utility checks.
+- Main-push consumer CI [run 51585421471](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51585421471) passed Harness and repository utility validation; Windows was skipped for the release-only merge.
+- Main-only publisher [run 51585420709](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51585420709) passed and published `general-resume-5` with `resume.pdf`; the live release-table checker accepted merged PRs #55 and #56.
+- `main` is an ancestor of `dev`; the comparison reports 1 development merge commit ahead and 0 commits behind.
+- `.harness` remains pinned to stable Harness 1.13.0 at `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
