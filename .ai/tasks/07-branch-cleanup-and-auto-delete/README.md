@@ -397,10 +397,10 @@ Original request (2026-12-24):
 - [ ] Record clean-repository follow-up | Capture this request, scope and safe merge/deletion boundaries.
 - [x] Map legacy archive commits | Restore original task ownership for the spacing, relevance-first tailoring and branch-policy commits.
 - [ ] Restore automatic commit validation | The automatic policy was tested; a post-integration legacy placeholder commit still fails before its SHA mapping can be considered.
-- [ ] Validate and merge cleanup PR | Require exact-head consumer CI success before merge.
+- [x] Validate and merge cleanup PR | Exact-head consumer CI passed; PR #64 merged as 46dcfc439817f562b316b886e6ca492cb3e6072a.
 - [x] Record archive-only warning exception options | Record the exact failure and compare the narrow safe dispositions.
 - [x] Record archive-only warning exception | Preserve the exact legacy task label used by the comparison-record commit.
-- [ ] Verify post-merge cleanup | Confirm exact branch deletions and report remaining unique vacancy refs.
+- [x] Verify post-merge cleanup | Cleanup run 51618693646 succeeded: 21 live refs deleted, 19 already absent; final branch inventory recorded below.
 
 
 ## Commit-validation finding and disposition — 2026-12-24
@@ -420,3 +420,27 @@ Original request (2026-12-24):
 | Rewrite the historical commit subject | Could satisfy the current checker. | Rewrites preserved history; rejected. |
 
 **Disposition:** Retain the already-approved archive-only `warn` exception for PR #64. It is the smallest change that preserves all 21 branch histories without adding new Harness behavior or rewriting commits. Keep every other CI gate blocking; remove the exception after this archive PR is complete.
+
+
+## Final verification — 2026-12-24
+
+- PR #64 merged into `dev` as `46dcfc439817f562b316b886e6ca492cb3e6072a`.
+- Exact-head PR validation passed on run [51618330027](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51618330027).
+- Post-merge cleanup run [51618693646](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51618693646) succeeded.
+- Cleanup deleted 21 live manifest refs after exact-SHA, open-PR and reachability checks; 19 older manifest refs were already absent.
+- The post-merge push route set `run_validation=false` for protected `dev`; no full post-merge consumer CI was run.
+- Resume Builder has no open PRs.
+
+### Remaining branch inventory
+
+| Branch | Head | Status |
+|---|---|---|
+| `main` | `d997f7f627e1edd383e72a01960805d3b27bd8fa` | Protected release branch |
+| `dev` | `46dcfc439817f562b316b886e6ca492cb3e6072a` | Protected integration branch |
+| `resume-fit` | `467a608be559d17bf51d01bbbcc9dc036e762fb0` | 133 commits ahead; unique historical vacancy work; no open PR; do not use for new work |
+| `resume/globallogic-python-ai-irc310427` | `d77df270b4e5a405e708d1c3f7a2475354998eec` | 4 commits ahead; no open PR; legacy name awaiting approved domain tag and rename |
+
+- PR #5 and PR #6 remain closed without merge; PR #7 and PR #64 are merged.
+- No new vacancy work should use `resume-fit` or `resume/*`; new work uses `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
+- Retirement of `resume-fit` requires a separate preservation decision. Renaming the GlobalLogic branch requires an approved company/role domain tag; the current catalogue has no approved tags.
+
