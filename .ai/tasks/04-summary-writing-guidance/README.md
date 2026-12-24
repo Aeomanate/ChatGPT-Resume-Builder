@@ -40,6 +40,12 @@ Substantial
 - [x] Validate documentation and target checks | Markdown links, English policy, semantic inputs, changed-document repetition and CI.
 - [x] Track new summary contract | Record acceptance criteria and review steps.
 
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| 480f194fe6acee27feb1f6ce764a76d00cbf56ad | Summary writing guidance | Add career direction to the baseline summary | Adds the requested career-direction sentence to the authoritative general resume summary. |
+
 ## Pull-request allocation
 
 - PR #18: reusable summary policy, generation workflow and concise general-baseline career direction.
