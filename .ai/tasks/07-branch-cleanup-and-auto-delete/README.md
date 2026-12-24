@@ -118,3 +118,8 @@ Original request (2026-12-24):
 - The runner preflights every candidate before deleting any: exact branch head, no open PR, protected branch patterns, integrated ancestry or the stricter superseded-pin proof. It rechecks head and open PR immediately before each deletion.
 - Added Node built-in tests for integrated refs, changed heads, open PRs, unmerged work, protected branches, superseded pins, idempotent missing refs, duplicate manifest entries and event restrictions.
 - Branch deletion executes only after this PR is reviewed and merged into `dev`; no refs have been deleted yet.
+
+### Exact-head fast validation
+
+- Consumer CI [run 51531889579](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51531889579) passed the commit-subject gate, workflow validation, Harness baseline checks, branch cleanup safety tests, fast repetition review and isolated target checks.
+- Full target inventory/build and the Windows resume build were skipped while the PR was draft. Ready-for-review CI is required before merge.
