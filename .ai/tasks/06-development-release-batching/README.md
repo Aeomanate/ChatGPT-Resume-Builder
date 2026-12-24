@@ -353,6 +353,6 @@ The checker answers one question: **“Was this PR merged?”** It does not answ
 ### Ordered subtasks
 
 - [x] Record tailoring-only branch request | Preserve the exact request and define the current branch pattern.
-- [ ] Update vacancy branch guidance | Make resume-tailoring the only new-work pattern.
+- [x] Update vacancy branch guidance | Make resume-tailoring the only new-work pattern.
 - [ ] Align cleanup protection | Protect only main, dev and resume-tailoring/*.
 - [ ] Validate branch lifecycle | Confirm tests and consumer CI pass without changing active vacancy content.
