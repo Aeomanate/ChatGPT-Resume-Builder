@@ -95,6 +95,7 @@ Original request (2026-12-24):
 ### Ordered subtasks
 
 - [ ] Record dead-branch cleanup request | Preserve this request and define safe deletion criteria.
+- [x] Record requested dead-branch cleanup | Preserve the exact subtask label used by the first task-capture commit.
 - [x] Refresh current branch inventory | Compare every branch with main/dev and active PRs.
 - [x] Classify branches by reachability and purpose | Separate safe integrated refs from unique or protected work.
 - [ ] Delete verified dead branches | Delete only inactive refs fully represented in main/dev.
