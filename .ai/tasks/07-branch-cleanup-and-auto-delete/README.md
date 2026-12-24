@@ -186,6 +186,7 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 
 | 54be4caf02508594ee3629cecd2f94349994ea0c | Branch cleanup and automatic post-merge deletion | Record archive-only warning exception | Preserve the exact task label used by the comparison-record commit without rewriting its subject. |
 | 4a503f2c9e3655111a413d1b5fd56b4971950193 | Branch cleanup and automatic post-merge deletion | Remove archive-only commit-warning override after PR #64 merge | Restores default automatic commit validation after PR #64 history is reachable from dev. |
+| 032a2ce6125753a017396783f62545578c61dbf2 | Branch cleanup and automatic post-merge deletion | Preserve resume-fit history without importing legacy code | Creates a no-content-change ancestry merge whose second parent is the exact legacy branch head. |
 
 ### Remaining-branch review result
 
@@ -438,7 +439,7 @@ Original request (2026-12-24):
 |---|---|---|
 | `main` | `d997f7f627e1edd383e72a01960805d3b27bd8fa` | Protected release branch |
 | `dev` | `ceb8e8d5d8183217bd682d0d65b6c0375f4f9505` | Protected integration branch |
-| `resume-fit` | `467a608be559d17bf51d01bbbcc9dc036e762fb0` | 133 commits ahead; unique historical vacancy work; no open PR; do not use for new work |
+| `resume-fit` | `467a608be559d17bf51d01bbbcc9dc036e762fb0` | Legacy branch; later compare shows 130 unique commits and 376 commits on dev absent from this branch; preservation/retirement tracked below |
 | `resume/globallogic-python-ai-irc310427` | `d77df270b4e5a405e708d1c3f7a2475354998eec` | 4 commits ahead; no open PR; legacy name awaiting approved domain tag and rename |
 
 - PR #5 and PR #6 remain closed without merge; PR #7 and PR #64 are merged.
@@ -509,3 +510,8 @@ The archive PR #64 is merged and its guarded cleanup workflow succeeded. The PR-
 - Do not rewrite any historical commit.
 - Do not cherry-pick the old branch's application changes.
 - If ancestry preservation or cleanup preflight fails, keep the branch and report the exact blocker.
+
+
+### Corrected branch divergence measurement
+
+The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b9d409824cb278` reports `resume-fit` as 130 commits ahead and 376 behind. The older 133-ahead description above was an earlier estimate and is superseded by this exact comparison. The preservation PR intentionally retains ancestry only; it does not import the branch's eight changed files.
