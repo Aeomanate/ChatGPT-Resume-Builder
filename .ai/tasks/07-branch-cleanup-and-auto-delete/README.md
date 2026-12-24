@@ -45,7 +45,10 @@ See [the 2026-12-24 branch inventory](artefacts/branch-inventory-2026-12-24.md).
 
 ### Follow-up plan — guarded cleanup execution
 
-- [ ] Plan guarded one-time cleanup workflow | Record exact-ref, reachability, open-PR and protected-pattern checks.
+- [x] Plan guarded one-time cleanup workflow | Record exact-ref, reachability, open-PR and protected-pattern checks.
+- [x] Review stale Harness pin branches | Confirm four branches only change .harness and their pins are ancestors of the current pin.
+- [ ] Implement guarded one-time cleanup workflow | Delete only the exact manifest refs after live safety checks.
+- [ ] Verify cleanup workflow output | Confirm approved refs are removed and persistent/unique refs remain.
 - [ ] Verify branch deletion workflow | Confirm approved refs are removed and protected/unique refs remain.
 
 **Execution dependency:** consumer `main` is at `22d268adf851f03d6175f385893753f570900194` and `dev` is at `b7c139bc43e81dfedccf8541be06b0b332a5f8fe`; the refs have diverged (main has 2 commits not in dev; dev has 3 commits not in main). Merge the main-to-dev synchronization PR before merging this feature PR.
@@ -81,6 +84,10 @@ Original request (2026-12-24):
 - Current branch inventory is captured from the latest repository state.
 - Every nonpersistent branch is classified as protected, active, safely integrated, or requiring manual review.
 - Only safely integrated, inactive branches are deleted.
+- Superseded Harness-pin branches may be deleted only when `.harness` is their sole changed path and their exact old pin is an ancestor of the current stable pin.
+- The one-time cleanup workflow runs only on a `dev` push that changes the approved manifest; it has no manual dispatch trigger.
+- Before deletion, the workflow rechecks the exact expected branch SHA, absence of an open PR, protected-name rules and ancestry from `main`/`dev`.
+- The workflow is idempotent, fails closed on changed refs or uncertain ancestry, and logs every deletion/skip.
 - No unmerged unique commit, vacancy history, active PR head or uncertain work is lost.
 - Final branch list and deleted branch list are verified from GitHub after cleanup.
 - Record any branches retained and why; record any connector limitation that prevents deletion.
