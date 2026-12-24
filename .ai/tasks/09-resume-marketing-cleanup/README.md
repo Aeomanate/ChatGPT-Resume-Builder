@@ -41,3 +41,10 @@ Substantial
 
 - This task: general resume semantic content and shared task record, targeting dev.
 - PR #5: vacancy-specific MedTech resume content on the persistent resume-fit branch.
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| 28e8cd9879564bdb02dd588bb46973d66daa7554 | Resume marketing cleanup | Polish general resume | Replaces weak general-resume positioning and skill claims with source-grounded wording. |
+| 362c419eb496922e6513c30b30895c5dfb4618db | Resume marketing cleanup | Record task and scope | Adds the canonical Task 09 request, scope and acceptance criteria after implementation began. |

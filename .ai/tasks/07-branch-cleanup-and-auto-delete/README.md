@@ -38,6 +38,7 @@ See [the 2026-12-24 branch inventory](artefacts/branch-inventory-2026-12-24.md).
 
 - [x] Inventory and classify branches | Snapshot 42 refs and compare every nonpersistent branch with `dev`.
 - [x] Review unique work | Review 20 retained branches; the two additional ahead refs are protected/active resume branches.
+- [x] Capture original branch-cleanup request | Preserve the initial owner request and its branch-lifecycle acceptance criteria.
 - [ ] Remove obsolete branches | Delete behind-only and confirmed-superseded refs after owner authorization and tool access.
 - [ ] Protect persistent branches | Add deletion and force-push protection for main, dev, resume-fit and resume-tailoring/*.
 - [ ] Configure feature cleanup | Enable automatic deletion only after persistent-branch protection is verified.
@@ -176,6 +177,7 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
+| 80d22666c2e41fb3006f021acfab0a26c1fd2ec8 | Branch cleanup and automatic post-merge deletion | Capture original branch-cleanup request | Creates the canonical task record from the initial repository-cleanup request and acceptance criteria. |
 | ec47424e726facea3a29923b314b9d85cb703808 | Branch cleanup and automatic post-merge deletion | Refresh branch and PR inventory | The initial request/plan commit used a non-canonical subject; preserve it and map it to the inventory review task. |
 
 
