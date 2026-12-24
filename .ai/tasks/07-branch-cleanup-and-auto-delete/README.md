@@ -294,6 +294,8 @@ The repository currently has many non-resume branches, including branches contai
 - [x] Restore Task 05 recovery history | Preserve the original PR #62 task plan and recovery outcome in canonical Task 07.
 - [x] Record stable Harness compatibility dependency | Capture stable release 1.14.0 requirement before pinning the archive branch.
 - [x] Refresh stable Harness pin for branch archive | Pin stable Harness 1.14.0 with pre-task-tree compatibility.
+- [ ] Record reusable workflow pin mismatch | Capture the pre-fix Harness workflow reference still used by consumer CI.
+- [ ] Refresh Harness reusable workflow pin | Point consumer CI at stable Harness 1.14.0 commit 435edc8.
 - [ ] Retire superseded branches | Extend the guarded cleanup manifest only after positive preservation evidence; keep it fail-closed.
 - [ ] Complete open task-history PRs | Merge or close #62 only after its exact-head validation and review.
 - [ ] Protect permanent resume refs | Add deletion/force-push protection for resume-fit and resume/*.
