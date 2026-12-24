@@ -260,7 +260,7 @@ The repository currently has many non-resume branches, including branches contai
 
 ### Desired end state
 
-- Permanent: `main`, `dev`, `resume-fit`, and active/persistent `resume/*` branches.
+- Permanent: `main`, `dev` and active/persistent `resume-tailoring/*` branches.
 - Temporary: a branch may exist while its focused PR is open; it should be deleted automatically after merge.
 - No permanent `task/*`, `backlog/*`, `general-resume-*`, `branch-cleanup-*`, `layout-*`, or `release-*` refs.
 - Preserve useful work and task history in the appropriate permanent branch or resume branch before deleting its source ref.
@@ -282,13 +282,13 @@ The repository currently has many non-resume branches, including branches contai
 
 ### Acceptance criteria
 
-- Final refs are exactly `main`, `dev`, `resume-fit`, active `resume/*` branches, and temporary branches belonging to currently open PRs.
+- Final refs are exactly `main`, `dev`, active `resume-tailoring/*` branches, and temporary branches belonging to currently open PRs.
 - Every non-resume branch is either merged/transferred, demonstrably superseded with evidence, or explicitly unresolved with a reason; no unique work is lost.
 - Every task/backlog record and original task-to-commit mapping is preserved on dev.
 - All non-resume branches with no active PR are deleted after preservation.
 - Open PR #62 is completed or explicitly closed after its useful task-history changes are merged; its source branch must not be removed while the PR is active.
 - The final branch list is fetched again from GitHub and compared with the expected allowlist.
-- Branch deletion protections cover main, dev, resume-fit and resume/*; automatic post-merge deletion remains enabled for temporary PR heads.
+- Branch deletion protections cover main, dev and resume-tailoring/*; automatic post-merge deletion remains enabled for temporary PR heads.
 
 ### Ordered subtasks
 
@@ -303,7 +303,7 @@ The repository currently has many non-resume branches, including branches contai
 - [x] Refresh Harness reusable workflow pin | Point consumer CI at stable Harness 1.14.0 commit 435edc8.
 - [ ] Retire superseded branches | Extend the guarded cleanup manifest only after positive preservation evidence; keep it fail-closed.
 - [x] Complete open task-history PRs | Merge or close #62 only after its exact-head validation and review.
-- [ ] Protect permanent resume refs | Add deletion/force-push protection for resume-fit and resume/*.
+- [ ] Protect permanent resume refs | Add deletion/force-push protection for main, dev and resume-tailoring/*.
 - [ ] Verify exact final branch set | Confirm only main/dev/resume refs plus active PR heads remain.
 
 
@@ -355,7 +355,7 @@ Original request (2026-12-24):
 - [x] Record branch policy correction | Preserve the exact request and define the tailoring-only branch policy.
 - [ ] Remove non-current branch exemptions | Restrict cleanup protection to main, dev and resume-tailoring/*.
 - [x] Test tailoring-only protection | Verify only main, dev and resume-tailoring/* are protected.
-- [ ] Align branch lifecycle guidance | Remove resume-fit and resume/* from active persistent-branch instructions.
+- [x] Align branch lifecycle guidance | Remove resume-fit and resume/* from active persistent-branch instructions.
 - [ ] Update inventory and PR summary | Report the current persistent set without deleting unique refs.
 - [ ] Validate cleanup policy | Run the cleanup tests and exact-head consumer CI.
 - [ ] Record owner decision boundary | Keep destructive deletion or active-branch renaming outside this PR.
