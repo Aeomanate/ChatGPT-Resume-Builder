@@ -75,10 +75,18 @@ See [the source-fidelity review](artefacts/original-source-comparison.md) for th
 - [x] Reconcile bullet typography commit mapping | Add an exact SHA mapping for the list-formatting commit without rewriting its history.
 - [x] Reconcile remaining historical commit mappings | Map the remaining PR #33 commits to their exact Task 08 subtasks without rewriting history.
 
+- [x] Record historical row-occupancy implementation commits | Preserve the ownership of earlier row-occupancy commits for audit history only; this does not restore occupancy-based acceptance criteria.
+
 ## Historical commit mappings
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
+| 8bb683ded1f9e9de0178b20ab7552afc91d25ac0 | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Follow-up correction to the earlier strict layout validator signature; provenance only. This mapping records history and does not authorize restoring the removed occupancy gate. |
+| 31ccfe527c0ba1be9aaebdce48694b268e2c3c2f | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Corrected the earlier strict layout validator signature; provenance only. This mapping records history and does not authorize restoring the removed occupancy gate. |
+| 865b914444357763820cd1e462121ad6b6d1df4f | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Repeated implementation commit from the earlier row-occupancy work; provenance only. This mapping records history and does not authorize restoring the removed occupancy gate. |
+| b8cfee7a3fb2d1167636426afc189c940cf50d10 | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Repeated implementation commit from the earlier row-occupancy work; provenance only. This mapping records history and does not authorize restoring the removed occupancy gate. |
+| 0d1aee0428415f4e50db89a7df8d3ab9c5f3c81b | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Repeated implementation commit from the earlier row-occupancy work; provenance only. This mapping records history and does not authorize restoring the removed occupancy gate. |
+| aa55cc0accaef4b698879119351f092057ee201e | Add final resume artifact quality review | Record historical row-occupancy implementation commits | First implementation commit for the earlier row-occupancy validator; provenance only. This mapping records history and does not authorize restoring the removed occupancy gate. |
 | 8d88f9b278d586819e74a62261ef7f0a267d928c | Add final resume artifact quality review | Fix keyword coverage link | Corrects the canonical keyword-coverage anchor to the published development policy. |
 | 7641514db47edbdc2e2efc3fc09c4b5d908019ad | Add final resume artifact quality review | Preserve baseline evidence | Restores source-fidelity acceptance evidence and records the link correction in Task 08. |
 | ed9551e4b05b074210a30df56421a2c266f66440 | Add final resume artifact quality review | Restore three-paragraph summary policy | The commit subject references this subtask, while its own task tree still contains only the neutral-summary label. Preserve both historical labels and the original commit unchanged. |
