@@ -128,6 +128,14 @@ Substantial
 |---|---|---|---|
 | 0dd938487e160d3da4e9abb7f8e507ba9de90680 | Development release batching | Record user-requested Harness 1.12.0 pin refresh | The task capture was committed with a non-canonical subject label; preserve the commit and identify its exact request-capture subtask. |
 | f37139fad2bb2173ca8be6819acdd7d5050e51e1 | Development release batching | Refresh Harness stable pin | The gitlink update was committed with a non-canonical subject label; preserve the commit and identify its exact pin-refresh subtask. |
+| 00845686e33e0098e005f249276d3066b562faeb | Development release batching | Record merged-PR-only release table validation | Task capture for PR #56; the request and plan were recorded before implementation. |
+| 7f6b69bc9107ff42bc35ef992190b559149f4652 | Development release batching | Add merged-PR release table checker | Introduces the standalone checker for merged PR-number validation. |
+| 2e52ae3d815c9fcb3a23d6dbd3b6da0ba0864a04 | Development release batching | Test merged-PR release table validation | Adds offline regression tests for merge status and editorial summaries. |
+| 8f792f6818c46c9734839eb980bef5c01ae58fcf | Development release batching | Accept plain PR numbers in release table | Extends accepted PR-number cell syntax without adding description checks. |
+| ce62e1ead11347b3f442166428550c0b064b3b25 | Development release batching | Validate merged PR numbers before publishing release notes | Integrates the check into the main-only publisher. |
+| ecef061840d2482234a63dfe94c7d4d80693e500 | Development release batching | Support linked and plain PR number cells | Repairs parser handling for both linked and plain PR-number cells. |
+| 9328067e3a22230f0cd0843b72848801d7b3f0d4 | Development release batching | Run release table checker tests in consumer CI | Runs the new offline checker tests in the existing CI utility-test job. |
+| c66182bc4b7ea586500443b5c50b6b745630ab9a | Development release batching | Clarify that release summaries are unrestricted | Aligns the task record with the user's clarification that summary text is unrestricted. |
 
 
 ### Reusable workflow revision alignment
@@ -267,6 +275,7 @@ The main-only publisher extracts the first Markdown table from the merged dev-to
 - [ ] Integrate checker into main-only publisher | Fail before release creation when a listed PR is not merged.
 - [ ] Validate with representative release-table fixtures and CI | Confirm summaries can differ from source PR titles.
 - [ ] Record exact implementation and validation evidence | Preserve task-to-commit traceability.
+- [x] Record exact commit mappings for PR #56 | Map the authored request, implementation and repair commits without rewriting them.
 
 ### Design decision
 
