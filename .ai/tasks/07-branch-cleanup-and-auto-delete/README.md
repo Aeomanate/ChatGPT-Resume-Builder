@@ -47,7 +47,7 @@ See [the 2026-12-24 branch inventory](artefacts/branch-inventory-2026-12-24.md).
 
 - [x] Plan guarded one-time cleanup workflow | Record exact-ref, reachability, open-PR and protected-pattern checks.
 - [x] Review stale Harness pin branches | Confirm four branches only change .harness and their pins are ancestors of the current pin.
-- [ ] Implement guarded one-time cleanup workflow | Delete only the exact manifest refs after live safety checks.
+- [x] Implement guarded one-time cleanup workflow | Delete only the exact manifest refs after live safety checks.
 - [ ] Verify cleanup workflow output | Confirm approved refs are removed and persistent/unique refs remain.
 - [ ] Verify branch deletion workflow | Confirm approved refs are removed and protected/unique refs remain.
 
@@ -99,7 +99,7 @@ Original request (2026-12-24):
 - [x] Classify branches by reachability and purpose | Separate safe integrated refs from unique or protected work.
 - [ ] Delete verified dead branches | Delete only inactive refs fully represented in main/dev.
 - [ ] Verify final branch inventory | Re-fetch refs and confirm protected/active branches remain.
-- [ ] Review cleanup automation | Identify a safe repeatable cleanup script or settings change without deleting persistent branches.
+- [x] Review cleanup automation | Identify a safe repeatable cleanup script or settings change without deleting persistent branches.
 
 ## Current execution findings
 
@@ -108,3 +108,12 @@ Original request (2026-12-24):
 - No open PRs were present during the 2026-12-24 inventory.
 - The connected GitHub interface exposes branch listing/comparison and ref updates, but no branch deletion action. The plan is to use a one-time, manifest-limited workflow on the next approved `dev` push; it will recheck exact heads, open PRs, reachability and protected names before deleting.
 - No branch has been deleted yet.
+
+### Guarded cleanup implementation
+
+- Main-to-dev synchronization PR [#45](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/45) merged as `4f6ef6c07a2477bd609b45c951f9bcd1587d2c9a` after full consumer CI and Windows package inspection passed.
+- Added a one-time cleanup workflow triggered only by a `dev` push that changes the exact approved manifest; there is no manual dispatch.
+- The manifest contains 15 branches already reachable from `dev` and four obsolete Harness-pin branches whose only target diff is `.harness`; all four old pins were verified as ancestors of the current stable Harness pin.
+- The runner preflights every candidate before deleting any: exact branch head, no open PR, protected branch patterns, integrated ancestry or the stricter superseded-pin proof. It rechecks head and open PR immediately before each deletion.
+- Added Node built-in tests for integrated refs, changed heads, open PRs, unmerged work, protected branches, superseded pins, idempotent missing refs, duplicate manifest entries and event restrictions.
+- Branch deletion executes only after this PR is reviewed and merged into `dev`; no refs have been deleted yet.

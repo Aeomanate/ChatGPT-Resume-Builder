@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "observed_main_sha": "22d268adf851f03d6175f385893753f570900194",
+  "observed_dev_sha": "b7c139bc43e81dfedccf8541be06b0b332a5f8fe",
+  "harness_repository": "Aeomanate/Harness-for-free-ChatGPT",
+  "current_harness_sha": "141dd06f51d374377086e6ef2e4e0bc8e29f18d5",
+  "branches": [
+    {
+      "name": "automation/bump-harness-1-2",
+      "sha": "b1c85c622fb865ddfa3a5b4fafdf0fb54664b816",
+      "kind": "integrated"
+    },
+    {
+      "name": "automation/bump-harness-1-3",
+      "sha": "5bab562f9c6e8445764bb1e52588cd67e203157d",
+      "kind": "integrated"
+    },
+    {
+      "name": "baseline-enrichment",
+      "sha": "164d24479562fced476d9e57f60ed2de812a4088",
+      "kind": "integrated"
+    },
+    {
+      "name": "dev-release-policy",
+      "sha": "f01da99282fc0f31792b3dc16ae2948b91d583b6",
+      "kind": "integrated"
+    },
+    {
+      "name": "general-resume-final",
+      "sha": "64cccb4dafe54fd6c4feac2c2720918cce322e75",
+      "kind": "integrated"
+    },
+    {
+      "name": "general-resume-publishing",
+      "sha": "0d1f09d181302f4de8647f43978adfbede4aed1e",
+      "kind": "integrated"
+    },
+    {
+      "name": "harness/consumer-integration-20261216",
+      "sha": "502ff8171165f58647d5ed282b43898ad4b566c7",
+      "kind": "integrated"
+    },
+    {
+      "name": "harness/integration-date-policy",
+      "sha": "e5f55043f94e458b39ddb558ed2db7c04781e553",
+      "kind": "integrated"
+    },
+    {
+      "name": "harness-bump-fix",
+      "sha": "17bf6ec3e2b4a9262848b5d4812f0e367be4660f",
+      "kind": "integrated"
+    },
+    {
+      "name": "pr-stack-policy",
+      "sha": "ccea2b3ed6638fc9e5234bcbd0bd4c678d1ee5f3",
+      "kind": "integrated"
+    },
+    {
+      "name": "release-task-records",
+      "sha": "9243acb10bba883a9d62f67917db7aef3aefc867",
+      "kind": "integrated"
+    },
+    {
+      "name": "resume-artifact-quality-review",
+      "sha": "b6091c6b68596ca7dbedbd29f7db9a9baf4d639a",
+      "kind": "integrated"
+    },
+    {
+      "name": "resume-summary-guidance",
+      "sha": "66074246ad208af387d5830a329fc3d1ba03b9c7",
+      "kind": "integrated"
+    },
+    {
+      "name": "summary-policy-dev",
+      "sha": "2fcc4151b128a0de8a6deb310425bf3219d27efb",
+      "kind": "integrated"
+    },
+    {
+      "name": "strict-commit-validation",
+      "sha": "70d735fdae4db4e88ac0d96b42e0539217503cf1",
+      "kind": "integrated"
+    },
+    {
+      "name": "automation/bump-harness",
+      "sha": "3714b10b3c05318b9a3e25a86ec0e75f25599684",
+      "kind": "superseded-harness-pin",
+      "expected_harness_sha": "1974d3477733cd3f7e4c5cac813e5b676761b1ad"
+    },
+    {
+      "name": "automation/bump-harness-1-4",
+      "sha": "a22a153a752296815d100a336387061741dc2d66",
+      "kind": "superseded-harness-pin",
+      "expected_harness_sha": "14637c9871b1c8b66a225bf6ea73c335c7ad9b32"
+    },
+    {
+      "name": "automation/bump-harness-1-9-4-dev",
+      "sha": "0f859cc2188d3def0d1cfa3c781ec4b29214a089",
+      "kind": "superseded-harness-pin",
+      "expected_harness_sha": "568f498255428c55a5988e0acb4ca7124af2e269"
+    },
+    {
+      "name": "automation/bump-harness-1-10-0",
+      "sha": "56379faa35f12d147a7cc58328053cfd310e13c5",
+      "kind": "superseded-harness-pin",
+      "expected_harness_sha": "b2e59b6f90dd3e7d961f2b82ee4fbb60ce18348d"
+    }
+  ]
+}

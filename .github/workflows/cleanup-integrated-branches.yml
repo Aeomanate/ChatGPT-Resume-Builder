@@ -1,0 +1,37 @@
+name: Cleanup approved integrated branches
+
+on:
+  push:
+    branches: ["dev"]
+    paths:
+      - ".github/branch-cleanup/approved.json"
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  cleanup:
+    name: Delete only approved, verified dead branches
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - name: Checkout exact dev revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Revalidate and delete approved refs
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const manifest = JSON.parse(fs.readFileSync('.github/branch-cleanup/approved.json', 'utf8'));
+            const cleanup = require(path.join(process.env.GITHUB_WORKSPACE, '.github/scripts/cleanup-integrated-branches.js'));
+            await cleanup.cleanupIntegratedBranches({ github, context, core, manifest });
