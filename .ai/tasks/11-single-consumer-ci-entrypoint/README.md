@@ -15,7 +15,7 @@ Substantial
 - The consumer has one CI entrypoint: `.github/workflows/ci.yml`.
 - That caller invokes Harness reusable CI exactly once for fast and full validation.
 - Target Linux tests, DOCX/PDF generation and artifact output run through the Harness full adapter and artifact handoff.
-- The Windows-specific build is a job in the same `ci.yml`, gated to non-draft PR validation.
+- The Windows-specific build is a job in the same `ci.yml`; a lightweight Ubuntu classifier gates non-draft PRs by changed paths and fails closed.
 - Do not create a second consumer CI workflow or manually dispatch Actions.
 - Skip the caller's pin-freshness check on branch pushes already covered by an open PR; the PR event owns validation for that revision.
 - Keep `publish-general-resume.yml` separate because it is a release publisher, not CI.
@@ -29,7 +29,7 @@ Substantial
 - Fast target checks run through Harness on branch pushes and draft PRs.
 - Full Linux tests/build/PDF conversion run through the Harness full adapter on non-draft PRs.
 - Harness uploads DOCX/PDF artifacts after full target checks.
-- The Windows build runs as a job in the same `ci.yml` for non-draft PRs.
+- The Windows build runs for non-draft PRs that touch `AeoCurResumeBuilder/**` or `.github/workflows/ci.yml`; unrelated changes skip only the Windows runner.
 - `.github/workflows/resume-builder.yml` is removed only after its checks have moved.
 - Agent instructions identify `.github/workflows/ci.yml` as the sole CI entrypoint and never ask to dispatch workflows manually.
 - The main-only publishing workflow remains separate.
@@ -51,6 +51,77 @@ Substantial
 - [x] Verify isolated full CI | PR #51 candidate passed with anonymous image pull, network-disabled execution, PDF rendering, embedded fonts and DOCX/PDF artifacts.
 - [x] Verify CI behavior | Validate fast/full routing and artifact outputs on a real runner.
 - [x] Avoid duplicate pin checks | Skip caller pin freshness when an open PR owns branch validation.
+
+### Follow-up — path-aware Windows build gating
+
+**Continuation authorization:** The user said “Continue” after the handoff recommended path-aware Windows build gating as the next task. This authorizes implementing that recommendation; it is not a new quoted product requirement.
+
+**Observed problem:** The current `windows-build` job runs for every non-draft pull request, including changes limited to task records, documentation or CI-independent metadata.
+
+**Scope:** Keep the single CI entrypoint and existing Harness fast/full validation unchanged. Add a lightweight Ubuntu path-classification job that decides whether the Windows runner is needed.
+
+**Constraints:**
+- Do not add a second CI workflow or manually dispatch Actions.
+- Do not use workflow-level path filters; they would skip the Harness checks for documentation-only PRs.
+- Use the GitHub Connector API to enumerate all changed PR files, including pagination and rename source paths.
+- Fail closed: if the file list cannot be read or classified, do not silently skip the Windows build.
+- Run Windows validation for every change under `AeoCurResumeBuilder/` and for changes to `.github/workflows/ci.yml`; the latter exercises the gate itself.
+- Leave push behavior, Harness reusable CI, Linux target checks, publishing and branch cleanup unchanged.
+
+#### Acceptance criteria
+
+- Non-draft PRs always retain the existing Harness validation, regardless of changed paths.
+- A small Ubuntu job classifies changed PR paths without allocating a Windows runner.
+- The Windows build runs when any changed path is under `AeoCurResumeBuilder/` or is `.github/workflows/ci.yml`.
+- Task-only, documentation-only and unrelated repository changes skip only the Windows job.
+- Renames are classified using both current and previous paths.
+- API errors, missing PR context or malformed file data fail closed and produce an actionable log.
+- A file list at GitHub's 3,000-file API cap fails closed because the result may be truncated.
+- Unit tests cover build-input paths, workflow changes, unrelated docs, renames, empty lists and malformed inputs.
+- The Windows job skips only when classification succeeds and the output is explicitly `false`; missing or unexpected outputs run Windows as a fail-closed fallback.
+- Exact-head ready-for-review CI proves both a skip case and a required-build case, without weakening other CI gates.
+
+#### Ordered subtasks
+
+- [x] Record path-aware Windows gating plan | Capture scope, dependencies and acceptance criteria before implementation.
+- [x] Implement reusable Windows path classifier | Classify changed paths and fail closed on invalid input.
+- [x] Add classifier regression tests | Cover build paths, workflow paths, docs, renames and malformed inputs.
+- [x] Gate the Windows runner | Add the Ubuntu classifier dependency to the existing CI entrypoint.
+- [x] Validate both routing outcomes | Prove Windows skip and run cases while Harness checks remain enabled.
+- [x] Record PR file-list limit handling | Capture the GitHub API truncation limit and safe fallback.
+- [x] Review CI resource impact | Confirm unrelated PRs avoid Windows runner allocation and record any further workflow improvements.
+- [x] Record missing-output fail-closed rule | Require an explicit false output before skipping Windows validation.
+- [x] Fail closed on missing classifier output | Run Windows unless the classifier explicitly returns false.
+- [x] Record implementation PR allocation | Link PR #52 and its exact branch/head.
+
+
+#### Implementation result
+
+- Added `.github/scripts/windows-build-scope.js` and nine Node built-in regression tests.
+- The classifier examines every changed PR path and both sides of renames. It requires Windows validation for `AeoCurResumeBuilder/**` and `.github/workflows/ci.yml`.
+- The Ubuntu gate fetches all changed PR files through the paginated GitHub API and runs the regression tests.
+- The classifier rejects responses containing 3,000 or more entries because GitHub's endpoint may have truncated the list; the fail-closed Windows fallback still runs.
+- If classification fails, the gate fails and the Windows job runs as a fail-closed fallback; the overall workflow remains failed until the classifier issue is fixed.
+- The Windows job now skips only for an explicit `false` output; a successful classifier with a missing/unexpected output also runs the build. A regression test guards this condition.
+- The implementation commit's task label was appended after review exposed the missing-output edge case; the exact label now maps that existing commit without rewriting history.
+- Local test result: 9 passed, 0 failed. Ready-for-review routing and full target validation passed; see the exact-head run below.
+
+
+#### Exact-head ready-for-review validation
+
+- Ready-for-review CI [run 51566474065](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51566474065) passed all jobs.
+- Follow-up exact-head CI [run 51566756652](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51566756652) also passed all jobs after the validation result was recorded.
+- The path classifier enumerated all four PR files and returned `required=true` because `.github/workflows/ci.yml` changed.
+- All nine classifier tests passed, including the task/documentation-only false result, the explicit-false job condition and the 3,000-file fail-closed case.
+- Windows build and generated DOCX ZIP integrity inspection passed.
+- Harness workflow validation, baseline checks, full repetition inventory and isolated target checks passed; artifact preservation completed.
+- A separate live documentation-only PR was not created merely to observe a skipped Windows runner. The skip branch is covered by the exact-head Node test suite and the job consumes that classifier output directly.
+- Final exact-head CI [run 51567434455](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51567434455) passed all jobs after the missing-output fallback correction; the classifier selected Windows validation and both the Windows build and DOCX package inspection passed.
+- Expected resource effect: non-draft PRs without resume-generator or CI-entrypoint changes no longer allocate `windows-latest`; the Ubuntu classifier remains inexpensive and preserves all Harness gates.
+
+#### PR allocation
+
+- [PR #52](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/52) targets `dev`; implementation is recorded in the exact PR head.
 
 ## Runtime image evidence
 

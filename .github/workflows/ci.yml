@@ -95,12 +95,66 @@ jobs:
           persist-credentials: false
       - name: Run branch cleanup safety tests
         run: node --test .github/scripts/cleanup-integrated-branches.test.js
-  windows-build:
-    name: Windows resume build
+  windows-build-scope:
+    name: Detect Windows build changes
     if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      required: ${{ steps.scope.outputs.required }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Test Windows build path classifier
+        run: node --test .github/scripts/windows-build-scope.test.js
+      - name: Classify changed pull-request paths
+        id: scope
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const { classifyChangedFiles } = require(
+              `${process.env.GITHUB_WORKSPACE}/.github/scripts/windows-build-scope.js`
+            );
+            const pullNumber = context.payload.pull_request && context.payload.pull_request.number;
+            if (!Number.isInteger(pullNumber)) {
+              throw new Error('[windows-build-scope] missing pull-request number; refusing to skip Windows validation');
+            }
+            const changedFiles = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pullNumber,
+              per_page: 100,
+            });
+            const result = classifyChangedFiles(changedFiles);
+            core.info(
+              `[windows-build-scope] PR #${pullNumber}: inspected=${result.inspectedPaths.length}, required=${result.required}, matching=${result.matchingPaths.join(', ') || 'none'}`
+            );
+            core.setOutput('required', result.required ? 'true' : 'false');
+
+  windows-build:
+    name: Windows resume build
+    needs: windows-build-scope
+    if: >-
+      always() &&
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.draft == false &&
+      (needs.windows-build-scope.result != 'success' ||
+       needs.windows-build-scope.outputs.required != 'false')
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Explain fail-closed fallback
+        if: needs.windows-build-scope.result != 'success'
+        run: echo "::warning::Windows path classification failed; running the build as a fail-closed fallback."
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
