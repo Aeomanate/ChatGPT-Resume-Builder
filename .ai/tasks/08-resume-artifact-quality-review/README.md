@@ -36,6 +36,8 @@ Substantial
 
 ## Subtasks
 
+- [x] Record historical resume-artifact link commits | Preserve exact ownership of earlier commits for audit history only; this does not restore previous resume content, layout rules or generator behavior.
+
 - [x] Add final artifact QA gate | Require DOCX/PDF inspection before delivery.
 - [x] Align generated-document policy | Keep the user review gate explicit.
 - [x] Validate workflow ownership | Keep content policy in the standard and procedure in the workflow.
@@ -109,3 +111,5 @@ See [the source-fidelity review](artefacts/original-source-comparison.md) for th
 ## Pull-request allocation
 
 - This task: final DOCX/PDF quality gate, source fidelity and baseline document policy.
+| 43ff4d6427da5dad3f4730b359fb66e748b28521 | Add final resume artifact quality review | Record historical resume-artifact link commits | Fixed the vacancy keyword link to the published policy in the earlier artifact review; provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| 467a608be559d17bf51d01bbbcc9dc036e762fb0 | Add final resume artifact quality review | Record historical resume-artifact link commits | Followed up the vacancy keyword link to the released policy in the earlier artifact review; provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
