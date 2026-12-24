@@ -396,7 +396,7 @@ Original request (2026-12-24):
 
 - [ ] Record clean-repository follow-up | Capture this request, scope and safe merge/deletion boundaries.
 - [x] Map legacy archive commits | Restore original task ownership for the spacing, relevance-first tailoring and branch-policy commits.
-- [ ] Restore automatic commit validation | The automatic policy was tested; a post-integration legacy placeholder commit still fails before its SHA mapping can be considered.
+- [x] Restore automatic commit validation | PR #64 is merged; its historical commits are now in dev, so future PRs use the default automatic policy.
 - [x] Validate and merge cleanup PR | Exact-head consumer CI passed; PR #64 merged as 46dcfc439817f562b316b886e6ca492cb3e6072a.
 - [x] Record archive-only warning exception options | Record the exact failure and compare the narrow safe dispositions.
 - [x] Record archive-only warning exception | Preserve the exact legacy task label used by the comparison-record commit.
@@ -436,7 +436,7 @@ Original request (2026-12-24):
 | Branch | Head | Status |
 |---|---|---|
 | `main` | `d997f7f627e1edd383e72a01960805d3b27bd8fa` | Protected release branch |
-| `dev` | `46dcfc439817f562b316b886e6ca492cb3e6072a` | Protected integration branch |
+| `dev` | `ceb8e8d5d8183217bd682d0d65b6c0375f4f9505` | Protected integration branch |
 | `resume-fit` | `467a608be559d17bf51d01bbbcc9dc036e762fb0` | 133 commits ahead; unique historical vacancy work; no open PR; do not use for new work |
 | `resume/globallogic-python-ai-irc310427` | `d77df270b4e5a405e708d1c3f7a2475354998eec` | 4 commits ahead; no open PR; legacy name awaiting approved domain tag and rename |
 
@@ -466,6 +466,13 @@ The archive PR #64 is merged and its guarded cleanup workflow succeeded. The PR-
 
 ### Ordered subtasks
 
-- [ ] Record archive-warning removal follow-up | Capture the requirement to remove the temporary exception after PR #64 merges.
-- [ ] Remove archive-only commit-warning override after PR #64 merge | Restore default automatic commit validation now that the archive PR is complete.
+- [x] Record archive-warning removal follow-up | Capture the requirement to remove the temporary exception after PR #64 merges.
+- [x] Remove archive-only commit-warning override after PR #64 merge | Restore default automatic commit validation now that the archive PR is complete.
 - [ ] Verify default commit validation | Confirm the new PR passes under automatic mode and no PR-specific exception remains.
+
+
+### Final report publication
+
+- PR #65 merged as `ceb8e8d5d8183217bd682d0d65b6c0375f4f9505`; its temporary report branch was automatically deleted.
+- The branch inventory remains exactly four refs: `main`, `dev`, `resume-fit` and `resume/globallogic-python-ai-irc310427`.
+- Resume Builder has no open PRs after PR #65.

@@ -102,7 +102,7 @@ The inventory above is a dated evidence snapshot. The current persistent branch 
 
 - Repository: `Aeomanate/ChatGPT-Resume-Builder`
 - `main`: `d997f7f627e1edd383e72a01960805d3b27bd8fa`
-- `dev`: `46dcfc439817f562b316b886e6ca492cb3e6072a`
+- `dev`: `ceb8e8d5d8183217bd682d0d65b6c0375f4f9505`
 - Branch refs after cleanup: 4 (main, dev and two legacy vacancy refs).
 - Open PRs: 0.
 - `main...dev`: dev is 17 commits ahead and 0 behind; main is an ancestor of dev.
@@ -161,3 +161,5 @@ The inventory above is a dated evidence snapshot. The current persistent branch 
 - The approved persistent pattern for future vacancies is `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
 - The domain catalogue has no approved tags yet; no tag was invented.
 - `MainProtect` currently protects main/dev only. Owner action is still required to protect `resume-tailoring/*` against deletion and force-push.
+
+- PR #65 merged the final inventory report as `ceb8e8d5d8183217bd682d0d65b6c0375f4f9505`; it did not change the four-branch inventory.
