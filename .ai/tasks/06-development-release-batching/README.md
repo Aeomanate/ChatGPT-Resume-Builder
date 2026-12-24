@@ -255,7 +255,7 @@ The main-only publisher extracts the first Markdown table from the merged dev-to
 - Every non-header data row with a PR reference is checked for a valid PR number and merged state.
 - A PR that is open, closed without merge, missing, malformed or inaccessible is rejected.
 - A merged PR with any non-empty human-written summary is accepted, even when it differs from the PR title/body.
-- Empty descriptions and malformed table rows are rejected as structural errors only.
+- The description cell is not compared with source PR metadata; its wording is entirely editorial.
 - Tests cover merged PR with rewritten summary, open PR, closed-unmerged PR, missing PR, malformed number and GitHub lookup failure.
 - Publisher runs this validation before release-note extraction/publication; existing PDF build and release behavior remains unchanged.
 - No commit history is rewritten.
