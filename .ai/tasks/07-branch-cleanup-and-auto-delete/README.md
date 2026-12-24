@@ -21,7 +21,7 @@ Substantial
 
 ## Current inventory
 
-See [the 2026-12-17 branch inventory](artefacts/branch-inventory-2026-12-17.md). It records 42 branches, the persistent and active-PR exceptions, 15 behind-only candidates and 22 branches with unique commits requiring review.
+See [the 2026-12-24 branch inventory](artefacts/branch-inventory-2026-12-24.md). It records 44 refs, 19 safely classifiable cleanup candidates, 20 branches with unique unmerged content, and the persistent/active exceptions.
 
 ## Acceptance criteria
 
@@ -42,6 +42,13 @@ See [the 2026-12-17 branch inventory](artefacts/branch-inventory-2026-12-17.md).
 - [ ] Protect persistent branches | Add deletion and force-push protection for main, dev, resume-fit and resume-tailoring/*.
 - [ ] Configure feature cleanup | Enable automatic deletion only after persistent-branch protection is verified.
 - [ ] Verify final branch inventory | Confirm only permanent and active-PR branches remain.
+
+### Follow-up plan — guarded cleanup execution
+
+- [ ] Plan guarded one-time cleanup workflow | Record exact-ref, reachability, open-PR and protected-pattern checks.
+- [ ] Verify branch deletion workflow | Confirm approved refs are removed and protected/unique refs remain.
+
+**Execution dependency:** consumer `main` is at `22d268adf851f03d6175f385893753f570900194` and `dev` is at `b7c139bc43e81dfedccf8541be06b0b332a5f8fe`; the refs have diverged (main has 2 commits not in dev; dev has 3 commits not in main). Merge the main-to-dev synchronization PR before merging this feature PR.
 
 ## Scope boundary
 
@@ -81,8 +88,16 @@ Original request (2026-12-24):
 ### Ordered subtasks
 
 - [ ] Record dead-branch cleanup request | Preserve this request and define safe deletion criteria.
-- [ ] Refresh current branch inventory | Compare every branch with main/dev and active PRs.
-- [ ] Classify branches by reachability and purpose | Separate safe integrated refs from unique or protected work.
+- [x] Refresh current branch inventory | Compare every branch with main/dev and active PRs.
+- [x] Classify branches by reachability and purpose | Separate safe integrated refs from unique or protected work.
 - [ ] Delete verified dead branches | Delete only inactive refs fully represented in main/dev.
 - [ ] Verify final branch inventory | Re-fetch refs and confirm protected/active branches remain.
 - [ ] Review cleanup automation | Identify a safe repeatable cleanup script or settings change without deleting persistent branches.
+
+## Current execution findings
+
+- Repository setting `delete_branch_on_merge` is already `true`; ordinary merged PR head branches are automatically deleted.
+- Ruleset `MainProtect` protects the default branch and `dev` against deletion and non-fast-forward updates. It does not include `resume-fit` or `resume-tailoring/*`; persistent-branch deletion protection remains outstanding.
+- No open PRs were present during the 2026-12-24 inventory.
+- The connected GitHub interface exposes branch listing/comparison and ref updates, but no branch deletion action. The plan is to use a one-time, manifest-limited workflow on the next approved `dev` push; it will recheck exact heads, open PRs, reachability and protected names before deleting.
+- No branch has been deleted yet.
