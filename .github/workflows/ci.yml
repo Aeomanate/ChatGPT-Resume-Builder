@@ -75,7 +75,7 @@ jobs:
           echo "[harness-pin] latest release pin verified"
 
   harness:
-    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@141dd06f51d374377086e6ef2e4e0bc8e29f18d5
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@c4457c1cccee15c17b9fe28d2e9086e0f09f8944
     with:
       harness-dir: .harness
       target-container-image: ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:bb9c30878f56c09b8a66547de2d3affead3a6d7f4b514470eb801ae3b2655c08
