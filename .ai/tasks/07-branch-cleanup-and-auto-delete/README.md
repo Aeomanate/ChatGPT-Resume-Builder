@@ -294,8 +294,8 @@ The repository currently has many non-resume branches, including branches contai
 - [x] Restore Task 05 recovery history | Preserve the original PR #62 task plan and recovery outcome in canonical Task 07.
 - [x] Record stable Harness compatibility dependency | Capture stable release 1.14.0 requirement before pinning the archive branch.
 - [x] Refresh stable Harness pin for branch archive | Pin stable Harness 1.14.0 with pre-task-tree compatibility.
-- [ ] Record reusable workflow pin mismatch | Capture the pre-fix Harness workflow reference still used by consumer CI.
-- [ ] Refresh Harness reusable workflow pin | Point consumer CI at stable Harness 1.14.0 commit 435edc8.
+- [x] Record reusable workflow pin mismatch | Capture the pre-fix Harness workflow reference still used by consumer CI.
+- [x] Refresh Harness reusable workflow pin | Point consumer CI at stable Harness 1.14.0 commit 435edc8.
 - [ ] Retire superseded branches | Extend the guarded cleanup manifest only after positive preservation evidence; keep it fail-closed.
 - [ ] Complete open task-history PRs | Merge or close #62 only after its exact-head validation and review.
 - [ ] Protect permanent resume refs | Add deletion/force-push protection for resume-fit and resume/*.
@@ -318,3 +318,6 @@ The repository currently has many non-resume branches, including branches contai
 - Stable promotion PR #103 merged to main as `435edc8a064b09ab10b68047cf271f98327246ee`; stable [Harness 1.14.0](https://github.com/Aeomanate/Harness-for-free-ChatGPT/releases/tag/1.14.0) was published successfully by run [51596417394](https://github.com/Aeomanate/Harness-for-free-ChatGPT/actions/runs/51596417394).
 - Main-to-dev synchronization PR #104 merged as `3961e5426e38778bb24c14b2961f859b4a40503f`; exact-head CI [run 51596674427](https://github.com/Aeomanate/Harness-for-free-ChatGPT/actions/runs/51596674427) and version validation [run 51596674550](https://github.com/Aeomanate/Harness-for-free-ChatGPT/actions/runs/51596674550) passed.
 - Updated the archive branch's `.harness` gitlink to the exact stable 1.14.0 target commit `435edc8a064b09ab10b68047cf271f98327246ee`; no Harness development or untagged pin is used.
+
+
+- Consumer CI reusable workflow now uses `Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@435edc8a064b09ab10b68047cf271f98327246ee`, matching the stable `.harness` submodule pin for Harness 1.14.0.
