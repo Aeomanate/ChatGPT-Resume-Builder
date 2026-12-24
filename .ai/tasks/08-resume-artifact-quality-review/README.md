@@ -85,6 +85,7 @@ See [the source-fidelity review](artefacts/original-source-comparison.md) for th
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
+| c0b598a33313f6022371586c7f3261f9df32d894 | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Adds exact mappings for additional historical row-occupancy commits; provenance only. This mapping does not restore previous behavior. |
 | fdcdb918e3738e3680799ed973d28024d6ebb8cc | Add final resume artifact quality review | Record historical MedTech resume-content commits | Earlier MedTech resume wording change; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
 | d1e15ecb712c9a93ca78e61fc0e1a551c92ca742 | Add final resume artifact quality review | Record historical resume-artifact link commits | Follow-up workflow wording correction for the vacancy coverage link; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
 | 416afa9c023852fdb4f7b6cd2493e17054515b2d | Add final resume artifact quality review | Record historical resume-artifact link commits | Earlier workflow wording correction for the vacancy coverage link; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
