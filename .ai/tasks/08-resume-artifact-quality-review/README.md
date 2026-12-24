@@ -53,6 +53,9 @@ Substantial
 - [x] Validate exact-head build | Run tests and inspect the generated DOCX/PDF artifact.
 - [x] Inspect final artifacts | Review the exact-head DOCX and every PDF page after CI.
 
+- [x] Preserve baseline evidence | Restore source-fidelity acceptance evidence and correct unsupported claims.
+- [x] Fix keyword coverage link | Point the percentage reference to the existing calculation heading on dev.
+
 ## Previous baseline QA
 
 - The pre-editorial baseline passed 34 Ubuntu generator tests, DOCX package integrity and PDF conversion.

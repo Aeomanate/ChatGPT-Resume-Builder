@@ -37,6 +37,8 @@ Substantial
 - [x] Correct baseline evidence | Preserve the original source's Windows security details without adding unsupported claims.
 - [x] Inspect and deliver both resume formats | Verify DOCX/PDF parity, links, page count, rendered layout and candidate-facing quality.
 
+- [x] Record task and scope | Capture the original marketing-cleanup request and acceptance criteria.
+
 ## Pull-request allocation
 
 - This task: general resume semantic content and shared task record, targeting dev.
