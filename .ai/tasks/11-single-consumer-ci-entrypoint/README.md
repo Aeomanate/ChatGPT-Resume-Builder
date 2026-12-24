@@ -15,7 +15,7 @@ Substantial
 - The consumer has one CI entrypoint: `.github/workflows/ci.yml`.
 - That caller invokes Harness reusable CI exactly once for fast and full validation.
 - Target Linux tests, DOCX/PDF generation and artifact output run through the Harness full adapter and artifact handoff.
-- The Windows-specific build is a job in the same `ci.yml`, gated to non-draft PR validation.
+- The Windows-specific build is a job in the same `ci.yml`; a lightweight Ubuntu classifier gates non-draft PRs by changed paths and fails closed.
 - Do not create a second consumer CI workflow or manually dispatch Actions.
 - Skip the caller's pin-freshness check on branch pushes already covered by an open PR; the PR event owns validation for that revision.
 - Keep `publish-general-resume.yml` separate because it is a release publisher, not CI.
@@ -29,7 +29,7 @@ Substantial
 - Fast target checks run through Harness on branch pushes and draft PRs.
 - Full Linux tests/build/PDF conversion run through the Harness full adapter on non-draft PRs.
 - Harness uploads DOCX/PDF artifacts after full target checks.
-- The Windows build runs as a job in the same `ci.yml` for non-draft PRs.
+- The Windows build runs for non-draft PRs that touch `AeoCurResumeBuilder/**` or `.github/workflows/ci.yml`; unrelated changes skip only the Windows runner.
 - `.github/workflows/resume-builder.yml` is removed only after its checks have moved.
 - Agent instructions identify `.github/workflows/ci.yml` as the sole CI entrypoint and never ask to dispatch workflows manually.
 - The main-only publishing workflow remains separate.
@@ -82,12 +82,21 @@ Substantial
 
 #### Ordered subtasks
 
-- [ ] Record path-aware Windows gating plan | Capture scope, dependencies and acceptance criteria before implementation.
-- [ ] Implement reusable Windows path classifier | Classify changed paths and fail closed on invalid input.
-- [ ] Add classifier regression tests | Cover build paths, workflow paths, docs, renames and malformed inputs.
-- [ ] Gate the Windows runner | Add the Ubuntu classifier dependency to the existing CI entrypoint.
+- [x] Record path-aware Windows gating plan | Capture scope, dependencies and acceptance criteria before implementation.
+- [x] Implement reusable Windows path classifier | Classify changed paths and fail closed on invalid input.
+- [x] Add classifier regression tests | Cover build paths, workflow paths, docs, renames and malformed inputs.
+- [x] Gate the Windows runner | Add the Ubuntu classifier dependency to the existing CI entrypoint.
 - [ ] Validate both routing outcomes | Prove Windows skip and run cases while Harness checks remain enabled.
 - [ ] Review CI resource impact | Confirm unrelated PRs avoid Windows runner allocation and record any further workflow improvements.
+
+
+#### Implementation result
+
+- Added `.github/scripts/windows-build-scope.js` and seven Node built-in regression tests.
+- The classifier examines every changed PR path and both sides of renames. It requires Windows validation for `AeoCurResumeBuilder/**` and `.github/workflows/ci.yml`.
+- The Ubuntu gate fetches all changed PR files through the paginated GitHub API and runs the regression tests.
+- If classification fails, the gate fails and the Windows job runs as a fail-closed fallback; the overall workflow remains failed until the classifier issue is fixed.
+- Local test result: 7 passed, 0 failed. Exact-head CI routing validation remains pending.
 
 #### PR allocation
 
