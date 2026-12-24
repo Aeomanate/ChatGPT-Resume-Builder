@@ -136,6 +136,7 @@ Substantial
 | ecef061840d2482234a63dfe94c7d4d80693e500 | Development release batching | Support linked and plain PR number cells | Repairs parser handling for both linked and plain PR-number cells. |
 | 9328067e3a22230f0cd0843b72848801d7b3f0d4 | Development release batching | Run release table checker tests in consumer CI | Runs the new offline checker tests in the existing CI utility-test job. |
 | c66182bc4b7ea586500443b5c50b6b745630ab9a | Development release batching | Clarify that release summaries are unrestricted | Aligns the task record with the user's clarification that summary text is unrestricted. |
+| c07a4b69f17a38ed67830c3c1555390b0fdb0ef2 | Development release batching | Record exact commit mappings for PR #56 | Repairs task metadata for the preceding append-only mapping commit. |
 
 
 ### Reusable workflow revision alignment
@@ -276,6 +277,14 @@ The main-only publisher extracts the first Markdown table from the merged dev-to
 - [ ] Validate with representative release-table fixtures and CI | Confirm summaries can differ from source PR titles.
 - [ ] Record exact implementation and validation evidence | Preserve task-to-commit traceability.
 - [x] Record exact commit mappings for PR #56 | Map the authored request, implementation and repair commits without rewriting them.
+- [x] Record merged-PR-only release table validation | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Add merged-PR release table checker | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Test merged-PR release table validation | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Accept plain PR numbers in release table | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Validate merged PR numbers before publishing release notes | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Support linked and plain PR number cells | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Run release table checker tests in consumer CI | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Clarify that release summaries are unrestricted | Preserve this exact subtask label for the associated PR #56 commit.
 
 ### Design decision
 
