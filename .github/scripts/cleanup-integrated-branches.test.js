@@ -38,7 +38,10 @@ function makeMock(options) {
             error.status = 404;
             throw error;
           }
-          return { data: { commit: { sha: config.branches[args.branch] } } };
+          const value = typeof config.branches[args.branch] === 'function'
+            ? config.branches[args.branch]()
+            : config.branches[args.branch];
+          return { data: { commit: { sha: value } } };
         },
         compareCommits: async function (args) {
           const key = [args.owner, args.repo, args.base, args.head].join('|');
@@ -51,6 +54,7 @@ function makeMock(options) {
       },
       pulls: {
         list: async function (args) {
+          if (typeof config.pullRequests === 'function') return { data: config.pullRequests(args) };
           return { data: (config.pullRequests && config.pullRequests[args.head]) || [] };
         },
       },
@@ -297,6 +301,105 @@ test('refuses to run from a branch other than dev', async function () {
       manifest: makeManifest({ name: 'safe-feature', sha: 'a'.repeat(40), kind: 'integrated' }),
     }),
     /only on a push to dev/,
+  );
+  assert.deepEqual(mock.deleted, []);
+});
+
+test('protects main, dev, resume-fit, resume-tailoring and active resume refs', async function () {
+  const protectedNames = [
+    'main',
+    'dev',
+    'resume-fit',
+    'resume-tailoring/company/role',
+    'resume/active-vacancy',
+  ];
+  for (const name of protectedNames) {
+    const mock = makeMock();
+    await assert.rejects(
+      cleanupIntegratedBranches({
+        github: mock.github,
+        context,
+        core,
+        manifest: makeManifest({ name, sha: 'a'.repeat(40), kind: 'integrated' }),
+      }),
+      /Protected branch/,
+    );
+    assert.deepEqual(mock.deleted, []);
+  }
+});
+
+test('preflights every candidate before deleting the first branch', async function () {
+  const safeSha = 'a'.repeat(40);
+  const unsafeSha = 'b'.repeat(40);
+  const mock = makeMock({
+    branches: { 'safe-feature': safeSha, 'unmerged-feature': unsafeSha },
+    comparisons: {
+      [owner + '|' + targetRepo + '|dev|' + safeSha]: { ahead_by: 0, files: [] },
+      [owner + '|' + targetRepo + '|dev|' + unsafeSha]: { ahead_by: 1, files: [] },
+      [owner + '|' + targetRepo + '|main|' + unsafeSha]: { ahead_by: 1, files: [] },
+    },
+  });
+  await assert.rejects(
+    cleanupIntegratedBranches({
+      github: mock.github,
+      context,
+      core,
+      manifest: makeManifest(
+        { name: 'safe-feature', sha: safeSha, kind: 'integrated' },
+        { branches: [
+          { name: 'safe-feature', sha: safeSha, kind: 'integrated' },
+          { name: 'unmerged-feature', sha: unsafeSha, kind: 'integrated' },
+        ] },
+      ),
+    }),
+    /not fully reachable/,
+  );
+  assert.deepEqual(mock.deleted, []);
+});
+
+test('rechecks the branch head immediately before deletion', async function () {
+  const expected = 'a'.repeat(40);
+  const changed = 'b'.repeat(40);
+  let reads = 0;
+  const mock = makeMock({
+    branches: { 'safe-feature': function () { reads += 1; return reads === 1 ? expected : changed; } },
+    comparisons: {
+      [owner + '|' + targetRepo + '|dev|' + expected]: { ahead_by: 0, files: [] },
+    },
+  });
+  await assert.rejects(
+    cleanupIntegratedBranches({
+      github: mock.github,
+      context,
+      core,
+      manifest: makeManifest({ name: 'safe-feature', sha: expected, kind: 'integrated' }),
+    }),
+    /moved after preflight/,
+  );
+  assert.deepEqual(mock.deleted, []);
+});
+
+test('rechecks open PRs immediately before deletion', async function () {
+  const sha = 'a'.repeat(40);
+  let calls = 0;
+  const mock = makeMock({
+    branches: { 'safe-feature': sha },
+    comparisons: {
+      [owner + '|' + targetRepo + '|dev|' + sha]: { ahead_by: 0, files: [] },
+    },
+    pullRequests: function () {
+      calls += 1;
+      return calls === 1 ? [] : [{ number: 18 }];
+    },
+  });
+  await assert.rejects(
+    cleanupIntegratedBranches({
+      github: mock.github,
+      context,
+      core,
+      manifest: makeManifest({ name: 'safe-feature', sha, kind: 'integrated' }),
+    }),
+    /gained an open PR after preflight/,
   );
   assert.deepEqual(mock.deleted, []);
 });
