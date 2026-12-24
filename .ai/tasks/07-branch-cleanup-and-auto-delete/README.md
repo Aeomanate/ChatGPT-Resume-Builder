@@ -395,6 +395,24 @@ Original request (2026-12-24):
 
 - [ ] Record clean-repository follow-up | Capture this request, scope and safe merge/deletion boundaries.
 - [x] Map legacy archive commits | Restore original task ownership for the spacing, relevance-first tailoring and branch-policy commits.
-- [x] Restore automatic commit validation | Remove the PR-specific warn override and rely on the configured integration-date policy.
+- [ ] Restore automatic commit validation | The automatic policy was tested; a post-integration legacy placeholder commit still fails before its SHA mapping can be considered.
 - [ ] Validate and merge cleanup PR | Require exact-head consumer CI success before merge.
+- [x] Record archive-only warning exception options | Record the exact failure and compare the narrow safe dispositions.
 - [ ] Verify post-merge cleanup | Confirm exact branch deletions and report remaining unique vacancy refs.
+
+
+## Commit-validation finding and disposition — 2026-12-24
+
+- Tested the current PR head `cb9ea49638390f8a9902d238dc49353c2ad24c74` with the configured automatic integration-date policy.
+- CI run [51616984687](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51616984687) passed the target build, regression tests, Harness checks and artifact generation, but failed the PR commit-subject step on `e18d986266e1c6ce5bcbcb411f61443d0e6ad435`.
+- That historical commit subject is `[Development release batching] Backlog item: define vacancy branch lifecycle`. The checker rejects the generic `Backlog item` placeholder before it evaluates the exact task mapping. The commit is post-integration, so automatic mode correctly treats it as blocking.
+- Task 06 records the intended ownership as `Define vacancy branch lifecycle`; the checker does not currently allow that mapping to override the placeholder-token rejection.
+
+| Option | Effect | Cost / risk |
+|---|---|---|
+| Keep a PR-64-only `warn` override | Preserves the full branch archive; commit-subject violations are warnings only for this archive PR; all other CI gates remain blocking. | Broadens the commit-warning policy to every commit in this PR, although the identified blocker is one historical commit. |
+| Exclude the backlog branch from this archive | Keeps automatic enforcement strict. | Leaves one temporary task branch and its cleanup unresolved. |
+| Extend the Harness checker for exact-SHA-mapped historical placeholders | Keeps strict validation for all other commits and resolves this specific legacy case. | Adds new checker behavior and requires a separate Harness PR plus a stable Harness pin update; not introduced without approval. |
+| Rewrite the historical commit subject | Could satisfy the current checker. | Rewrites preserved history; rejected. |
+
+**Disposition:** Retain the already-approved archive-only `warn` exception for PR #64. It is the smallest change that preserves all 21 branch histories without adding new Harness behavior or rewriting commits. Keep every other CI gate blocking; remove the exception after this archive PR is complete.
