@@ -76,6 +76,7 @@ Substantial
 - Task-only, documentation-only and unrelated repository changes skip only the Windows job.
 - Renames are classified using both current and previous paths.
 - API errors, missing PR context or malformed file data fail closed and produce an actionable log.
+- A file list at GitHub's 3,000-file API cap fails closed because the result may be truncated.
 - Unit tests cover build-input paths, workflow changes, unrelated docs, renames, empty lists and malformed inputs.
 - The Windows job depends on the classifier output and runs only when it is `true`.
 - Exact-head ready-for-review CI proves both a skip case and a required-build case, without weakening other CI gates.
@@ -87,6 +88,7 @@ Substantial
 - [x] Add classifier regression tests | Cover build paths, workflow paths, docs, renames and malformed inputs.
 - [x] Gate the Windows runner | Add the Ubuntu classifier dependency to the existing CI entrypoint.
 - [ ] Validate both routing outcomes | Prove Windows skip and run cases while Harness checks remain enabled.
+- [ ] Record PR file-list limit handling | Capture the GitHub API truncation limit and safe fallback.
 - [ ] Review CI resource impact | Confirm unrelated PRs avoid Windows runner allocation and record any further workflow improvements.
 
 
