@@ -444,3 +444,28 @@ Original request (2026-12-24):
 - No new vacancy work should use `resume-fit` or `resume/*`; new work uses `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
 - Retirement of `resume-fit` requires a separate preservation decision. Renaming the GlobalLogic branch requires an approved company/role domain tag; the current catalogue has no approved tags.
 
+
+
+## Post-archive validation cleanup — 2026-12-24
+
+The archive PR #64 is merged and its guarded cleanup workflow succeeded. The PR-specific warning override was temporary and must not remain in the consumer workflow after the archive is complete.
+
+### Scope
+
+- Remove the PR #64-specific `commit-check-mode: warn` input from consumer CI.
+- Restore the reusable workflow's default automatic integration-date policy for all future PRs.
+- Keep the historical exception and comparison in this task record; do not remove task history.
+- Do not change the Harness checker or add compatibility behavior.
+
+### Acceptance criteria
+
+- No PR-number-specific commit-check mode remains in `.github/workflows/ci.yml`.
+- Future PRs use the reusable workflow's default automatic integration-date policy.
+- The change is task-mapped and passes exact-head CI.
+- Final branch inventory remains main, dev and the two existing legacy vacancy refs; the feature branch auto-deletes after merge.
+
+### Ordered subtasks
+
+- [ ] Record archive-warning removal follow-up | Capture the requirement to remove the temporary exception after PR #64 merges.
+- [ ] Remove archive-only commit-warning override after PR #64 merge | Restore default automatic commit validation now that the archive PR is complete.
+- [ ] Verify default commit validation | Confirm the new PR passes under automatic mode and no PR-specific exception remains.
