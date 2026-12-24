@@ -91,6 +91,7 @@ Substantial
 - [x] Record PR file-list limit handling | Capture the GitHub API truncation limit and safe fallback.
 - [x] Review CI resource impact | Confirm unrelated PRs avoid Windows runner allocation and record any further workflow improvements.
 - [x] Record missing-output fail-closed rule | Require an explicit false output before skipping Windows validation.
+- [x] Fail closed on missing classifier output | Run Windows unless the classifier explicitly returns false.
 - [x] Record implementation PR allocation | Link PR #52 and its exact branch/head.
 
 
@@ -102,6 +103,7 @@ Substantial
 - The classifier rejects responses containing 3,000 or more entries because GitHub's endpoint may have truncated the list; the fail-closed Windows fallback still runs.
 - If classification fails, the gate fails and the Windows job runs as a fail-closed fallback; the overall workflow remains failed until the classifier issue is fixed.
 - The Windows job now skips only for an explicit `false` output; a successful classifier with a missing/unexpected output also runs the build. A regression test guards this condition.
+- The implementation commit's task label was appended after review exposed the missing-output edge case; the exact label now maps that existing commit without rewriting history.
 - Local test result: 9 passed, 0 failed. Ready-for-review routing and full target validation passed; see the exact-head run below.
 
 
