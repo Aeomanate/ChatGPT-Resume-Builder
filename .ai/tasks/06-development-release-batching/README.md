@@ -128,6 +128,15 @@ Substantial
 |---|---|---|---|
 | 0dd938487e160d3da4e9abb7f8e507ba9de90680 | Development release batching | Record user-requested Harness 1.12.0 pin refresh | The task capture was committed with a non-canonical subject label; preserve the commit and identify its exact request-capture subtask. |
 | f37139fad2bb2173ca8be6819acdd7d5050e51e1 | Development release batching | Refresh Harness stable pin | The gitlink update was committed with a non-canonical subject label; preserve the commit and identify its exact pin-refresh subtask. |
+| 00845686e33e0098e005f249276d3066b562faeb | Development release batching | Record merged-PR-only release table validation | Task capture for PR #56; the request and plan were recorded before implementation. |
+| 7f6b69bc9107ff42bc35ef992190b559149f4652 | Development release batching | Add merged-PR release table checker | Introduces the standalone checker for merged PR-number validation. |
+| 2e52ae3d815c9fcb3a23d6dbd3b6da0ba0864a04 | Development release batching | Test merged-PR release table validation | Adds offline regression tests for merge status and editorial summaries. |
+| 8f792f6818c46c9734839eb980bef5c01ae58fcf | Development release batching | Accept plain PR numbers in release table | Extends accepted PR-number cell syntax without adding description checks. |
+| ce62e1ead11347b3f442166428550c0b064b3b25 | Development release batching | Validate merged PR numbers before publishing release notes | Integrates the check into the main-only publisher. |
+| ecef061840d2482234a63dfe94c7d4d80693e500 | Development release batching | Support linked and plain PR number cells | Repairs parser handling for both linked and plain PR-number cells. |
+| 9328067e3a22230f0cd0843b72848801d7b3f0d4 | Development release batching | Run release table checker tests in consumer CI | Runs the new offline checker tests in the existing CI utility-test job. |
+| c66182bc4b7ea586500443b5c50b6b745630ab9a | Development release batching | Clarify that release summaries are unrestricted | Aligns the task record with the user's clarification that summary text is unrestricted. |
+| c07a4b69f17a38ed67830c3c1555390b0fdb0ef2 | Development release batching | Record exact commit mappings for PR #56 | Repairs task metadata for the preceding append-only mapping commit. |
 
 
 ### Reusable workflow revision alignment
@@ -202,3 +211,92 @@ Substantial
 - Exact-head CI [run 51536268099](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51536268099) passed pin freshness, branch-cleanup safety tests, workflow validation, full target repetition inventory, isolated target checks and Windows build/package inspection.
 - `main...dev` now reports 1 commit ahead and 0 behind; main is an ancestor of dev.
 - `.harness` remains pinned to stable Harness 1.13.0 at `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
+
+## Consumer main-to-dev synchronization after general-resume-4 (2026-12-24)
+
+**Original requirement:** After every stable consumer promotion, merge `main` back into `dev` before starting the next feature batch.
+
+**Trigger:** Promotion PR #53 published [general-resume-4](https://github.com/Aeomanate/ChatGPT-Resume-Builder/releases/tag/general-resume-4) from main commit `8453302b1bae90765c5b5f016f4f7dc586655383`.
+
+### Acceptance criteria
+
+- Use a merge-only PR from the exact main head into dev; preserve both histories.
+- Verify main is an ancestor of dev after merge.
+- Keep the consumer pinned to stable Harness 1.13.0 at `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
+- Do not rerun the one-time branch cleanup manifest.
+
+### Ordered subtasks
+
+- [x] Merge main into dev after general-resume-4 | Merge PR #54 without rebasing or rewriting history.
+- [x] Verify consumer synchronization | Confirm main is an ancestor of dev and the stable Harness pin remains 1.13.0.
+- [x] Record main-to-dev sync after general-resume-4 | Capture PR #54, release and exact CI evidence.
+
+### Synchronization result
+
+- PR #54 merged as `e4f18e02cbc4cab04edd06ac7082bdd2afafd8e2`.
+- Exact-head CI [run 51568653911](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51568653911) passed all Harness checks. The classifier inspected zero changed files, returned `required=false`, and the Windows job was skipped.
+- `main` is an ancestor of `dev`; the comparison reports 1 development merge commit ahead and 0 commits behind.
+- `.harness` remains pinned to stable Harness 1.13.0 at `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
+
+
+## Consumer release-table merged-PR validation (#18)
+
+**User clarification (2026-12-24):** The release-table checker must validate only that each listed PR number refers to a merged PR. A description may be a concise PR summary; it must not be compared with the source PR title or body.
+
+### Problem
+
+The main-only publisher extracts the first Markdown table from the merged dev-to-main PR. A typo, closed-unmerged PR, open PR or unrelated PR number can therefore be presented as part of the stable release notes. Descriptions are intentionally editorial summaries and must remain flexible.
+
+### Scope and constraints
+
+- Add one focused checker for the first release table in the dev-to-main PR body.
+- Validate each listed PR number against GitHub and require `merged_at != null`.
+- Do not require the PR title, description, summary or body text to match the source PR.
+- Do not enforce exact wording, summary quality, PR ordering, source branch, or a particular set of expected PRs.
+- Preserve the existing table structure and release-note extraction behavior.
+- Fail with a concise actionable error identifying the invalid PR number and its merge status.
+- Keep the checker testable without live GitHub API access; use a small fixture or injected lookup interface.
+- Do not add another workflow. Run the checker in the existing main-only publisher before release creation.
+- Do not block release-table rows whose descriptions are rewritten summaries.
+
+### Acceptance criteria
+
+- Every non-header data row with a PR reference is checked for a valid PR number and merged state.
+- A PR that is open, closed without merge, missing, malformed or inaccessible is rejected.
+- A merged PR with any non-empty human-written summary is accepted, even when it differs from the PR title/body.
+- The description cell is not compared with source PR metadata; its wording is entirely editorial.
+- Tests cover merged PR with rewritten summary, open PR, closed-unmerged PR, missing PR, malformed number and GitHub lookup failure.
+- Publisher runs this validation before release-note extraction/publication; existing PDF build and release behavior remains unchanged.
+- No commit history is rewritten.
+
+### Ordered subtasks
+
+- [x] Implement a focused release-table PR-number checker | Validate only that referenced PRs exist and are merged; keep summary text editorial.
+- [x] Add offline regression tests | Cover merged, open, closed-unmerged, missing, malformed and lookup-failure cases.
+- [x] Integrate checker into main-only publisher | Fail before release creation when a listed PR is not merged.
+- [x] Validate with representative release-table fixtures and CI | Confirm summaries can differ from source PR titles.
+- [x] Record exact implementation and validation evidence | Preserve task-to-commit traceability.
+- [x] Record exact commit mappings for PR #56 | Map the authored request, implementation and repair commits without rewriting them.
+- [x] Record merged-PR-only release table validation | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Add merged-PR release table checker | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Test merged-PR release table validation | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Accept plain PR numbers in release table | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Validate merged PR numbers before publishing release notes | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Support linked and plain PR number cells | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Run release table checker tests in consumer CI | Preserve this exact subtask label for the associated PR #56 commit.
+- [x] Clarify that release summaries are unrestricted | Preserve this exact subtask label for the associated PR #56 commit.
+
+### Design decision
+
+The checker answers one question: **“Was this PR merged?”** It does not answer whether the summary is accurate or well-written. That distinction is deliberate and is part of the acceptance criteria.
+
+
+### Implementation result — PR #56
+
+- [PR #56](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/56) implements the merged-PR-only release table check.
+- The publisher extracts the first table as before, then validates each PR number with the GitHub API and requires a non-null `merged_at`.
+- Summary cells remain editorial: no source title/body comparison, wording check, ordering check, branch check or expected-set check is performed.
+- Eight offline regression cases cover linked/plain PR numbers, merged PRs with rewritten summaries, open PRs, closed-unmerged PRs, missing PRs, malformed numbers and API failures.
+- The existing consumer CI utility-test job runs the checker tests.
+- Exact-head ready-for-review CI [run 51583828221](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51583828221) passed all five jobs: utility regression tests, Harness pin freshness, Harness/target validation, Windows path classification and Windows build.
+- Task/commit validation passed after append-only SHA mapping repairs; no commit was rewritten.

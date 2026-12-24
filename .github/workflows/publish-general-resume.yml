@@ -62,6 +62,9 @@ jobs:
           ' <<<"$pr_body")"
           table_rows="$(grep -c '^|' <<<"$release_table" || true)"
           (( table_rows >= 3 )) || { echo "[release] ERROR: dev PR #$pr_number has no complete first changes table"; exit 1; }
+          printf '%s\n' "$release_table" > "$RUNNER_TEMP/release-table.md"
+          echo "[release] Verifying that every listed PR was merged"
+          node .github/scripts/check-release-table-prs.js "$RUNNER_TEMP/release-table.md"
           {
             echo "Changes included in this release (dev → main):"
             echo
