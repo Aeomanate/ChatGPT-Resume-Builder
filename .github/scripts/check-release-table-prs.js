@@ -25,7 +25,7 @@ function extractPullRequestNumbers(markdownTable) {
     if (!match || Number(match[1]) < 1) {
       throw new Error('release table row ' + (index + 1) + ' must identify a pull request number in its first column');
     }
-    numbers.push(Number(match[1]));
+    numbers.push(Number(numberText));
   }
 
   if (numbers.length === 0) throw new Error('release table contains no pull-request rows');
