@@ -168,3 +168,10 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 - [ ] Update guarded cleanup manifest | Include only exact verified heads and preserve uncertain refs.
 - [ ] Validate and execute cleanup | Use the existing workflow and confirm every deletion/skip.
 - [ ] Update branch inventory and evidence | Record exact outcomes and remaining manual-review items.
+
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| ec47424e726facea3a29923b314b9d85cb703808 | Branch cleanup and automatic post-merge deletion | Refresh branch and PR inventory | The initial request/plan commit used a non-canonical subject; preserve it and map it to the inventory review task. |
