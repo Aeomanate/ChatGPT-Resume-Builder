@@ -40,6 +40,18 @@ Substantial
 - [x] Record task and scope | Capture the original marketing-cleanup request and acceptance criteria.
 - [x] Fixes | Improve general resume positioning and skill claims.
 
+- [x] Correct general resume positioning and weak skill wording | Tighten the headline, summary and evidence-based skills without losing supported detail.
+- [x] Polish general experience wording and remove low-value details | Clarify role evidence and remove weak or irrelevant claims.
+- [x] Polish general resume positioning, skills and experience | Align the general resume with documented engineering experience.
+- [x] Improve general resume page flow | Keep role headings and their supporting content together across pages.
+- [x] Add a continuation cue for the split Gameloft entry | Identify the continued role clearly at the start of the next page.
+- [x] Rebalance page flow before the Gameloft role | Keep the complete role heading and bullets together.
+- [x] Keep education with the main resume body | Avoid isolating education on a separate page.
+- [x] Remove duplicated game and AI skill detail | Retain useful terms without repeating experience claims.
+- [x] Keep concise game and AI skills | Preserve relevant tools while removing redundant role details.
+- [x] Review final output against the marketing-quality gate and deliver both formats | Record final DOCX/PDF quality review and delivery.
+- [x] Preserve commit audit trail | Retain historical task labels and commit ownership during cleanup.
+
 ## Pull-request allocation
 
 - This task: general resume semantic content and shared task record, targeting dev.
@@ -51,3 +63,6 @@ Substantial
 |---|---|---|---|
 | 28e8cd9879564bdb02dd588bb46973d66daa7554 | Resume marketing cleanup | Polish general resume | Replaces weak general-resume positioning and skill claims with source-grounded wording. |
 | 362c419eb496922e6513c30b30895c5dfb4618db | Resume marketing cleanup | Record task and scope | Adds the canonical Task 09 request, scope and acceptance criteria after implementation began. |
+| eaa45f04d864f87569571c8cc20772e9b2e55cb2 | Resume marketing cleanup | Add a continuation cue for the split Gameloft entry | The commit adds the continuation cue for the Gameloft role on page two. |
+| 65f83df9b73a0f766fb124cce8d3aab42fc29393 | Resume marketing cleanup | Add a continuation cue for the split Gameloft entry | The commit identifies the continued Gameloft role at the start of page two. |
+| 260f139c406307b7dece4ad133240e354ef2054d | Resume marketing cleanup | Review final output against the marketing-quality gate and deliver both formats | The commit records the final DOCX/PDF quality review and delivery outcome. |
