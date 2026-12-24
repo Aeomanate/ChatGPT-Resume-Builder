@@ -185,6 +185,7 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 | ec47424e726facea3a29923b314b9d85cb703808 | Branch cleanup and automatic post-merge deletion | Refresh branch and PR inventory | The initial request/plan commit used a non-canonical subject; preserve it and map it to the inventory review task. |
 
 | 54be4caf02508594ee3629cecd2f94349994ea0c | Branch cleanup and automatic post-merge deletion | Record archive-only warning exception | Preserve the exact task label used by the comparison-record commit without rewriting its subject. |
+| 4a503f2c9e3655111a413d1b5fd56b4971950193 | Branch cleanup and automatic post-merge deletion | Remove archive-only commit-warning override after PR #64 merge | Restores default automatic commit validation after PR #64 history is reachable from dev. |
 
 ### Remaining-branch review result
 
