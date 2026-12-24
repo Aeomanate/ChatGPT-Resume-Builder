@@ -186,7 +186,10 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 
 | 54be4caf02508594ee3629cecd2f94349994ea0c | Branch cleanup and automatic post-merge deletion | Record archive-only warning exception | Preserve the exact task label used by the comparison-record commit without rewriting its subject. |
 | 4a503f2c9e3655111a413d1b5fd56b4971950193 | Branch cleanup and automatic post-merge deletion | Remove archive-only commit-warning override after PR #64 merge | Restores default automatic commit validation after PR #64 history is reachable from dev. |
-| 032a2ce6125753a017396783f62545578c61dbf2 | Branch cleanup and automatic post-merge deletion | Preserve resume-fit history without importing legacy code | Creates a no-content-change ancestry merge whose second parent is the exact legacy branch head. |
+| 6113c891ce7d485d1d7d4122a83957f96efd006e | Branch cleanup and automatic post-merge deletion | Preserve resume-fit commit ancestry without importing its tree | Adds the exact-SHA mapping and corrected divergence evidence for the ancestry commit. |
+| 6f46f4f1c0a4a23ed7643edc0f88b45921e5ec85 | Branch cleanup and automatic post-merge deletion | Record resume-fit preservation and retirement request | Creates the preservation/retirement task section and its safety boundaries. |
+| 2ccd4eba55cb996ce78ad96bfc8539e1088947b3 | Branch cleanup and automatic post-merge deletion | Approve exact resume-fit SHA for guarded deletion | Adds the exact branch head to the cleanup manifest after documenting the preservation plan. |
+| 032a2ce6125753a017396783f62545578c61dbf2 | Branch cleanup and automatic post-merge deletion | Preserve resume-fit commit ancestry without importing its tree | Creates a no-content-change ancestry merge whose second parent is the exact legacy branch head. |
 
 ### Remaining-branch review result
 
