@@ -94,3 +94,70 @@ The inventory above is a dated evidence snapshot. The current persistent branch 
 - `resume-fit` is not a working or persistent branch pattern. Its existing ref has 133 commits ahead of `dev`, is not in the cleanup manifest and is not deleted by this PR. Deleting it requires an explicit decision because it contains unique unmerged history.
 - `resume/globallogic-python-ai-irc310427` is an existing active ref, not a pattern for new work. New vacancy branches use `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
 - The persistent-branch protection request applies to `main`, `dev` and `resume-tailoring/*` only. No `resume-fit` or `resume/*` protection exemption remains in the cleanup helper.
+
+
+## Final inventory after PR #64 — 2026-12-24
+
+### Snapshot
+
+- Repository: `Aeomanate/ChatGPT-Resume-Builder`
+- `main`: `d997f7f627e1edd383e72a01960805d3b27bd8fa`
+- `dev`: `46dcfc439817f562b316b886e6ca492cb3e6072a`
+- Branch refs after cleanup: 4 (main, dev and two legacy vacancy refs).
+- Open PRs: 0.
+- `main...dev`: dev is 17 commits ahead and 0 behind; main is an ancestor of dev.
+- The temporary branch `task/verify-branch-cleanup-20261224` is used only for this final inventory report and is expected to auto-delete after its PR merges.
+
+### Cleanup execution
+
+- PR #64 merged as `46dcfc439817f562b316b886e6ca492cb3e6072a`.
+- Exact-head CI passed on run [51618330027](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51618330027).
+- Guarded cleanup workflow [run 51618693646](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51618693646) succeeded.
+- Deleted 21 live branch refs after exact-head, no-open-PR and reachability preflight checks.
+- Skipped 19 manifest refs that were already absent.
+- The cleanup PR head was removed automatically by `delete_branch_on_merge=true`.
+- The post-merge consumer CI push route set `run_validation=false` for protected `dev`; no full post-merge consumer CI ran.
+
+### Deleted live branches
+
+| Branch | Result |
+|---|---|
+| `backlog/branch-cleanup` | Deleted |
+| `backlog/vacancy-branch-lifecycle` | Deleted |
+| `branch-cleanup-backlog` | Deleted |
+| `branch-cleanup-policy-v2` | Deleted |
+| `branch-cleanup-policy-v3` | Deleted |
+| `general-resume-fidelity` | Deleted |
+| `general-resume-marketing-clean` | Deleted |
+| `general-resume-marketing-final` | Deleted |
+| `general-resume-marketing-fix` | Deleted |
+| `general-resume-marketing-review` | Deleted |
+| `general-resume-releases` | Deleted |
+| `general-resume-releases-clean` | Deleted |
+| `general-resume-source-fidelity` | Deleted |
+| `layout-spacing` | Deleted |
+| `release-batching` | Deleted |
+| `resume-summary-contract` | Deleted |
+| `resume-summary-policy` | Deleted |
+| `resume-summary-policy-clean` | Deleted |
+| `task/recover-general-resume-publishing-history-20261224` | Deleted |
+| `vacancy-branch-lifecycle` | Deleted |
+| `vacancy-branch-lifecycle-backlog` | Deleted |
+
+### Already-absent manifest refs
+
+`automation/bump-harness-1-2`, `automation/bump-harness-1-3`, `baseline-enrichment`, `dev-release-policy`, `general-resume-final`, `general-resume-publishing`, `harness/consumer-integration-20261216`, `harness/integration-date-policy`, `harness-bump-fix`, `pr-stack-policy`, `release-task-records`, `resume-artifact-quality-review`, `resume-summary-guidance`, `summary-policy-dev`, `strict-commit-validation`, `automation/bump-harness`, `automation/bump-harness-1-4`, `automation/bump-harness-1-9-4-dev`, `automation/bump-harness-1-10-0`.
+
+### Remaining refs and pending decisions
+
+| Branch | Exact head | Current evidence | Disposition |
+|---|---|---|---|
+| `main` | `d997f7f627e1edd383e72a01960805d3b27bd8fa` | Release branch | Protected |
+| `dev` | `46dcfc439817f562b316b886e6ca492cb3e6072a` | Integration branch | Protected |
+| `resume-fit` | `467a608be559d17bf51d01bbbcc9dc036e762fb0` | 133 commits ahead of dev; unique historical vacancy work; no open PR | Do not use for new work. Retirement requires a separate preservation decision. |
+| `resume/globallogic-python-ai-irc310427` | `d77df270b4e5a405e708d1c3f7a2475354998eec` | 4 commits ahead of dev; no open PR | Legacy name. Rename only after an approved company/role domain tag is added to the catalogue. |
+
+- PR #5 and #6 remain closed without merge; PR #7 and #64 are merged.
+- The approved persistent pattern for future vacancies is `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
+- The domain catalogue has no approved tags yet; no tag was invented.
+- `MainProtect` currently protects main/dev only. Owner action is still required to protect `resume-tailoring/*` against deletion and force-push.
