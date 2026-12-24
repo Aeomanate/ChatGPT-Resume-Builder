@@ -180,6 +180,8 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
 | 80d22666c2e41fb3006f021acfab0a26c1fd2ec8 | Branch cleanup and automatic post-merge deletion | Capture original branch-cleanup request | Creates the canonical task record from the initial repository-cleanup request and acceptance criteria. |
+| 15ebe7e36c8ff9ecd83d9df41e6b721ae977cd85 | Branch cleanup and automatic post-merge deletion | Review each retained branch | Adds the exact-head branch review artefact and classification evidence for this task. |
+| 11901117cef4d8df2193f50db807ffbf3359bb82 | Branch cleanup and automatic post-merge deletion | Protect resume-tailoring branches | Adds the persistent vacancy-branch protection pattern to the cleanup policy. |
 | ec47424e726facea3a29923b314b9d85cb703808 | Branch cleanup and automatic post-merge deletion | Refresh branch and PR inventory | The initial request/plan commit used a non-canonical subject; preserve it and map it to the inventory review task. |
 
 
@@ -192,8 +194,6 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 - Keep `general-resume-releases-clean` until Task 05's original publishing request and acceptance history is recovered into the canonical task records.
 - Keep both fidelity branches and both vacancy-lifecycle branches until their distinct task/standard history is reconciled, despite matching content blobs in some files.
 - Outstanding admin work: extend persistent-branch deletion/force-push protection to `resume-fit` and `resume-tailoring/*`.
-| 15ebe7e36c8ff9ecd83d9df41e6b721ae977cd85 | Branch cleanup and automatic post-merge deletion | Review each retained branch | Adds the exact-head branch review artefact and classification evidence for this task. |
-| 11901117cef4d8df2193f50db807ffbf3359bb82 | Branch cleanup and automatic post-merge deletion | Protect resume-tailoring branches | Adds the persistent vacancy-branch protection pattern to the cleanup policy. |
 
 
 ### Post-review verification after PR #59 (2026-12-24)

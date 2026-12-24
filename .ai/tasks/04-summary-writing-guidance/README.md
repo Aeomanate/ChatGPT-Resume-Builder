@@ -38,6 +38,8 @@ Substantial
 - [x] Add career direction to the baseline summary | Require one positive, goal-framed sentence in paragraph 3 and preserve the distinction between aspiration and experience.
 - [x] Fix workflow step numbering | Keep the tailoring procedure's ordered steps sequential.
 - [x] Validate documentation and target checks | Markdown links, English policy, semantic inputs, changed-document repetition and CI.
+- [x] Record task scope and allocation | Capture the original summary-policy request, acceptance criteria and PR allocation.
+- [x] Stack policy beneath resume-fit | Preserve the dependency order between reusable summary policy and vacancy-specific content.
 - [x] Track new summary contract | Record acceptance criteria and review steps.
 
 ## Historical commit mappings
@@ -49,8 +51,6 @@ Substantial
 | 480f194fe6acee27feb1f6ce764a76d00cbf56ad | Summary writing guidance | Add career direction to the baseline summary | Adds the requested career-direction sentence to the authoritative general resume summary. |
 | f12c819446c6cd48fc7daa6902c11cc1ef43a1db | Summary writing guidance | Add career direction to the baseline summary | Updates the generation workflow to require the same career-direction sentence. |
 
-- [x] Record task scope and allocation | Capture the original summary-policy request, acceptance criteria and PR allocation.
-- [x] Stack policy beneath resume-fit | Preserve the dependency order between reusable summary policy and vacancy-specific content.
 ## Pull-request allocation
 
 - PR #18: reusable summary policy, generation workflow and concise general-baseline career direction.
