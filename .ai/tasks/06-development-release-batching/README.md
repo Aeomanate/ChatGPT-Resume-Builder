@@ -162,6 +162,12 @@ Substantial
 
 ### Ordered subtasks
 
-- [ ] Record Harness 1.13.0 pin refresh request | Capture the stable promotion dependency and exact target SHA before implementation.
-- [ ] Update stable Harness pin and reusable workflow SHA | Align `.harness` and the `uses:` reference to the exact 1.13.0 commit.
+- [x] Record Harness 1.13.0 pin refresh request | Capture the stable promotion dependency and exact target SHA before implementation.
+- [x] Update stable Harness pin and reusable workflow SHA | Align `.harness` and the `uses:` reference to the exact 1.13.0 commit.
 - [ ] Validate exact-head consumer CI | Confirm latest stable pin freshness and all required consumer checks.
+
+### Pin implementation
+
+- Harness release [1.13.0](https://github.com/Aeomanate/Harness-for-free-ChatGPT/releases/tag/1.13.0) resolves to immutable commit `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
+- The consumer `.harness` gitlink and reusable `consumer-ci.yml` reference are updated to that exact SHA in the same commit.
+- The 1.12.0 pin remains in the historical release record above; no existing commit or task mapping is rewritten.
