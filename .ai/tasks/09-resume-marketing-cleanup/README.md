@@ -38,6 +38,7 @@ Substantial
 - [x] Inspect and deliver both resume formats | Verify DOCX/PDF parity, links, page count, rendered layout and candidate-facing quality.
 
 - [x] Record task and scope | Capture the original marketing-cleanup request and acceptance criteria.
+- [x] Fixes | Improve general resume positioning and skill claims.
 
 ## Pull-request allocation
 
