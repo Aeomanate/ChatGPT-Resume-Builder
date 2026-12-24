@@ -1,6 +1,8 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const test = require('node:test');
 const { classifyChangedFiles, isWindowsBuildPath } = require('./windows-build-scope');
 
@@ -60,4 +62,11 @@ test('rejects a missing or malformed changed-file list', function () {
   assert.throws(() => classifyChangedFiles([{}]), /valid filename/);
   assert.throws(() => classifyChangedFiles([{ filename: 'README.md', previous_filename: 42 }]), /previous filename/);
   assert.throws(() => classifyChangedFiles(['']), /is empty/);
+});
+
+test('Windows job skips only on an explicit false classifier output', function () {
+  const workflowPath = path.join(__dirname, '../workflows/ci.yml');
+  const workflow = fs.readFileSync(workflowPath, 'utf8');
+  assert.match(workflow, /needs\.windows-build-scope\.outputs\.required != 'false'/);
+  assert.match(workflow, /needs\.windows-build-scope\.result != 'success'/);
 });

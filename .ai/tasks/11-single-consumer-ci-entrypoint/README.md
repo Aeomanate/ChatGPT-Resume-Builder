@@ -90,18 +90,19 @@ Substantial
 - [x] Validate both routing outcomes | Prove Windows skip and run cases while Harness checks remain enabled.
 - [x] Record PR file-list limit handling | Capture the GitHub API truncation limit and safe fallback.
 - [x] Review CI resource impact | Confirm unrelated PRs avoid Windows runner allocation and record any further workflow improvements.
-- [ ] Record missing-output fail-closed rule | Require an explicit false output before skipping Windows validation.
+- [x] Record missing-output fail-closed rule | Require an explicit false output before skipping Windows validation.
 - [x] Record implementation PR allocation | Link PR #52 and its exact branch/head.
 
 
 #### Implementation result
 
-- Added `.github/scripts/windows-build-scope.js` and eight Node built-in regression tests.
+- Added `.github/scripts/windows-build-scope.js` and nine Node built-in regression tests.
 - The classifier examines every changed PR path and both sides of renames. It requires Windows validation for `AeoCurResumeBuilder/**` and `.github/workflows/ci.yml`.
 - The Ubuntu gate fetches all changed PR files through the paginated GitHub API and runs the regression tests.
 - The classifier rejects responses containing 3,000 or more entries because GitHub's endpoint may have truncated the list; the fail-closed Windows fallback still runs.
 - If classification fails, the gate fails and the Windows job runs as a fail-closed fallback; the overall workflow remains failed until the classifier issue is fixed.
-- Local test result: 8 passed, 0 failed. Ready-for-review routing and full target validation passed; see the exact-head run below.
+- The Windows job now skips only for an explicit `false` output; a successful classifier with a missing/unexpected output also runs the build. A regression test guards this condition.
+- Local test result: 9 passed, 0 failed. Ready-for-review routing and full target validation passed; see the exact-head run below.
 
 
 #### Exact-head ready-for-review validation

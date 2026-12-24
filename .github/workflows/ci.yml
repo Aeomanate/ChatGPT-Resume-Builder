@@ -144,7 +144,7 @@ jobs:
       github.event_name == 'pull_request' &&
       github.event.pull_request.draft == false &&
       (needs.windows-build-scope.result != 'success' ||
-       needs.windows-build-scope.outputs.required == 'true')
+       needs.windows-build-scope.outputs.required != 'false')
     runs-on: windows-latest
     permissions:
       contents: read
