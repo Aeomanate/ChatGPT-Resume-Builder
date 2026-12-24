@@ -199,3 +199,35 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 - Final branch inventory: 24 refs, zero open PRs, 20 retained unique-work branches, plus main/dev, persistent `resume-fit` and active vacancy branch `resume/globallogic-python-ai-irc310427`.
 - The 20 retained branches remain untouched because none is fully reachable from main/dev. No cleanup manifest change or deletion was made.
 - Post-merge consumer CI [run 51586589245](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51586589245) passed Harness pin freshness, repository utility tests and Harness/target validation; Windows was correctly skipped for the task-only changes.
+
+
+## Recover Task 05 publishing history (#5)
+
+**Trigger:** Review of `general-resume-releases-clean` found that its publisher workflow is byte-identical to current `dev`, but the branch contains the original Task 05 publishing request and acceptance record, which is absent from canonical `dev` task history.
+
+### Problem
+
+The publisher is active and has successfully produced stable releases, but its original task record is stranded on a retained branch. Deleting that branch without recovering the task record would lose the original request, acceptance criteria and task/commit ownership.
+
+### Scope and constraints
+
+- Recover only `.ai/tasks/05-general-resume-publishing/README.md` into the canonical task directory.
+- Preserve the original request wording, scope, constraints and subtask history.
+- Record the exact five original PR #15 commit SHAs and their task/subtask ownership.
+- Mark release-note extraction and release validation complete only with current publisher evidence.
+- Do not change `.github/workflows/publish-general-resume.yml`, resume content or release assets.
+- Do not delete `general-resume-releases-clean`; its original commits remain unmerged and must be preserved until a separate safe retirement decision.
+
+### Acceptance criteria
+
+- Task 05 exists on `dev` with the original request and acceptance criteria.
+- Historical commit SHAs from PR #15 are preserved in an exact mapping table.
+- The task record reflects the current publisher behavior and the successful general-resume-5 publication.
+- Consumer CI passes task/commit validation and all required checks.
+- No existing commit is rewritten and no branch is deleted.
+
+### Ordered subtasks
+
+- [ ] Recover Task 05 task history | Preserve the original publisher request, acceptance criteria and five source commit mappings.
+- [ ] Validate recovered task history | Confirm commit mapping and task ownership checks pass in consumer CI.
+- [ ] Record the recovery result | Link the PR, exact CI run and general-resume-5 release evidence.
