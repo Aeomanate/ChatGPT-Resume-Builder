@@ -5,7 +5,6 @@ const SHA_PATTERN = /^[0-9a-f]{40}$/i;
 function isProtectedBranch(name) {
   return name === 'main' ||
     name === 'dev' ||
-    name === 'resume-fit' ||
     name.startsWith('resume-tailoring/') ||
     name.startsWith('resume/');
 }
