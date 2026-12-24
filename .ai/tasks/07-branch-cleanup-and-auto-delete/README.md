@@ -186,3 +186,4 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 - Keep `general-resume-releases-clean` until Task 05's original publishing request and acceptance history is recovered into the canonical task records.
 - Keep both fidelity branches and both vacancy-lifecycle branches until their distinct task/standard history is reconciled, despite matching content blobs in some files.
 - Outstanding admin work: extend persistent-branch deletion/force-push protection to `resume-fit` and `resume-tailoring/*`.
+| 15ebe7e36c8ff9ecd83d9df41e6b721ae977cd85 | Branch cleanup and automatic post-merge deletion | Review each retained branch | Adds the exact-head branch review artefact and classification evidence for this task. |
