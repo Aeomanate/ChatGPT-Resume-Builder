@@ -84,8 +84,8 @@ jobs:
         AeoCurResumeBuilder/output/resume.docx
         AeoCurResumeBuilder/output/resume.pdf
 
-  branch-cleanup-tests:
-    name: Branch cleanup safety tests
+  repository-utility-tests:
+    name: Repository utility regression tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout exact revision
@@ -93,8 +93,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Run branch cleanup safety tests
-        run: node --test .github/scripts/cleanup-integrated-branches.test.js
+      - name: Run repository utility regression tests
+        run: node --test .github/scripts/cleanup-integrated-branches.test.js .github/scripts/windows-build-scope.test.js .github/scripts/check-release-table-prs.test.js
   windows-build-scope:
     name: Detect Windows build changes
     if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
