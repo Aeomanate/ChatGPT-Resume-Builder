@@ -53,3 +53,12 @@
 - Do not broaden the cleanup workflow to delete non-ancestor branches merely because their changes look superseded.
 - Next useful preservation task: recover Task 05 from `general-resume-releases-clean` into the canonical task history, then separately decide whether its branch can be retired.
 - Persistent protection remains an administrator action: add `resume-fit` and `resume-tailoring/*` to a deletion/force-push protection ruleset before relying on global auto-delete.
+
+
+## Post-review verification
+
+- PR #59 merged into dev as `00cbdfa90a6c11f278759d5180b6fef8a5996578`.
+- PR #58 main-to-dev synchronization is complete; `main` is an ancestor of `dev`.
+- Final refs: 24 total; 20 unique-work branches remain; no open PRs.
+- No branch was deleted because all 20 retained candidates still have commits not reachable from current main/dev.
+- The earlier snapshot and branch heads above remain the evidence basis for the classification; this section records the final post-merge state.
