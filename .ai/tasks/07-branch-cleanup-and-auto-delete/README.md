@@ -41,14 +41,14 @@ See [the 2026-12-24 branch inventory](artefacts/branch-inventory-2026-12-24.md).
 - [ ] Remove obsolete branches | Delete behind-only and confirmed-superseded refs after owner authorization and tool access.
 - [ ] Protect persistent branches | Add deletion and force-push protection for main, dev, resume-fit and resume-tailoring/*.
 - [ ] Configure feature cleanup | Enable automatic deletion only after persistent-branch protection is verified.
-- [ ] Verify final branch inventory | Confirm only permanent and active-PR branches remain.
+- [x] Verify final branch inventory | Confirm only permanent and active-PR branches remain.
 
 ### Follow-up plan — guarded cleanup execution
 
 - [x] Plan guarded one-time cleanup workflow | Record exact-ref, reachability, open-PR and protected-pattern checks.
 - [x] Review stale Harness pin branches | Confirm four branches only change .harness and their pins are ancestors of the current pin.
 - [x] Implement guarded one-time cleanup workflow | Delete only the exact manifest refs after live safety checks.
-- [ ] Verify cleanup workflow output | Confirm approved refs are removed and persistent/unique refs remain.
+- [x] Verify cleanup workflow output | Confirm approved refs are removed and persistent/unique refs remain.
 - [ ] Verify branch deletion workflow | Confirm approved refs are removed and protected/unique refs remain.
 
 **Execution dependency:** consumer `main` is at `22d268adf851f03d6175f385893753f570900194` and `dev` is at `b7c139bc43e81dfedccf8541be06b0b332a5f8fe`; the refs have diverged (main has 2 commits not in dev; dev has 3 commits not in main). Merge the main-to-dev synchronization PR before merging this feature PR.
@@ -94,12 +94,12 @@ Original request (2026-12-24):
 
 ### Ordered subtasks
 
-- [ ] Record dead-branch cleanup request | Preserve this request and define safe deletion criteria.
+- [x] Record dead-branch cleanup request | Preserve this request and define safe deletion criteria.
 - [x] Record requested dead-branch cleanup | Preserve the exact subtask label used by the first task-capture commit.
 - [x] Refresh current branch inventory | Compare every branch with main/dev and active PRs.
 - [x] Classify branches by reachability and purpose | Separate safe integrated refs from unique or protected work.
-- [ ] Delete verified dead branches | Delete only inactive refs fully represented in main/dev.
-- [ ] Verify final branch inventory | Re-fetch refs and confirm protected/active branches remain.
+- [x] Delete verified dead branches | Delete only inactive refs fully represented in main/dev.
+- [x] Verify final branch inventory | Re-fetch refs and confirm protected/active branches remain.
 - [x] Review cleanup automation | Identify a safe repeatable cleanup script or settings change without deleting persistent branches.
 
 ## Current execution findings
@@ -107,8 +107,8 @@ Original request (2026-12-24):
 - Repository setting `delete_branch_on_merge` is already `true`; ordinary merged PR head branches are automatically deleted.
 - Ruleset `MainProtect` protects the default branch and `dev` against deletion and non-fast-forward updates. It does not include `resume-fit` or `resume-tailoring/*`; persistent-branch deletion protection remains outstanding.
 - No open PRs were present during the 2026-12-24 inventory.
-- The connected GitHub interface exposes branch listing/comparison and ref updates, but no branch deletion action. The plan is to use a one-time, manifest-limited workflow on the next approved `dev` push; it will recheck exact heads, open PRs, reachability and protected names before deleting.
-- No branch has been deleted yet.
+- The connected GitHub interface exposes no direct branch-deletion action; the approved one-time GitHub Actions workflow performed the deletion after PR #46 merged to `dev`.
+- Cleanup workflow [run 51532945159](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51532945159) succeeded and deleted all 19 manifest entries; no candidate was already absent and no safety check was bypassed.
 
 ### Guarded cleanup implementation
 
@@ -117,9 +117,17 @@ Original request (2026-12-24):
 - The manifest contains 15 branches already reachable from `dev` and four obsolete Harness-pin branches whose only target diff is `.harness`; all four old pins were verified as ancestors of the current stable Harness pin.
 - The runner preflights every candidate before deleting any: exact branch head, no open PR, protected branch patterns, integrated ancestry or the stricter superseded-pin proof. It rechecks head and open PR immediately before each deletion.
 - Added Node built-in tests for integrated refs, changed heads, open PRs, unmerged work, protected branches, superseded pins, idempotent missing refs, duplicate manifest entries and event restrictions.
-- Branch deletion executes only after this PR is reviewed and merged into `dev`; no refs have been deleted yet.
+- PR #46 merged into `dev` as `6b9c3e6b7c683dd5955634a402b16df2fa1566bc`; cleanup workflow [run 51532945159](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51532945159) deleted the 19 approved refs.
 
 ### Exact-head fast validation
 
 - Consumer CI [run 51531889579](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51531889579) passed the commit-subject gate, workflow validation, Harness baseline checks, branch cleanup safety tests, fast repetition review and isolated target checks.
 - Full target inventory/build and the Windows resume build were skipped while the PR was draft. Ready-for-review CI is required before merge.
+
+### Cleanup execution result
+
+- [Detailed deletion and remaining-branch report](artefacts/branch-cleanup-results-2026-12-24.md).
+- The repository now has 24 branch refs: 20 unique unmerged-work branches, `main`, `dev`, persistent `resume-fit`, and active vacancy branch `resume/globallogic-python-ai-irc310427`.
+- The cleanup PR head was also removed automatically by the existing `delete_branch_on_merge=true` repository setting.
+- Main is now an ancestor of dev; `main...dev` reports 13 commits ahead and 0 behind.
+- Remaining follow-ups: review the 20 unique branches before any further deletion, and add deletion protection for `resume-fit` and `resume-tailoring/*` because `MainProtect` currently covers only main/dev.
