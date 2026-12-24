@@ -54,3 +54,5 @@ Substantial
 - The current publisher runs only on pushes to `main`, builds the canonical DOCX, verifies the embedded Nunito Sans font, converts to PDF and publishes `resume.pdf`.
 - The publisher validates that every PR number in the first release table is merged while allowing editorial summaries.
 - Main-only publisher [run 51585420709](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51585420709) passed and published [general-resume-5](https://github.com/Aeomanate/ChatGPT-Resume-Builder/releases/tag/general-resume-5) with `resume.pdf` and release summaries for merged PRs #55 and #56.
+
+- Task-history recovery PR #62 exact-head CI [run 51587434838](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51587434838) passed all five jobs, including task/commit validation; Windows was skipped for task-only changes.
