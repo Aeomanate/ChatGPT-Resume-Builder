@@ -198,4 +198,4 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 - Main `d997f7f627e1edd383e72a01960805d3b27bd8fa` is an ancestor of dev `00cbdfa90a6c11f278759d5180b6fef8a5996578`; dev is 10 commits ahead and 0 behind.
 - Final branch inventory: 24 refs, zero open PRs, 20 retained unique-work branches, plus main/dev, persistent `resume-fit` and active vacancy branch `resume/globallogic-python-ai-irc310427`.
 - The 20 retained branches remain untouched because none is fully reachable from main/dev. No cleanup manifest change or deletion was made.
-- Post-merge consumer CI [run 51586589245](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51586589245) was running when this record was prepared; final status is recorded in the PR body after completion.
+- Post-merge consumer CI [run 51586589245](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51586589245) passed Harness pin freshness, repository utility tests and Harness/target validation; Windows was correctly skipped for the task-only changes.
