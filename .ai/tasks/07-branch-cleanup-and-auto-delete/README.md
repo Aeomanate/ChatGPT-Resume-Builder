@@ -202,6 +202,49 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 - Post-merge consumer CI [run 51586589245](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51586589245) passed Harness pin freshness, repository utility tests and Harness/target validation; Windows was correctly skipped for the task-only changes.
 
 
+## Recover Task 05 publishing history (#5)
+
+**Trigger:** Review of `general-resume-releases-clean` found that its publisher workflow is byte-identical to current `dev`, but the branch contains the fuller original Task 05 publishing history. Canonical Task 05 already exists on `dev`; it lacks the original PR #15 allocation and exact five-commit mapping table.
+
+### Problem
+
+The publisher is active and has successfully produced stable releases, but its original task record is stranded on a retained branch. Deleting that branch without reconciling the missing history would lose the original PR #15 allocation, explicit no-placeholder release-note criterion and exact source commit ownership.
+
+### Scope and constraints
+
+- Recover only `.ai/tasks/05-general-resume-publishing/README.md` into the canonical task directory.
+- Preserve the original request wording, scope, constraints and subtask history.
+- Record the exact five original PR #15 commit SHAs and their task/subtask ownership.
+- Mark release-note extraction and release validation complete only with current publisher evidence.
+- Do not change `.github/workflows/publish-general-resume.yml`, resume content or release assets.
+- Do not delete `general-resume-releases-clean`; its original commits remain unmerged and must be preserved until a separate safe retirement decision.
+
+### Acceptance criteria
+
+- Task 05 exists on `dev` with the original request and acceptance criteria.
+- Historical commit SHAs from PR #15 are preserved in an exact mapping table.
+- The task record reflects the current publisher behavior and the successful general-resume-5 publication.
+- Consumer CI passes task/commit validation and all required checks.
+- No existing commit is rewritten and no branch is deleted.
+
+### Ordered subtasks
+
+- [x] Recover Task 05 task history | Preserve the original publisher request, acceptance criteria and five source commit mappings.
+- [x] Validate recovered task history | Confirm commit mapping and task ownership checks pass in consumer CI.
+- [x] Record the recovery result | Link the PR, exact CI run and general-resume-5 release evidence.
+
+### Task 05 recovery result
+
+- [PR #62](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/62) restores the original PR #15 allocation, explicit no-placeholder release-note criterion and exact five source commit mappings in the existing Task 05 record.
+- Exact-head CI [run 51587434838](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51587434838) passed all five jobs, including task/commit validation for all four authored commits.
+- The current publisher workflow and general-resume-5 release assets were not changed; the source branch remains retained because its commits are not reachable from dev.
+
+### Preservation update (2026-12-24)
+
+- PR #62 was closed as superseded after archive PR #64 opened. Its exact head `ecb7ed8f599b89e42c4333e2b1d4f5285c8f8c16` is an additional parent of archive commit `c6c9a01909d77f90e58d873330934baeba3832fb`; the recovered Task 05 record is included in the archive tree.
+- The branch ref remains until PR #64 merges and the guarded cleanup workflow verifies exact-head ancestry and absence of an open PR.
+
+
 ## Permanent branch layout: main, dev and resume branches (#6)
 
 **Request (2026-12-24):** Reduce the repository's permanent branch set to `main`, `dev` and resume branches only. Temporary work branches may exist while an active PR owns them; after merge, the existing automatic head-branch deletion should remove them.
@@ -248,6 +291,7 @@ The repository currently has many non-resume branches, including branches contai
 - [x] Inspect every non-resume branch | Compare unique commits, changed paths, task files and resume content.
 - [x] Define preservation destinations | Preserve every unique branch history in dev without importing stale branch trees.
 - [x] Preserve unique useful work | Preserve exact source branch heads as additional parents of a no-content-change archive commit.
+- [x] Restore Task 05 recovery history | Preserve the original PR #62 task plan and recovery outcome in canonical Task 07.
 - [x] Record stable Harness compatibility dependency | Capture stable release 1.14.0 requirement before pinning the archive branch.
 - [x] Refresh stable Harness pin for branch archive | Pin stable Harness 1.14.0 with pre-task-tree compatibility.
 - [ ] Retire superseded branches | Extend the guarded cleanup manifest only after positive preservation evidence; keep it fail-closed.
