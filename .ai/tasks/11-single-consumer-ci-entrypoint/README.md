@@ -112,10 +112,11 @@ Substantial
 - Ready-for-review CI [run 51566474065](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51566474065) passed all jobs.
 - Follow-up exact-head CI [run 51566756652](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51566756652) also passed all jobs after the validation result was recorded.
 - The path classifier enumerated all four PR files and returned `required=true` because `.github/workflows/ci.yml` changed.
-- All eight classifier tests passed, including the task/documentation-only false result and the 3,000-file fail-closed case.
+- All nine classifier tests passed, including the task/documentation-only false result, the explicit-false job condition and the 3,000-file fail-closed case.
 - Windows build and generated DOCX ZIP integrity inspection passed.
 - Harness workflow validation, baseline checks, full repetition inventory and isolated target checks passed; artifact preservation completed.
 - A separate live documentation-only PR was not created merely to observe a skipped Windows runner. The skip branch is covered by the exact-head Node test suite and the job consumes that classifier output directly.
+- Final exact-head CI [run 51567434455](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51567434455) passed all jobs after the missing-output fallback correction; the classifier selected Windows validation and both the Windows build and DOCX package inspection passed.
 - Expected resource effect: non-draft PRs without resume-generator or CI-entrypoint changes no longer allocate `windows-latest`; the Ubuntu classifier remains inexpensive and preserves all Harness gates.
 
 #### PR allocation
