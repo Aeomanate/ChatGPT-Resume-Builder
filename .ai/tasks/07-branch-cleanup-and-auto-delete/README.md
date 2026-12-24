@@ -477,3 +477,35 @@ The archive PR #64 is merged and its guarded cleanup workflow succeeded. The PR-
 - PR #65 merged as `ceb8e8d5d8183217bd682d0d65b6c0375f4f9505`; its temporary report branch was automatically deleted.
 - The branch inventory remains exactly four refs: `main`, `dev`, `resume-fit` and `resume/globallogic-python-ai-irc310427`.
 - Resume Builder has no open PRs after PR #65.
+
+
+## Preserve and retire resume-fit — 2026-12-24
+
+### Original request
+
+> Preserve the unique history of `resume-fit`, then retire its obsolete branch ref so the repository keeps only active branch families.
+
+### Evidence and decision
+
+- Current branch head: `467a608be559d17bf51d01bbbcc9dc036e762fb0`.
+- Current `dev` head at planning time: `2dda1cf6486a25df43316add16b9d409824cb278`.
+- GitHub compare reports 130 commits unique to `resume-fit` and 376 commits on `dev` absent from `resume-fit`; the branches have diverged.
+- The branch tree differs from current `dev` in 8 files, including resume content, generator/layout code and tests. Those old files must not be imported by default.
+- Preservation strategy: create a merge-ancestry commit whose tree is the current `dev` tree and whose parents include both the task branch and the exact `resume-fit` head. This makes every historical commit reachable from `dev` without changing application files.
+- After that PR merges, the existing guarded cleanup workflow may delete `resume-fit` only if its exact SHA is unchanged, no open PR references it, and the commit is reachable from `dev`.
+- No historical application code, compatibility behavior or resume content is reintroduced.
+
+### Ordered subtasks
+
+- [ ] Record resume-fit preservation and retirement request | Preserve task history and document the safe no-code-import approach.
+- [ ] Preserve resume-fit commit ancestry without importing its tree | Add a no-content-change ancestry merge whose tree remains the current dev tree.
+- [ ] Approve exact resume-fit SHA for guarded deletion | Add the exact branch head to the cleanup manifest; deletion remains gated by post-merge reachability and open-PR checks.
+- [ ] Verify preservation PR and merge | Require exact-head CI and verify resume-fit head is an ancestor of dev.
+- [ ] Verify automatic branch retirement | Confirm the guarded cleanup run deletes resume-fit and final branch inventory contains only intended branches.
+
+### Scope boundaries
+
+- Do not merge the old resume-fit tree into dev.
+- Do not rewrite any historical commit.
+- Do not cherry-pick the old branch's application changes.
+- If ancestry preservation or cleanup preflight fails, keep the branch and report the exact blocker.
