@@ -184,6 +184,7 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 | 11901117cef4d8df2193f50db807ffbf3359bb82 | Branch cleanup and automatic post-merge deletion | Protect resume-tailoring branches | Adds the persistent vacancy-branch protection pattern to the cleanup policy. |
 | ec47424e726facea3a29923b314b9d85cb703808 | Branch cleanup and automatic post-merge deletion | Refresh branch and PR inventory | The initial request/plan commit used a non-canonical subject; preserve it and map it to the inventory review task. |
 
+| 54be4caf02508594ee3629cecd2f94349994ea0c | Branch cleanup and automatic post-merge deletion | Record archive-only warning exception | Preserve the exact task label used by the comparison-record commit without rewriting its subject. |
 
 ### Remaining-branch review result
 
@@ -413,15 +414,9 @@ Original request (2026-12-24):
 
 | Option | Effect | Cost / risk |
 |---|---|---|
-| Keep a PR-64-only `warn` override | Preserves the full branch archive; commit-subject violations are warnings only for this archive PR; all other CI gates remain blocking. | Broadens the commit-warning policy to every commit in this PR, although the identified blocker is one historical commit. |
+| Keep a PR-64-only `warn` override | Preserves the full branch archive; commit-subject violations are warnings only for this archive PR; all other CI gates remain blocking. | Broadens the commit-warning policy to every commit in this PR; three commit subjects are known to trigger warnings. |
 | Exclude the backlog branch from this archive | Keeps automatic enforcement strict. | Leaves one temporary task branch and its cleanup unresolved. |
 | Extend the Harness checker for exact-SHA-mapped historical placeholders | Keeps strict validation for all other commits and resolves this specific legacy case. | Adds new checker behavior and requires a separate Harness PR plus a stable Harness pin update; not introduced without approval. |
 | Rewrite the historical commit subject | Could satisfy the current checker. | Rewrites preserved history; rejected. |
 
 **Disposition:** Retain the already-approved archive-only `warn` exception for PR #64. It is the smallest change that preserves all 21 branch histories without adding new Harness behavior or rewriting commits. Keep every other CI gate blocking; remove the exception after this archive PR is complete.
-
-## Historical commit mappings
-
-| Commit SHA | Original task | Subtask label | Reason |
-|---|---|---|---|
-| 54be4caf02508594ee3629cecd2f94349994ea0c | Branch cleanup and automatic post-merge deletion | Record archive-only warning exception | Preserve the exact task label used by the comparison-record commit without rewriting its subject. |
