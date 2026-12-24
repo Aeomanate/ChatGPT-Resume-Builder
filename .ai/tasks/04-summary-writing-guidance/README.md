@@ -45,6 +45,7 @@ Substantial
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
 | 480f194fe6acee27feb1f6ce764a76d00cbf56ad | Summary writing guidance | Add career direction to the baseline summary | Adds the requested career-direction sentence to the authoritative general resume summary. |
+| f12c819446c6cd48fc7daa6902c11cc1ef43a1db | Summary writing guidance | Add career direction to the baseline summary | Updates the generation workflow to require the same career-direction sentence. |
 
 ## Pull-request allocation
 
