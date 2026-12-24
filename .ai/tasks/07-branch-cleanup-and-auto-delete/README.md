@@ -185,6 +185,7 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 | ec47424e726facea3a29923b314b9d85cb703808 | Branch cleanup and automatic post-merge deletion | Refresh branch and PR inventory | The initial request/plan commit used a non-canonical subject; preserve it and map it to the inventory review task. |
 
 | 54be4caf02508594ee3629cecd2f94349994ea0c | Branch cleanup and automatic post-merge deletion | Record archive-only warning exception | Preserve the exact task label used by the comparison-record commit without rewriting its subject. |
+| 4a503f2c9e3655111a413d1b5fd56b4971950193 | Branch cleanup and automatic post-merge deletion | Remove archive-only commit-warning override after PR #64 merge | Restores default automatic commit validation after PR #64 history is reachable from dev. |
 
 ### Remaining-branch review result
 
@@ -396,7 +397,7 @@ Original request (2026-12-24):
 
 - [ ] Record clean-repository follow-up | Capture this request, scope and safe merge/deletion boundaries.
 - [x] Map legacy archive commits | Restore original task ownership for the spacing, relevance-first tailoring and branch-policy commits.
-- [ ] Restore automatic commit validation | The automatic policy was tested; a post-integration legacy placeholder commit still fails before its SHA mapping can be considered.
+- [x] Restore automatic commit validation | PR #64 is merged; its historical commits are now in dev, so future PRs use the default automatic policy.
 - [x] Validate and merge cleanup PR | Exact-head consumer CI passed; PR #64 merged as 46dcfc439817f562b316b886e6ca492cb3e6072a.
 - [x] Record archive-only warning exception options | Record the exact failure and compare the narrow safe dispositions.
 - [x] Record archive-only warning exception | Preserve the exact legacy task label used by the comparison-record commit.
@@ -436,7 +437,7 @@ Original request (2026-12-24):
 | Branch | Head | Status |
 |---|---|---|
 | `main` | `d997f7f627e1edd383e72a01960805d3b27bd8fa` | Protected release branch |
-| `dev` | `46dcfc439817f562b316b886e6ca492cb3e6072a` | Protected integration branch |
+| `dev` | `ceb8e8d5d8183217bd682d0d65b6c0375f4f9505` | Protected integration branch |
 | `resume-fit` | `467a608be559d17bf51d01bbbcc9dc036e762fb0` | 133 commits ahead; unique historical vacancy work; no open PR; do not use for new work |
 | `resume/globallogic-python-ai-irc310427` | `d77df270b4e5a405e708d1c3f7a2475354998eec` | 4 commits ahead; no open PR; legacy name awaiting approved domain tag and rename |
 
@@ -444,3 +445,35 @@ Original request (2026-12-24):
 - No new vacancy work should use `resume-fit` or `resume/*`; new work uses `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
 - Retirement of `resume-fit` requires a separate preservation decision. Renaming the GlobalLogic branch requires an approved company/role domain tag; the current catalogue has no approved tags.
 
+
+
+## Post-archive validation cleanup — 2026-12-24
+
+The archive PR #64 is merged and its guarded cleanup workflow succeeded. The PR-specific warning override was temporary and must not remain in the consumer workflow after the archive is complete.
+
+### Scope
+
+- Remove the PR #64-specific `commit-check-mode: warn` input from consumer CI.
+- Restore the reusable workflow's default automatic integration-date policy for all future PRs.
+- Keep the historical exception and comparison in this task record; do not remove task history.
+- Do not change the Harness checker or add compatibility behavior.
+
+### Acceptance criteria
+
+- No PR-number-specific commit-check mode remains in `.github/workflows/ci.yml`.
+- Future PRs use the reusable workflow's default automatic integration-date policy.
+- The change is task-mapped and passes exact-head CI.
+- Final branch inventory remains main, dev and the two existing legacy vacancy refs; the feature branch auto-deletes after merge.
+
+### Ordered subtasks
+
+- [x] Record archive-warning removal follow-up | Capture the requirement to remove the temporary exception after PR #64 merges.
+- [x] Remove archive-only commit-warning override after PR #64 merge | Restore default automatic commit validation now that the archive PR is complete.
+- [ ] Verify default commit validation | Confirm the new PR passes under automatic mode and no PR-specific exception remains.
+
+
+### Final report publication
+
+- PR #65 merged as `ceb8e8d5d8183217bd682d0d65b6c0375f4f9505`; its temporary report branch was automatically deleted.
+- The branch inventory remains exactly four refs: `main`, `dev`, `resume-fit` and `resume/globallogic-python-ai-irc310427`.
+- Resume Builder has no open PRs after PR #65.
