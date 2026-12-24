@@ -37,7 +37,7 @@ See [the 2026-12-24 branch inventory](artefacts/branch-inventory-2026-12-24.md).
 ## Subtasks
 
 - [x] Inventory and classify branches | Snapshot 42 refs and compare every nonpersistent branch with `dev`.
-- [ ] Review unique work | Review 22 ahead branches, including resume content, policies, release changes and layout-spacing.
+- [x] Review unique work | Review 20 retained branches; the two additional ahead refs are protected/active resume branches.
 - [ ] Remove obsolete branches | Delete behind-only and confirmed-superseded refs after owner authorization and tool access.
 - [ ] Protect persistent branches | Add deletion and force-push protection for main, dev, resume-fit and resume-tailoring/*.
 - [ ] Configure feature cleanup | Enable automatic deletion only after persistent-branch protection is verified.
@@ -49,7 +49,7 @@ See [the 2026-12-24 branch inventory](artefacts/branch-inventory-2026-12-24.md).
 - [x] Review stale Harness pin branches | Confirm four branches only change .harness and their pins are ancestors of the current pin.
 - [x] Implement guarded one-time cleanup workflow | Delete only the exact manifest refs after live safety checks.
 - [x] Verify cleanup workflow output | Confirm approved refs are removed and persistent/unique refs remain.
-- [ ] Verify branch deletion workflow | Confirm approved refs are removed and protected/unique refs remain.
+- [x] Verify branch deletion workflow | Confirm approved refs are removed and protected/unique refs remain.
 
 **Execution dependency:** consumer `main` is at `22d268adf851f03d6175f385893753f570900194` and `dev` is at `b7c139bc43e81dfedccf8541be06b0b332a5f8fe`; the refs have diverged (main has 2 commits not in dev; dev has 3 commits not in main). Merge the main-to-dev synchronization PR before merging this feature PR.
 
@@ -162,12 +162,12 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 
 ### Ordered subtasks
 
-- [ ] Refresh branch and PR inventory | Capture current refs, exact heads, PR states and main/dev ancestry.
-- [ ] Review each retained branch | Compare unique commits, file changes, task ownership and superseding merged work.
-- [ ] Classify deletion candidates | Require positive evidence that useful content is already represented elsewhere.
+- [x] Refresh branch and PR inventory | Capture current refs, exact heads, PR states and main/dev ancestry.
+- [x] Review each retained branch | Compare unique commits, file changes, task ownership and superseding merged work.
+- [x] Classify deletion candidates | Require positive evidence that useful content is already represented elsewhere.
 - [ ] Update guarded cleanup manifest | Include only exact verified heads and preserve uncertain refs.
 - [ ] Validate and execute cleanup | Use the existing workflow and confirm every deletion/skip.
-- [ ] Update branch inventory and evidence | Record exact outcomes and remaining manual-review items.
+- [x] Update branch inventory and evidence | Record exact outcomes and remaining manual-review items.
 
 
 ## Historical commit mappings
@@ -175,3 +175,14 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
 | ec47424e726facea3a29923b314b9d85cb703808 | Branch cleanup and automatic post-merge deletion | Refresh branch and PR inventory | The initial request/plan commit used a non-canonical subject; preserve it and map it to the inventory review task. |
+
+
+### Remaining-branch review result
+
+- [Detailed retained-branch review with exact heads and evidence](artefacts/retained-branch-review-2026-12-24.md).
+- Current snapshot: 25 refs; 20 retained unique-work branches; permanent `main`/`dev`, persistent `resume-fit`, active `resume/globallogic-python-ai-irc310427`, and this review branch.
+- All 20 retained candidates have commits not reachable from current `dev`; no candidate meets the existing cleanup workflow's integrated-branch deletion rule.
+- No cleanup manifest update and no deletion were performed. The existing workflow was not weakened to accept non-ancestor branches.
+- Keep `general-resume-releases-clean` until Task 05's original publishing request and acceptance history is recovered into the canonical task records.
+- Keep both fidelity branches and both vacancy-lifecycle branches until their distinct task/standard history is reconciled, despite matching content blobs in some files.
+- Outstanding admin work: extend persistent-branch deletion/force-push protection to `resume-fit` and `resume-tailoring/*`.
