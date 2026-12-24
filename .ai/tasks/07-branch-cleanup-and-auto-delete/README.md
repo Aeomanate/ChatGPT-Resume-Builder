@@ -366,3 +366,35 @@ Original request (2026-12-24):
 - Consumer CI [run 51608885589](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51608885589) passed on the exact branch-policy implementation: cleanup utility regression tests, Harness pin freshness, commit validation, workflow definitions, Harness baseline and target checks.
 - Windows build was correctly skipped because this change does not affect the resume build.
 - The cleanup helper protects only `main`, `dev` and `resume-tailoring/*`; tests confirm `resume-fit` and `resume/*` are not protected patterns.
+
+
+## Follow-up request — clean repository and merge ready work
+
+**Original request (2026-12-24):**
+
+> Yes, ensure the repo is clean. Close or merge appropriate stuff.
+
+### Scope and constraints
+
+- Merge only focused PRs whose exact head has successful required checks and whose task/branch rules are satisfied.
+- Keep active draft PRs open; do not close unfinished work merely to reduce the PR count.
+- Keep already-closed resume PRs closed; do not reopen or merge PR #5 or PR #6.
+- PR #7 is already merged and remains the source of the global zero-after spacing implementation.
+- Remove PR-number-specific commit-validation exceptions. Use the configured integration-date policy so pre-integration commits warn and post-integration violations remain blocking.
+- Preserve unique branch history; do not delete or rename a unique vacancy branch without a verified preservation destination and explicit owner authorization.
+
+### Acceptance criteria
+
+- The consumer cleanup PR uses automatic integration-date commit validation without a PR-number-specific warning bypass.
+- Every legacy commit currently included in the cleanup PR is tied to its original task or has an explicitly recorded pre-integration warning disposition.
+- The consumer PR is merged only after exact-head CI passes.
+- The post-merge cleanup workflow deletes only exact manifest refs that are reachable from dev and pass its live safety checks.
+- The final PR and branch inventories are fetched again; remaining legacy vacancy refs and their reasons are reported.
+
+### Ordered subtasks
+
+- [ ] Record clean-repository follow-up | Capture this request, scope and safe merge/deletion boundaries.
+- [ ] Map legacy archive commits | Restore original task ownership for the spacing, relevance-first tailoring and branch-policy commits.
+- [ ] Restore automatic commit validation | Remove the PR-specific warn override and rely on the configured integration-date policy.
+- [ ] Validate and merge cleanup PR | Require exact-head consumer CI success before merge.
+- [ ] Verify post-merge cleanup | Confirm exact branch deletions and report remaining unique vacancy refs.
