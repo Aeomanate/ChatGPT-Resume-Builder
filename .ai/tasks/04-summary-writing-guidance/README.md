@@ -38,6 +38,7 @@ Substantial
 - [x] Add career direction to the baseline summary | Require one positive, goal-framed sentence in paragraph 3 and preserve the distinction between aspiration and experience.
 - [x] Fix workflow step numbering | Keep the tailoring procedure's ordered steps sequential.
 - [x] Validate documentation and target checks | Markdown links, English policy, semantic inputs, changed-document repetition and CI.
+- [x] Track new summary contract | Record acceptance criteria and review steps.
 
 ## Pull-request allocation
 
