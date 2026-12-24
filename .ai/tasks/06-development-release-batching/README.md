@@ -140,6 +140,8 @@ Substantial
 | c07a4b69f17a38ed67830c3c1555390b0fdb0ef2 | Development release batching | Record exact commit mappings for PR #56 | Repairs task metadata for the preceding append-only mapping commit. |
 
 
+| 12e7c085b58ec2a3afe49974f243ceaaf5583d13 | Development release batching | Keep resume-fit based on dev | This historical commit adds the former vacancy-branch workflow and its synchronization constraints; retain the original ownership without restoring that policy as current guidance. |
+
 ### Reusable workflow revision alignment
 
 - The current consumer workflow still references Harness reusable workflow commit `2bf0dd10a4b6ba3a89e36478e7b7398e514068b9` (baseline 1.4), even after `.harness` is pinned to stable 1.12.0. The reusable workflow deliberately checks out its own referenced SHA before running commit validation, so the old reference bypasses the 1.12.0 append-only task repair behavior and fails the pin PR's task-subject validation.

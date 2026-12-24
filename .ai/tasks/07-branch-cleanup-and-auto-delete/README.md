@@ -394,7 +394,7 @@ Original request (2026-12-24):
 ### Ordered subtasks
 
 - [ ] Record clean-repository follow-up | Capture this request, scope and safe merge/deletion boundaries.
-- [ ] Map legacy archive commits | Restore original task ownership for the spacing, relevance-first tailoring and branch-policy commits.
-- [ ] Restore automatic commit validation | Remove the PR-specific warn override and rely on the configured integration-date policy.
+- [x] Map legacy archive commits | Restore original task ownership for the spacing, relevance-first tailoring and branch-policy commits.
+- [x] Restore automatic commit validation | Remove the PR-specific warn override and rely on the configured integration-date policy.
 - [ ] Validate and merge cleanup PR | Require exact-head consumer CI success before merge.
 - [ ] Verify post-merge cleanup | Confirm exact branch deletions and report remaining unique vacancy refs.
