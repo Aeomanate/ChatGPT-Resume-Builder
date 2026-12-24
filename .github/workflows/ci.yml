@@ -22,7 +22,6 @@ jobs:
         id: route
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
-      commit-check-mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.number == 64 && 'warn' || 'auto' }}
           github-token: ${{ github.token }}
           script: |
             if (context.eventName !== 'push') {
@@ -78,6 +77,7 @@ jobs:
   harness:
     uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@435edc8a064b09ab10b68047cf271f98327246ee
     with:
+      commit-check-mode: ${{ github.event_name == 'pull_request' && github.event.pull_request.number == 64 && 'warn' || 'auto' }}
       harness-dir: .harness
       target-container-image: ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:bb9c30878f56c09b8a66547de2d3affead3a6d7f4b514470eb801ae3b2655c08
       target-artifact-paths: |
