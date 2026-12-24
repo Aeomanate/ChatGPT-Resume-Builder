@@ -26,7 +26,7 @@
 | `general-resume-marketing-fix` | `8b12cb672d9dd43584e491fede8458b0caf5943f` | 1 | PR #26 closed unmerged; resume content + task record | Preserve resume content |
 | `general-resume-marketing-review` | `362c419eb496922e6513c30b30895c5dfb4618db` | 2 | PR #25 closed unmerged; resume content + task record | Preserve resume content |
 | `general-resume-releases` | `e1dce9f0c8197a0c1d95925144855c4c054c7bb1` | 1 | PR #13 closed unmerged; earlier publisher workflow | Manual review; workflow superseded but commit not integrated |
-| `general-resume-releases-clean` | `1450e8595669b932ba3077d3d3cbb96849e41a7f` | 5 | PR #15 closed unmerged; publisher workflow matches current dev, Task 05 record absent from dev | Preserve missing Task 05 history |
+| `general-resume-releases-clean` | `1450e8595669b932ba3077d3d3cbb96849e41a7f` | 5 | PR #15 closed unmerged; publisher workflow matches current dev, Task 05 exists on dev but lacks PR #15 allocation and exact five-commit mapping | Preserve missing Task 05 history |
 | `general-resume-source-fidelity` | `7641514db47edbdc2e2efc3fc09c4b5d908019ad` | 3 | Resume content blob matches `general-resume-fidelity`; task/standard commits differ | Preserve pending exact comparison |
 | `layout-spacing` | `aa63df9fb673ba39fde3e115669780da8253824e` | 8 | PR #6 closed unmerged; generator formatting/tests/docs | Preserve generator work |
 | `release-batching` | `50a73d6878671c0f8a97f078b7206e01dcdae846` | 5 | Task 03/06, review workflow and Harness bump workflow changes | Preserve policy/task history |
