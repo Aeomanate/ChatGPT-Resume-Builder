@@ -94,6 +94,7 @@ Original request (2026-12-24):
 
 ### Ordered subtasks
 
+- [x] Reduce permanent branches to main dev and resume | Capture the request and define the preservation-first retirement plan.
 - [x] Record dead-branch cleanup request | Preserve this request and define safe deletion criteria.
 - [x] Record requested dead-branch cleanup | Preserve the exact subtask label used by the first task-capture commit.
 - [x] Refresh current branch inventory | Compare every branch with main/dev and active PRs.
