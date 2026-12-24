@@ -21,8 +21,9 @@ function extractPullRequestNumbers(markdownTable) {
     }
     if (cells.every((cell) => /^:?-{3,}:?$/.test(cell))) continue;
 
-    const match = cells[0].match(/^\s*\[#?(\d+)\](?:\([^)]*\))?\s*$/);
-    if (!match || Number(match[1]) < 1) {
+    const match = cells[0].match(/^\s*(?:\[#?(\d+)\](?:\([^)]*\))?|#?(\d+))\s*$/);
+    const numberText = match && (match[1] || match[2]);
+    if (!numberText || Number(numberText) < 1) {
       throw new Error('release table row ' + (index + 1) + ' must identify a pull request number in its first column');
     }
     numbers.push(Number(numberText));
