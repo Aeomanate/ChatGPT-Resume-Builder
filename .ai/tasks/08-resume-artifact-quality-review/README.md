@@ -79,10 +79,21 @@ See [the source-fidelity review](artefacts/original-source-comparison.md) for th
 
 - [x] Record historical row-occupancy implementation commits | Preserve the ownership of earlier row-occupancy commits for audit history only; this does not restore occupancy-based acceptance criteria.
 
+- [x] Record historical MedTech resume-content commits | Preserve exact ownership of earlier commits for audit history only; this does not restore previous resume content, layout rules or generator behavior.
+
 ## Historical commit mappings
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
+| fdcdb918e3738e3680799ed973d28024d6ebb8cc | Add final resume artifact quality review | Record historical MedTech resume-content commits | Earlier MedTech resume wording change; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| d1e15ecb712c9a93ca78e61fc0e1a551c92ca742 | Add final resume artifact quality review | Record historical resume-artifact link commits | Follow-up workflow wording correction for the vacancy coverage link; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| 416afa9c023852fdb4f7b6cd2493e17054515b2d | Add final resume artifact quality review | Record historical resume-artifact link commits | Earlier workflow wording correction for the vacancy coverage link; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| 0b2680be7a34f5be9cabd637126585ef7b1df093 | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Repeated strict row-occupancy implementation commit; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| 08a3d5cd5d2a3d71cc319a4db827e39155fc8613 | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Repeated strict row-occupancy implementation commit; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| fdb4b71a7c93b422d6d9c789a7d3757c76392097 | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Repeated strict row-occupancy implementation commit; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| 1a783ce9d64737538e61e77d9625373c1c7ac674 | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Repeated strict row-occupancy implementation commit; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| 6aba62b6719cb97b84a9d6bded70aceb8845facf | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Repeated strict row-occupancy implementation commit; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
+| d5f5fd3e593bc9bd2e5f6c4a73a98d37784c7004 | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Earlier strict row-occupancy implementation commit; audit provenance only. This mapping preserves provenance only and does not reinstate prior behavior. |
 | 8bb683ded1f9e9de0178b20ab7552afc91d25ac0 | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Follow-up correction to the earlier strict layout validator signature; provenance only. This mapping records history and does not authorize restoring the removed occupancy gate. |
 | 31ccfe527c0ba1be9aaebdce48694b268e2c3c2f | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Corrected the earlier strict layout validator signature; provenance only. This mapping records history and does not authorize restoring the removed occupancy gate. |
 | 865b914444357763820cd1e462121ad6b6d1df4f | Add final resume artifact quality review | Record historical row-occupancy implementation commits | Repeated implementation commit from the earlier row-occupancy work; provenance only. This mapping records history and does not authorize restoring the removed occupancy gate. |
