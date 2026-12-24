@@ -271,11 +271,11 @@ The main-only publisher extracts the first Markdown table from the merged dev-to
 
 ### Ordered subtasks
 
-- [ ] Implement a focused release-table PR-number checker | Validate only that referenced PRs exist and are merged; keep summary text editorial.
-- [ ] Add offline regression tests | Cover merged, open, closed-unmerged, missing, malformed and lookup-failure cases.
-- [ ] Integrate checker into main-only publisher | Fail before release creation when a listed PR is not merged.
-- [ ] Validate with representative release-table fixtures and CI | Confirm summaries can differ from source PR titles.
-- [ ] Record exact implementation and validation evidence | Preserve task-to-commit traceability.
+- [x] Implement a focused release-table PR-number checker | Validate only that referenced PRs exist and are merged; keep summary text editorial.
+- [x] Add offline regression tests | Cover merged, open, closed-unmerged, missing, malformed and lookup-failure cases.
+- [x] Integrate checker into main-only publisher | Fail before release creation when a listed PR is not merged.
+- [x] Validate with representative release-table fixtures and CI | Confirm summaries can differ from source PR titles.
+- [x] Record exact implementation and validation evidence | Preserve task-to-commit traceability.
 - [x] Record exact commit mappings for PR #56 | Map the authored request, implementation and repair commits without rewriting them.
 - [x] Record merged-PR-only release table validation | Preserve this exact subtask label for the associated PR #56 commit.
 - [x] Add merged-PR release table checker | Preserve this exact subtask label for the associated PR #56 commit.
@@ -289,3 +289,14 @@ The main-only publisher extracts the first Markdown table from the merged dev-to
 ### Design decision
 
 The checker answers one question: **“Was this PR merged?”** It does not answer whether the summary is accurate or well-written. That distinction is deliberate and is part of the acceptance criteria.
+
+
+### Implementation result — PR #56
+
+- [PR #56](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/56) implements the merged-PR-only release table check.
+- The publisher extracts the first table as before, then validates each PR number with the GitHub API and requires a non-null `merged_at`.
+- Summary cells remain editorial: no source title/body comparison, wording check, ordering check, branch check or expected-set check is performed.
+- Eight offline regression cases cover linked/plain PR numbers, merged PRs with rewritten summaries, open PRs, closed-unmerged PRs, missing PRs, malformed numbers and API failures.
+- The existing consumer CI utility-test job runs the checker tests.
+- Exact-head ready-for-review CI [run 51583828221](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51583828221) passed all five jobs: utility regression tests, Harness pin freshness, Harness/target validation, Windows path classification and Windows build.
+- Task/commit validation passed after append-only SHA mapping repairs; no commit was rewritten.
