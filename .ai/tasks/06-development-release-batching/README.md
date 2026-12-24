@@ -145,3 +145,23 @@ Substantial
 - The main-only publisher [run 51415736380](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51415736380) passed generator tests, DOCX build, PDF conversion, release-note extraction and release creation. It published stable release [`general-resume-2`](https://github.com/Aeomanate/ChatGPT-Resume-Builder/releases/tag/general-resume-2) with `resume.pdf`.
 - Main-push consumer CI [run 51415737133](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51415737133) passed Harness pin freshness, workflow definitions, Harness baseline, fast repetition review and isolated target checks.
 - Immediately after PR #39 merged, `main` and `dev` had identical Git trees; the main merge commit had the prior `main` and `dev` release heads as its two parents.
+
+## Stable Harness 1.13.0 pin refresh (2026-12-24)
+
+**Trigger:** Harness stable 1.13.0 was promoted to `main` at commit `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`, while consumer `dev` still points to stable 1.12.0 at `141dd06f51d374377086e6ef2e4e0bc8e29f18d5`.
+
+**Original requirement:** Keep the consumer pinned to the latest immutable numeric stable Harness release, and keep the reusable workflow SHA aligned with the `.harness` gitlink.
+
+### Acceptance criteria
+
+- `.harness` points to exact stable Harness 1.13.0 commit `c4457c1cccee15c17b9fe28d2e9086e0f09f8944`.
+- `.github/workflows/ci.yml` references the reusable `consumer-ci.yml` at that same exact commit.
+- No development pre-release or mutable tag is used.
+- Task-first capture and implementation commits are preserved; no history rewriting.
+- Exact-head consumer CI passes pin freshness, workflow validation, commit/task checks, target checks and the single required platform build.
+
+### Ordered subtasks
+
+- [ ] Record Harness 1.13.0 pin refresh request | Capture the stable promotion dependency and exact target SHA before implementation.
+- [ ] Update stable Harness pin and reusable workflow SHA | Align `.harness` and the `uses:` reference to the exact 1.13.0 commit.
+- [ ] Validate exact-head consumer CI | Confirm latest stable pin freshness and all required consumer checks.
