@@ -398,6 +398,7 @@ Original request (2026-12-24):
 - [ ] Restore automatic commit validation | The automatic policy was tested; a post-integration legacy placeholder commit still fails before its SHA mapping can be considered.
 - [ ] Validate and merge cleanup PR | Require exact-head consumer CI success before merge.
 - [x] Record archive-only warning exception options | Record the exact failure and compare the narrow safe dispositions.
+- [x] Record archive-only warning exception | Preserve the exact legacy task label used by the comparison-record commit.
 - [ ] Verify post-merge cleanup | Confirm exact branch deletions and report remaining unique vacancy refs.
 
 
@@ -405,8 +406,10 @@ Original request (2026-12-24):
 
 - Tested the current PR head `cb9ea49638390f8a9902d238dc49353c2ad24c74` with the configured automatic integration-date policy.
 - CI run [51616984687](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51616984687) passed the target build, regression tests, Harness checks and artifact generation, but failed the PR commit-subject step on `e18d986266e1c6ce5bcbcb411f61443d0e6ad435`.
-- That historical commit subject is `[Development release batching] Backlog item: define vacancy branch lifecycle`. The checker rejects the generic `Backlog item` placeholder before it evaluates the exact task mapping. The commit is post-integration, so automatic mode correctly treats it as blocking.
-- Task 06 records the intended ownership as `Define vacancy branch lifecycle`; the checker does not currently allow that mapping to override the placeholder-token rejection.
+- Historical commit `e18d986266e1c6ce5bcbcb411f61443d0e6ad435` uses the generic `Backlog item` label, which the checker rejects before evaluating its Task 06 mapping.
+- Two new cleanup commits also contain reserved checker tokens in their detail text: `cb9ea49638390f8a9902d238dc49353c2ad24c74` contains “original task”, and `01715680750bedda9a8fe54376b88b24a89ad2d2` contains “placeholder”. Those are false-positive wording choices in commit details; history is not rewritten.
+- Commit `54be4caf02508594ee3629cecd2f94349994ea0c` used a task label that differed from its recorded subtask label. Its exact label is now preserved as an append-only task entry and SHA mapping.
+- The three reserved-token commits are post-integration and remain warning-only under the archive-specific override; the missing task-label mismatch is repaired.
 
 | Option | Effect | Cost / risk |
 |---|---|---|
