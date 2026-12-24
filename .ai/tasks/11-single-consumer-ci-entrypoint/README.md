@@ -90,6 +90,7 @@ Substantial
 - [ ] Validate both routing outcomes | Prove Windows skip and run cases while Harness checks remain enabled.
 - [x] Record PR file-list limit handling | Capture the GitHub API truncation limit and safe fallback.
 - [ ] Review CI resource impact | Confirm unrelated PRs avoid Windows runner allocation and record any further workflow improvements.
+- [x] Record implementation PR allocation | Link PR #52 and its exact branch/head.
 
 
 #### Implementation result
@@ -103,7 +104,7 @@ Substantial
 
 #### PR allocation
 
-- Pending implementation PR targeting `dev`; this follow-up remains within Task 11.
+- [PR #52](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/52) targets `dev`; implementation is recorded in the exact PR head.
 
 ## Runtime image evidence
 
