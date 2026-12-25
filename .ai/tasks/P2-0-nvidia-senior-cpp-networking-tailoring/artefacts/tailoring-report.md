@@ -35,7 +35,7 @@ Scoring follows `.ai/standards/resume-content.md`: direct evidence = 1.0, partia
 
 ## Content decisions
 
-- Summary retains the required three purposes: career overview, evidence-based hiring case and Team Lead/Tech Lead/Architect direction. The 62% coverage figure links to the canonical calculation rules.
+- Summary retains the required three purposes: career overview, evidence-based hiring case and Team Lead/Tech Lead/Architect direction. The user rejected a claim about expanding into networking/low-level systems; it was removed. The 62% coverage figure links to the canonical calculation rules.
 - Preserved the exact B2 English qualifier and the distinction between 4+ years of overall commercial experience and 3 years 3 months in commercial C++ roles.
 - Kept networking and Linux as personal/basic experience; neither is presented as professional embedded or firmware work.
 - Kept SoftServe systems work, Python automation and the most relevant Gameloft C++ systems evidence.
