@@ -63,3 +63,4 @@ In progress.
 | 9160b4474e6f57796457fcdc93c037271d927d92 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Record tailoring progress | Updates completion state for the task and its subtask checklist. |
 | 8f0a005bf6a22abd552973713d6d0d88f1710c0a | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Map commit ownership | Repairs the earlier commit subjects with exact task/subtask mappings and corrects the PR description. |
 | d0c45e63e5627e10c480cd6efd1846fd835d4651 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Uncouple baseline-dependent tests | Removes fixed general-resume assumptions from generator tests so tailored content is accepted. |
+| a24ee4865e4f462bb11dfdc7655012a8325575e0 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Uncouple generator tests | Replaces fixed general-resume assertions with structure-focused validation for tailored content. |
