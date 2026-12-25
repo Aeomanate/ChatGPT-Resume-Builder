@@ -13,7 +13,9 @@
 - All feature, maintenance, CI, repository-rule, agent-instruction and documentation PRs target `dev`; do not open ordinary change PRs directly to `main`.
 - Merge focused PRs into `dev` after their own checks pass. Keep independent changes in separate PRs; use merge commits and preserve branch history.
 - Keep generic experience facts and reusable engineering changes on feature branches targeting `dev`.
-- New vacancy branches must use `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>` as defined by Task 06; do not create `resume-fit` or `resume/*` branches.
+- Ordinary task, maintenance, CI, documentation and repository-policy branches use `task/<task-name>`, with a short lowercase kebab-case slug. Do not include task priority (`P0`–`P4`) or subpriority numbers in branch names; those belong only in task-folder names and task records.
+- New vacancy branches must use `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>` as defined by Task 06; this is the only target-specific branch namespace exception. Do not create `resume-fit` or `resume/*` branches.
+- Existing branches outside these patterns are legacy refs, not naming templates. Preserve unique history and classify them explicitly; do not rename or delete them as part of routine work without verifying PR state, ancestry and ownership.
 - Follow the [Task 06 vacancy-branch lifecycle](../tasks/06-development-release-batching/README.md#follow-up-requirements) for per-vacancy branch naming, isolation, domain approval, PR closure and branch retention. The [domain catalogue](../resume-tailoring/domains.md) owns tag descriptions and selection guidance.
 - Never delete `main`, `dev` or any `resume-tailoring/*` branch. Only ordinary temporary feature branches are eligible for cleanup.
 - Open one `dev`-to-`main` PR only when the accumulated integration branch is ready for a release. That PR is the sole release boundary; do not merge individual feature PRs into `main`.
