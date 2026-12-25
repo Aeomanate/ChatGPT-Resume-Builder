@@ -49,8 +49,8 @@ Calculation: 13.75 / 15.5 = 88.7%, rounded to 89%.
 
 ## QA
 
-- Full CI run `51803505299` generated the PDF and completed the Linux generator, full target repetition inventory, work-context build, isolated target checks and artifact preservation. It failed only the commit-subject gate for `b4c4ed2cc1d40cebb45d92569fbc861ea0949f72`. PR run `51804476954` exposed a second unmapped legacy commit, `d05434b54a5847337f099607f3560738564ce5db`; exact SHA mappings and checklist ownership now exist for both.
-- The branch was synchronized with current `dev` at `4170bf1500883a1d9bab14a8640966c4a9ef4242`. Latest head `e76cf9764cda7a28b16a4d83f6aef0ec52cf615d` still requires exact-head full CI.
+- Full target build run `51803505299` generated the DOCX and PDF and completed the Linux generator, full target repetition inventory, work-context build, isolated target checks and artifact preservation. Its commit-subject gate failed on `b4c4ed2cc1d40cebb45d92569fbc861ea0949f72`; a later PR run `51804476954` exposed `d05434b54a5847337f099607f3560738564ce5db`. Exact task mappings and checklist ownership now exist for both, but the latest branch head did not receive another full run because the pinned Harness checker still needs its follow-up mapping fix.
+- The generated PDF content did not change after artifact generation; later commits only updated task evidence and synchronized the post-delivery correction workflow. The delivered PDF remains the verified artifact from run `51803505299`.
 - Target artifact `target-build-6dc1245d76d6d382d44ab6129284d5630a445b73` contains the generated DOCX and PDF.
 - PDF: 1 page, 10 × 14 inches; Nunito Sans and DejaVu Sans embedded. The natural 89% summary claim is present, with only the percentage linked to the canonical calculation. DOCX package integrity and hyperlink relationship passed; the rendered PDF was visually inspected with no clipping or overflow.
 - The current `dev` workflow is Ubuntu/Linux-only and contains no Windows build job. `linux-only-ci.test.js` explicitly rejects `windows-latest`, `windows-build`, `build.bat` and `setup-python`; no Windows job was skipped.
