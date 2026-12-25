@@ -38,6 +38,7 @@ PDF generated and delivered from the preserved Linux target-build artifact. PR #
 
 - [x] Restore natural, non-forcing role-alignment claim in summary | Follow the resume standard: express the weighted 89% alignment as a plain conversational claim, with only the percentage linked to its calculation; retain the detailed breakdown in the private tailoring report.
 - [x] Add vacancy coverage to the tailored summary | Display the weighted keyword-coverage percentage as a clickable link to its canonical calculation, then rebuild and repeat the required DOCX/PDF QA.
+- [x] Keep internal fit score out of resume | Use the approved natural alignment sentence rather than an isolated QA-like score label.
 
 - [x] Record original request | Preserve the user's exact request and implementation plan.
 - [x] Approve systems domain | Record the approved vacancy domain and branch taxonomy.
@@ -76,6 +77,7 @@ PDF generated and delivered from the preserved Linux target-build artifact. PR #
 | d05434b54a5847337f099607f3560738564ce5db | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Add vacancy coverage to the tailored summary | Adds the linked weighted-coverage claim; maps the legacy subject to its canonical task item without rewriting history. |
 | acc5429bf58d0fd5ab21a5f3246ed0cae9521ff2 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Add vacancy coverage to the tailored summary | The legacy subject lacks canonical task metadata and matches multiple late task entries; map this exact commit to the approved summary-coverage change without rewriting history. |
 | 5c931c44a291913cca3b1c1b0c5d1cdfcabc3c5d | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Add vacancy coverage to the tailored summary | The legacy linked-coverage commit has multiple possible late task owners; map it to the approved weighted-coverage summary change without rewriting history. |
+| 7f299360579a4a02c15c64216aefbdb841bc33fc | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Keep internal fit score out of resume | This legacy commit removed the isolated internal fit-score presentation; preserve its exact ownership under the conversational summary requirement without rewriting history. |
 | d0c45e63e5627e10c480cd6efd1846fd835d4651 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Uncouple baseline-dependent tests | Removes fixed general-resume assumptions from generator tests so tailored content is accepted. |
 | a24ee4865e4f462bb11dfdc7655012a8325575e0 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Uncouple generator tests | Replaces fixed general-resume assertions with structure-focused validation for tailored content. |
 
