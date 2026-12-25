@@ -186,6 +186,10 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 
 | 54be4caf02508594ee3629cecd2f94349994ea0c | Branch cleanup and automatic post-merge deletion | Record archive-only warning exception | Preserve the exact task label used by the comparison-record commit without rewriting its subject. |
 | 4a503f2c9e3655111a413d1b5fd56b4971950193 | Branch cleanup and automatic post-merge deletion | Remove archive-only commit-warning override after PR #64 merge | Restores default automatic commit validation after PR #64 history is reachable from dev. |
+| 6113c891ce7d485d1d7d4122a83957f96efd006e | Branch cleanup and automatic post-merge deletion | Preserve resume-fit commit ancestry without importing its tree | Adds the exact-SHA mapping and corrected divergence evidence for the ancestry commit. |
+| 6f46f4f1c0a4a23ed7643edc0f88b45921e5ec85 | Branch cleanup and automatic post-merge deletion | Record resume-fit preservation and retirement request | Creates the preservation/retirement task section and its safety boundaries. |
+| 2ccd4eba55cb996ce78ad96bfc8539e1088947b3 | Branch cleanup and automatic post-merge deletion | Approve exact resume-fit SHA for guarded deletion | Adds the exact branch head to the cleanup manifest after documenting the preservation plan. |
+| 032a2ce6125753a017396783f62545578c61dbf2 | Branch cleanup and automatic post-merge deletion | Preserve resume-fit commit ancestry without importing its tree | Creates a no-content-change ancestry merge whose second parent is the exact legacy branch head. |
 
 ### Remaining-branch review result
 
@@ -438,7 +442,7 @@ Original request (2026-12-24):
 |---|---|---|
 | `main` | `d997f7f627e1edd383e72a01960805d3b27bd8fa` | Protected release branch |
 | `dev` | `ceb8e8d5d8183217bd682d0d65b6c0375f4f9505` | Protected integration branch |
-| `resume-fit` | `467a608be559d17bf51d01bbbcc9dc036e762fb0` | 133 commits ahead; unique historical vacancy work; no open PR; do not use for new work |
+| `resume-fit` | `467a608be559d17bf51d01bbbcc9dc036e762fb0` | Legacy branch; later compare shows 130 unique commits and 376 commits on dev absent from this branch; preservation/retirement tracked below |
 | `resume/globallogic-python-ai-irc310427` | `d77df270b4e5a405e708d1c3f7a2475354998eec` | 4 commits ahead; no open PR; legacy name awaiting approved domain tag and rename |
 
 - PR #5 and PR #6 remain closed without merge; PR #7 and PR #64 are merged.
@@ -477,3 +481,41 @@ The archive PR #64 is merged and its guarded cleanup workflow succeeded. The PR-
 - PR #65 merged as `ceb8e8d5d8183217bd682d0d65b6c0375f4f9505`; its temporary report branch was automatically deleted.
 - The branch inventory remains exactly four refs: `main`, `dev`, `resume-fit` and `resume/globallogic-python-ai-irc310427`.
 - Resume Builder has no open PRs after PR #65.
+
+
+## Preserve and retire resume-fit — 2026-12-24
+
+### Original request
+
+> Preserve the unique history of `resume-fit`, then retire its obsolete branch ref so the repository keeps only active branch families.
+
+### Evidence and decision
+
+- Current branch head: `467a608be559d17bf51d01bbbcc9dc036e762fb0`.
+- Current `dev` head at planning time: `2dda1cf6486a25df43316add16b9d409824cb278`.
+- GitHub compare reports 130 commits unique to `resume-fit` and 376 commits on `dev` absent from `resume-fit`; the branches have diverged.
+- The branch tree differs from current `dev` in 8 files, including resume content, generator/layout code and tests. Those old files must not be imported by default.
+- Preservation strategy: create a merge-ancestry commit whose tree is the current `dev` tree and whose parents include both the task branch and the exact `resume-fit` head. This makes every historical commit reachable from `dev` without changing application files.
+- After that PR merges, the existing guarded cleanup workflow may delete `resume-fit` only if its exact SHA is unchanged, no open PR references it, and the commit is reachable from `dev`.
+- No historical application code, compatibility behavior or resume content is reintroduced.
+
+### Ordered subtasks
+
+- [ ] Record resume-fit preservation and retirement request | Preserve task history and document the safe no-code-import approach.
+- [ ] Preserve resume-fit commit ancestry without importing its tree | Add a no-content-change ancestry merge whose tree remains the current dev tree.
+- [ ] Approve exact resume-fit SHA for guarded deletion | Add the exact branch head to the cleanup manifest; deletion remains gated by post-merge reachability and open-PR checks.
+- [ ] Verify preservation PR and merge | Require exact-head CI and verify resume-fit head is an ancestor of dev.
+- [ ] Verify automatic branch retirement | Confirm the guarded cleanup run deletes resume-fit and final branch inventory contains only intended branches.
+- [x] Repair remaining historical task labels | Restore exact historical subtask labels and mappings discovered by the full-history validator; provenance only.
+
+### Scope boundaries
+
+- Do not merge the old resume-fit tree into dev.
+- Do not rewrite any historical commit.
+- Do not cherry-pick the old branch's application changes.
+- If ancestry preservation or cleanup preflight fails, keep the branch and report the exact blocker.
+
+
+### Corrected branch divergence measurement
+
+The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b9d409824cb278` reports `resume-fit` as 130 commits ahead and 376 behind. The older 133-ahead description above was an earlier estimate and is superseded by this exact comparison. The preservation PR intentionally retains ancestry only; it does not import the branch's eight changed files.

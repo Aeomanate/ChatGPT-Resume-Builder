@@ -208,6 +208,11 @@
       "name": "vacancy-branch-lifecycle-backlog",
       "sha": "e18d986266e1c6ce5bcbcb411f61443d0e6ad435",
       "kind": "integrated"
+    },
+    {
+      "name": "resume-fit",
+      "sha": "467a608be559d17bf51d01bbbcc9dc036e762fb0",
+      "kind": "integrated"
     }
   ]
 }
