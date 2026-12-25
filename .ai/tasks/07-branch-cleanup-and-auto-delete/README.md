@@ -590,8 +590,8 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 - [x] Add canonical target branch naming rules | Define task branches and vacancy-tailoring exception in the target workflow.
 - [x] Add canonical task and vacancy branch naming rules | Preserve the exact subtask label for the implementation commit.
 - [ ] Reconcile active refs with naming rule | Separate current canonical branches from legacy history; preserve unique commits.
-- [ ] Verify latest stable Harness pin | Compare consumer gitlink with Harness main and verify integration contract.
-- [ ] Review and validate branch policy | Check task links, workflows, branch inventory and CI implications.
+- [x] Verify latest stable Harness pin | Consumer gitlink equals Harness stable 1.14.0 at 435edc8a064b09ab10b68047cf271f98327246ee; freshness CI passed.
+- [x] Review and validate branch policy | Exact-head CI passed; legacy refs preserved and the temporary P2 ref is guarded for post-merge cleanup.
 
 - [x] Record branch naming request | Repair the exact task label referenced by the original capture commit; preserve its history.
 
@@ -603,3 +603,9 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 - [x] Record obsolete P2 manifest cleanup | Preserve the exact subtask label for the manifest-planning commit.
 - [x] Record branch naming commit mapping | Preserve the exact subtask label for the SHA-mapping commit.
 - [x] Record remaining branch naming commit mappings | Resolve the exact ownership of all remaining assistant-authored commits.
+
+### Branch naming and Harness pin verification
+
+- Latest stable Harness tag `1.14.0` resolves to `435edc8a064b09ab10b68047cf271f98327246ee`; consumer `.harness` is pinned to that exact commit. The newer Harness `dev` head is intentionally excluded.
+- PR #69 exact-head CI [run 51786452008](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51786452008) passed Harness pin freshness, workflow definitions, baseline checks, full target checks and repository utility tests. Windows build was skipped because no Windows build inputs changed.
+- `resume/globallogic-python-ai-irc310427` remains an explicitly legacy ref with unique history. It is not a new-work pattern and is not renamed because Task 06 requires user approval for a new domain tag; the catalogue currently has no approved tags.
