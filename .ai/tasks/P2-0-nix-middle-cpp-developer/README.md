@@ -36,6 +36,8 @@ Completed; PR #71 remains draft pending the user's explicit ready-for-review ins
 
 ## Subtasks
 
+- [ ] Restore natural, non-forcing role-alignment claim in summary | Follow the resume standard: express the weighted 89% alignment as a plain conversational claim, with only the percentage linked to its calculation; retain the detailed breakdown in the private tailoring report.
+
 - [x] Record original request | Preserve the user's exact request and implementation plan.
 - [x] Approve systems domain | Record the approved vacancy domain and branch taxonomy.
 - [x] Tailor English resume | Emphasize evidence relevant to the NIX C++ role.
