@@ -28,6 +28,7 @@ Completed; PR #71 remains draft pending the user's explicit ready-for-review ins
 ## Acceptance criteria
 
 - Resume content is evidence-led and mapped to the vacancy without overstating proficiency or experience.
+- The summary's second paragraph displays the calculated 89% keyword coverage as a hyperlink to the canonical calculation section.
 - Cover letter is concise, specific to NIX and consistent with resume claims.
 - Generator tests, semantic verification, DOCX package validation and PDF conversion pass.
 - Inspect every page of the final PDF for layout defects; report actual page count.
@@ -52,7 +53,7 @@ Completed; PR #71 remains draft pending the user's explicit ready-for-review ins
 - [x] Update task QA record and open PR to dev. | Record final QA and keep the focused PR against dev.
 
 
-- [ ] Add vacancy coverage to the tailored summary | Display the weighted keyword-coverage percentage as a clickable link to its canonical calculation, then rebuild and repeat the required DOCX/PDF QA.
+- [x] Add vacancy coverage to the tailored summary | Display the weighted keyword-coverage percentage as a clickable link to its canonical calculation, then rebuild and repeat the required DOCX/PDF QA.
 
 
 ## Historical commit mappings
@@ -71,10 +72,9 @@ Completed; PR #71 remains draft pending the user's explicit ready-for-review ins
 
 ## Current QA
 
-- CI run: `51794627525` — exact PR-head fast validation passed, including Harness pin freshness, commit-subject policy, workflow definitions, Harness baseline checks, repetition review, isolated target checks and work-context generation.
-- Tested PR head: `5994d300b975806de6259ccd096b802fe4aa062c`; tested merge snapshot: `ba31e65299d55478cad88de85c267c600f431359`.
-- Harness: latest stable `main` pin `435edc8a064b09ab10b68047cf271f98327246ee`.
-- Local full generator suite: 35/35 passed; semantic verification passed; DOCX archive integrity passed.
-- PDF: 1 page, 10 × 14 inches, Nunito Sans embedded; hyperlinks verified; rendered page visually inspected with no clipping or overflow.
-- Full target repetition inventory was skipped because the PR remains draft. The user controls the draft-to-ready transition.
-- Final PDF SHA-256: `63647ebfcba6ba7254374f486ba83e8949442f63a78dd17bd9b0c272d92805c3`.
+- Exact PR-head push CI run: `51795379375` — success after the semantic coverage-link change.
+- Semantic verification passed; full generator suite: 35/35 passed.
+- DOCX package integrity passed; summary coverage hyperlink and target relationship verified.
+- PDF: 1 page, 10 × 14 inches; coverage percentage is clickable and targets the canonical keyword-coverage calculation section. Rendered page visually inspected; no clipping or overflow.
+- Full target repetition inventory remains skipped while the PR is draft.
+- Final PDF SHA-256: `a340a33c013a09a69fd4688d82a7d041f5cffa2672df3787f2d1a8c9f8a50139`.
