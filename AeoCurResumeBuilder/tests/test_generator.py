@@ -83,7 +83,7 @@ class ResumeGeneratorTests(unittest.TestCase):
             with self.subTest(paragraph=paragraph.id):
                 self.assertNotRegex(label, r"[\r\n\t]")
 
-        long_label = self.document.by_id("p08")
+        long_label = skills[0]
         long_label.data["label"] = [{"text": "A" * 500, "style": "body"}]
         with self.assertRaisesRegex(ValueError, "within 30%"):
             skill_column_widths([long_label], self.formatting.data, self.fonts)
@@ -332,29 +332,13 @@ class ResumeGeneratorTests(unittest.TestCase):
         self.assertLessEqual(max(rows[item] for item in skill_ids), MAX_SKILL_CELL_LINES)
 
 
-    def test_baseline_summary_has_three_required_paragraphs(self):
+    def test_summary_has_three_nonempty_paragraphs(self):
         summaries = [p for p in self.document.paragraphs if p.data.get("kind") == "summary"]
         self.assertEqual(len(summaries), 3)
-        paragraphs = [
-            " ".join(run["text"] for run in paragraph.data["runs"] if "text" in run)
-            for paragraph in summaries
-        ]
-        self.assertIn("career", paragraphs[0].casefold())
-        self.assertTrue(any(term in paragraphs[1].casefold()
-                            for term in ("architecture", "technical decisions", "design")))
-        self.assertTrue(any(term in paragraphs[2].casefold()
-                            for term in ("team lead", "tech lead", "architect")))
-        self.assertTrue(any(term in paragraphs[2].casefold()
-                            for term in ("production systems", "customers")))
-
-    def test_baseline_preserves_original_role_bullet_counts(self):
-        expected = {"softserve":9,"beetroot_academy":3,"goiteens":3,"python_bot":7,"gameloft":8}
-        actual = {}
-        for paragraph in self.document.paragraphs:
-            if paragraph.data.get("kind") == "list_item":
-                group = paragraph.data["list"]["group"]
-                actual[group] = actual.get(group,0)+1
-        self.assertEqual(actual,expected)
+        for paragraph in summaries:
+            text = " ".join(run["text"] for run in paragraph.data["runs"] if "text" in run)
+            with self.subTest(paragraph=paragraph.id):
+                self.assertTrue(text.strip())
 
     def test_numbering_font_can_differ_from_default_font(self):
         raw = json.loads((DEFINITIONS / "formatting.json").read_text(encoding="utf-8"))

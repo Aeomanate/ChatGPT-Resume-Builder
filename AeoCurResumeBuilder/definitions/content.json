@@ -250,7 +250,7 @@
       "style": "experience_heading",
       "runs": [
         {
-          "text": "C++ Middle Software Engineer — [",
+          "text": "C++ Middle Software Engineer — ",
           "style": "body_bold"
         },
         {
@@ -258,7 +258,7 @@
           "style": "body"
         },
         {
-          "text": "] — ",
+          "text": " — ",
           "style": "body_bold"
         },
         {
@@ -359,7 +359,7 @@
       "style": "experience_heading_after",
       "runs": [
         {
-          "text": "Python Developer — 3D Automation — [",
+          "text": "Python Developer — 3D Automation — ",
           "style": "body_bold"
         },
         {
@@ -367,7 +367,7 @@
           "style": "body"
         },
         {
-          "text": "] — ",
+          "text": " — ",
           "style": "body_bold"
         },
         {
@@ -438,7 +438,7 @@
       "style": "experience_heading_after",
       "runs": [
         {
-          "text": "C++ Game Developer — [",
+          "text": "C++ Game Developer — ",
           "style": "body_bold"
         },
         {
@@ -446,7 +446,7 @@
           "style": "body"
         },
         {
-          "text": "] — ",
+          "text": " — ",
           "style": "body_bold"
         },
         {
