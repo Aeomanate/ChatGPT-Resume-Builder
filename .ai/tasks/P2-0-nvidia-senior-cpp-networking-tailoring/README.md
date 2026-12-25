@@ -40,12 +40,12 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 
 - [x] Capture NVIDIA tailoring request | Record scope, constraints, evidence boundaries and the complete plan before implementation.
 - [x] Record approved tailoring domain | Add the user-approved networking-systems tag and its selection rationale.
-- [ ] Map vacancy criteria to evidence | Score each distinct requirement using the resume standard and source evidence.
-- [ ] Tailor resume semantic content | Update only vacancy-specific content on this branch; preserve evidence and qualifiers.
-- [ ] Document content decisions | Record retained, compressed and omitted material with vacancy-based reasons.
-- [ ] Generate DOCX and PDF | Run the repository build without changing formatting definitions.
-- [ ] Inspect generated artifacts | Verify content, links, layout and every rendered PDF page.
-- [ ] Record final tailoring and QA report | Capture weighted score, material gaps, validation and PDF delivery.
+- [x] Map vacancy criteria to evidence | Score each distinct requirement using the resume standard and source evidence.
+- [x] Tailor resume semantic content | Update only vacancy-specific content on this branch; preserve evidence and qualifiers.
+- [x] Document content decisions | Record retained, compressed and omitted material with vacancy-based reasons.
+- [x] Generate DOCX and PDF | Run the repository build without changing formatting definitions.
+- [x] Inspect generated artifacts | Verify content, links, layout and every rendered PDF page.
+- [x] Record final tailoring and QA report | Capture weighted score, material gaps, validation and PDF delivery.
 
 ## Historical commit mappings
 
