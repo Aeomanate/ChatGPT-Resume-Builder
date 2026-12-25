@@ -589,3 +589,6 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 - [ ] Review and validate branch policy | Check task links, workflows, branch inventory and CI implications.
 
 - [x] Record branch naming request | Repair the exact task label referenced by the original capture commit; preserve its history.
+
+- [ ] Remove obsolete priority-prefixed task branch | Retire the temporary `P2-dev-main-review-release` ref only after its exact head is reachable from `dev` through the canonical task branch.
+- [x] Record obsolete P2 branch cleanup | Capture the exact branch head and guarded post-merge deletion condition.
