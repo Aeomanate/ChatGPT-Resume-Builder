@@ -28,7 +28,7 @@ Completed; PR #71 remains draft pending the user's explicit ready-for-review ins
 ## Acceptance criteria
 
 - Resume content is evidence-led and mapped to the vacancy without overstating proficiency or experience.
-- The summary's second paragraph displays the calculated 89% keyword coverage as a hyperlink to the canonical calculation section.
+- The summary's second paragraph naturally states: “My experience aligns with 89% of the weighted requirements for this role.” Only “89%” is linked to the canonical calculation section.
 - Cover letter is concise, specific to NIX and consistent with resume claims.
 - Generator tests, semantic verification, DOCX package validation and PDF conversion pass.
 - Inspect every page of the final PDF for layout defects; report actual page count.
@@ -36,7 +36,7 @@ Completed; PR #71 remains draft pending the user's explicit ready-for-review ins
 
 ## Subtasks
 
-- [ ] Restore natural, non-forcing role-alignment claim in summary | Follow the resume standard: express the weighted 89% alignment as a plain conversational claim, with only the percentage linked to its calculation; retain the detailed breakdown in the private tailoring report.
+- [x] Restore natural, non-forcing role-alignment claim in summary | Follow the resume standard: express the weighted 89% alignment as a plain conversational claim, with only the percentage linked to its calculation; retain the detailed breakdown in the private tailoring report.
 
 - [x] Record original request | Preserve the user's exact request and implementation plan.
 - [x] Approve systems domain | Record the approved vacancy domain and branch taxonomy.
@@ -55,7 +55,7 @@ Completed; PR #71 remains draft pending the user's explicit ready-for-review ins
 - [x] Update task QA record and open PR to dev. | Record final QA and keep the focused PR against dev.
 
 
-- [x] Keep the fit estimate out of candidate-facing resume content | Retain the weighted 89% calculation and evidence mapping in the tailoring report only; the resume must communicate role relevance through experience and skills, not a self-assigned score.
+
 
 
 ## Historical commit mappings
