@@ -47,6 +47,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Inspect generated artifacts | Verify content, links, layout and every rendered PDF page.
 - [x] Record final tailoring and QA report | Capture weighted score, material gaps, validation and PDF delivery.
 - [x] Refine summary from user feedback | Remove the claim about expanding into networking/low-level systems; retain only the user's stated long-term leadership/architecture direction.
+- [ ] Improve summary selection rules | Build the strongest evidence-led summary from all available sources and make that the default without requiring user feedback.
 
 ## Historical commit mappings
 
