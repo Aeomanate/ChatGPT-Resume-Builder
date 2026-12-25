@@ -548,7 +548,7 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 
 ### Ordered subtasks
 
-- [ ] Record dev/main review request | Capture scope, release boundary and branch/history safety.
+- [x] Record dev/main review request | Capture scope, release boundary and branch/history safety.
 - [ ] Reconcile live branches and task inventory | Verify current refs, stale entries, resume-fit ancestry and legacy vacancy branches.
 - [ ] Review latest dev snapshot | Inspect all changed source, tests, workflows, task records and CI evidence against main.
 - [ ] Fix confirmed dev defects | Create focused task-mapped feature PRs and validate exact heads.
@@ -583,7 +583,7 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 ### Ordered subtasks
 
 - [x] Capture branch naming request | Record the exact request and preservation constraints.
-- [ ] Add canonical target branch naming rule | Define task branches and vacancy-tailoring exception in the target workflow.
+- [x] Add canonical target branch naming rules | Define task branches and vacancy-tailoring exception in the target workflow.
 - [ ] Reconcile active refs with naming rule | Separate current canonical branches from legacy history; preserve unique commits.
 - [ ] Verify latest stable Harness pin | Compare consumer gitlink with Harness main and verify integration contract.
 - [ ] Review and validate branch policy | Check task links, workflows, branch inventory and CI implications.
