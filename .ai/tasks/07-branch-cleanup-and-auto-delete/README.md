@@ -529,7 +529,10 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 
 **Acceptance:** The workflow listens only to PR `closed`, has minimum permissions, concurrency per source branch, calls the stable pinned Harness reusable workflow, and passes the target's persistent branch patterns. It must not trigger validation, merge PRs or delete a branch still used by another open PR or advanced after closure; those safety checks are owned by the Harness implementation and tests.
 
-- [ ] Record missing merge-deleter integration | Capture the stable Harness contract and target gap.
-- [ ] Add closed-PR merge-deleter caller | Use the exact stable Harness pin and target protected branch patterns.
+- [x] Record missing Harness merge-deleter integration | Capture the stable Harness contract and target gap.
+- [x] Add closed-PR merge-deleter caller | Use the exact stable Harness pin and target protected branch patterns.
 - [ ] Review workflow permissions and triggers | Confirm least privilege and no CI/release overlap.
 - [ ] Verify exact-head CI and integration pin | Validate the caller against the latest stable Harness revision.
+
+
+| `cfbff02d1008221a21e90e8bbcce068c69364654` | Branch cleanup and automatic post-merge deletion | Record missing Harness merge-deleter integration | Exact task/subtask identity recorded after the initial capture commit. |
