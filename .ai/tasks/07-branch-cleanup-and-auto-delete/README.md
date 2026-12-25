@@ -556,3 +556,34 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 - [ ] Prepare dev-to-main release PR | Build the exact merged-PR changes table in merge order.
 - [ ] Validate release boundary | Verify full checks, release-note extraction and main-only publishing behavior.
 - [ ] Hand off main promotion | Leave the release PR ready for user-authorized merge; do not merge it automatically.
+
+
+## Follow-up request — standardize branch naming (2026-12-25)
+
+**Original request:**
+
+> I see we don't have a branch naming rule. I see resume/ and P2. Make all consistent and appropriate to the latest harness. Ensure you've updated to the latest harness. Continue
+
+### Scope and constraints
+
+- Define one target-owned branch naming rule compatible with Harness task, commit, PR and integration conventions.
+- Keep vacancy branch names as `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`; do not create `resume/` or `resume-fit` branches.
+- Use `task/<task-name>` for ordinary task/maintenance branches; do not put task priority numbers (`P0`–`P4`) in branch names. Priority remains in task-folder metadata only.
+- Preserve existing legacy branch refs and unique history unless a verified, authorized cleanup path applies. The legacy `resume/globallogic-python-ai-irc310427` is not a template for new branches.
+- Verify the consumer Harness pin against the latest stable Harness `main`; do not pin unreleased Harness `dev` changes.
+
+### Acceptance criteria
+
+- The target branch/release workflow states the single naming convention and the vacancy exception.
+- New ordinary work uses `task/<task-name>`; new vacancy work uses the exact Task 06 format.
+- No priority prefix appears in a branch name; P-level remains in the task folder.
+- Legacy branch refs are explicitly classified and preserved, not silently deleted or treated as approved patterns.
+- The consumer Harness gitlink equals the latest stable Harness `main` revision at verification time.
+
+### Ordered subtasks
+
+- [x] Capture branch naming request | Record the exact request and preservation constraints.
+- [ ] Add canonical target branch naming rule | Define task branches and vacancy-tailoring exception in the target workflow.
+- [ ] Reconcile active refs with naming rule | Separate current canonical branches from legacy history; preserve unique commits.
+- [ ] Verify latest stable Harness pin | Compare consumer gitlink with Harness main and verify integration contract.
+- [ ] Review and validate branch policy | Check task links, workflows, branch inventory and CI implications.
