@@ -35,21 +35,21 @@ In progress.
 
 ## Subtasks
 
-- [x] Record original request
-- [x] Approve systems domain
-- [x] Tailor English resume
-- [x] Record evidence mapping
-- [x] Map commit ownership
-- [x] Record tailoring progress
-- [x] Record approved domain and create vacancy branch from dev.
-- [x] Review vacancy and source evidence against each requirement.
-- [x] Tailor English resume content and calculate keyword coverage.
-- [x] Draft Ukrainian cover letter (delivered in the handoff).
+- [x] Record original request | Preserve the user's exact request and implementation plan.
+- [x] Approve systems domain | Record the approved vacancy domain and branch taxonomy.
+- [x] Tailor English resume | Emphasize evidence relevant to the NIX C++ role.
+- [x] Record evidence mapping | Document criterion weights, evidence levels and coverage.
+- [x] Map commit ownership | Preserve exact task ownership for earlier commits.
+- [x] Record tailoring progress | Track completed work and verification state.
+- [x] Record approved domain and create vacancy branch from dev. | Create the approved vacancy branch from dev.
+- [x] Review vacancy and source evidence against each requirement. | Map each vacancy criterion to source-backed candidate evidence.
+- [x] Tailor English resume content and calculate keyword coverage. | Update authoritative resume content and calculate weighted coverage.
+- [x] Draft Ukrainian cover letter (delivered in the handoff). | Prepare a concise Ukrainian letter consistent with the resume.
 - [x] Uncouple generator tests | Remove fixed content assertions from generator tests.
-- [x] Uncouple baseline-dependent tests so tailored resumes can be built.
-- [ ] Generate DOCX/PDF using the repository workflow.
-- [ ] Run automated validation and inspect every PDF page.
-- [ ] Update task QA record and open PR to dev.
+- [x] Uncouple baseline-dependent tests so tailored resumes can be built. | Keep generator tests independent of baseline-specific content and IDs.
+- [ ] Generate DOCX/PDF using the repository workflow. | Build both formats from the authoritative semantic source.
+- [ ] Run automated validation and inspect every PDF page. | Verify tests, semantic input, package integrity and rendered pages.
+- [ ] Update task QA record and open PR to dev. | Record final QA and keep the focused PR against dev.
 
 
 ## Historical commit mappings
