@@ -506,6 +506,7 @@ The archive PR #64 is merged and its guarded cleanup workflow succeeded. The PR-
 - [ ] Approve exact resume-fit SHA for guarded deletion | Add the exact branch head to the cleanup manifest; deletion remains gated by post-merge reachability and open-PR checks.
 - [ ] Verify preservation PR and merge | Require exact-head CI and verify resume-fit head is an ancestor of dev.
 - [ ] Verify automatic branch retirement | Confirm the guarded cleanup run deletes resume-fit and final branch inventory contains only intended branches.
+- [x] Repair remaining historical task labels | Restore exact historical subtask labels and mappings discovered by the full-history validator; provenance only.
 
 ### Scope boundaries
 
