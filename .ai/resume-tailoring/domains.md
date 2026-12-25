@@ -1,6 +1,6 @@
 # Resume-tailoring domain catalogue
 
-No domain tags have been approved or recorded yet.
+The user approved the first domain tag for this vacancy.
 
 ## Selection and approval
 
