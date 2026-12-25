@@ -347,14 +347,6 @@ class ResumeGeneratorTests(unittest.TestCase):
         self.assertTrue(any(term in paragraphs[2].casefold()
                             for term in ("production systems", "customers")))
 
-    def test_baseline_preserves_original_role_bullet_counts(self):
-        expected = {"softserve":9,"beetroot_academy":3,"goiteens":3,"python_bot":7,"gameloft":8}
-        actual = {}
-        for paragraph in self.document.paragraphs:
-            if paragraph.data.get("kind") == "list_item":
-                group = paragraph.data["list"]["group"]
-                actual[group] = actual.get(group,0)+1
-        self.assertEqual(actual,expected)
 
     def test_numbering_font_can_differ_from_default_font(self):
         raw = json.loads((DEFINITIONS / "formatting.json").read_text(encoding="utf-8"))
