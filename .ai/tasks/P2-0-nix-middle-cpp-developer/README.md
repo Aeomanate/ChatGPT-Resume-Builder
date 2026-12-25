@@ -45,7 +45,8 @@ In progress.
 - [x] Review vacancy and source evidence against each requirement.
 - [x] Tailor English resume content and calculate keyword coverage.
 - [x] Draft Ukrainian cover letter (delivered in the handoff).
-- [ ] Uncouple baseline-dependent tests so tailored resumes can be built.
+- [x] Uncouple generator tests | Remove fixed content assertions from generator tests.
+- [x] Uncouple baseline-dependent tests so tailored resumes can be built.
 - [ ] Generate DOCX/PDF using the repository workflow.
 - [ ] Run automated validation and inspect every PDF page.
 - [ ] Update task QA record and open PR to dev.
@@ -61,4 +62,4 @@ In progress.
 | 702f70d336026ec1975b204da4aef828e04360d0 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Record evidence mapping | Adds the weighted vacancy criterion-to-evidence report. |
 | 9160b4474e6f57796457fcdc93c037271d927d92 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Record tailoring progress | Updates completion state for the task and its subtask checklist. |
 | 8f0a005bf6a22abd552973713d6d0d88f1710c0a | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Map commit ownership | Repairs the earlier commit subjects with exact task/subtask mappings and corrects the PR description. |
-| d0c45e63e5627e10c480cd6efd1846fd835d4651 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Uncouple baseline-dependent tests | Removes fixed general-resume assumptions from tests and normalizes employer headings in tailored content. |
+| d0c45e63e5627e10c480cd6efd1846fd835d4651 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Uncouple baseline-dependent tests | Removes fixed general-resume assumptions from generator tests so tailored content is accepted. |
