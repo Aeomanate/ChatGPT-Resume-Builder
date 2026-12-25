@@ -56,7 +56,7 @@ Substantial
 - Branch shape: `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
 - Before branch creation, follow the [domain catalogue's selection and approval process](../../resume-tailoring/domains.md#selection-and-approval); propose any new tag for user approval before adding it.
 - Closing a vacancy PR must not delete its tailoring branch. Only ordinary feature branches are eligible for cleanup; never delete `main`, `dev` or any `resume-tailoring/*` branch.
-- After the user submits a resume for a new cycle, close the previous vacancy PR without merging, preserve its branch, and review the current `dev` state.
+- After the user reviews the delivered PDF and supplies corrections, apply them through the correction checkpoint in `resume-generation.md`. Only when the user explicitly starts the next cycle, close the previous vacancy PR without merging, preserve its branch, review current `dev`, and create the next variant from the updated general baseline.
 - Changes intended for `dev` always go through focused feature PRs; never push directly to `dev`. Accumulate accepted feature PRs in `dev`, then update the existing `dev → main` release PR.
 - Check active and archived task records before creating a task; prefer adding a subtask to this branch/release workflow task when scope matches.
 
@@ -379,4 +379,4 @@ The checker answers one question: **“Was this PR merged?”** It does not answ
 - Close the previous vacancy PR without merging only when the user explicitly starts the next cycle; preserve its tailoring branch.
 
 **Ordered subtasks:**
-- [ ] Wait for user corrections before next variant | Define the post-delivery pause, correction classification, baseline update and next-variant source.
+- [x] Wait for user corrections before next variant | Define the post-delivery pause, correction classification, baseline update and next-variant source.
