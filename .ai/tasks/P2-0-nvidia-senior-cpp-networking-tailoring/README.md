@@ -38,8 +38,8 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 
 ## Subtasks
 
-- [ ] Capture NVIDIA tailoring request | Record scope, constraints, evidence boundaries and the complete plan before implementation.
-- [ ] Record approved tailoring domain | Add the user-approved networking-systems tag and its selection rationale.
+- [x] Capture NVIDIA tailoring request | Record scope, constraints, evidence boundaries and the complete plan before implementation.
+- [x] Record approved tailoring domain | Add the user-approved networking-systems tag and its selection rationale.
 - [ ] Map vacancy criteria to evidence | Score each distinct requirement using the resume standard and source evidence.
 - [ ] Tailor resume semantic content | Update only vacancy-specific content on this branch; preserve evidence and qualifiers.
 - [ ] Document content decisions | Record retained, compressed and omitted material with vacancy-based reasons.
