@@ -35,6 +35,11 @@ In progress.
 
 ## Subtasks
 
+- [x] Record original request
+- [x] Approve systems domain
+- [x] Tailor English resume
+- [x] Record evidence mapping
+- [x] Record tailoring progress
 - [x] Record approved domain and create vacancy branch from dev.
 - [x] Review vacancy and source evidence against each requirement.
 - [x] Tailor English resume content and calculate keyword coverage.
@@ -42,3 +47,14 @@ In progress.
 - [ ] Generate DOCX/PDF using the repository workflow.
 - [ ] Run automated validation and inspect every PDF page.
 - [ ] Update task QA record and open PR to dev.
+
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| 27659f65a50663e93f393d5e0a6d3d8a7f560f87 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Record original request | Initial task record and complete ordered implementation plan; the initial commit subject omitted Harness task metadata. |
+| cc7df285338ba9913945081c037ae4eeccbdaf51 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Approve systems domain | Records the user's approved systems domain and branch taxonomy update. |
+| b798a65d87112b213f9b0ed9a8a102c02d30488f | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Tailor English resume | Applies vacancy-specific changes to the authoritative semantic resume content. |
+| 702f70d336026ec1975b204da4aef828e04360d0 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Record evidence mapping | Adds the weighted vacancy criterion-to-evidence report. |
+| 9160b4474e6f57796457fcdc93c037271d927d92 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Record tailoring progress | Updates completion state for the task and its subtask checklist. |
