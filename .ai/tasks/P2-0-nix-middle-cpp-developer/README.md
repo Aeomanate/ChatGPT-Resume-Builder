@@ -53,7 +53,7 @@ Completed; PR #71 remains draft pending the user's explicit ready-for-review ins
 - [x] Update task QA record and open PR to dev. | Record final QA and keep the focused PR against dev.
 
 
-- [x] Add vacancy coverage to the tailored summary | Display the weighted keyword-coverage percentage as a clickable link to its canonical calculation, then rebuild and repeat the required DOCX/PDF QA.
+- [x] Keep the fit estimate out of candidate-facing resume content | Retain the weighted 89% calculation and evidence mapping in the tailoring report only; the resume must communicate role relevance through experience and skills, not a self-assigned score.
 
 
 ## Historical commit mappings
