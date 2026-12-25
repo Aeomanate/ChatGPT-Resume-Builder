@@ -12,7 +12,7 @@ Substantial
 
 ## Status
 
-In progress.
+Completed; PR #71 remains draft pending the user's explicit ready-for-review instruction.
 
 ## Scope and factual constraints
 
@@ -47,9 +47,9 @@ In progress.
 - [x] Draft Ukrainian cover letter (delivered in the handoff). | Prepare a concise Ukrainian letter consistent with the resume.
 - [x] Uncouple generator tests | Remove fixed content assertions from generator tests.
 - [x] Uncouple baseline-dependent tests so tailored resumes can be built. | Keep generator tests independent of baseline-specific content and IDs.
-- [ ] Generate DOCX/PDF using the repository workflow. | Build both formats from the authoritative semantic source.
-- [ ] Run automated validation and inspect every PDF page. | Verify tests, semantic input, package integrity and rendered pages.
-- [ ] Update task QA record and open PR to dev. | Record final QA and keep the focused PR against dev.
+- [x] Generate DOCX/PDF using the repository workflow. | Build both formats from the authoritative semantic source.
+- [x] Run automated validation and inspect every PDF page. | Verify tests, semantic input, package integrity and rendered pages.
+- [x] Update task QA record and open PR to dev. | Record final QA and keep the focused PR against dev.
 
 
 ## Historical commit mappings
@@ -64,3 +64,14 @@ In progress.
 | 8f0a005bf6a22abd552973713d6d0d88f1710c0a | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Map commit ownership | Repairs the earlier commit subjects with exact task/subtask mappings and corrects the PR description. |
 | d0c45e63e5627e10c480cd6efd1846fd835d4651 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Uncouple baseline-dependent tests | Removes fixed general-resume assumptions from generator tests so tailored content is accepted. |
 | a24ee4865e4f462bb11dfdc7655012a8325575e0 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Uncouple generator tests | Replaces fixed general-resume assertions with structure-focused validation for tailored content. |
+
+
+## Current QA
+
+- CI run: `51794627525` — exact PR-head fast validation passed, including Harness pin freshness, commit-subject policy, workflow definitions, Harness baseline checks, repetition review, isolated target checks and work-context generation.
+- Tested PR head: `5994d300b975806de6259ccd096b802fe4aa062c`; tested merge snapshot: `ba31e65299d55478cad88de85c267c600f431359`.
+- Harness: latest stable `main` pin `435edc8a064b09ab10b68047cf271f98327246ee`.
+- Local full generator suite: 35/35 passed; semantic verification passed; DOCX archive integrity passed.
+- PDF: 1 page, 10 × 14 inches, Nunito Sans embedded; hyperlinks verified; rendered page visually inspected with no clipping or overflow.
+- Full target repetition inventory was skipped because the PR remains draft. The user controls the draft-to-ready transition.
+- Final PDF SHA-256: `63647ebfcba6ba7254374f486ba83e8949442f63a78dd17bd9b0c272d92805c3`.

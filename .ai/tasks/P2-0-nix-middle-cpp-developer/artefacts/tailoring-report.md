@@ -45,3 +45,12 @@ Calculation: 13.75 / 15.5 = 88.7%, rounded to 89%.
 - Linux remains basic personal experience.
 - WinSock2 networking experience is not used as professional networking experience.
 - No embedded or video-processing experience is claimed.
+
+
+## QA
+
+- Exact PR-head fast CI run `51794627525` passed. Harness pin, commit-subject checks, workflow definitions, Harness baseline, changed-file repetition review, work-context generation and isolated target checks all passed.
+- Local full generator suite: 35/35 passed. Semantic verification and DOCX package integrity passed.
+- Final PDF: one page, 10 × 14 inches, embedded Nunito Sans, all hyperlinks present, visual inspection passed.
+- Full target repetition inventory was skipped while the PR remains draft.
+- PDF SHA-256: `63647ebfcba6ba7254374f486ba83e8949442f63a78dd17bd9b0c272d92805c3`.
