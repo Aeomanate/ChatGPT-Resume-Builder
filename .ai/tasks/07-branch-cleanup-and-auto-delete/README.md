@@ -531,7 +531,7 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 
 - [x] Record missing Harness merge-deleter integration | Capture the stable Harness contract and target gap.
 - [x] Add closed-PR merge-deleter caller | Use the exact stable Harness pin and target protected branch patterns.
-- [ ] Review workflow permissions and triggers | Confirm least privilege and no CI/release overlap.
+- [x] Review workflow permissions and triggers | Top-level permissions are empty; only the reusable deletion job receives contents:write and pull-requests:read; trigger is PR closed only.
 - [x] Verify exact-head CI and integration pin | Harness pin freshness, workflow definitions, baseline checks and target validation passed on the exact PR head.
 - [x] Record merge-deleter integration progress | Record implementation commit and current validation state.
 
