@@ -161,6 +161,13 @@ Substantial
 - No manual workflow dispatch is introduced.
 
 **Ordered subtasks:**
-- [ ] Remove Windows build | Delete the Windows runner and classifier from the sole CI entrypoint.
-- [ ] Align CI documentation | Remove Windows-build claims from repository guidance.
-- [ ] Verify Linux-only workflow | Test workflow structure and run exact-head Linux full CI with PDF artifact handoff.
+- [x] Remove Windows build | Delete the Windows runner and classifier from the sole CI entrypoint.
+- [x] Align CI documentation | Remove Windows-build claims from repository guidance.
+- [x] Verify Linux-only workflow | Test workflow structure and run exact-head Linux full CI with PDF artifact handoff.
+
+
+#### Validation evidence
+
+- PR #72 exact-head full CI [run 51802812738](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51802812738) passed all three jobs.
+- Linux Harness validation completed the full repetition inventory, isolated target checks and target artifact preservation; no Windows job exists in the updated workflow.
+- Artifact `target-build-ed81fa5f764565017d53d6843ca552a774311678` contains the generated DOCX/PDF outputs.
