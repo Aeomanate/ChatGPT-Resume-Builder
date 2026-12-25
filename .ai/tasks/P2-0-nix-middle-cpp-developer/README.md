@@ -39,6 +39,7 @@ In progress.
 - [x] Approve systems domain
 - [x] Tailor English resume
 - [x] Record evidence mapping
+- [x] Map commit ownership
 - [x] Record tailoring progress
 - [x] Record approved domain and create vacancy branch from dev.
 - [x] Review vacancy and source evidence against each requirement.
@@ -58,3 +59,4 @@ In progress.
 | b798a65d87112b213f9b0ed9a8a102c02d30488f | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Tailor English resume | Applies vacancy-specific changes to the authoritative semantic resume content. |
 | 702f70d336026ec1975b204da4aef828e04360d0 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Record evidence mapping | Adds the weighted vacancy criterion-to-evidence report. |
 | 9160b4474e6f57796457fcdc93c037271d927d92 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Record tailoring progress | Updates completion state for the task and its subtask checklist. |
+| 8f0a005bf6a22abd552973713d6d0d88f1710c0a | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Map commit ownership | Repairs the earlier commit subjects with exact task/subtask mappings and corrects the PR description. |
