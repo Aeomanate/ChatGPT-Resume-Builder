@@ -57,9 +57,10 @@ Scoring follows `.ai/standards/resume-content.md`: direct evidence = 1.0, partia
 - Generator: DOCX built successfully.
 - PDF: 1 page, original 10 × 14-inch page geometry, Nunito Sans embedded.
 - Coverage hyperlink: present in the DOCX and PDF.
-- PDF text extraction and visual inspection: completed; no clipped text, orphaned headings, placeholders or client-specific identifiers found.
+- Final PDF rebuilt from the exact current CI work-context snapshot after summary refinement; one page, original 10 × 14-inch page geometry, Nunito Sans embedded.
+- Final PDF text extraction and visual inspection: completed; no clipped text, orphaned headings, placeholders or client-specific identifiers found. The 62% coverage hyperlink is present.
 - Baseline regression suite: 36/36 tests pass against the unchanged general-resume baseline.
-- **Existing CI limitation:** running the same suite against the tailored content fails two baseline-only assertions: one requires the general summary wording, and one hard-codes the general resume's role/bullet counts. The tailored content itself passes `verify.py` and generator layout validation. No test code was changed; adapting those tests requires separate user approval before this PR can be made ready for full validation.
+- **Existing CI limitation:** the tailored-content suite now passes 35/36 tests. The summary-contract assertion passes; the sole remaining failure is a baseline-only assertion hard-coding the general resume's role/bullet counts. The unchanged general baseline passes all 36 tests. No test code or fixtures were changed; the unrelated test adjustment remains outside this request.
 
 ## Delivery
 
