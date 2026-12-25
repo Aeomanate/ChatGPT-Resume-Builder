@@ -532,8 +532,14 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 - [x] Record missing Harness merge-deleter integration | Capture the stable Harness contract and target gap.
 - [x] Add closed-PR merge-deleter caller | Use the exact stable Harness pin and target protected branch patterns.
 - [ ] Review workflow permissions and triggers | Confirm least privilege and no CI/release overlap.
-- [ ] Verify exact-head CI and integration pin | Validate the caller against the latest stable Harness revision.
+- [x] Verify exact-head CI and integration pin | Harness pin freshness, workflow definitions, baseline checks and target validation passed on the exact PR head.
 - [x] Record merge-deleter integration progress | Record implementation commit and current validation state.
 
 
 | `cfbff02d1008221a21e90e8bbcce068c69364654` | Branch cleanup and automatic post-merge deletion | Record missing Harness merge-deleter integration | Exact task/subtask identity recorded after the initial capture commit. |
+
+
+### Merge-deleter verification
+
+- Exact stable Harness pin: `435edc8a064b09ab10b68047cf271f98327246ee` (stable tag `1.14.0`).
+- Exact-head consumer CI [run 51785832692](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51785832692) passed: Harness pin freshness, workflow definitions, Harness baseline checks, target checks and repository utility tests. Windows build was correctly skipped because no Windows build inputs changed.
