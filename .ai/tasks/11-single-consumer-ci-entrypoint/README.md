@@ -144,3 +144,23 @@ Substantial
 ## Pull-request allocation
 
 - PR #38: restore the consumer agent workflow split and establish the single CI entrypoint, stacked on PR #33.
+
+
+### Follow-up — Linux-only CI
+
+**User decision:** The user explicitly corrected the previous Windows-build requirement: resume generation and CI must use Linux only. The Windows build and its classifier are no longer part of the requested workflow.
+
+**Scope:** Remove Windows runner allocation and its path-classification machinery. Keep the single Harness CI entrypoint, Linux fast/full checks, DOCX/PDF generation, artifact handoff and main-only publishing.
+
+**Acceptance criteria:**
+- No Windows runner, Windows build script invocation or Windows path classifier remains in consumer CI.
+- The one consumer CI entrypoint continues to call Harness reusable CI exactly once.
+- Linux fast checks remain on pushes and draft PRs; full Linux generation and PDF artifact upload remain on non-draft PRs.
+- Repository documentation and PR-review instructions describe Linux-only CI.
+- Regression tests prove the workflow has no Windows job and retains its Linux Harness invocation.
+- No manual workflow dispatch is introduced.
+
+**Ordered subtasks:**
+- [ ] Remove Windows build | Delete the Windows runner and classifier from the sole CI entrypoint.
+- [ ] Align CI documentation | Remove Windows-build claims from repository guidance.
+- [ ] Verify Linux-only workflow | Test workflow structure and run exact-head Linux full CI with PDF artifact handoff.
