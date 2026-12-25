@@ -139,15 +139,6 @@
         {
           "text": "At SoftServe, I designed an ETW-based Windows service and supporting library, investigated race conditions and deadlocks, and built automated verification for concurrent components. Earlier, at Gameloft, I led five major features across three updates of a commercial Nintendo Switch game, working across gameplay systems and player-facing functionality.",
           "style": "body"
-        },
-        {
-          "text": " Vacancy keyword coverage: ",
-          "style": "body"
-        },
-        {
-          "text": "89%",
-          "style": "link",
-          "link": "https://github.com/Aeomanate/ChatGPT-Resume-Builder/blob/main/.ai/standards/resume-content.md#vacancy-keyword-coverage"
         }
       ]
     },
