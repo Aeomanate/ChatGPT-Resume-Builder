@@ -54,4 +54,4 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 
 ## Pull-request allocation
 
-- Unassigned
+- [PR #68](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/68) — draft; full validation awaits a decision on baseline-specific generator tests.
