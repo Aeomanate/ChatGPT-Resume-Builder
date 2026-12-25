@@ -190,6 +190,7 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 | 6f46f4f1c0a4a23ed7643edc0f88b45921e5ec85 | Branch cleanup and automatic post-merge deletion | Record resume-fit preservation and retirement request | Creates the preservation/retirement task section and its safety boundaries. |
 | 2ccd4eba55cb996ce78ad96bfc8539e1088947b3 | Branch cleanup and automatic post-merge deletion | Approve exact resume-fit SHA for guarded deletion | Adds the exact branch head to the cleanup manifest after documenting the preservation plan. |
 | 032a2ce6125753a017396783f62545578c61dbf2 | Branch cleanup and automatic post-merge deletion | Preserve resume-fit commit ancestry without importing its tree | Creates a no-content-change ancestry merge whose second parent is the exact legacy branch head. |
+| e8bb498d040cbc81374d7f4fc415299eb96f7b47 | Branch cleanup and automatic post-merge deletion | Add canonical task and vacancy branch naming rules | Exact-SHA mapping resolves the implementation commit because multiple late task entries could otherwise match. |
 
 ### Remaining-branch review result
 
@@ -584,6 +585,7 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 
 - [x] Capture branch naming request | Record the exact request and preservation constraints.
 - [x] Add canonical target branch naming rules | Define task branches and vacancy-tailoring exception in the target workflow.
+- [x] Add canonical task and vacancy branch naming rules | Preserve the exact subtask label for the implementation commit.
 - [ ] Reconcile active refs with naming rule | Separate current canonical branches from legacy history; preserve unique commits.
 - [ ] Verify latest stable Harness pin | Compare consumer gitlink with Harness main and verify integration contract.
 - [ ] Review and validate branch policy | Check task links, workflows, branch inventory and CI implications.
