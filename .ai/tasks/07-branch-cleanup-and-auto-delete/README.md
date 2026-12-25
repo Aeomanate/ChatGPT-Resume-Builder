@@ -519,3 +519,17 @@ The archive PR #64 is merged and its guarded cleanup workflow succeeded. The PR-
 ### Corrected branch divergence measurement
 
 The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b9d409824cb278` reports `resume-fit` as 130 commits ahead and 376 behind. The older 133-ahead description above was an earlier estimate and is superseded by this exact comparison. The preservation PR intentionally retains ancestry only; it does not import the branch's eight changed files.
+
+
+### Latest Harness integration follow-up — closed-PR branch cleanup
+
+**Observed gap:** The stable Harness integration guide at the consumer's pinned revision requires a separate `.github/workflows/merge-deleter.yml` caller for every consumer. The target currently has only the one-time manifest-driven integrated-branch cleanup workflow; it does not invoke the reusable closed-PR cleanup.
+
+**Scope:** Add the canonical caller using the exact same immutable Harness revision as consumer CI. Protect `main`, `dev` and the persistent `resume-tailoring/*` namespace. Keep this operation separate from CI and release publishing.
+
+**Acceptance:** The workflow listens only to PR `closed`, has minimum permissions, concurrency per source branch, calls the stable pinned Harness reusable workflow, and passes the target's persistent branch patterns. It must not trigger validation, merge PRs or delete a branch still used by another open PR or advanced after closure; those safety checks are owned by the Harness implementation and tests.
+
+- [ ] Record missing merge-deleter integration | Capture the stable Harness contract and target gap.
+- [ ] Add closed-PR merge-deleter caller | Use the exact stable Harness pin and target protected branch patterns.
+- [ ] Review workflow permissions and triggers | Confirm least privilege and no CI/release overlap.
+- [ ] Verify exact-head CI and integration pin | Validate the caller against the latest stable Harness revision.
