@@ -14,4 +14,4 @@ No domain tags have been approved or recorded yet.
 
 | Tag | Description | Selection guidance |
 |---|---|---|
-| None yet | No approved domain tags recorded. | Propose the first tag for approval before use. |
+| `systems` | General systems software engineering, including C++ application and low-level systems work. | Use when the vacancy spans systems-oriented C++ domains without a narrower approved tag. |
