@@ -380,3 +380,12 @@ The checker answers one question: **“Was this PR merged?”** It does not answ
 
 **Ordered subtasks:**
 - [x] Wait for user corrections before next variant | Define the post-delivery pause, correction classification, baseline update and next-variant source.
+
+## Follow-up request — persist the approved systems domain (2026-12-25)
+
+The NIX tailoring task records the user's approval of the `systems` branch domain, but the shared domain catalogue still says that no tags are approved. Persist the existing approval so future vacancy intake can reuse the approved tag instead of asking again.
+
+### Subtasks
+
+- [x] Record approved systems domain | Capture the existing user approval and the mismatch with the shared catalogue.
+- [ ] Add systems tag to the approved catalogue | Describe the domain and its selection guidance without broadening its meaning.
