@@ -587,3 +587,5 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 - [ ] Reconcile active refs with naming rule | Separate current canonical branches from legacy history; preserve unique commits.
 - [ ] Verify latest stable Harness pin | Compare consumer gitlink with Harness main and verify integration contract.
 - [ ] Review and validate branch policy | Check task links, workflows, branch inventory and CI implications.
+
+- [x] Record branch naming request | Repair the exact task label referenced by the original capture commit; preserve its history.
