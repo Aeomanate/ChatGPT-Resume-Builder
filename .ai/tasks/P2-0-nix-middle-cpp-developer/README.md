@@ -12,7 +12,7 @@ Substantial
 
 ## Status
 
-Completed; PR #71 remains draft pending the user's explicit ready-for-review instruction.
+In progress; the PDF has been generated and delivered. PR #71 remains draft while one historical commit mapping is repaired and exact-head full CI is rerun.
 
 ## Scope and factual constraints
 
@@ -70,15 +70,15 @@ Completed; PR #71 remains draft pending the user's explicit ready-for-review ins
 | 8f0a005bf6a22abd552973713d6d0d88f1710c0a | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Map commit ownership | Repairs the earlier commit subjects with exact task/subtask mappings and corrects the PR description. |
 | bb7c1ca6a775b473022987f368280bcbada63bf3 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Restore natural, non-forcing role-alignment claim in summary | Records the approved natural wording in the tailored summary; exact mapping required because multiple late task entries were possible owners. |
 | 00a07b1ceedf1b4bd34e9f24f36d2cb133b012f2 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Restore natural, non-forcing role-alignment claim in summary | Adds the approved conversational role-alignment sentence; exact SHA mapping resolves ambiguous late task ownership without rewriting history. |
+| b4c4ed2cc1d40cebb45d92569fbc861ea0949f72 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Add vacancy coverage to the tailored summary | Introduces the summary coverage subtask and records the approved scope for the clickable weighted-coverage claim. |
 | d0c45e63e5627e10c480cd6efd1846fd835d4651 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Uncouple baseline-dependent tests | Removes fixed general-resume assumptions from generator tests so tailored content is accepted. |
 | a24ee4865e4f462bb11dfdc7655012a8325575e0 | NIX Middle C++ Developer — Ukrainian cover letter and English resume | Uncouple generator tests | Replaces fixed general-resume assertions with structure-focused validation for tailored content. |
 
 
 ## Current QA
 
-- Exact PR-head push CI run: `51795379375` — success after the semantic coverage-link change.
-- Semantic verification passed; full generator suite: 35/35 passed.
-- DOCX package integrity passed; summary coverage hyperlink and target relationship verified.
-- PDF: 1 page, 10 × 14 inches; coverage percentage is clickable and targets the canonical keyword-coverage calculation section. Rendered page visually inspected; no clipping or overflow.
-- Full target repetition inventory remains skipped while the PR is draft.
-- Final PDF SHA-256: `a340a33c013a09a69fd4688d82a7d041f5cffa2672df3787f2d1a8c9f8a50139`.
+- Exact-head full CI run `51803505299` ran the Linux generator, full target repetition inventory, work-context build, isolated target checks and target artifact preservation successfully. The only failing gate was commit-subject validation for `b4c4ed2cc1d40cebb45d92569fbc861ea0949f72`; this exact task-record commit is now mapped above.
+- Artifact `target-build-6dc1245d76d6d382d44ab6129284d5630a445b73` contains the generated DOCX/PDF; artifact `harness-evidence-6dc1245d76d6d382d44ab6129284d5630a445b73` records the commit-check result.
+- PDF: 1 page, 10 × 14 inches; Nunito Sans and DejaVu Sans embedded; only `89%` is linked to the canonical keyword-coverage calculation. DOCX ZIP integrity and hyperlink relationship passed; rendered PDF visually inspected with no clipping or overflow.
+- Windows build path removed; exact-head generation runs on Linux only.
+- PDF SHA-256: `06f9df349b5923619b0020eb10e585959f1e4d84c3427d93ec41e908e7ad73bb`.
