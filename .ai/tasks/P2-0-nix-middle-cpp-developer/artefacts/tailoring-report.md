@@ -49,8 +49,8 @@ Calculation: 13.75 / 15.5 = 88.7%, rounded to 89%.
 
 ## QA
 
-- Exact PR-head push CI run `51795379375` passed after adding the summary coverage link.
-- Semantic verification passed; full generator suite: 35/35 passed. DOCX package integrity and hyperlink relationship checks passed.
-- Final PDF: one page, 10 × 14 inches, embedded Nunito Sans; the 89% coverage text links to the canonical calculation section. Rendered page inspected with no clipping or overflow.
-- Full target repetition inventory was skipped while the PR remains draft.
-- PDF SHA-256: `a340a33c013a09a69fd4688d82a7d041f5cffa2672df3787f2d1a8c9f8a50139`.
+- Exact-head full CI run `51803505299` completed the Linux generator, full target repetition inventory, work-context build, isolated target checks and target artifact preservation successfully. The only failing gate was commit-subject validation for `b4c4ed2cc1d40cebb45d92569fbc861ea0949f72`; its exact task mapping has now been added.
+- Target artifact `target-build-6dc1245d76d6d382d44ab6129284d5630a445b73` contains the generated DOCX and PDF.
+- PDF: 1 page, 10 × 14 inches; Nunito Sans and DejaVu Sans embedded. The natural 89% summary claim is present, with only the percentage linked to the canonical calculation. DOCX package integrity and hyperlink relationship passed; the rendered PDF was visually inspected with no clipping or overflow.
+- The Windows build has been removed; the generator and artifact path run on Linux only.
+- PDF SHA-256: `06f9df349b5923619b0020eb10e585959f1e4d84c3427d93ec41e908e7ad73bb`.
