@@ -543,3 +543,5 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 
 - Exact stable Harness pin: `435edc8a064b09ab10b68047cf271f98327246ee` (stable tag `1.14.0`).
 - Exact-head consumer CI [run 51785832692](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51785832692) passed: Harness pin freshness, workflow definitions, Harness baseline checks, target checks and repository utility tests. Windows build was correctly skipped because no Windows build inputs changed.
+
+- [x] Protect retained legacy vacancy branch | Include the exact `resume/globallogic-python-ai-irc310427` ref without reopening the legacy `resume/*` namespace.
