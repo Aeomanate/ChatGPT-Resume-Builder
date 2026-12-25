@@ -518,54 +518,6 @@
       ]
     },
     {
-      "id": "p52",
-      "kind": "section_heading",
-      "style": "section_heading",
-      "runs": [
-        {
-          "text": "INDEPENDENT PROJECT",
-          "style": "section_title"
-        }
-      ]
-    },
-    {
-      "id": "p53",
-      "kind": "experience_heading",
-      "style": "experience_heading_spaced",
-      "runs": [
-        {
-          "text": "Independent Project — AI Engineering Harness",
-          "style": "body_bold"
-        },
-        {
-          "type": "break"
-        },
-        {
-          "text": "Stack:",
-          "style": "body_bold"
-        },
-        {
-          "text": " Bash, JavaScript, Git, GitHub Actions, Git submodules",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p54",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "ai_harness",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Designed a reusable, repository-neutral AI engineering harness as a Git submodule, with task/commit, PR, branch and documentation checks plus CI packaging of exact revisions, validation evidence and repository-specific work context.",
-          "style": "body"
-        }
-      ]
-    },
-    {
       "id": "p50",
       "kind": "section_heading",
       "style": "section_heading",
