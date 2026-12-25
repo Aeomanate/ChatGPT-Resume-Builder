@@ -519,3 +519,40 @@ The archive PR #64 is merged and its guarded cleanup workflow succeeded. The PR-
 ### Corrected branch divergence measurement
 
 The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b9d409824cb278` reports `resume-fit` as 130 commits ahead and 376 behind. The older 133-ahead description above was an earlier estimate and is superseded by this exact comparison. The preservation PR intentionally retains ancestry only; it does not import the branch's eight changed files.
+
+
+## Follow-up request — review dev and prepare the next main release (2026-12-25)
+
+**Original request:**
+
+> Ok. Where is the latest pdf? Give me that and close the pr. Proceed with fixes to dev and after review and appropriate fixes to main
+
+### Scope and constraints
+
+- Close the current vacancy PR without merging and preserve its tailoring branch.
+- Review the latest CI snapshot of `dev`, not an older local checkout or a newly triggered snapshot.
+- Reconcile the live branch refs with this task's dated branch inventories and preservation decisions; do not invent branch names or delete unique history without verified ancestry and explicit authorization.
+- Use focused feature PRs targeting `dev`; never push directly to `dev` or `main`.
+- Review the complete `dev`-to-`main` release delta, fix evidence-backed defects on `dev`, then prepare the single release PR using the exact merged-PR changes table.
+- Preserve the release publisher contract: only a merged `dev`-to-`main` PR publishes the general resume; do not publish from feature PRs or dev pushes.
+- Do not merge the release PR without the required checks and explicit user authorization.
+
+### Acceptance criteria
+
+- The latest dev snapshot and its exact Harness revision are verified and reviewed.
+- Live branch refs, open/closed PRs, stale task inventory and branch-protection policy agree; unresolved unique history is not silently discarded.
+- Target tests, Harness checks and the applicable Windows build pass for each implementation PR.
+- Every dev fix has an exact task/subtask commit mapping and a focused PR.
+- The final dev-to-main PR includes every directly merged dev feature PR since the latest main-to-dev synchronization, in merge order, with exact normalized source titles.
+- The release PR passes its full checks and the main-only publisher contract is verified before handoff.
+
+### Ordered subtasks
+
+- [ ] Record dev/main review request | Capture scope, release boundary and branch/history safety.
+- [ ] Reconcile live branches and task inventory | Verify current refs, stale entries, resume-fit ancestry and legacy vacancy branches.
+- [ ] Review latest dev snapshot | Inspect all changed source, tests, workflows, task records and CI evidence against main.
+- [ ] Fix confirmed dev defects | Create focused task-mapped feature PRs and validate exact heads.
+- [ ] Complete staged review | Record findings, fixes and verification for all required review passes.
+- [ ] Prepare dev-to-main release PR | Build the exact merged-PR changes table in merge order.
+- [ ] Validate release boundary | Verify full checks, release-note extraction and main-only publishing behavior.
+- [ ] Hand off main promotion | Leave the release PR ready for user-authorized merge; do not merge it automatically.
