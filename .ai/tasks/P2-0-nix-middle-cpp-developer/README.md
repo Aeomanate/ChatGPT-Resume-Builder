@@ -12,7 +12,7 @@ Substantial
 
 ## Status
 
-In progress; the PDF has been generated and delivered. PR #71 remains draft while one historical commit mapping is repaired and exact-head full CI is rerun.
+In progress; the PDF has been generated and delivered. PR #71 remains draft pending exact-head full CI after two historical commit mappings were repaired and the branch was synchronized with current `dev`.
 
 ## Scope and factual constraints
 
@@ -79,8 +79,8 @@ In progress; the PDF has been generated and delivered. PR #71 remains draft whil
 
 ## Current QA
 
-- Exact-head full CI run `51803505299` ran the Linux generator, full target repetition inventory, work-context build, isolated target checks and target artifact preservation successfully. The only failing gate was commit-subject validation for `b4c4ed2cc1d40cebb45d92569fbc861ea0949f72`; this exact task-record commit is now mapped above.
-- Artifact `target-build-6dc1245d76d6d382d44ab6129284d5630a445b73` contains the generated DOCX/PDF; artifact `harness-evidence-6dc1245d76d6d382d44ab6129284d5630a445b73` records the commit-check result.
-- PDF: 1 page, 10 × 14 inches; Nunito Sans and DejaVu Sans embedded; only `89%` is linked to the canonical keyword-coverage calculation. DOCX ZIP integrity and hyperlink relationship passed; rendered PDF visually inspected with no clipping or overflow.
-- Windows build path removed; exact-head generation runs on Linux only.
+- Full CI run `51803505299` completed the Linux generator, full target repetition inventory, work-context build, isolated target checks and target artifact preservation. Its only failing gate was commit-subject validation for `b4c4ed2cc1d40cebb45d92569fbc861ea0949f72`.
+- The subsequent PR run `51804476954` confirmed the remaining commit-subject failure was `d05434b54a5847337f099607f3560738564ce5db`; exact task mappings and checklist ownership now exist for both legacy commits. The current branch is synchronized with `dev` at `4170bf1500883a1d9bab14a8640966c4a9ef4242`; latest head `e76cf9764cda7a28b16a4d83f6aef0ec52cf615d` still needs exact-head full CI.
+- The current `dev` workflow is Ubuntu/Linux-only and contains no Windows build job. `linux-only-ci.test.js` explicitly rejects `windows-latest`, `windows-build`, `build.bat` and `setup-python`; no Windows job was skipped.
+- The delivered PDF came from target artifact `target-build-6dc1245d76d6d382d44ab6129284d5630a445b73`. It is 1 page, 10 × 14 inches; Nunito Sans and DejaVu Sans are embedded. Only `89%` is linked to the canonical calculation. DOCX package integrity and hyperlink relationship passed; the rendered PDF was visually inspected with no clipping or overflow.
 - PDF SHA-256: `06f9df349b5923619b0020eb10e585959f1e4d84c3427d93ec41e908e7ad73bb`.
