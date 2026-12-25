@@ -8,7 +8,7 @@ Cover-letter language: Ukrainian
 
 ## Evidence mapping and keyword coverage
 
-Weighted estimate: **89%**. This is a documented evidence-coverage estimate, not an ATS score or hiring probability.
+Weighted estimate: **89%**. This is a documented evidence-coverage estimate, not an ATS score or hiring probability. The same 89% appears in the second summary paragraph as a clickable link to the canonical [keyword-coverage calculation](https://github.com/Aeomanate/ChatGPT-Resume-Builder/blob/main/.ai/standards/resume-content.md#vacancy-keyword-coverage).
 
 | Vacancy criterion | Type | Weight | Evidence | Score |
 |---|---|---:|---|---:|
@@ -49,8 +49,8 @@ Calculation: 13.75 / 15.5 = 88.7%, rounded to 89%.
 
 ## QA
 
-- Exact PR-head fast CI run `51794627525` passed. Harness pin, commit-subject checks, workflow definitions, Harness baseline, changed-file repetition review, work-context generation and isolated target checks all passed.
-- Local full generator suite: 35/35 passed. Semantic verification and DOCX package integrity passed.
-- Final PDF: one page, 10 × 14 inches, embedded Nunito Sans, all hyperlinks present, visual inspection passed.
+- Exact PR-head push CI run `51795379375` passed after adding the summary coverage link.
+- Semantic verification passed; full generator suite: 35/35 passed. DOCX package integrity and hyperlink relationship checks passed.
+- Final PDF: one page, 10 × 14 inches, embedded Nunito Sans; the 89% coverage text links to the canonical calculation section. Rendered page inspected with no clipping or overflow.
 - Full target repetition inventory was skipped while the PR remains draft.
-- PDF SHA-256: `63647ebfcba6ba7254374f486ba83e8949442f63a78dd17bd9b0c272d92805c3`.
+- PDF SHA-256: `a340a33c013a09a69fd4688d82a7d041f5cffa2672df3787f2d1a8c9f8a50139`.
