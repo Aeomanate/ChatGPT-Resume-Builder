@@ -12,7 +12,7 @@ Substantial
 
 ## Status
 
-PDF generated and delivered from the preserved Linux target-build artifact. PR #71 is closed unmerged as requested. Wait for the user's corrections before starting another vacancy variant; apply those corrections to the general baseline first.
+PDF generated and delivered from the preserved Linux target-build artifact. PR #71 is reopened as a draft for correction review and remains unmerged. Wait for the user's corrections before starting another vacancy variant; apply general factual corrections to the general baseline first.
 
 ## Scope and factual constraints
 
@@ -54,6 +54,7 @@ PDF generated and delivered from the preserved Linux target-build artifact. PR #
 - [x] Generate DOCX/PDF using the repository workflow. | Build both formats from the authoritative semantic source.
 - [x] Run automated validation and inspect every PDF page. | Verify tests, semantic input, package integrity and rendered pages.
 - [x] Update task QA record and open PR to dev. | Record final QA and keep the focused PR against dev.
+- [x] Reopen tailoring PR for correction review | Keep the delivered vacancy variant available for user feedback without merging it into the general baseline.
 
 
 
