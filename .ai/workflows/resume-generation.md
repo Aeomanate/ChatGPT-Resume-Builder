@@ -21,10 +21,10 @@
 3. Calculate vacancy keyword coverage using the exact criteria, weights and evidence scores defined in the [resume-content standard](../standards/resume-content.md). Keep a criterion-to-evidence table, category totals, unsupported/partial gaps and final percentage in the tailoring report.
 4. Preserve the three-paragraph summary contract in the [resume-content standard](../standards/resume-content.md#summary). The standard owns paragraph purpose, long-term career direction and the optional keyword-coverage display rule; tailoring may adjust emphasis and wording but must not change the underlying direction.
 5. Keep the hiring case evidence-based and in the candidate's established voice. Avoid empty marketing slogans, generic self-praise, unsupported claims and exaggerated promises; do not remove the employer-facing interpretation of documented evidence.
-7. Keep gap analysis and unsupported/partial criterion details in the tailoring report, never in the resume. Do not invent or inflate qualifications; preserve proficiency qualifiers and resolve material ambiguity with the user before generation.
-8. Compare a semantic inventory against the complete baseline and vacancy. Classify each meaningful item as retained, compressed/combined or omitted; every meaningful omission needs a vacancy-based reason. Identify adjacent omitted experience worth surfacing only when it is genuinely relevant.
-9. Treat one page as optional. Never remove relevant evidence merely to meet a page target.
-10. Read the complete layout diagnostic and resolve skill-table issues. Keep skill cells within two visual lines. Do not enforce artificial row-tail or single-line occupancy percentages; preserve all source-supported skill terms.
+6. Keep gap analysis and unsupported/partial criterion details in the tailoring report, never in the resume. Do not invent or inflate qualifications; preserve proficiency qualifiers and resolve material ambiguity with the user before generation.
+7. Compare a semantic inventory against the complete baseline and vacancy. Classify each meaningful item as retained, compressed/combined or omitted; every meaningful omission needs a vacancy-based reason. Identify adjacent omitted experience worth surfacing only when it is genuinely relevant.
+8. Treat one page as optional. Never remove relevant evidence merely to meet a page target.
+9. Read the complete layout diagnostic and resolve skill-table issues. Keep skill cells within two visual lines. Do not enforce artificial row-tail or single-line occupancy percentages; preserve all source-supported skill terms.
 
 ## Final artifact QA (mandatory before delivery)
 
@@ -40,9 +40,26 @@ Run this gate after the final build and before sending any resume files or claim
 
 ## Delivery
 
-- Deliver the generated resume in both DOCX and PDF.
-- Include a concise tailoring report outside the resume: overall section/role structure; keyword-coverage percentage and weighted criterion breakdown; strongest matched evidence and material gaps; content retained; wording compressed or combined; skills/technologies removed; roles/bullets omitted and reasons; and any adjacent experience surfaced in the summary. State whether a one-page target was explicitly used; claim page count only when the generated PDF confirms it.
+- Deliver the generated resume as a PDF. Do not paste raw resume text or attach the intermediate DOCX; provide DOCX only when the user explicitly requests it.
+- Keep the tailoring report in the task artefacts as the detailed evidence record. Do not send a separate report by default; summarize or share it only when the user asks or when a specific decision requires it.
+- Report the confirmed PDF page count and the mandatory QA outcome. Never infer page count from the DOCX or a previous build.
 - Prepare a cover letter only when explicitly requested. It must contain only the letter body in ordinary Word paragraphs with untouched default Word settings: no title, contact block, address/date, subject, header/footer, tables, logos, decorative elements or separate signature block; do not customize fonts, margins or paragraph spacing.
+
+## Post-delivery correction checkpoint
+
+After delivering a vacancy-tailored PDF, pause the resume workflow. Do not start another vacancy, create another tailored variant or silently modify the general baseline while the current result is awaiting the user's review.
+
+When the user supplies corrections:
+
+1. Classify each correction before editing:
+   - **General factual update:** a durable fact about a role, dates, responsibilities, technologies, proficiency, metrics or education. Confirm source support, then update the complete general baseline through a focused PR to `dev`.
+   - **Vacancy-specific correction:** emphasis, wording, skill selection, role/bullet inclusion or ordering that applies only to the current vacancy. Apply it only on the current vacancy branch; do not promote it into the general baseline.
+   - **Global document preference:** a durable layout or presentation preference. Update its canonical standard/formatting owner through a focused PR only when the user clearly intends it to apply to future resumes.
+2. If a correction's scope or factual meaning is ambiguous, ask one targeted question before changing content. Do not silently choose a baseline update or propagate vacancy-specific wording.
+3. Rebuild DOCX and PDF internally after the corrections, then repeat the complete factual/editorial, package, hyperlink and rendered-page QA gate. Deliver the corrected PDF; provide DOCX only on explicit request.
+4. Keep the current vacancy branch isolated. Do not use its tailored content as the source for another vacancy.
+
+Start the next vacancy variant only after the user has supplied and the workflow has applied their corrections, or the user explicitly says to proceed without corrections. Before creating that next variant, merge any approved general-baseline update into `dev`, review the current `dev` state, then close the previous vacancy PR without merging and preserve its `resume-tailoring/*` branch. Create the new vacancy branch from the complete updated general baseline on `dev`, never from the previous tailored branch.
 
 ## Build commands
 

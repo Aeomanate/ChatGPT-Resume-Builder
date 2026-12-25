@@ -56,7 +56,7 @@ Substantial
 - Branch shape: `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
 - Before branch creation, follow the [domain catalogue's selection and approval process](../../resume-tailoring/domains.md#selection-and-approval); propose any new tag for user approval before adding it.
 - Closing a vacancy PR must not delete its tailoring branch. Only ordinary feature branches are eligible for cleanup; never delete `main`, `dev` or any `resume-tailoring/*` branch.
-- After the user submits a resume for a new cycle, close the previous vacancy PR without merging, preserve its branch, and review the current `dev` state.
+- After the user reviews the delivered PDF and supplies corrections, apply them through the correction checkpoint in `resume-generation.md`. Only when the user explicitly starts the next cycle, close the previous vacancy PR without merging, preserve its branch, review current `dev`, and create the next variant from the updated general baseline.
 - Changes intended for `dev` always go through focused feature PRs; never push directly to `dev`. Accumulate accepted feature PRs in `dev`, then update the existing `dev → main` release PR.
 - Check active and archived task records before creating a task; prefer adding a subtask to this branch/release workflow task when scope matches.
 
@@ -361,3 +361,22 @@ The checker answers one question: **“Was this PR merged?”** It does not answ
 
 
 - Tailoring-only branch policy validation passed in consumer CI [run 51608885589](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51608885589); the cleanup regression tests and Harness baseline/target checks passed.
+
+
+## Follow-up request (2026-12-25) — resume correction checkpoint
+
+**User request:** “Ensure that I'll take new resume variant after my corrections.”
+
+**Scope:** Make the post-delivery feedback cycle explicit and ensure a later vacancy variant starts from the corrected general baseline, never from the previous tailored branch.
+
+**Acceptance criteria:**
+- After a tailored PDF is delivered, pause and wait for the user's corrections before starting another vacancy variant.
+- Do not silently change the general baseline with vacancy-specific wording or assumptions.
+- Classify each correction as a general factual update, a vacancy-specific change, or a global document-style preference; ask one targeted question when ownership is unclear.
+- Apply general facts to the complete baseline through a focused PR to `dev`; apply vacancy-specific changes only to the current vacancy branch.
+- Rebuild DOCX/PDF internally and repeat the full artifact QA after corrections. Deliver the PDF only by default; provide DOCX only when explicitly requested.
+- Start the next vacancy branch from the corrected general baseline after the relevant baseline PR is merged to `dev`.
+- Close the previous vacancy PR without merging only when the user explicitly starts the next cycle; preserve its tailoring branch.
+
+**Ordered subtasks:**
+- [x] Wait for user corrections before next variant | Define the post-delivery pause, correction classification, baseline update and next-variant source.
