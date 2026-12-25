@@ -190,6 +190,9 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 | 6f46f4f1c0a4a23ed7643edc0f88b45921e5ec85 | Branch cleanup and automatic post-merge deletion | Record resume-fit preservation and retirement request | Creates the preservation/retirement task section and its safety boundaries. |
 | 2ccd4eba55cb996ce78ad96bfc8539e1088947b3 | Branch cleanup and automatic post-merge deletion | Approve exact resume-fit SHA for guarded deletion | Adds the exact branch head to the cleanup manifest after documenting the preservation plan. |
 | 032a2ce6125753a017396783f62545578c61dbf2 | Branch cleanup and automatic post-merge deletion | Preserve resume-fit commit ancestry without importing its tree | Creates a no-content-change ancestry merge whose second parent is the exact legacy branch head. |
+| 92127121ca9f548aca182eea2f58d4670facba33 | Branch cleanup and automatic post-merge deletion | Record branch naming commit mapping | Records the exact-SHA repair for the branch naming implementation commit. |
+| 6df53ad1cf3f83154a8557fe9dc5ed6a8cf8f736 | Branch cleanup and automatic post-merge deletion | Record obsolete P2 manifest cleanup | Captures the exact manifest entry before the cleanup implementation commit. |
+| 1d7227b34ef7293349a6749eb1947e23dc6e5598 | Branch cleanup and automatic post-merge deletion | Record branch naming rule progress | Records completed branch naming implementation and task status. |
 | e8bb498d040cbc81374d7f4fc415299eb96f7b47 | Branch cleanup and automatic post-merge deletion | Add canonical task and vacancy branch naming rules | Exact-SHA mapping resolves the implementation commit because multiple late task entries could otherwise match. |
 
 ### Remaining-branch review result
@@ -595,3 +598,8 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 - [ ] Remove obsolete priority-prefixed task branch | Retire the temporary `P2-dev-main-review-release` ref only after its exact head is reachable from `dev` through the canonical task branch.
 - [x] Add obsolete P2 branch to guarded cleanup manifest | Add the exact branch head after confirming it will be reachable from dev.
 - [x] Record obsolete P2 branch cleanup | Capture the exact branch head and guarded post-merge deletion condition.
+
+- [x] Record branch naming rule progress | Preserve the exact subtask label for the progress commit.
+- [x] Record obsolete P2 manifest cleanup | Preserve the exact subtask label for the manifest-planning commit.
+- [x] Record branch naming commit mapping | Preserve the exact subtask label for the SHA-mapping commit.
+- [x] Record remaining branch naming commit mappings | Resolve the exact ownership of all remaining assistant-authored commits.
