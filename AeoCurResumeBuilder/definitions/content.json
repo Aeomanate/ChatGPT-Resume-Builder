@@ -126,7 +126,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "Software engineer with 4+ years of commercial experience overall, including 3 years 3 months in C++ roles and additional Python automation and Windows systems work.",
+          "text": "C++-focused Software Engineer with 4+ years of commercial experience across game development, Python automation and Windows systems engineering, including 3 years 3 months in C++ roles.",
           "style": "body"
         }
       ]
@@ -137,7 +137,7 @@
       "style": "summary",
       "runs": [
         {
-          "text": "I translate requirements and failures into documented designs, build event-driven/asynchronous components and verify complex behavior. Recent work includes ETW process tracking, RAII-managed sessions, restricted-service security and CLI checks that exposed concurrency defects and deadlocks.",
+          "text": "I take ownership of complex engineering work from investigation and design through implementation and verification. I led five major features across three updates of a commercial Nintendo Switch game, designed ETW-based Windows components to address event-tracking and concurrency problems, and built Python automation that cut order-processing time by 90%.",
           "style": "body"
         }
       ]
