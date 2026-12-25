@@ -45,6 +45,7 @@ In progress.
 - [x] Review vacancy and source evidence against each requirement.
 - [x] Tailor English resume content and calculate keyword coverage.
 - [x] Draft Ukrainian cover letter (delivered in the handoff).
+- [ ] Uncouple generator tests from general-baseline content so tailored resumes can be built.
 - [ ] Generate DOCX/PDF using the repository workflow.
 - [ ] Run automated validation and inspect every PDF page.
 - [ ] Update task QA record and open PR to dev.
