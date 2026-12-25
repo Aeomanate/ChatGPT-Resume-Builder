@@ -17,4 +17,4 @@ jobs:
       pull-requests: read
     uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/merge-deleter-reusable.yml@435edc8a064b09ab10b68047cf271f98327246ee
     with:
-      protected_branches: main,dev,resume-tailoring/*
+      protected_branches: main,dev,resume-tailoring/*,resume/globallogic-python-ai-irc310427
