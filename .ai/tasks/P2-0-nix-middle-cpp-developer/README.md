@@ -37,6 +37,7 @@ In progress; the PDF has been generated and delivered. PR #71 remains draft whil
 ## Subtasks
 
 - [x] Restore natural, non-forcing role-alignment claim in summary | Follow the resume standard: express the weighted 89% alignment as a plain conversational claim, with only the percentage linked to its calculation; retain the detailed breakdown in the private tailoring report.
+- [x] Add vacancy coverage to the tailored summary | Display the weighted keyword-coverage percentage as a clickable link to its canonical calculation, then rebuild and repeat the required DOCX/PDF QA.
 
 - [x] Record original request | Preserve the user's exact request and implementation plan.
 - [x] Approve systems domain | Record the approved vacancy domain and branch taxonomy.
