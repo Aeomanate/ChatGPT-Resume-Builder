@@ -37,7 +37,7 @@ Scoring follows `.ai/standards/resume-content.md`: direct evidence = 1.0, partia
 
 - Summary uses three complementary evidence sources rather than focusing only on the latest SoftServe role: commercial C++ feature ownership at Gameloft, ETW-based Windows systems design at SoftServe, and measurable Python automation impact at 3DHub. It retains the user's Team Lead/Tech Lead/Architect direction and the 62% coverage link.
 - Final summary text:
-  1. C++-focused Software Engineer with 4+ years of commercial experience across game development, Python automation and Windows systems engineering, including 3 years 3 months in C++ roles.
+  1. C++-focused Software Engineer with a career spanning 4+ years of commercial experience in game development, Python automation and Windows systems engineering, including 3 years 3 months in C++ roles.
   2. I take ownership of complex engineering work from investigation and design through implementation and verification. I led five major features across three updates of a commercial Nintendo Switch game, designed ETW-based Windows components to address event-tracking and concurrency problems, and built Python automation that cut order-processing time by 90%.
   3. I aim to grow toward Team Lead/Tech Lead or Software Architect, developing broad knowledge of production systems and delivering effective customer solutions. Vacancy keyword coverage: 62%.
 - Summary policy and generation workflow now require the best available evidence-led synthesis by default; user confirmation is not requested when source evidence is sufficient.
