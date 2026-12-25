@@ -48,7 +48,7 @@ The user asked: “Fix that. And the repo rules. Make them produce the best avai
 
 ### Follow-up subtasks
 
-- [ ] Improve best-summary selection | Require complete-source evidence synthesis and autonomous selection of the strongest available summary without user prompting.
+- [x] Improve best-summary selection | Require complete-source evidence synthesis and autonomous selection of the strongest available summary without user prompting.
 
 ## Historical commit mappings
 
