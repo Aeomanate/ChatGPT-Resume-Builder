@@ -12,7 +12,7 @@ Substantial
 
 ## Status
 
-In progress; the PDF has been generated and delivered. PR #71 remains draft pending exact-head full CI after two historical commit mappings were repaired and the branch was synchronized with current `dev`.
+PDF generated and delivered from the preserved Linux target-build artifact. PR #71 is closed unmerged as requested. Wait for the user's corrections before starting another vacancy variant; apply those corrections to the general baseline first.
 
 ## Scope and factual constraints
 
@@ -79,8 +79,8 @@ In progress; the PDF has been generated and delivered. PR #71 remains draft pend
 
 ## Current QA
 
-- Full CI run `51803505299` completed the Linux generator, full target repetition inventory, work-context build, isolated target checks and target artifact preservation. Its only failing gate was commit-subject validation for `b4c4ed2cc1d40cebb45d92569fbc861ea0949f72`.
-- The subsequent PR run `51804476954` confirmed the remaining commit-subject failure was `d05434b54a5847337f099607f3560738564ce5db`; exact task mappings and checklist ownership now exist for both legacy commits. The current branch is synchronized with `dev` at `4170bf1500883a1d9bab14a8640966c4a9ef4242`; latest head `e76cf9764cda7a28b16a4d83f6aef0ec52cf615d` still needs exact-head full CI.
+- Full target build run `51803505299` generated the DOCX and PDF and completed the Linux generator, full target repetition inventory, work-context build, isolated target checks and artifact preservation. Its commit-subject gate failed on `b4c4ed2cc1d40cebb45d92569fbc861ea0949f72`; a later PR run `51804476954` exposed `d05434b54a5847337f099607f3560738564ce5db`. Exact task mappings and checklist ownership now exist for both, but the latest branch head did not receive another full run because the pinned Harness checker still needs its follow-up mapping fix.
+- The generated PDF content did not change after artifact generation; later commits only updated task evidence and synchronized the post-delivery correction workflow. The delivered PDF remains the verified artifact from run `51803505299`.
 - The current `dev` workflow is Ubuntu/Linux-only and contains no Windows build job. `linux-only-ci.test.js` explicitly rejects `windows-latest`, `windows-build`, `build.bat` and `setup-python`; no Windows job was skipped.
-- The delivered PDF came from target artifact `target-build-6dc1245d76d6d382d44ab6129284d5630a445b73`. It is 1 page, 10 × 14 inches; Nunito Sans and DejaVu Sans are embedded. Only `89%` is linked to the canonical calculation. DOCX package integrity and hyperlink relationship passed; the rendered PDF was visually inspected with no clipping or overflow.
+- PDF: 1 page, 10 × 14 inches; Nunito Sans and DejaVu Sans embedded. The natural 89% summary claim is present, with only the percentage linked to the canonical calculation. DOCX package integrity and hyperlink relationship passed; the rendered PDF was visually inspected with no clipping or overflow.
 - PDF SHA-256: `06f9df349b5923619b0020eb10e585959f1e4d84c3427d93ec41e908e7ad73bb`.
