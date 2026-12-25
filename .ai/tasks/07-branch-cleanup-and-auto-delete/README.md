@@ -591,5 +591,5 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 - [x] Record branch naming request | Repair the exact task label referenced by the original capture commit; preserve its history.
 
 - [ ] Remove obsolete priority-prefixed task branch | Retire the temporary `P2-dev-main-review-release` ref only after its exact head is reachable from `dev` through the canonical task branch.
-- [ ] Add obsolete P2 branch to guarded cleanup manifest | Add the exact branch head after confirming it will be reachable from dev.
+- [x] Add obsolete P2 branch to guarded cleanup manifest | Add the exact branch head after confirming it will be reachable from dev.
 - [x] Record obsolete P2 branch cleanup | Capture the exact branch head and guarded post-merge deletion condition.
