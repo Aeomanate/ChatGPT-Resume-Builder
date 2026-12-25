@@ -36,9 +36,9 @@ In progress.
 ## Subtasks
 
 - [x] Record approved domain and create vacancy branch from dev.
-- [ ] Review vacancy and source evidence against each requirement.
-- [ ] Tailor English resume content and calculate keyword coverage.
-- [ ] Draft Ukrainian cover letter.
+- [x] Review vacancy and source evidence against each requirement.
+- [x] Tailor English resume content and calculate keyword coverage.
+- [x] Draft Ukrainian cover letter (delivered in the handoff).
 - [ ] Generate DOCX/PDF using the repository workflow.
 - [ ] Run automated validation and inspect every PDF page.
 - [ ] Update task QA record and open PR to dev.
