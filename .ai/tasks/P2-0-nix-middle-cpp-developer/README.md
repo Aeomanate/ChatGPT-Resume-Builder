@@ -52,6 +52,9 @@ Completed; PR #71 remains draft pending the user's explicit ready-for-review ins
 - [x] Update task QA record and open PR to dev. | Record final QA and keep the focused PR against dev.
 
 
+- [ ] Add vacancy coverage to the tailored summary | Display the weighted keyword-coverage percentage as a clickable link to its canonical calculation, then rebuild and repeat the required DOCX/PDF QA.
+
+
 ## Historical commit mappings
 
 | Commit SHA | Original task | Subtask label | Reason |
