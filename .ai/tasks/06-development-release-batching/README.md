@@ -361,3 +361,22 @@ The checker answers one question: **“Was this PR merged?”** It does not answ
 
 
 - Tailoring-only branch policy validation passed in consumer CI [run 51608885589](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51608885589); the cleanup regression tests and Harness baseline/target checks passed.
+
+
+## Follow-up request (2026-12-25) — resume correction checkpoint
+
+**User request:** “Ensure that I'll take new resume variant after my corrections.”
+
+**Scope:** Make the post-delivery feedback cycle explicit and ensure a later vacancy variant starts from the corrected general baseline, never from the previous tailored branch.
+
+**Acceptance criteria:**
+- After a tailored PDF is delivered, pause and wait for the user's corrections before starting another vacancy variant.
+- Do not silently change the general baseline with vacancy-specific wording or assumptions.
+- Classify each correction as a general factual update, a vacancy-specific change, or a global document-style preference; ask one targeted question when ownership is unclear.
+- Apply general facts to the complete baseline through a focused PR to `dev`; apply vacancy-specific changes only to the current vacancy branch.
+- Rebuild DOCX/PDF internally and repeat the full artifact QA after corrections. Deliver the PDF only by default; provide DOCX only when explicitly requested.
+- Start the next vacancy branch from the corrected general baseline after the relevant baseline PR is merged to `dev`.
+- Close the previous vacancy PR without merging only when the user explicitly starts the next cycle; preserve its tailoring branch.
+
+**Ordered subtasks:**
+- [ ] Wait for user corrections before next variant | Define the post-delivery pause, correction classification, baseline update and next-variant source.
