@@ -388,4 +388,4 @@ The NIX tailoring task records the user's approval of the `systems` branch domai
 ### Subtasks
 
 - [x] Record approved systems domain | Capture the existing user approval and the mismatch with the shared catalogue.
-- [ ] Add systems tag to the approved catalogue | Describe the domain and its selection guidance without broadening its meaning.
+- [x] Add systems tag to the approved catalogue | Describe the domain and its selection guidance without broadening its meaning.
