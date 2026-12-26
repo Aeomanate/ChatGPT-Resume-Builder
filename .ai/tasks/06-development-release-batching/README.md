@@ -416,3 +416,47 @@ Harness 1.15.0's optional automatic pin-PR helper requires manual dispatch and s
 
 - Final exact-head PR validation passed on 1813f5cc4d4d4cafb1542c62508052d03ecc4f58 (run [51949337444](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51949337444)): stable pin freshness, reusable workflow and target workflow definitions, commit subjects, Harness baseline, fast and full repetition reviews, isolated target checks, and artifact preservation.
 - Automatic pin-PR generation remained disabled, preserving the same-PR pin policy and avoiding manual workflow dispatch.
+
+## Follow-up request (2026-12-25) — standardize task and vacancy branch names
+
+**Original request:**
+
+> I see we don't have a branch naming rule. I see resume/ and P2. Make all consistent and appropriate to the latest harness. Ensure you've updated to the latest harness. Continue
+
+### Scope and constraints
+
+- This task owns the target's branch and release policy; it is the canonical owner of branch naming.
+- Ordinary task, maintenance, CI, documentation and repository-policy branches use `task/<task-name>` with a lowercase kebab-case slug.
+- Vacancy branches use `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>` and follow the existing domain approval and per-vacancy lifecycle.
+- Task priority and subpriority remain in task-folder metadata only; never put `P0`–`P4` or subpriority numbers in branch names.
+- Existing out-of-pattern refs are legacy history, not templates. Preserve unique work and active PR heads; use the guarded cleanup workflow only after exact-head, open-PR and reachability checks.
+- Keep the consumer pinned to the latest stable Harness release. The `.harness` gitlink and reusable `consumer-ci.yml` caller must reference the same immutable stable commit; do not pin unreleased Harness `dev`.
+
+### Acceptance criteria
+
+- The target PR workflow defines the canonical ordinary-task and vacancy branch patterns.
+- New ordinary work uses `task/<lowercase-kebab-case>`; new vacancy work uses the exact `resume-tailoring/<domain>/<company>/<vacancy>` pattern.
+- Priority values appear only in task-folder metadata, never branch names.
+- Legacy `resume/*`, priority-prefixed and other out-of-pattern refs are explicitly classified and preserved or retired only through verified cleanup.
+- The consumer's `.harness` gitlink and reusable workflow SHA match the latest stable Harness release.
+
+### Ordered subtasks
+
+- [x] Record branch naming request | Preserve the request and constraints in this canonical task owner.
+- [x] Define canonical task branch format | Use task/<slug> for ordinary work.
+- [x] Preserve vacancy branch format | Use resume-tailoring/<domain>/<company>/<vacancy>.
+- [x] Verify latest stable Harness pin | Confirm gitlink and reusable workflow match stable 1.14.0.
+- [x] Reconcile legacy branch refs | Preserve active and unique history; retire temporary refs only through guarded cleanup.
+
+### Current branch classification (2026-12-26)
+
+| Branch | Classification | Handling |
+|---|---|---|
+| `main`, `dev` | Permanent protected branches | Preserve. |
+| `resume-tailoring/networking-systems/nvidia/senior-c-c-cpp-software-engineer` | Canonical vacancy branch | Preserve as active vacancy history. |
+| `resume-tailoring/systems/nix/middle-cpp-developer` | Canonical vacancy branch | Preserve as active vacancy history. |
+| `task/dev-main-review-release` | Canonical task branch; PR #69 | Preserve until PR closure/merge. |
+| `task/merge-deleter-integration` | Canonical task branch; PR #70 | Preserve until PR closure/merge. |
+| `feature/approved-systems-domain` | Pre-policy active legacy branch; PR #74 | Preserve unchanged while its PR is open; do not use as a new-work pattern. |
+| `resume/globallogic-python-ai-irc310427` | Legacy vacancy branch with unique history | Preserve; protected explicitly by the merge-deleter caller. |
+| `P2-dev-main-review-release` | Obsolete priority-prefixed temporary branch | Exact head is in the guarded cleanup manifest; delete only after PR #69 merges and cleanup verifies reachability and no open PR. |
