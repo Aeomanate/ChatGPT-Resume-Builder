@@ -5,79 +5,32 @@ on:
     branches: ["**"]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+  schedule:
+    - cron: "17 3 * * *"
+  # Harness dispatches this event to validate generated stable-pin PR branches.
+  # Agents must not trigger Actions manually.
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pull-requests: write
+  checks: write
+  issues: write
+  actions: write
 
 jobs:
-  harness-pin:
-    name: Check Harness pin freshness
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - name: Route duplicate branch pushes
-        id: route
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        with:
-          github-token: ${{ github.token }}
-          script: |
-            if (context.eventName !== 'push') {
-              core.setOutput('run', 'true');
-              return;
-            }
-            const branch = context.ref.replace(/^refs\/heads\//, '');
-            const owner = context.repo.owner;
-            const repository = owner + '/' + context.repo.repo;
-            const { data: pullRequests } = await github.rest.pulls.list({
-              owner, repo: context.repo.repo, state: 'open',
-              head: owner + ':' + branch, per_page: 100,
-            });
-            const associated = pullRequests.some(pr =>
-              pr.head.ref === branch && pr.head.repo && pr.head.repo.full_name === repository
-            );
-            core.setOutput('run', associated ? 'false' : 'true');
-            if (associated) core.info('[harness-pin] skip duplicate push check; pull-request event owns validation');
-
-      - name: Checkout target revision and pinned Harness submodule
-        if: steps.route.outputs.run == 'true'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.sha }}
-          submodules: true
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Require the latest immutable Harness release pin
-        if: steps.route.outputs.run == 'true'
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          pinned_sha="$(git ls-tree "$GITHUB_SHA" .harness | awk '$1 == "160000" { print $3 }')"
-          if [[ -z "$pinned_sha" ]]; then
-            echo "[harness-pin] ERROR: .harness is missing or is not a direct submodule gitlink" >&2
-            exit 1
-          fi
-          git -C .harness fetch --tags origin
-          latest_tag="$(git -C .harness tag --list | grep -E '^[0-9]+(\.[0-9]+){1,2}$' | sort -V | tail -n 1)"
-          if [[ -z "$latest_tag" ]]; then
-            echo "[harness-pin] ERROR: no numeric stable release tag with two or three components found" >&2
-            exit 1
-          fi
-          latest_sha="$(git -C .harness rev-parse "$latest_tag^{commit}")"
-          printf '[harness-pin] pinned=%s latest=%s (%s)\n' "$pinned_sha" "$latest_tag" "$latest_sha"
-          if [[ "$pinned_sha" != "$latest_sha" ]]; then
-            echo "::error::Harness pin is stale. Update .harness to $latest_tag ($latest_sha) on this same PR branch; do not create a separate bump PR."
-            exit 1
-          fi
-          echo "[harness-pin] latest release pin verified"
-
   harness:
-    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@435edc8a064b09ab10b68047cf271f98327246ee
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: write
+      issues: write
+      actions: write
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@stable
     with:
       harness-dir: .harness
+      auto-update-pin: ${{ github.event_name != 'pull_request' }}
+      pin-update-base: dev
       target-container-image: ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:bb9c30878f56c09b8a66547de2d3affead3a6d7f4b514470eb801ae3b2655c08
       target-artifact-paths: |
         AeoCurResumeBuilder/output/resume.docx
@@ -85,7 +38,10 @@ jobs:
 
   repository-utility-tests:
     name: Repository utility regression tests
+    if: ${{ github.event_name != 'schedule' && (github.event_name != 'push' || github.ref != 'refs/heads/dev') }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout exact revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -19,14 +19,14 @@
 - Open one `dev`-to-`main` PR only when the accumulated integration branch is ready for a release. That PR is the sole release boundary; do not merge individual feature PRs into `main`.
 - The first Markdown table in the `dev`-to-`main` PR body is the release-note source. Keep it as the first table, use the established `Severity | Original tasks` structure, and list every accumulated user-visible change.
 - The general-resume publishing workflow runs only on pushes to `main`. It reads the first table from the merged `dev`-to-`main` PR; pushes and PR merges into `dev` must not publish releases.
-- Follow [Task 06's same-PR Harness pin rule](../tasks/06-development-release-batching/README.md#follow-up-requirements); never create a standalone Harness bump branch or PR.
+- Follow [Task 06's stable-channel Harness refresh policy](../tasks/06-development-release-batching/README.md): use the Harness-generated draft pin PR to advance the gitlink and reusable-workflow callers. Do not manually move the gitlink or create a manually authored pin-only PR.
 - `.github/workflows/ci.yml` is the sole consumer CI entrypoint. It calls Harness reusable CI once: fast target checks run on branch pushes and draft PRs; full Linux target checks run through the Harness adapter on non-draft PRs. No Windows build job or Windows runner is part of consumer CI. The caller passes the generated DOCX/PDF paths to the selected Harness reusable workflow for artifact handoff.
 
 ## CI ownership
 
 - The sole consumer CI entrypoint is `.github/workflows/ci.yml`; it invokes Harness reusable CI exactly once for fast and full validation.
 - Use that one entrypoint for all consumer CI. Do not add or dispatch another CI workflow.
-- CI runs from its configured push and pull-request events; never trigger Actions manually.
+- CI runs from configured push, pull-request, daily schedule and Harness-initiated `workflow_dispatch` events. The dispatch trigger is reserved for automated validation of generated pin PRs; agents must not manually trigger Actions.
 - `publish-general-resume.yml` is a separate main-only release publisher, not a CI workflow.
 
 ## Consumer review commands
