@@ -171,3 +171,41 @@ Substantial
 - PR #72 exact-head full CI [run 51802812738](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51802812738) passed all three jobs.
 - Linux Harness validation completed the full repetition inventory, isolated target checks and target artifact preservation; no Windows job exists in the updated workflow.
 - Artifact `target-build-ed81fa5f764565017d53d6843ca552a774311678` contains the generated DOCX/PDF outputs.
+
+## Follow-up — automatic stable Harness refresh (2026-12-26)
+
+**Original user request:** “Ensure you've updated to the latest harness.”
+
+**Observed state:** Harness stable 1.15.0 is published and the mutable `stable` channel points to it. The consumer's `ci.yml` still calls a fixed Harness SHA, lacks the scheduled refresh and automated dispatch triggers, and has no caller permissions for the pin updater. Its local numeric-tag pin job predates the generated stable-channel pin PR contract.
+
+### Scope and constraints
+
+- Keep `.github/workflows/ci.yml` as the sole consumer CI entrypoint and retain Linux-only target validation and artifact handoff.
+- Perform the one-time migration of the consumer-ci caller to `@stable`; do not use `@main`, a numbered tag or a fixed SHA.
+- Grant the reusable caller `contents: write`, `pull-requests: write`, `checks: write`, `issues: write` and `actions: write`.
+- Include `push` coverage for `dev`, `pull_request` with `synchronize`, a daily `schedule` and `workflow_dispatch`. The dispatch trigger exists for Harness automation of generated pin PR validation; agents must not manually dispatch Actions.
+- Set `pin-update-base: dev`. Scheduled runs and `dev` pushes maintain the generated pin PR and scan older PRs; the pin updater is deferred during ordinary PR validation so the one-time migration can land before the base branch satisfies its own updater contract.
+- Remove the target's legacy numeric-tag pin job; the stable reusable workflow owns stable pin maintenance and Harness freshness. Keep target-specific regression tests and the Linux adapter.
+- The generated pin PR is draft-only and changes only the gitlink and reusable-workflow refs. The owner reviews and merges it; CI never merges it.
+- Once the pin PR reaches `dev`, older open PRs must receive Harness freshness failures when their merge base lacks changed Harness-owned paths. Update those branches from current `dev`, reread changed shared instructions/scripts and rerun validation before continuing.
+- Harness freshness is path-scoped. Unrelated application changes on `dev` must not stale a PR.
+- Do not merge PRs or change PRs from draft to ready without explicit user direction.
+
+### Acceptance criteria
+
+- The only consumer CI workflow calls Harness `consumer-ci.yml@stable`.
+- The caller meets all required trigger and permission checks; generated pin updates target `dev`.
+- The obsolete local numeric pin gate is removed without weakening Harness baseline, commit, repetition, target or artifact checks.
+- The merge-deleter caller uses `@stable` when its existing PR is refreshed.
+- Scheduled and `dev`-push runs create/update the generated draft pin PR and scan stale open PRs; the generated branch receives its own automated validation dispatch.
+- Older PRs are returned to draft and fail `Harness freshness` when shared Harness-owned paths change; unrelated application-only changes remain non-blocking.
+- The exact-head consumer CI validates the migration and generated pin PR path. No manual Actions dispatch or automated merge occurs.
+
+### Ordered subtasks
+
+- [x] Record stable Harness refresh migration | Capture the new stable-channel contract and bootstrap constraints.
+- [ ] Migrate sole consumer CI caller to stable | Add the required triggers, permissions and dev pin-update base.
+- [ ] Remove obsolete local pin gate | Delegate stable pin updates and freshness to reusable Harness CI.
+- [ ] Align consumer pin policy | Replace the historical same-PR rule with the generated stable pin PR policy.
+- [ ] Validate automatic refresh and stale-PR flow | Verify scheduled/dev refresh, generated PR validation and path-scoped freshness.
+- [ ] Refresh older consumer PRs | Update affected branches from dev, reread changed shared rules/scripts and rerun validation.

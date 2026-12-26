@@ -380,3 +380,15 @@ The checker answers one question: **“Was this PR merged?”** It does not answ
 
 **Ordered subtasks:**
 - [x] Wait for user corrections before next variant | Define the post-delivery pause, correction classification, baseline update and next-variant source.
+
+## Follow-up — automatic stable Harness refresh (2026-12-26)
+
+**Current contract:** Harness 1.15.0 introduces the stable-channel consumer updater and Harness-scoped PR freshness checks. This supersedes the earlier same-PR gitlink-update rule and prohibition on generated pin-update PRs recorded above; those entries remain historical context, not the current integration contract.
+
+- Consumer reusable-workflow callers use the mutable `@stable` channel. Fixed SHAs, numbered tags and `@main` do not receive later reusable-workflow updates.
+- The sole consumer CI caller supplies the required write permissions and `push` coverage for `dev`, `pull_request` with `synchronize`, daily `schedule` and `workflow_dispatch` for Harness's automated validation dispatch.
+- Scheduled refreshes and pushes to `dev` create or update one draft pin PR targeting `dev`. It changes only the `.harness` gitlink and discovered reusable-workflow caller refs; it never merges the PR or changes application files.
+- The generated pin PR is reviewed and merged by the repository owner. Do not manually move the gitlink to a remote branch tip or create a manually authored pin-only PR.
+- Harness freshness is path-scoped: changes to shared Harness instructions/scripts or consumer Harness integration block older PRs; unrelated application-only changes do not.
+- After a freshness failure, stop implementation, update the PR from current `dev`, refresh the stable pin, rebuild the work context, reread both repositories' changed instructions/scripts and apply the new rules before continuing.
+- Task 11 owns the consumer CI caller and its one-time stable-channel migration. The target PR-review workflow links to this policy and does not duplicate the updater procedure.
