@@ -396,20 +396,23 @@ Ready-for-review validation of PR #74 found that the consumer still pins Harness
 
 ### Subtasks
 
-- [ ] Refresh latest stable Harness 1.15.0 pin | Update the .harness gitlink to the exact immutable release commit.
-- [ ] Align reusable workflow with stable pin | Point consumer-ci.yml to the same 1.15.0 commit.
-- [ ] Validate the corrected PR head | Pass the complete non-draft consumer CI gate before merge.
+- [x] Refresh latest stable Harness 1.15.0 pin | Update the .harness gitlink to the exact immutable release commit.
+- [x] Align reusable workflow with stable pin | Point consumer-ci.yml to the same 1.15.0 commit.
+- [x] Validate the corrected PR head | Pass the complete non-draft consumer CI gate before merge.
 
 ### Permission compatibility follow-up
 
 The final-head workflow startup failure followed the Harness 1.15.0 upgrade. The reusable workflow declares write permissions for contents, pull requests, checks, issues and Actions; the consumer caller previously granted only contents read and pull-requests write. Scope the required write permissions to the reusable Harness job, not the independent utility-test job.
 
-- [ ] Grant Harness CI permissions at job scope | Match the reusable workflow's declared permissions without broadening unrelated jobs.
-- [ ] Revalidate final PR head | Confirm the reusable workflow starts and all required checks pass.
+- [x] Grant Harness CI permissions at job scope | Match the reusable workflow's declared permissions without broadening unrelated jobs.
+- [x] Revalidate final PR head | Confirm the reusable workflow starts and all required checks pass.
 
 ### Preserve same-PR pin maintenance
 
 Harness 1.15.0's optional automatic pin-PR helper requires manual dispatch and scheduled triggers. This consumer's established policy is to avoid manual workflow triggering and update stale Harness pins on the same feature/maintenance PR. Disable only the generated pin-PR helper; retain the blocking stable-pin freshness gate and reusable validation.
 
-- [ ] Disable automatic Harness pin PR creation | Keep pin updates on the current feature or maintenance PR.
-- [ ] Validate the final integration | Confirm the pin gate, workflow definitions, Harness checks and target checks pass.
+- [x] Disable automatic Harness pin PR creation | Keep pin updates on the current feature or maintenance PR.
+- [x] Validate the final integration | Confirm the pin gate, workflow definitions, Harness checks and target checks pass.
+
+- Final exact-head PR validation passed on 1813f5cc4d4d4cafb1542c62508052d03ecc4f58 (run [51949337444](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51949337444)): stable pin freshness, reusable workflow and target workflow definitions, commit subjects, Harness baseline, fast and full repetition reviews, isolated target checks, and artifact preservation.
+- Automatic pin-PR generation remained disabled, preserving the same-PR pin policy and avoiding manual workflow dispatch.
