@@ -460,3 +460,13 @@ Harness 1.15.0's optional automatic pin-PR helper requires manual dispatch and s
 | `feature/approved-systems-domain` | Pre-policy active legacy branch; PR #74 | Preserve unchanged while its PR is open; do not use as a new-work pattern. |
 | `resume/globallogic-python-ai-irc310427` | Legacy vacancy branch with unique history | Preserve; protected explicitly by the merge-deleter caller. |
 | `P2-dev-main-review-release` | Obsolete priority-prefixed temporary branch | Exact head is in the guarded cleanup manifest; delete only after PR #69 merges and cleanup verifies reachability and no open PR. |
+
+## Follow-up request — refresh stable Harness 1.16.0 pin (2026-12-26)
+
+The Harness stable release advanced to 1.16.0 while PR #69 was under validation. Its release updates `.ai/workflows/TASKS_AND_COMMITS.md`, so the prior 1.15.0 work context is stale. Update the consumer gitlink and reusable workflow to the exact 1.16.0 commit on this same PR branch, then rerun the full freshness gate.
+
+### Ordered subtasks
+
+- [ ] Record latest stable Harness 1.16.0 refresh | Capture the newly published stable revision and changed shared instruction.
+- [ ] Refresh consumer Harness gitlink and workflow | Keep both references on the exact stable commit.
+- [ ] Revalidate PR after Harness refresh | Pass the complete freshness and consumer CI gates.
