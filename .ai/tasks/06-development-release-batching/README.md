@@ -406,3 +406,10 @@ The final-head workflow startup failure followed the Harness 1.15.0 upgrade. The
 
 - [ ] Grant Harness CI permissions at job scope | Match the reusable workflow's declared permissions without broadening unrelated jobs.
 - [ ] Revalidate final PR head | Confirm the reusable workflow starts and all required checks pass.
+
+### Preserve same-PR pin maintenance
+
+Harness 1.15.0's optional automatic pin-PR helper requires manual dispatch and scheduled triggers. This consumer's established policy is to avoid manual workflow triggering and update stale Harness pins on the same feature/maintenance PR. Disable only the generated pin-PR helper; retain the blocking stable-pin freshness gate and reusable validation.
+
+- [ ] Disable automatic Harness pin PR creation | Keep pin updates on the current feature or maintenance PR.
+- [ ] Validate the final integration | Confirm the pin gate, workflow definitions, Harness checks and target checks pass.
