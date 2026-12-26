@@ -399,3 +399,10 @@ Ready-for-review validation of PR #74 found that the consumer still pins Harness
 - [ ] Refresh latest stable Harness 1.15.0 pin | Update the .harness gitlink to the exact immutable release commit.
 - [ ] Align reusable workflow with stable pin | Point consumer-ci.yml to the same 1.15.0 commit.
 - [ ] Validate the corrected PR head | Pass the complete non-draft consumer CI gate before merge.
+
+### Permission compatibility follow-up
+
+The final-head workflow startup failure followed the Harness 1.15.0 upgrade. The reusable workflow declares write permissions for contents, pull requests, checks, issues and Actions; the consumer caller previously granted only contents read and pull-requests write. Scope the required write permissions to the reusable Harness job, not the independent utility-test job.
+
+- [ ] Grant Harness CI permissions at job scope | Match the reusable workflow's declared permissions without broadening unrelated jobs.
+- [ ] Revalidate final PR head | Confirm the reusable workflow starts and all required checks pass.
