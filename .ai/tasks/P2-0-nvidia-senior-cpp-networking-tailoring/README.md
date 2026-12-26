@@ -18,7 +18,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - The approved domain is `networking-systems`: systems and network-protocol engineering for NIC/DPU and data-center infrastructure. This describes the vacancy domain, not the candidate's current expertise.
 - Preserve the distinction between commercial experience and independent AI harness development. Do not inflate C/C++ tenure to the vacancy's 5+ years or present personal networking/Linux exposure as professional work.
 - Networking evidence is basic personal experience: WinSock2 TCP/UDP connections, RAII wrappers, a custom binary message format with headers/parsing/serialization, and troubleshooting NAT, port forwarding and firewall exclusions.
-- Linux experience is basic personal use (Ubuntu, Mint, Debian, Bash/terminal); do not claim Linux administration or embedded/firmware development.
+- Linux experience is basic personal use (Ubuntu, Mint, Debian, Bash/terminal). The user also reinstalled Kindle firmware for SSH-enabled file transfer; this is personal device setup, not firmware development or verification.
 - English is B2 / Upper-Intermediate. Education is a Master's degree in Applied Mathematics (2020).
 - Keep AI harness development as independent engineering evidence, separate from paid employment and commercial tenure.
 - Preserve confidentiality: omit client identity, client product names and client-specific identifiers.
@@ -50,7 +50,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Improve summary selection rules | Build the strongest evidence-led summary from all available sources and make that the default without requiring user feedback.
 - [x] Remove baseline-specific test coupling | Delete the test that hard-coded the general resume's role/bullet counts; retain content-independent generator and structural validation.
 - [x] Synchronize branch with latest dev | Preserve the vacancy-specific changes while integrating the latest development baseline and rules.
-- [ ] Correct report and QA after dev sync | Align project inclusion, test totals, CI status and artifact QA with verified current results.
+- [x] Correct report and QA after dev sync | Align project inclusion, test totals, CI status and artifact QA with verified current results.
 
 ## Historical commit mappings
 
