@@ -190,6 +190,10 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 | 6f46f4f1c0a4a23ed7643edc0f88b45921e5ec85 | Branch cleanup and automatic post-merge deletion | Record resume-fit preservation and retirement request | Creates the preservation/retirement task section and its safety boundaries. |
 | 2ccd4eba55cb996ce78ad96bfc8539e1088947b3 | Branch cleanup and automatic post-merge deletion | Approve exact resume-fit SHA for guarded deletion | Adds the exact branch head to the cleanup manifest after documenting the preservation plan. |
 | 032a2ce6125753a017396783f62545578c61dbf2 | Branch cleanup and automatic post-merge deletion | Preserve resume-fit commit ancestry without importing its tree | Creates a no-content-change ancestry merge whose second parent is the exact legacy branch head. |
+| 92127121ca9f548aca182eea2f58d4670facba33 | Branch cleanup and automatic post-merge deletion | Record branch naming commit mapping | Records the exact-SHA repair for the branch naming implementation commit. |
+| 6df53ad1cf3f83154a8557fe9dc5ed6a8cf8f736 | Branch cleanup and automatic post-merge deletion | Record obsolete P2 manifest cleanup | Captures the exact manifest entry before the cleanup implementation commit. |
+| 1d7227b34ef7293349a6749eb1947e23dc6e5598 | Branch cleanup and automatic post-merge deletion | Record branch naming rule progress | Records completed branch naming implementation and task status. |
+| e8bb498d040cbc81374d7f4fc415299eb96f7b47 | Branch cleanup and automatic post-merge deletion | Add canonical task and vacancy branch naming rules | Exact-SHA mapping resolves the implementation commit because multiple late entries could otherwise match. |
 
 ### Remaining-branch review result
 
@@ -519,3 +523,92 @@ The archive PR #64 is merged and its guarded cleanup workflow succeeded. The PR-
 ### Corrected branch divergence measurement
 
 The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b9d409824cb278` reports `resume-fit` as 130 commits ahead and 376 behind. The older 133-ahead description above was an earlier estimate and is superseded by this exact comparison. The preservation PR intentionally retains ancestry only; it does not import the branch's eight changed files.
+
+
+## Follow-up request — review dev and prepare the next main release (2026-12-25)
+
+**Original request:**
+
+> Ok. Where is the latest pdf? Give me that and close the pr. Proceed with fixes to dev and after review and appropriate fixes to main
+
+### Scope and constraints
+
+- Close the current vacancy PR without merging and preserve its tailoring branch.
+- Review the latest CI snapshot of `dev`, not an older local checkout or a newly triggered snapshot.
+- Reconcile the live branch refs with this task's dated branch inventories and preservation decisions; do not invent branch names or delete unique history without verified ancestry and explicit authorization.
+- Use focused feature PRs targeting `dev`; never push directly to `dev` or `main`.
+- Review the complete `dev`-to-`main` release delta, fix evidence-backed defects on `dev`, then prepare the single release PR using the exact merged-PR changes table.
+- Preserve the release publisher contract: only a merged `dev`-to-`main` PR publishes the general resume; do not publish from feature PRs or dev pushes.
+- Do not merge the release PR without the required checks and explicit user authorization.
+
+### Acceptance criteria
+
+- The latest dev snapshot and its exact Harness revision are verified and reviewed.
+- Live branch refs, open/closed PRs, stale task inventory and branch-protection policy agree; unresolved unique history is not silently discarded.
+- Target tests, Harness checks and the applicable Windows build pass for each implementation PR.
+- Every dev fix has an exact task/subtask commit mapping and a focused PR.
+- The final dev-to-main PR includes every directly merged dev feature PR since the latest main-to-dev synchronization, in merge order, with exact normalized source titles.
+- The release PR passes its full checks and the main-only publisher contract is verified before handoff.
+
+### Ordered subtasks
+
+- [x] Record dev/main review request | Capture scope, release boundary and branch/history safety.
+- [ ] Reconcile live branches and task inventory | Verify current refs, stale entries, resume-fit ancestry and legacy vacancy branches.
+- [ ] Review latest dev snapshot | Inspect all changed source, tests, workflows, task records and CI evidence against main.
+- [ ] Fix confirmed dev defects | Create focused task-mapped feature PRs and validate exact heads.
+- [ ] Complete staged review | Record findings, fixes and verification for all required review passes.
+- [ ] Prepare dev-to-main release PR | Build the exact merged-PR changes table in merge order.
+- [ ] Validate release boundary | Verify full checks, release-note extraction and main-only publishing behavior.
+- [ ] Hand off main promotion | Leave the release PR ready for user-authorized merge; do not merge it automatically.
+
+
+## Follow-up request — standardize branch naming (2026-12-25)
+
+**Canonical ownership:** Task 06 owns the durable branch naming policy and its target workflow rule. This Task 07 entry preserves the implementation history and owns only the guarded retirement of the temporary priority-prefixed branch.
+
+
+**Original request:**
+
+> I see we don't have a branch naming rule. I see resume/ and P2. Make all consistent and appropriate to the latest harness. Ensure you've updated to the latest harness. Continue
+
+### Scope and constraints
+
+- Define one target-owned branch naming rule compatible with Harness task, commit, PR and integration conventions.
+- Keep vacancy branch names as `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`; do not create `resume/` or `resume-fit` branches.
+- Use `task/<task-name>` for ordinary task/maintenance branches; do not put task priority numbers (`P0`–`P4`) in branch names. Priority remains in task-folder metadata only.
+- Preserve existing legacy branch refs and unique history unless a verified, authorized cleanup path applies. The legacy `resume/globallogic-python-ai-irc310427` is not a template for new branches.
+- Verify the consumer Harness pin against the latest stable Harness `main`; do not pin unreleased Harness `dev` changes.
+
+### Acceptance criteria
+
+- The target branch/release workflow states the single naming convention and the vacancy exception.
+- New ordinary work uses `task/<task-name>`; new vacancy work uses the exact Task 06 format.
+- No priority prefix appears in a branch name; P-level remains in the task folder.
+- Legacy branch refs are explicitly classified and preserved, not silently deleted or treated as approved patterns.
+- The consumer Harness gitlink equals the latest stable Harness `main` revision at verification time.
+
+### Ordered subtasks
+
+- [x] Capture branch naming request | Record the exact request and preservation constraints.
+- [x] Add canonical target branch naming rules | Define task branches and vacancy-tailoring exception in the target workflow.
+- [x] Add canonical task and vacancy branch naming rules | Preserve the exact subtask label for the implementation commit.
+- [ ] Reconcile active refs with naming rule | Separate current canonical branches from legacy history; preserve unique commits.
+- [x] Verify latest stable Harness pin | Consumer gitlink equals Harness stable 1.14.0 at 435edc8a064b09ab10b68047cf271f98327246ee; freshness CI passed.
+- [x] Review and validate branch policy | Exact-head CI passed; legacy refs preserved and the temporary P2 ref is guarded for post-merge cleanup.
+
+- [x] Record branch naming request | Repair the exact task label referenced by the original capture commit; preserve its history.
+
+- [ ] Remove obsolete priority-prefixed task branch | Retire the temporary `P2-dev-main-review-release` ref only after its exact head is reachable from `dev` through the canonical task branch.
+- [x] Add obsolete P2 branch to guarded cleanup manifest | Add the exact branch head after confirming it will be reachable from dev.
+- [x] Record obsolete P2 branch cleanup | Capture the exact branch head and guarded post-merge deletion condition.
+
+- [x] Record branch naming rule progress | Preserve the exact subtask label for the progress commit.
+- [x] Record obsolete P2 manifest cleanup | Preserve the exact subtask label for the manifest-planning commit.
+- [x] Record branch naming commit mapping | Preserve the exact subtask label for the SHA-mapping commit.
+- [x] Record remaining branch naming commit mappings | Resolve the exact ownership of all remaining assistant-authored commits.
+
+### Branch naming and Harness pin verification
+
+- Latest stable Harness tag `1.14.0` resolves to `435edc8a064b09ab10b68047cf271f98327246ee`; consumer `.harness` is pinned to that exact commit. The newer Harness `dev` head is intentionally excluded.
+- PR #69 exact-head CI [run 51786452008](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51786452008) passed Harness pin freshness, workflow definitions, baseline checks, full target checks and repository utility tests. Windows build was skipped because no Windows build inputs changed.
+- `resume/globallogic-python-ai-irc310427` remains an explicitly legacy ref with unique history. It is not a new-work pattern and is not renamed because Task 06 requires user approval for a new domain tag; the catalogue currently has no approved tags.
