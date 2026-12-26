@@ -75,6 +75,12 @@ jobs:
           echo "[harness-pin] latest release pin verified"
 
   harness:
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: write
+      issues: write
+      actions: write
     uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@09db80ab7b3c0fba68d6ae8e15877d3226dd5024
     with:
       harness-dir: .harness
