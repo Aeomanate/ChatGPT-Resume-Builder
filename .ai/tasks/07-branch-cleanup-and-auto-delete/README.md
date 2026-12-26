@@ -612,3 +612,37 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 - Latest stable Harness tag `1.14.0` resolves to `435edc8a064b09ab10b68047cf271f98327246ee`; consumer `.harness` is pinned to that exact commit. The newer Harness `dev` head is intentionally excluded.
 - PR #69 exact-head CI [run 51786452008](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51786452008) passed Harness pin freshness, workflow definitions, baseline checks, full target checks and repository utility tests. Windows build was skipped because no Windows build inputs changed.
 - `resume/globallogic-python-ai-irc310427` remains an explicitly legacy ref with unique history. It is not a new-work pattern and is not renamed because Task 06 requires user approval for a new domain tag; the catalogue currently has no approved tags.
+
+
+### Latest Harness integration follow-up — closed-PR branch cleanup
+
+**Observed gap:** The stable Harness integration guide at the consumer's pinned revision requires a separate `.github/workflows/merge-deleter.yml` caller for every consumer. The target currently has only the one-time manifest-driven integrated-branch cleanup workflow; it does not invoke the reusable closed-PR cleanup.
+
+**Scope:** Add the canonical caller using the exact same immutable Harness revision as consumer CI. Protect `main`, `dev` and the persistent `resume-tailoring/*` namespace. Keep this operation separate from CI and release publishing.
+
+**Acceptance:** The workflow listens only to PR `closed`, has minimum permissions, concurrency per source branch, calls the stable pinned Harness reusable workflow, and passes the target's persistent branch patterns. It must not trigger validation, merge PRs or delete a branch still used by another open PR or advanced after closure; those safety checks are owned by the Harness implementation and tests.
+
+- [x] Record missing Harness merge-deleter integration | Capture the stable Harness contract and target gap.
+- [x] Add closed-PR merge-deleter caller | Use the exact stable Harness pin and target protected branch patterns.
+- [x] Review workflow permissions and triggers | Top-level permissions are empty; only the reusable deletion job receives contents:write and pull-requests:read; trigger is PR closed only.
+- [x] Verify exact-head CI and integration pin | Harness pin freshness, workflow definitions, baseline checks and target validation passed on the exact PR head.
+- [x] Record merge-deleter integration progress | Record implementation commit and current validation state.
+
+
+| `cfbff02d1008221a21e90e8bbcce068c69364654` | Branch cleanup and automatic post-merge deletion | Record missing Harness merge-deleter integration | Exact task/subtask identity recorded after the initial capture commit. |
+
+
+### Merge-deleter verification
+
+- Exact stable Harness pin: `435edc8a064b09ab10b68047cf271f98327246ee` (stable tag `1.14.0`).
+- Exact-head consumer CI [run 51785832692](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51785832692) passed: Harness pin freshness, workflow definitions, Harness baseline checks, target checks and repository utility tests. Windows build was correctly skipped because no Windows build inputs changed.
+
+- [x] Protect retained legacy vacancy branch | Include the exact `resume/globallogic-python-ai-irc310427` ref without reopening the legacy `resume/*` namespace.
+
+### Stable Harness 1.16.0 synchronization follow-up
+
+Harness stable advanced from 1.15.0 to 1.16.0 while the dependent cleanup PR was being reviewed. The closed-PR reusable workflow must use the same exact immutable commit as the consumer gitlink and CI caller after synchronizing with current `dev`.
+
+- [ ] Record stable Harness 1.16.0 workflow refresh | Capture the newly published stable revision.
+- [ ] Align merge-deleter reusable workflow pin | Use the exact same stable commit as consumer CI.
+- [ ] Revalidate closed-PR cleanup integration | Pass the complete PR CI gate on the refreshed branch.
