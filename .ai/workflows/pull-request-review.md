@@ -20,7 +20,7 @@
 - The first Markdown table in the `dev`-to-`main` PR body is the release-note source. Keep it as the first table, use the established `Severity | Original tasks` structure, and list every accumulated user-visible change.
 - The general-resume publishing workflow runs only on pushes to `main`. It reads the first table from the merged `dev`-to-`main` PR; pushes and PR merges into `dev` must not publish releases.
 - Follow [Task 06's same-PR Harness pin rule](../tasks/06-development-release-batching/README.md#follow-up-requirements); never create a standalone Harness bump branch or PR.
-- `.github/workflows/ci.yml` is the sole consumer CI entrypoint. It calls Harness reusable CI once: fast target checks run on branch pushes and draft PRs; full Linux target checks run through the Harness adapter on non-draft PRs. The Windows build is a job in the same caller and runs only on non-draft PRs. The caller passes the generated DOCX/PDF paths to the selected Harness reusable workflow for artifact handoff.
+- `.github/workflows/ci.yml` is the sole consumer CI entrypoint. It calls Harness reusable CI once: fast target checks run on branch pushes and draft PRs; full Linux target checks run through the Harness adapter on non-draft PRs. No Windows build job or Windows runner is part of consumer CI. The caller passes the generated DOCX/PDF paths to the selected Harness reusable workflow for artifact handoff.
 
 ## CI ownership
 
