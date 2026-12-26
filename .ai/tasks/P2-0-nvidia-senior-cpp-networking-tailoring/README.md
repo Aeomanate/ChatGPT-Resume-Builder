@@ -49,7 +49,8 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Refine summary from user feedback | Remove the claim about expanding into networking/low-level systems; retain only the user's stated long-term leadership/architecture direction.
 - [x] Improve summary selection rules | Build the strongest evidence-led summary from all available sources and make that the default without requiring user feedback.
 - [x] Remove baseline-specific test coupling | Delete the test that hard-coded the general resume's role/bullet counts; retain content-independent generator and structural validation.
-- [ ] Synchronize branch with latest dev | Preserve the vacancy-specific changes while integrating the latest development baseline and rules.
+- [x] Synchronize branch with latest dev | Preserve the vacancy-specific changes while integrating the latest development baseline and rules.
+- [ ] Correct report and QA after dev sync | Align project inclusion, test totals, CI status and artifact QA with verified current results.
 
 ## Historical commit mappings
 
@@ -59,4 +60,4 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 
 ## Pull-request allocation
 
-- [PR #68](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/68) — draft pending CI after removing the invalid baseline-specific role/bullet-count test.
+- [PR #68](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/68) — closed without merging; vacancy branch retained and synchronized with the latest `dev`.
