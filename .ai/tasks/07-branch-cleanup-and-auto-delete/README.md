@@ -564,6 +564,9 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 
 ## Follow-up request — standardize branch naming (2026-12-25)
 
+**Canonical ownership:** Task 06 owns the durable branch naming policy and its target workflow rule. This Task 07 entry preserves the implementation history and owns only the guarded retirement of the temporary priority-prefixed branch.
+
+
 **Original request:**
 
 > I see we don't have a branch naming rule. I see resume/ and P2. Make all consistent and appropriate to the latest harness. Ensure you've updated to the latest harness. Continue

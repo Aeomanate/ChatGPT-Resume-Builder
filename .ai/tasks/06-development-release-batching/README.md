@@ -380,3 +380,34 @@ The checker answers one question: **“Was this PR merged?”** It does not answ
 
 **Ordered subtasks:**
 - [x] Wait for user corrections before next variant | Define the post-delivery pause, correction classification, baseline update and next-variant source.
+
+## Follow-up request (2026-12-25) — standardize task and vacancy branch names
+
+**Original request:**
+
+> I see we don't have a branch naming rule. I see resume/ and P2. Make all consistent and appropriate to the latest harness. Ensure you've updated to the latest harness. Continue
+
+### Scope and constraints
+
+- This task owns the target's branch and release policy; it is the canonical owner of branch naming.
+- Ordinary task, maintenance, CI, documentation and repository-policy branches use `task/<task-name>` with a lowercase kebab-case slug.
+- Vacancy branches use `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>` and follow the existing domain approval and per-vacancy lifecycle.
+- Task priority and subpriority remain in task-folder metadata only; never put `P0`–`P4` or subpriority numbers in branch names.
+- Existing out-of-pattern refs are legacy history, not templates. Preserve unique work and active PR heads; use the guarded cleanup workflow only after exact-head, open-PR and reachability checks.
+- Keep the consumer pinned to the latest stable Harness release. The `.harness` gitlink and reusable `consumer-ci.yml` caller must reference the same immutable stable commit; do not pin unreleased Harness `dev`.
+
+### Acceptance criteria
+
+- The target PR workflow defines the canonical ordinary-task and vacancy branch patterns.
+- New ordinary work uses `task/<lowercase-kebab-case>`; new vacancy work uses the exact `resume-tailoring/<domain>/<company>/<vacancy>` pattern.
+- Priority values appear only in task-folder metadata, never branch names.
+- Legacy `resume/*`, priority-prefixed and other out-of-pattern refs are explicitly classified and preserved or retired only through verified cleanup.
+- The consumer's `.harness` gitlink and reusable workflow SHA match the latest stable Harness release.
+
+### Ordered subtasks
+
+- [x] Record branch naming request | Preserve the request and constraints in this canonical task owner.
+- [x] Define canonical task branch format | Use task/<slug> for ordinary work.
+- [x] Preserve vacancy branch format | Use resume-tailoring/<domain>/<company>/<vacancy>.
+- [x] Verify latest stable Harness pin | Confirm gitlink and reusable workflow match stable 1.14.0.
+- [ ] Reconcile legacy branch refs | Preserve active and unique history; retire temporary refs only through guarded cleanup.
