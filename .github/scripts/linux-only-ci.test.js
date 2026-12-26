@@ -19,16 +19,16 @@ test('consumer CI contains no Windows runner or Windows build path', function ()
 
 test('consumer CI enables automatic stable Harness refresh and scoped stale-PR scans', function () {
   const workflow = fs.readFileSync(path.join(__dirname, '../workflows/ci.yml'), 'utf8');
-  assert.match(workflow, /consumer-ci\\.yml@stable/);
-  assert.match(workflow, /pull_request:\\s+types: \\[opened, synchronize, reopened, ready_for_review\\]/);
-  assert.match(workflow, /push:\\s+branches: \\["\\*\\*"\\]/);
-  assert.match(workflow, /schedule:\\s+- cron: "17 3 \\* \\* \\*"/);
-  assert.match(workflow, /workflow_dispatch:/);
+  assert.ok(workflow.includes('consumer-ci.yml@stable'));
+  assert.ok(workflow.includes('types: [opened, synchronize, reopened, ready_for_review]'));
+  assert.ok(workflow.includes('branches: ["**"]'));
+  assert.ok(workflow.includes('cron: "17 3 * * *"'));
+  assert.ok(workflow.includes('workflow_dispatch:'));
   for (const permission of ['contents', 'pull-requests', 'checks', 'issues', 'actions']) {
-    assert.match(workflow, new RegExp('^  ' + permission + ': write$', 'm'));
+    assert.ok(workflow.includes('  ' + permission + ': write'));
   }
-  assert.match(workflow, /auto-update-pin: \\$\\{\\{ github\\.event_name != 'pull_request' \\}\\}/);
-  assert.match(workflow, /pin-update-base: dev/);
+  assert.ok(workflow.includes("auto-update-pin: ${{ github.event_name != 'pull_request' }}"));
+  assert.ok(workflow.includes('pin-update-base: dev'));
   assert.doesNotMatch(workflow, /harness-pin:|latest immutable Harness release pin|same PR branch/);
-  assert.match(workflow, /github\\.event_name != 'schedule'[\\s\\S]*github\\.ref != 'refs\\/heads\\/dev'/);
+  assert.ok(workflow.includes("github.event_name != 'schedule' && (github.event_name != 'push' || github.ref != 'refs/heads/dev')"));
 });

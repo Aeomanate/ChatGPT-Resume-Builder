@@ -207,5 +207,6 @@ Substantial
 - [ ] Migrate sole consumer CI caller to stable | Add the required triggers, permissions and dev pin-update base.
 - [ ] Remove obsolete local pin gate | Delegate stable pin updates and freshness to reusable Harness CI.
 - [ ] Align consumer pin policy | Replace the historical same-PR rule with the generated stable pin PR policy.
+- [ ] Add stable refresh regression assertions | Guard the stable caller contract, required triggers, permissions and scan-only routing.
 - [ ] Validate automatic refresh and stale-PR flow | Verify scheduled/dev refresh, generated PR validation and path-scoped freshness.
 - [ ] Refresh older consumer PRs | Update affected branches from dev, reread changed shared rules/scripts and rerun validation.
