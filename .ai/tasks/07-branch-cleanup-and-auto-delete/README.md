@@ -643,6 +643,6 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 
 Harness stable advanced from 1.15.0 to 1.16.0 while the dependent cleanup PR was being reviewed. The closed-PR reusable workflow must use the same exact immutable commit as the consumer gitlink and CI caller after synchronizing with current `dev`.
 
-- [ ] Record stable Harness 1.16.0 workflow refresh | Capture the newly published stable revision.
-- [ ] Align merge-deleter reusable workflow pin | Use the exact same stable commit as consumer CI.
+- [x] Record stable Harness 1.16.0 workflow refresh | Capture the newly published stable revision.
+- [x] Align merge-deleter reusable workflow pin | Use the exact same stable commit as consumer CI.
 - [ ] Revalidate closed-PR cleanup integration | Pass the complete PR CI gate on the refreshed branch.
