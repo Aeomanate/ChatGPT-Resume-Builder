@@ -193,7 +193,7 @@ The first cleanup removed 19 safely integrated refs, but retained 20 branches wi
 | 92127121ca9f548aca182eea2f58d4670facba33 | Branch cleanup and automatic post-merge deletion | Record branch naming commit mapping | Records the exact-SHA repair for the branch naming implementation commit. |
 | 6df53ad1cf3f83154a8557fe9dc5ed6a8cf8f736 | Branch cleanup and automatic post-merge deletion | Record obsolete P2 manifest cleanup | Captures the exact manifest entry before the cleanup implementation commit. |
 | 1d7227b34ef7293349a6749eb1947e23dc6e5598 | Branch cleanup and automatic post-merge deletion | Record branch naming rule progress | Records completed branch naming implementation and task status. |
-| e8bb498d040cbc81374d7f4fc415299eb96f7b47 | Branch cleanup and automatic post-merge deletion | Add canonical task and vacancy branch naming rules | Exact-SHA mapping resolves the implementation commit because multiple late task entries could otherwise match. |
+| e8bb498d040cbc81374d7f4fc415299eb96f7b47 | Branch cleanup and automatic post-merge deletion | Add canonical task and vacancy branch naming rules | Exact-SHA mapping resolves the implementation commit because multiple late entries could otherwise match. |
 
 ### Remaining-branch review result
 
