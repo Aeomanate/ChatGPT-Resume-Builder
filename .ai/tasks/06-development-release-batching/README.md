@@ -389,3 +389,13 @@ The NIX tailoring task records the user's approval of the `systems` branch domai
 
 - [x] Record approved systems domain | Capture the existing user approval and the mismatch with the shared catalogue.
 - [x] Add systems tag to the approved catalogue | Describe the domain and its selection guidance without broadening its meaning.
+
+## Follow-up request — refresh the latest stable Harness pin (2026-12-26)
+
+Ready-for-review validation of PR #74 found that the consumer still pins Harness 1.4 while the latest numeric stable Harness release is 1.15.0. Keep the pin and reusable workflow revision aligned on this same PR branch, as required by the existing same-PR freshness policy.
+
+### Subtasks
+
+- [ ] Refresh latest stable Harness 1.15.0 pin | Update the .harness gitlink to the exact immutable release commit.
+- [ ] Align reusable workflow with stable pin | Point consumer-ci.yml to the same 1.15.0 commit.
+- [ ] Validate the corrected PR head | Pass the complete non-draft consumer CI gate before merge.
