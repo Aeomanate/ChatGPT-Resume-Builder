@@ -467,6 +467,6 @@ The Harness stable release advanced to 1.16.0 while PR #69 was under validation.
 
 ### Ordered subtasks
 
-- [ ] Record latest stable Harness 1.16.0 refresh | Capture the newly published stable revision and changed shared instruction.
-- [ ] Refresh consumer Harness gitlink and workflow | Keep both references on the exact stable commit.
+- [x] Record latest stable Harness 1.16.0 refresh | Capture the newly published stable revision and changed shared instruction.
+- [x] Refresh consumer Harness gitlink and workflow | Keep both references on the exact stable commit.
 - [ ] Revalidate PR after Harness refresh | Pass the complete freshness and consumer CI gates.

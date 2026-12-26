@@ -81,7 +81,7 @@ jobs:
       checks: write
       issues: write
       actions: write
-    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@09db80ab7b3c0fba68d6ae8e15877d3226dd5024
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@99437a13ec6046c48aa43e0e3ce3cb8d016bca62
     with:
       harness-dir: .harness
       auto-update-pin: false
