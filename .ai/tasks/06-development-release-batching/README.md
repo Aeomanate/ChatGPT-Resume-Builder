@@ -410,4 +410,17 @@ The checker answers one question: **“Was this PR merged?”** It does not answ
 - [x] Define canonical task branch format | Use task/<slug> for ordinary work.
 - [x] Preserve vacancy branch format | Use resume-tailoring/<domain>/<company>/<vacancy>.
 - [x] Verify latest stable Harness pin | Confirm gitlink and reusable workflow match stable 1.14.0.
-- [ ] Reconcile legacy branch refs | Preserve active and unique history; retire temporary refs only through guarded cleanup.
+- [x] Reconcile legacy branch refs | Preserve active and unique history; retire temporary refs only through guarded cleanup.
+
+### Current branch classification (2026-12-26)
+
+| Branch | Classification | Handling |
+|---|---|---|
+| `main`, `dev` | Permanent protected branches | Preserve. |
+| `resume-tailoring/networking-systems/nvidia/senior-c-c-cpp-software-engineer` | Canonical vacancy branch | Preserve as active vacancy history. |
+| `resume-tailoring/systems/nix/middle-cpp-developer` | Canonical vacancy branch | Preserve as active vacancy history. |
+| `task/dev-main-review-release` | Canonical task branch; PR #69 | Preserve until PR closure/merge. |
+| `task/merge-deleter-integration` | Canonical task branch; PR #70 | Preserve until PR closure/merge. |
+| `feature/approved-systems-domain` | Pre-policy active legacy branch; PR #74 | Preserve unchanged while its PR is open; do not use as a new-work pattern. |
+| `resume/globallogic-python-ai-irc310427` | Legacy vacancy branch with unique history | Preserve; protected explicitly by the merge-deleter caller. |
+| `P2-dev-main-review-release` | Obsolete priority-prefixed temporary branch | Exact head is in the guarded cleanup manifest; delete only after PR #69 merges and cleanup verifies reachability and no open PR. |
