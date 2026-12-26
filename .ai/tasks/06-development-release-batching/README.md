@@ -380,3 +380,39 @@ The checker answers one question: **“Was this PR merged?”** It does not answ
 
 **Ordered subtasks:**
 - [x] Wait for user corrections before next variant | Define the post-delivery pause, correction classification, baseline update and next-variant source.
+
+## Follow-up request — persist the approved systems domain (2026-12-25)
+
+The NIX tailoring task records the user's approval of the `systems` branch domain, but the shared domain catalogue still says that no tags are approved. Persist the existing approval so future vacancy intake can reuse the approved tag instead of asking again.
+
+### Subtasks
+
+- [x] Record approved systems domain | Capture the existing user approval and the mismatch with the shared catalogue.
+- [x] Add systems tag to the approved catalogue | Describe the domain and its selection guidance without broadening its meaning.
+
+## Follow-up request — refresh the latest stable Harness pin (2026-12-26)
+
+Ready-for-review validation of PR #74 found that the consumer still pins Harness 1.4 while the latest numeric stable Harness release is 1.15.0. Keep the pin and reusable workflow revision aligned on this same PR branch, as required by the existing same-PR freshness policy.
+
+### Subtasks
+
+- [x] Refresh latest stable Harness 1.15.0 pin | Update the .harness gitlink to the exact immutable release commit.
+- [x] Align reusable workflow with stable pin | Point consumer-ci.yml to the same 1.15.0 commit.
+- [x] Validate the corrected PR head | Pass the complete non-draft consumer CI gate before merge.
+
+### Permission compatibility follow-up
+
+The final-head workflow startup failure followed the Harness 1.15.0 upgrade. The reusable workflow declares write permissions for contents, pull requests, checks, issues and Actions; the consumer caller previously granted only contents read and pull-requests write. Scope the required write permissions to the reusable Harness job, not the independent utility-test job.
+
+- [x] Grant Harness CI permissions at job scope | Match the reusable workflow's declared permissions without broadening unrelated jobs.
+- [x] Revalidate final PR head | Confirm the reusable workflow starts and all required checks pass.
+
+### Preserve same-PR pin maintenance
+
+Harness 1.15.0's optional automatic pin-PR helper requires manual dispatch and scheduled triggers. This consumer's established policy is to avoid manual workflow triggering and update stale Harness pins on the same feature/maintenance PR. Disable only the generated pin-PR helper; retain the blocking stable-pin freshness gate and reusable validation.
+
+- [x] Disable automatic Harness pin PR creation | Keep pin updates on the current feature or maintenance PR.
+- [x] Validate the final integration | Confirm the pin gate, workflow definitions, Harness checks and target checks pass.
+
+- Final exact-head PR validation passed on 1813f5cc4d4d4cafb1542c62508052d03ecc4f58 (run [51949337444](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51949337444)): stable pin freshness, reusable workflow and target workflow definitions, commit subjects, Harness baseline, fast and full repetition reviews, isolated target checks, and artifact preservation.
+- Automatic pin-PR generation remained disabled, preserving the same-PR pin policy and avoiding manual workflow dispatch.

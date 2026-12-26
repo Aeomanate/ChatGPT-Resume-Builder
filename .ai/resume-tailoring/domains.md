@@ -14,4 +14,4 @@ No domain tags have been approved or recorded yet.
 
 | Tag | Description | Selection guidance |
 |---|---|---|
-| None yet | No approved domain tags recorded. | Propose the first tag for approval before use. |
+| systems | Systems software, infrastructure, low-level programming and developer tooling. | Use when the company's product or vacancy centers on operating systems, runtime/services, networking, performance/concurrency, infrastructure or systems-oriented tooling. Assess both the company's business and the actual role; do not infer this tag from a C++ title alone. |
