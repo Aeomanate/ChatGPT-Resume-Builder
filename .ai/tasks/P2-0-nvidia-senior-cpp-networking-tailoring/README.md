@@ -49,11 +49,13 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Refine summary from user feedback | Remove the claim about expanding into networking/low-level systems; retain only the user's stated long-term leadership/architecture direction.
 - [x] Improve summary selection rules | Build the strongest evidence-led summary from all available sources and make that the default without requiring user feedback.
 - [x] Remove baseline-specific test coupling | Delete the test that hard-coded the general resume's role/bullet counts; retain content-independent generator and structural validation.
+- [ ] Synchronize branch with latest dev | Preserve the vacancy-specific changes while integrating the latest development baseline and rules.
 
 ## Historical commit mappings
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
+| `be169e6f0290ac189f2e98ee1d17cff46f021e60` | NVIDIA Senior C/C++ Software Engineer tailoring | Remove baseline-specific test coupling | Append-only repair: the commit subject predates the task-linked format; the exact subtask is uniquely recorded in the current task history. |
 
 ## Pull-request allocation
 
