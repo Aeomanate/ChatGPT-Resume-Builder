@@ -44,6 +44,14 @@ Substantial
 - [x] Stack policy beneath resume-fit | Preserve the dependency order between reusable summary policy and vacancy-specific content.
 - [x] Track new summary contract | Record acceptance criteria and review steps.
 
+## Follow-up request
+
+The user asked: “Fix that. And the repo rules. Make them produce the best available summary always without my additional question”. This extends the existing summary-policy task; the implementation is included in PR #68 alongside the vacancy-specific summary refinement.
+
+### Follow-up subtasks
+
+- [x] Improve best-summary selection | Require complete-source evidence synthesis and autonomous selection of the strongest available summary without user prompting.
+
 ## Historical commit mappings
 
 | Commit SHA | Original task | Subtask label | Reason |
@@ -62,4 +70,5 @@ Substantial
 ## Pull-request allocation
 
 - PR #18: reusable summary policy, generation workflow and concise general-baseline career direction.
+- PR #68: follow-up summary-selection rule requiring the best evidence-led summary to be produced automatically; implementation is shared with the NVIDIA tailoring update.
 - PR #5: vacancy-specific resume-fit remains separate and is retargeted to dev after this policy PR merges.

@@ -1,6 +1,6 @@
 # Resume-tailoring domain catalogue
 
-No domain tags have been approved or recorded yet.
+The user approved the first domain tag for this vacancy.
 
 ## Selection and approval
 
@@ -14,4 +14,4 @@ No domain tags have been approved or recorded yet.
 
 | Tag | Description | Selection guidance |
 |---|---|---|
-| None yet | No approved domain tags recorded. | Propose the first tag for approval before use. |
+| networking-systems | Systems and network-protocol engineering for NIC/DPU and data-center infrastructure. | Use for roles focused on network-facing systems, binary protocols, data-center networking and related verification; the tag describes the vacancy domain, not the candidate's demonstrated proficiency. |
