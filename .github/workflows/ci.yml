@@ -84,6 +84,7 @@ jobs:
     uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@09db80ab7b3c0fba68d6ae8e15877d3226dd5024
     with:
       harness-dir: .harness
+      auto-update-pin: false
       target-container-image: ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:bb9c30878f56c09b8a66547de2d3affead3a6d7f4b514470eb801ae3b2655c08
       target-artifact-paths: |
         AeoCurResumeBuilder/output/resume.docx
