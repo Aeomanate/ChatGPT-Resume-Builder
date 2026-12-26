@@ -545,3 +545,11 @@ The 2026-12-24 compare against the current dev head `2dda1cf6486a25df43316add16b
 - Exact-head consumer CI [run 51785832692](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51785832692) passed: Harness pin freshness, workflow definitions, Harness baseline checks, target checks and repository utility tests. Windows build was correctly skipped because no Windows build inputs changed.
 
 - [x] Protect retained legacy vacancy branch | Include the exact `resume/globallogic-python-ai-irc310427` ref without reopening the legacy `resume/*` namespace.
+
+### Stable Harness 1.16.0 synchronization follow-up
+
+Harness stable advanced from 1.15.0 to 1.16.0 while the dependent cleanup PR was being reviewed. The closed-PR reusable workflow must use the same exact immutable commit as the consumer gitlink and CI caller after synchronizing with current `dev`.
+
+- [ ] Record stable Harness 1.16.0 workflow refresh | Capture the newly published stable revision.
+- [ ] Align merge-deleter reusable workflow pin | Use the exact same stable commit as consumer CI.
+- [ ] Revalidate closed-PR cleanup integration | Pass the complete PR CI gate on the refreshed branch.
