@@ -1,5 +1,9 @@
 # NVIDIA Senior C/C++ Software Engineer tailoring
 
+## Status
+
+Completed and delivered. PR #68 is closed without merging; the vacancy branch is retained as an archived deliverable. No further work is pending.
+
 ## Original request
 
 Reconstructed from the current conversation: the user supplied NVIDIA vacancy JR2028804 (Senior C/C++ Software Engineer) and asked for a tailored resume. The user agreed to try the networking-systems direction.
