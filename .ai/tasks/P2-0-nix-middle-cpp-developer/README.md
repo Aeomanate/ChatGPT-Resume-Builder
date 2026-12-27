@@ -12,7 +12,7 @@ Substantial
 
 ## Status
 
-PDF generated and delivered from the preserved Linux target-build artifact. PR #71 is reopened as a draft for correction review and remains unmerged. Wait for the user's corrections before starting another vacancy variant; apply general factual corrections to the general baseline first.
+Completed and delivered. The English resume PDF and Ukrainian cover letter were delivered. PR #71 is closed without merging; the vacancy branch is retained as an archived deliverable. No further work is pending.
 
 ## Scope and factual constraints
 
