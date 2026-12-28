@@ -55,12 +55,13 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Capture MWDN tailoring request | Record vacancy scope, evidence boundaries and the complete plan before implementation.
 - [x] Map vacancy criteria to candidate evidence | Score every distinct requirement with the canonical weights and evidence levels.
 - [x] Tailor resume semantic content | Update vacancy-specific headline, summary, skills and experience on this branch.
-- [ ] Document content decisions | Record retained, compressed and omitted material with vacancy-based reasons.
+- [x] Document content decisions | Record retained, compressed and omitted material with vacancy-based reasons.
 - [x] Refine vacancy coverage | Deduplicate repeated criteria and correct the linked percentage.
 - [x] Restore skill values | Ensure all tailored skill labels and values remain populated.
 - [x] Preserve experience heading semantics | Retain bold dates, stack labels and explicit line breaks.
 - [x] Record resume tailoring progress | Append exact implementation labels and completed semantic-edit status.
-- [ ] Draft cover letter | Produce a factual letter using the requested default Word formatting.
+- [x] Record cover letter draft | Save the complete letter source for default-format PDF generation.
+- [x] Draft cover letter | Produce a factual letter using the requested default Word formatting.
 - [ ] Generate resume and cover PDFs | Run the mandatory repository builder and Linux CI conversion.
 - [ ] Inspect generated artifacts | Verify content, links, default letter formatting and every rendered PDF page.
 - [ ] Record final tailoring and QA report | Capture weighted score, gaps, validation and both PDF deliverables.
