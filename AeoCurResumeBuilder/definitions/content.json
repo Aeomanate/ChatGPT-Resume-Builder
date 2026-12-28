@@ -141,7 +141,7 @@
           "style": "body"
         },
         {
-          "text": "55%",
+          "text": "57%",
           "style": "link",
           "link": "https://github.com/Aeomanate/ChatGPT-Resume-Builder/blob/main/.ai/standards/resume-content.md#vacancy-keyword-coverage"
         },
@@ -292,27 +292,6 @@
       ],
       "value": [
         {
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p12a",
-      "kind": "skill",
-      "style": "skill",
-      "label": [
-        {
-          "text": "AI Workflows",
-          "style": "body_bold"
-        },
-        {
-          "text": ": ",
-          "style": "body"
-        }
-      ],
-      "value": [
-        {
-          "text": "Agentic workflows, harnesses, hooks, context management.",
           "style": "body"
         }
       ]
