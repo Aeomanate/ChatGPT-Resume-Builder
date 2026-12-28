@@ -49,9 +49,9 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - [x] Update Task 06 refresh policy | Replace the historical same-PR pin rule with the current reviewed dev-first sequence.
 - [x] Update Task 11 CI contract | Record the exact current dev pin and local freshness-gate ownership.
 - [x] Record completed policy updates | Link the current dev-first policy from Task 06 and the single CI entrypoint contract from Task 11.
-- [ ] Implement local Harness pin checker | Validate the gitlink and all reusable workflow caller refs against a supplied current SHA.
-- [ ] Add local pin-checker regression tests | Cover valid, stale, missing and malformed pin/caller states.
-- [ ] Refresh consumer dev references | Update the gitlink and reusable workflow caller to the exact Harness dev SHA.
+- [x] Implement local Harness pin checker | Validate the gitlink and all reusable workflow caller refs against a supplied current SHA.
+- [x] Add local pin-checker regression tests | Cover valid, stale, missing and malformed pin/caller states.
+- [x] Refresh consumer dev references | Update the gitlink and reusable workflow caller to the exact Harness dev SHA.
 - [ ] Add daily and dev-push freshness scans | Preserve stale-PR scanning after a failed local pin gate.
 - [ ] Validate consumer refresh PR | Pass fast checks and full validation after the user's ready transition.
 - [ ] Configure required Harness freshness check | User-owned repository ruleset change; require the check for PRs targeting dev.
