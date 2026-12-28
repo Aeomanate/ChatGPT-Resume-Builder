@@ -509,4 +509,4 @@ The Harness stable release advanced to 1.16.0 while PR #69 was under validation.
 - [ ] Refresh stale feature PRs after failure | Apply the exact current dev pin only after each failure is observed.
 - [ ] Rebuild and reread feature work contexts | Verify exact revisions and apply changed shared instructions before resuming.
 
-The focused implementation and evidence are tracked in [Refresh consumer Harness dev context](P1-0-refresh-consumer-harness-dev-context/README.md). The separate unmerged `task/enable-harness-auto-refresh` branch proposes mutable `@stable` and automated pin updates; it remains preserved and is excluded from this manual dev-first implementation.
+The focused implementation and evidence are tracked in [Refresh consumer Harness dev context](../P1-0-refresh-consumer-harness-dev-context/README.md). The separate unmerged `task/enable-harness-auto-refresh` branch proposes mutable `@stable` and automated pin updates; it remains preserved and is excluded from this manual dev-first implementation.

@@ -59,6 +59,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - [x] Record schedule activation boundary | Document default-main scheduling and the immediate dev-push scan.
 - [ ] Validate consumer refresh PR | Pass fast checks and full validation after the user's ready transition.
 - [x] Record fast validation evidence | Record the exact-head push run, 34 passing tests and both current-dev caller checks.
+- [x] Resolve PR validation findings | Repair the Task 06 link and map the original task-capture commit.
 - [ ] Configure required Harness freshness check | User-owned repository ruleset change; require the check for PRs targeting dev.
 - [ ] Observe stale feature PR failures | Verify #75 fails after the dev refresh merge before changing its branch.
 - [ ] Rebuild feature work context | Refresh #75 only after its failure and reread the changed shared instructions.
@@ -68,6 +69,12 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 
 - This task: consumer dev-first Harness refresh and target CI contract.
 - Dependent PR #75: MWDN Linux Software Developer tailoring; its feature branch remains stale until the dev refresh is merged and its freshness failure is observed.
+
+## Historical commit mappings
+
+| Commit SHA | Original task title | Subtask label | Reason |
+|---|---|---|---|
+| `07e0785c38edde5365a00df267c71160ff6c82e2` | Refresh consumer Harness dev context | Capture Harness dev-first refresh request | The initial task-capture commit omitted the required task-title delimiters; multiple late task entries require an exact SHA mapping. |
 
 
 ## Fast validation evidence
