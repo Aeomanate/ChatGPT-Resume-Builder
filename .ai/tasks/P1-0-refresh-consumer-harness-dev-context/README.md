@@ -28,6 +28,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - The MWDN vacancy PR #75 is intentionally draft. Its branch must be refreshed only after the consumer-dev update merges and the resulting Harness freshness failure is observed.
 - The unmerged branch `task/enable-harness-auto-refresh` has three unique commits and no associated PR. Its mutable `@stable` and automatic pin-update proposal conflicts with the user's explicit manual-refresh requirement; preserve it and do not reuse or merge it.
 - The repository ruleset currently protects `main` and `dev` but has no required status-check entries. The current Harness integration requires `Harness freshness` to be required for PRs targeting `dev`; the available GitHub connector cannot edit ruleset requirements, so record this as a user-owned settings action.
+- The repository default branch is `main`. GitHub schedule events run from the default branch, so the daily scan becomes active after this CI entrypoint is promoted to `main`. The immediate post-refresh stale-PR scan is provided by the `dev` push trigger; release promotion remains user-controlled.
 - Do not merge PRs or change PRs from draft to ready without the user's explicit direction.
 
 ## Acceptance criteria
@@ -54,7 +55,8 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - [x] Refresh consumer dev references | Update the gitlink and every reusable workflow caller to the exact Harness dev SHA.
 - [x] Include merge-deleter caller in pin refresh | Align the separate reusable merge-deleter caller with the same exact Harness dev SHA.
 - [x] Add daily and dev-push freshness scans | Preserve stale-PR scanning after a failed local pin gate.
-- [ ] Update PR review instructions | Replace same-PR pin guidance with the current dev-first refresh sequence.
+- [x] Update PR review instructions | Replace same-PR pin guidance with the current dev-first refresh sequence.
+- [x] Record schedule activation boundary | Document default-main scheduling and the immediate dev-push scan.
 - [ ] Validate consumer refresh PR | Pass fast checks and full validation after the user's ready transition.
 - [ ] Configure required Harness freshness check | User-owned repository ruleset change; require the check for PRs targeting dev.
 - [ ] Observe stale feature PR failures | Verify #75 fails after the dev refresh merge before changing its branch.
