@@ -192,7 +192,7 @@
       ],
       "value": [
         {
-          "text": "C++, Python, Bash, SQL.",
+          "text": "C++, Python, Bash.",
           "style": "body"
         }
       ]
@@ -343,7 +343,30 @@
       "style": "experience_heading",
       "runs": [
         {
-          "text": "C++ Middle Software Engineer — SoftServe — Jan 2026 – Sep 2026 (9 months)\nStack: C++, Python, Protobuf, IPC, ETW, Windows services, GitLab CI/CD, AI-assisted engineering",
+          "text": "C++ Middle Software Engineer — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "SoftServe",
+          "style": "body"
+        },
+        {
+          "text": " — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "Jan 2026 – Sep 2026 (9 months)",
+          "style": "body_italic"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " C++, Python, Protobuf, IPC, ETW, Windows services, GitLab CI/CD, AI-assisted engineering",
           "style": "body"
         }
       ]
@@ -489,7 +512,30 @@
       "style": "experience_heading_after",
       "runs": [
         {
-          "text": "Python Automation Developer — 3DHub — Jul 2024 – Nov 2024 (4 months)\nStack: Python, Telethon, PostgreSQL, SQLAlchemy, GitHub Actions, CI/CD",
+          "text": "Python Automation Developer — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "3DHub",
+          "style": "body"
+        },
+        {
+          "text": " — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "Jul 2024 – Nov 2024 (4 months)",
+          "style": "body_italic"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " Python, Telethon, PostgreSQL, SQLAlchemy, GitHub Actions, CI/CD",
           "style": "body"
         }
       ]
@@ -560,7 +606,30 @@
       "style": "experience_heading_after",
       "runs": [
         {
-          "text": "C++ Game Developer — Gameloft Lviv — Sep 2021 – Mar 2024 (2 years 6 months)\nStack: C++, Unreal Engine 4.27, Python, Bash, Nintendo SDK",
+          "text": "C++ Game Developer — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "Gameloft Lviv",
+          "style": "body"
+        },
+        {
+          "text": " — ",
+          "style": "body_bold"
+        },
+        {
+          "text": "Sep 2021 – Mar 2024 (2 years 6 months)",
+          "style": "body_italic"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "text": "Stack:",
+          "style": "body_bold"
+        },
+        {
+          "text": " C++, Unreal Engine 4.27, Python, Bash, Nintendo SDK",
           "style": "body"
         }
       ]
