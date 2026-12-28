@@ -192,6 +192,7 @@
       ],
       "value": [
         {
+          "text": "C++, Python, Bash, SQL.",
           "style": "body"
         }
       ]
@@ -212,6 +213,7 @@
       ],
       "value": [
         {
+          "text": "Basic Linux use (Ubuntu, Mint, Debian), Bash, SSH and system configuration; WinSock2 TCP/UDP, RAII, binary serialization.",
           "style": "body"
         }
       ]
@@ -232,6 +234,7 @@
       ],
       "value": [
         {
+          "text": "STL, multithreading, IPC, Protobuf, ETW, Windows services, CMake, Conan, GTest.",
           "style": "body"
         }
       ]
@@ -252,6 +255,7 @@
       ],
       "value": [
         {
+          "text": "Python, multiprocessing, asynchronous programming, GitLab CI/CD, GitHub Actions, automated verification.",
           "style": "body"
         }
       ]
@@ -272,6 +276,7 @@
       ],
       "value": [
         {
+          "text": "Windows DACL/ACE, restricted service accounts, memory-level anti-cheat, event tracing.",
           "style": "body"
         }
       ]
@@ -292,6 +297,7 @@
       ],
       "value": [
         {
+          "text": "Claude Code, OpenAI Codex, local LLMs, agentic workflows, AI-assisted engineering.",
           "style": "body"
         }
       ]
@@ -312,6 +318,7 @@
       ],
       "value": [
         {
+          "text": "Architecture design, technical documentation, debugging, concurrency analysis, CI/CD.",
           "style": "body"
         }
       ]
