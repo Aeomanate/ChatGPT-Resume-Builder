@@ -61,6 +61,9 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Preserve experience heading semantics | Retain bold dates, stack labels and explicit line breaks.
 - [x] Record resume tailoring progress | Append exact implementation labels and completed semantic-edit status.
 - [x] Record cover letter draft | Save the complete letter source for default-format PDF generation.
+- [ ] Refresh latest Harness pin | Update the gitlink to the stable release detected by the blocking freshness check.
+- [ ] Align reusable workflow with stable pin | Point consumer CI to the same immutable Harness release commit.
+- [ ] Record stale Harness pin finding | Preserve the exact CI finding and the same-PR correction plan.
 - [x] Draft cover letter | Produce a factual letter using the requested default Word formatting.
 - [ ] Generate resume and cover PDFs | Run the mandatory repository builder and Linux CI conversion.
 - [ ] Inspect generated artifacts | Verify content, links, default letter formatting and every rendered PDF page.
