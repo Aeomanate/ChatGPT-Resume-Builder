@@ -470,3 +470,43 @@ The Harness stable release advanced to 1.16.0 while PR #69 was under validation.
 - [x] Record latest stable Harness 1.16.0 refresh | Capture the newly published stable revision and changed shared instruction.
 - [x] Refresh consumer Harness gitlink and workflow | Keep both references on the exact stable commit.
 - [ ] Revalidate PR after Harness refresh | Pass the complete freshness and consumer CI gates.
+
+
+## Follow-up request (2026-12-28) — dev-first Harness refresh
+
+**User request:** “Ensure you've updated to the latest harness.”
+
+**Current contract:** Harness 1.23.0 changes consumer refresh to an explicit, reviewed dev-first sequence. The exact current Harness dev commit at task capture is `9e2c2e8c4b70c44e03951afa6e7aa8435ef8c871`. This follow-up supersedes the earlier numeric-stable, same-feature-PR pin rule above.
+
+### Scope and constraints
+
+- First update consumer `dev` through a focused reviewed PR. Set the `.harness` gitlink and every reusable Harness workflow caller to the exact same current Harness `dev` SHA.
+- After the consumer-dev refresh merges, allow the dev-push scan to publish Harness freshness failures on open feature PRs. Do not update feature PR branches before their failure is observed.
+- After each feature PR fails, stop implementation on that PR, read the failure and changed-path list, then update its gitlink and all reusable workflow callers to the exact current Harness `dev` SHA.
+- Rebuild that PR's work-context package, verify its target/base/Harness revisions, and reread both repositories' changed shared instructions, workflows, scripts and integration files before resuming.
+- Keep updates manual, explicit and reviewed. Do not use `@stable`, `@main`, mutable branch refs, auto-update pin automation, generated pin PRs or `workflow_dispatch`.
+- Keep the single consumer CI entrypoint and Linux-only resume checks. Add a local gate that compares the committed gitlink and every Harness workflow caller against live Harness `dev`.
+- Keep daily scheduled scans and a consumer `dev` push scan. These events must still invoke the reusable workflow in scan-only mode after a local pin failure so stale feature PRs receive explicit failures.
+- Require the `Harness freshness` status check for PRs targeting `dev`; the repository owner must configure this in the ruleset.
+- The MWDN vacancy PR #75 remains draft until the dev refresh merges and its post-merge freshness failure is observed.
+
+### Acceptance criteria
+
+- Consumer `dev` has an exact current Harness dev gitlink and matching reusable workflow caller.
+- Consumer CI verifies both values against live Harness dev before invoking the reusable workflow.
+- Scheduled and dev-push scans preserve stale-PR reporting when the local gate fails.
+- Feature PRs are refreshed only after their Harness freshness failures.
+- Work-context manifests prove exact target, target-base, Harness workflow and gitlink revisions.
+- The user retains ready-for-review and merge authority; no pin changes occur silently.
+
+### Ordered subtasks
+
+- [ ] Record dev-first refresh request | Capture the updated Harness integration contract and feature-PR dependency order.
+- [ ] Refresh consumer dev pin and caller | Update both references to the exact current Harness dev commit in a focused PR.
+- [ ] Add live Harness dev freshness gate | Validate the gitlink and every reusable workflow caller before reusable CI.
+- [ ] Preserve scheduled and dev-push scans | Run stale-PR scanning after a local pin failure.
+- [ ] Require Harness freshness for dev PRs | Record the repository ruleset requirement and owner action.
+- [ ] Refresh stale feature PRs after failure | Apply the exact current dev pin only after each failure is observed.
+- [ ] Rebuild and reread feature work contexts | Verify exact revisions and apply changed shared instructions before resuming.
+
+The focused implementation and evidence are tracked in [Refresh consumer Harness dev context](P1-0-refresh-consumer-harness-dev-context/README.md). The separate unmerged `task/enable-harness-auto-refresh` branch proposes mutable `@stable` and automated pin updates; it remains preserved and is excluded from this manual dev-first implementation.
