@@ -19,8 +19,8 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - Consumer repository: `Aeomanate/ChatGPT-Resume-Builder`.
 - Harness current dev at task capture: `9e2c2e8c4b70c44e03951afa6e7aa8435ef8c871`.
 - Harness 1.23.0 changed the consumer refresh contract to an agent-managed dev-first sequence. The consumer's current Task 06 and PR-review instructions still describe a same-PR numeric-stable-pin policy.
-- Update consumer `dev` first through a focused reviewed PR. The `.harness` gitlink and every reusable Harness workflow caller must use the exact same current Harness dev SHA.
-- The single consumer CI entrypoint must perform a local freshness check against live Harness `dev`, checking the committed gitlink and every reusable workflow caller.
+- Promote the consumer update through a focused reviewed PR against `dev`; take its pin from the live Harness branch.
+- The single consumer CI entrypoint checks its recorded revisions against live Harness `dev` before invoking reusable CI.
 - Preserve the single CI entrypoint, Linux-only resume build, isolated target image, DOCX/PDF artifact handoff, and main-only publishing.
 - Add daily scheduled scans and a consumer `dev` push scan. A local pin failure on these scan events must still allow the reusable workflow's stale-PR scan to run.
 - No mutable `@stable`, `@main`, branch refs, auto-update-pin automation, generated pin PRs, `workflow_dispatch`, manual workflow triggering or silent pin mutation.
@@ -33,7 +33,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 
 ## Acceptance criteria
 
-- The target's `.harness` gitlink and every reusable Harness workflow caller point to the exact current Harness dev commit.
+- The submodule pointer and every reusable caller resolve to one SHA selected from current Harness `dev`.
 - `ci.yml` checks the gitlink and all caller refs against live Harness dev before invoking reusable CI.
 - The caller keeps one Harness invocation, Linux-only target checks, target image pin and resume DOCX/PDF artifact paths.
 - CI includes branch pushes, PR opened/synchronize/reopened/ready events and a daily schedule; it contains no manual dispatch or automatic pin update.
@@ -52,7 +52,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - [x] Record completed policy updates | Link the current dev-first policy from Task 06 and the single CI entrypoint contract from Task 11.
 - [x] Implement local Harness pin checker | Validate the gitlink and all reusable workflow caller refs against a supplied current SHA.
 - [x] Add local pin-checker regression tests | Cover valid, stale, missing and malformed pin/caller states.
-- [x] Refresh consumer dev references | Update the gitlink and every reusable workflow caller to the exact Harness dev SHA.
+- [x] Refresh consumer dev references | Apply the selected revision to the submodule and CI callers.
 - [x] Include merge-deleter caller in pin refresh | Align the separate reusable merge-deleter caller with the same exact Harness dev SHA.
 - [x] Add daily and dev-push freshness scans | Preserve stale-PR scanning after a failed local pin gate.
 - [x] Update PR review instructions | Replace same-PR pin guidance with the current dev-first refresh sequence.
@@ -63,6 +63,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - [x] Map legacy task commits | Add exact SHA mappings for the original commits with unbracketed subjects.
 - [x] Normalize historical SHA mappings | Match the exact SHA table format consumed by the Harness checker.
 - [x] Polish task evidence and mappings | Keep validation evidence in the PR handoff and shorten mapping reasons.
+- [x] Reduce task-record repetition | Clarify scope and acceptance wording while retaining required commit mappings.
 - [ ] Configure required Harness freshness check | User-owned repository ruleset change; require the check for PRs targeting dev.
 - [ ] Observe stale feature PR failures | Verify #75 fails after the dev refresh merge before changing its branch.
 - [ ] Rebuild feature work context | Refresh #75 only after its failure and reread the changed shared instructions.
