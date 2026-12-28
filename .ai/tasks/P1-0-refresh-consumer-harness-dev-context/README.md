@@ -60,6 +60,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - [ ] Validate consumer refresh PR | Pass fast checks and full validation after the user's ready transition.
 - [x] Record fast validation evidence | Record the exact-head push run, 34 passing tests and both current-dev caller checks.
 - [x] Resolve PR validation findings | Repair the Task 06 link and map the original task-capture commit.
+- [x] Map legacy task commits | Add exact SHA mappings for the original commits with unbracketed subjects.
 - [ ] Configure required Harness freshness check | User-owned repository ruleset change; require the check for PRs targeting dev.
 - [ ] Observe stale feature PR failures | Verify #75 fails after the dev refresh merge before changing its branch.
 - [ ] Rebuild feature work context | Refresh #75 only after its failure and reread the changed shared instructions.
@@ -72,9 +73,24 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 
 ## Historical commit mappings
 
-| Commit SHA | Original task title | Subtask label | Reason |
+| Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
 | `07e0785c38edde5365a00df267c71160ff6c82e2` | Refresh consumer Harness dev context | Capture Harness dev-first refresh request | The initial task-capture commit omitted the required task-title delimiters; multiple late task entries require an exact SHA mapping. |
+| `d8bf7b0910227784cf9840d190ba428026f9d405` | Refresh consumer Harness dev context | Update Task 06 refresh policy | This commit replaces Task 06's historical same-PR pin rule with the reviewed dev-first sequence. |
+| `86428381cc2b3565411c953dee96a4b4a90108cc` | Refresh consumer Harness dev context | Update Task 11 CI contract | This commit updates the single consumer CI entrypoint contract for exact Harness dev pins. |
+| `69c1460a2a898fadc1d31c6e487493e5ecc28138` | Refresh consumer Harness dev context | Record completed policy updates | This commit records completion and cross-links the Task 06 and Task 11 policy updates. |
+| `a7d74973adcd2ad62fe461755dc69251175a6a5d` | Refresh consumer Harness dev context | Implement local Harness pin checker | This commit adds the checker for the gitlink and every reusable workflow caller. |
+| `46724c16a882095e1782b1173022ceed5040c9da` | Refresh consumer Harness dev context | Add local pin-checker regression tests | This commit adds focused tests for exact, stale, missing and malformed pin inputs. |
+| `c541e10896bfa676a9b2d4853111b47eb99c2d8d` | Refresh consumer Harness dev context | Refresh consumer dev references | This commit updates the consumer CI reusable-workflow caller to current Harness dev. |
+| `31ebe35592fefb2e3577eb4d33f648dfae4db821` | Refresh consumer Harness dev context | Refresh consumer dev references | This commit updates the .harness gitlink to the exact current Harness dev SHA. |
+| `68a6a226757e6928fa4a04ce04a901b9f20a6e05` | Refresh consumer Harness dev context | Implement local Harness pin checker | This task-history commit records completion of the checker, regression tests and exact dev references. |
+| `0dffcd88e994f6d62e85f454a887a5ff77ede83d` | Refresh consumer Harness dev context | Add daily and dev-push freshness scans | This empty task-progress commit records the scan-routing implementation under its exact task subtask. |
+| `37a7ee886e170076a4ff52cae38812a955946940` | Refresh consumer Harness dev context | Include merge-deleter caller in pin refresh | This commit aligns the merge-deleter reusable caller with current Harness dev. |
+| `ff869e3c78e2eb98a4284fcbc5f6b9ad334a9d6b` | Refresh consumer Harness dev context | Include merge-deleter caller in pin refresh | This commit records the merge-deleter caller as part of the exact pin-refresh scope. |
+| `54cd48a8965685d8665ce223fd50c6c9e9b8a0e9` | Refresh consumer Harness dev context | Add daily and dev-push freshness scans | This commit adds scheduled and consumer-dev push freshness scans. |
+| `6d8d4c0039ebf982056254a569c299da86ae8599` | Refresh consumer Harness dev context | Update PR review instructions | This commit replaces same-PR pin guidance with the reviewed dev-first sequence. |
+| `c162cbd256c95e9a8b44d67f9f8d45b5f8059bfb` | Refresh consumer Harness dev context | Record schedule activation boundary | This commit records the default-main schedule and immediate dev-push scan behavior. |
+| `2a812a6d74c211ac1661a8a3efae8d9b9cfb667e` | Refresh consumer Harness dev context | Record fast validation evidence | This commit records successful fast push checks and exact current dev pins. |
 
 
 ## Fast validation evidence
