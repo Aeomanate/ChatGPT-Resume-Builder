@@ -58,6 +58,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - [x] Update PR review instructions | Replace same-PR pin guidance with the current dev-first refresh sequence.
 - [x] Record schedule activation boundary | Document default-main scheduling and the immediate dev-push scan.
 - [ ] Validate consumer refresh PR | Pass fast checks and full validation after the user's ready transition.
+- [x] Record fast validation evidence | Record the exact-head push run, 34 passing tests and both current-dev caller checks.
 - [ ] Configure required Harness freshness check | User-owned repository ruleset change; require the check for PRs targeting dev.
 - [ ] Observe stale feature PR failures | Verify #75 fails after the dev refresh merge before changing its branch.
 - [ ] Rebuild feature work context | Refresh #75 only after its failure and reread the changed shared instructions.
@@ -67,3 +68,12 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 
 - This task: consumer dev-first Harness refresh and target CI contract.
 - Dependent PR #75: MWDN Linux Software Developer tailoring; its feature branch remains stale until the dev refresh is merged and its freshness failure is observed.
+
+
+## Fast validation evidence
+
+- Branch push run [52321836630](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/52321836630) completed successfully.
+- Repository utility regression tests: 34 passed, 0 failed, including all eight Harness pin checker tests.
+- Harness pin freshness: passed. The runner resolved current Harness dev as `9e2c2e8c4b70c44e03951afa6e7aa8435ef8c871`; the committed `.harness` gitlink and both reusable callers (consumer CI and merge-deleter) matched.
+- The push event correctly skipped duplicate reusable validation because PR #76 owns the branch. The PR event run is pending with no jobs started; full non-draft validation has not run.
+- The `Harness freshness` ruleset requirement remains a user-owned settings action.
