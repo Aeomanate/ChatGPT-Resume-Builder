@@ -1,0 +1,66 @@
+# MWDN Linux Software Developer — tailoring report
+
+## Source and role
+
+- Vacancy: [MWDN — Linux Software Developer](https://jobs.mwdn.com/careers/co/engineering/7A.579-1C.60A/linux-software-developer/)
+- Candidate source: complete general resume on `dev`, plus the supplied additional-knowledge and cover-letter notes.
+- Role: Senior, full-time; Linux endpoint-security development using C++ and Python.
+- Source discrepancy: the user-supplied legacy URL was not directly accessible. The current MWDN indexed vacancy page describes the same role and criteria; this report uses that current first-party listing.
+
+## Evidence scale and result
+
+Direct = 1.0; partial/adjacent = 0.5; unsupported or unknown = 0.0. Weights: must-have 2.0, core responsibility 1.5, preferred 1.0.
+
+| Category | Earned | Possible | Coverage |
+|---|---:|---:|---:|
+| Must-have qualifications | 8.00 | 12.00 | 67% |
+| Core responsibilities | 5.25 | 9.00 | 58% |
+| Preferred qualifications | 1.50 | 5.00 | 30% |
+| **Total** | **14.75** | **26.00** | **57%** |
+
+The percentage is weighted vacancy-keyword coverage, not an ATS score, suitability rating or hiring probability. Duplicate criteria are grouped: security-product experience with endpoint-security feature development; multi-distribution development/support in one criterion; AI-assisted tools in one criterion.
+
+## Criterion-to-evidence mapping
+
+| Criterion | Type | Weight | Evidence score | Candidate evidence |
+|---|---|---:|---:|---|
+| 5+ years of software development on Linux | Must-have | 2.0 | 0.0 | No professional Linux development is established; commercial experience is 4+ years overall. |
+| Strong Linux user-space knowledge | Must-have | 2.0 | 0.5 | Basic personal use of Ubuntu, Mint and Debian; Bash, terminal/Vim, system-parameter tuning and SSH. |
+| Strong C++ development | Must-have | 2.0 | 1.0 | Commercial C++ development at Gameloft and SoftServe; systems architecture, services and product features. |
+| Python experience | Must-have | 2.0 | 1.0 | Commercial Python automation and bot development, plus Python engineering work. |
+| Networking fundamentals and TCP/IP | Must-have | 2.0 | 0.5 | Basic WinSock2 TCP/UDP connections, RAII wrappers, custom binary message format, NAT/port-forwarding/firewall troubleshooting. |
+| Troubleshooting and problem solving | Must-have | 2.0 | 1.0 | Diagnosed race conditions, deadlocks, concurrency defects and event-delivery failures; built automated CLI verification. |
+| Linux endpoint-security feature / security-product development | Core | 1.5 | 0.5 | Adjacent evidence: Windows service access control (restricted virtual account, DACL/ACE) and memory-level anti-cheat in a commercial game. No Linux endpoint-security product development. |
+| Design, test and maintain software across multiple Linux distributions | Core | 1.5 | 0.0 | Personal use of three distributions does not establish software development or product support across them. |
+| Linux system programming, networking, security technologies and containerized environments | Core | 1.5 | 0.5 | Basic Linux use, TCP/UDP networking and Windows security mechanisms provide adjacent evidence; no Linux system-programming or container-development experience. |
+| Customer issue investigation, log analysis, reproduction and remote troubleshooting | Core | 1.5 | 0.5 | Strong internal debugging and failure investigation; customer-facing remote troubleshooting is not established. |
+| Development, debugging, automation and release processes | Core | 1.5 | 1.0 | Commercial development, automated verification, GitLab CI/CD, GitHub Actions and release/deployment automation. |
+| AI-assisted software development | Core | 1.5 | 1.0 | Designed and used agentic AI workflows and engineering automation; used Claude Code, Codex and local models. |
+| Linux kernel development | Preferred | 1.0 | 0.0 | No evidence. |
+| Docker or other container technologies | Preferred | 1.0 | 0.0 | User explicitly confirmed no Docker or Podman experience. |
+| GitLab CI/CD, Jenkins or similar automation | Preferred | 1.0 | 1.0 | GitLab CI/CD and GitHub Actions in commercial engineering work. |
+| AWS, Azure, GCP or cloud-native environments | Preferred | 1.0 | 0.0 | No evidence. |
+| Performance analysis and optimization | Preferred | 1.0 | 0.5 | Commercial Nintendo Switch memory optimization; dedicated performance-analysis depth is not established. |
+
+## Resume content decisions
+
+| Source area | Decision | Reason |
+|---|---|---|
+| General headline | Retained and targeted as C++ Systems Software Engineer | Signals C++ systems focus without implying professional Linux specialization. |
+| Three-paragraph summary | Retained and rewritten | Connects career path, concrete systems contributions and long-term Tech Lead/Architect direction. |
+| SoftServe experience | Expanded emphasis | Most relevant evidence: Windows services, ETW, IPC, concurrency, security configuration, automated verification, GitLab CI/CD and AI-assisted workflows. Client-specific identifiers removed. |
+| Python automation role | Retained and compressed | Supports Python, automation, tests, deployment and measurable process improvement. |
+| Gameloft role | Compressed to three bullets | Retains commercial C++ feature ownership, anti-cheat and memory optimization; removes game-specific feature detail. |
+| Teaching roles | Omitted | No teaching, mentoring or people-development requirement in the vacancy. |
+| Game-development skills and unrelated tools | Omitted | Low relevance to Linux endpoint-security development. |
+| Linux and networking skills | Included with explicit basic qualifier | Preserves personal experience without implying professional Linux development or advanced network engineering. |
+| Security skills | Included as adjacent Windows/game evidence | Shows relevant exposure while preserving the platform and scope boundaries. |
+| Docker, kernel and cloud skills | Omitted | Unsupported or explicitly absent. |
+
+## Cover-letter positioning
+
+The letter focuses on commercial C++/Python systems work, event-driven architecture, concurrency debugging, CI/CD, networking fundamentals and security-adjacent work. It describes Linux as basic personal experience and does not imply five years of Linux development, endpoint-security product ownership, Docker, kernel or cloud experience.
+
+## Build and artifact QA
+
+Pending generation and rendered-document inspection. Do not mark the task complete or deliver files until the DOCX/PDF outputs have been inspected, including every PDF page.
