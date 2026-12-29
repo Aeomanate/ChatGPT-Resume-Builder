@@ -52,13 +52,13 @@ The percentage is weighted vacancy-keyword coverage, not an ATS score, suitabili
 | SoftServe experience | Expanded emphasis | Most relevant evidence: Windows services, ETW, IPC, concurrency, security configuration, automated verification, GitLab CI/CD and AI-assisted workflows. Client-specific identifiers removed. |
 | Python automation role | Retained all seven baseline bullets | Preserves model calculations, bot previews, client throughput, file search, automation, deployment and measurable process improvement. |
 | Gameloft role | Retained all eight baseline bullets | Preserves C++ feature ownership, customization, weather, metagame, telemetry, inventory, anti-cheat and memory optimization. |
-| Teaching roles | Retained both roles with all three bullets each | Preserves the complete career history and evidence of teaching, lesson design, pair programming and mentoring. |
+| Beetroot Academy and GoITeens teaching roles | Omitted | The vacancy has no teaching, mentoring, coaching or directly relevant people-development responsibilities, as required by the canonical relevance policy. |
 | Game-development skills and unrelated tools | Omitted | Low relevance to Linux endpoint-security development. |
 | Linux and networking skills | Included with explicit basic qualifier | Preserves personal experience without implying professional Linux development or advanced network engineering. |
 | Security skills | Included as adjacent Windows/game evidence | Shows relevant exposure while preserving the platform and scope boundaries. |
 | Docker, kernel and cloud skills | Omitted | Unsupported or explicitly absent. |
 
-The full baseline work history remains intact: SoftServe 9 bullets, Beetroot Academy 3, GoITeens 3, Python Bot 7 and Gameloft 8. Tailoring changes emphasis and wording while retaining every role and factual contribution.\n\n## Cover-letter positioning
+The tailored work history retains SoftServe, Python Bot and Gameloft evidence relevant to this systems vacancy. Beetroot Academy and GoITeens are omitted under the canonical vacancy-relevance policy. The complete general baseline remains unchanged.\n\n## Cover-letter positioning
 
 The letter focuses on commercial C++/Python systems work, event-driven architecture, concurrency debugging, CI/CD, networking fundamentals and security-adjacent work. It describes Linux as basic personal experience and does not imply five years of Linux development, endpoint-security product ownership, Docker, kernel or cloud experience.
 
