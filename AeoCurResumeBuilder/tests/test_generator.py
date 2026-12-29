@@ -347,8 +347,8 @@ class ResumeGeneratorTests(unittest.TestCase):
         self.assertTrue(any(term in paragraphs[2].casefold()
                             for term in ("production systems", "customers")))
 
-    def test_baseline_preserves_original_role_bullet_counts(self):
-        expected = {"softserve":9,"beetroot_academy":3,"goiteens":3,"python_bot":7,"gameloft":8}
+    def test_tailored_resume_preserves_selected_role_bullet_counts(self):
+        expected = {"softserve":9,"python_bot":7,"gameloft":8}
         actual = {}
         for paragraph in self.document.paragraphs:
             if paragraph.data.get("kind") == "list_item":
