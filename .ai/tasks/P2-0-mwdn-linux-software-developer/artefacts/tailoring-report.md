@@ -66,6 +66,11 @@ The letter focuses on commercial C++/Python systems work, event-driven architect
 
 The candidate requires remote-only work. The vacancy identifies Ukraine/Lviv and an Israel-based project; the employer must confirm whether the role supports a fully remote arrangement.
 
-## Build and artifact QA
+## Final build and artifact QA
 
-The first full CI build produced a valid DOCX/PDF with embedded Nunito Sans. Generator tests exposed two content regressions: missing work-history roles/bullets and missing career-path wording in summary paragraph one. The rendered PDF also placed Education alone on page two. The source now restores all five roles and original bullet counts; rerun and rendered-page QA are pending.
+- Resume semantic content was compressed while preserving all three selected roles and their original bullet counts: SoftServe 9, Python automation 7, Gameloft 8. The redundant AI Workflows skill row was consolidated into AI-assisted Development. No formatting definitions or page geometry were changed.
+- `AeoCurResumeBuilder/build.sh` passed all 36 generator tests and produced a valid DOCX. LibreOffice 24.2 converted it to a one-page PDF using the established 10 × 14-inch page geometry. The rendered page was inspected at normal reading size; all sections, role headings, bullets and education fit without clipping or split role content.
+- The cover letter was generated from the canonical Markdown draft using the default Pandoc Word template and LibreOffice 24.2. The resulting PDF is one page, US Letter, with ordinary body paragraphs only; no title, contact block, date, subject, header, footer, table or decorative elements were added. Its rendered page and extracted text were inspected.
+- Cover-letter voice references consulted: **Low-level C++ and Windows service role** and **Mobilunity**. The draft uses those examples for voice and technical positioning; all factual claims were checked against the resume baseline and supplementary notes.
+- NDA scan of the sanitized reference examples and MWDN cover letter found no Logitech/Logi, G Hub, Options+ or GitHub references. No confidential client/product identifiers, tags or client-specific links were present in the reference file.
+- Local generator, DOCX package and rendered-PDF checks passed. Exact-head hosted CI for the final source commit remains the final automated validation gate.

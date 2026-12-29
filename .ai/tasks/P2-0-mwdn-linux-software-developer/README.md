@@ -69,9 +69,9 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Restore baseline summary direction | Retain the required career-path summary wording.
 - [x] Correct vacancy role selection | Omit unrelated teaching roles under the canonical relevance policy.
 - [x] Draft cover letter | Produce a factual letter using the requested default Word formatting.
-- [ ] Generate resume and cover PDFs | Run the mandatory repository builder and Linux CI conversion.
-- [ ] Inspect generated artifacts | Verify content, links, default letter formatting and every rendered PDF page.
-- [ ] Record final tailoring and QA report | Capture weighted score, gaps, role decisions, validation and both PDF deliverables.
+- [x] Generate resume and cover PDFs | Run the mandatory repository builder and Linux CI conversion.
+- [x] Inspect generated artifacts | Verify content, links, default letter formatting and every rendered PDF page.
+- [x] Record final tailoring and QA report | Capture weighted score, gaps, role decisions, validation and both PDF deliverables.
 
 ## Pull-request allocation
 
@@ -137,7 +137,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Require cover-letter references during tailoring | Update the canonical resume-generation workflow and source inventory.
 - [x] Correct vacancy role selection | Omit unrelated MWDN teaching roles and update the tailoring report.
 - [ ] Complete Harness continuation source gate | Extend the existing instruction-loading task/PR only where a concrete gap exists.
-- [ ] Rebuild and inspect MWDN deliverables | Verify resume and cover PDFs, factual accuracy and every rendered page.
+- [x] Rebuild and inspect MWDN deliverables | Verify resume and cover PDFs, factual accuracy and every rendered page.
 - [ ] Validate exact PR heads | Run all available checks, fix defects and prepare PRs for review.
 
 
@@ -164,8 +164,8 @@ The project attachment `My-cover-letters.txt` was reopened and read in full. It 
 
 - [x] Correct role-selection regression test | Align the test fixture with the vacancy-tailored three-role document while preserving the complete general baseline on the integration branch.
 - [x] Repair role-selection commit ownership mapping | Give the CI-rejected role-selection commit one unique exact-SHA task mapping.
-- [ ] Compress resume content for page balance | Preserve all relevant facts while reducing line wraps and avoiding a sparse second page.
-- [ ] Rebuild and inspect resume artifacts | Generate DOCX/PDF from the corrected semantic source and inspect all rendered pages.
+- [x] Compress resume content for page balance | Preserve all relevant facts while reducing line wraps and avoiding a sparse second page.
+- [x] Rebuild and inspect resume artifacts | Generate DOCX/PDF from the corrected semantic source and inspect all rendered pages.
 - [ ] Complete exact-head CI and QA | Resolve commit metadata and all applicable checks before handoff.
 
 ## Historical commit mappings
