@@ -173,3 +173,5 @@ The project attachment `My-cover-letters.txt` was reopened and read in full. It 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
 | 5f0ea932b9f6ce051512d71bc6eb6b0f79a2a8f2 | MWDN Linux Software Developer tailoring | Correct vacancy role selection | The historical commit subject uses this exact subtask label; the duplicate later checklist label is renamed to preserve one canonical owner. |
+| 626afa2c541387896b847515e2aeaed2f1d5d998 | MWDN Linux Software Developer tailoring | Correct vacancy role selection | The historical commit shares this exact subject label and task tree; retain its ownership with an exact SHA mapping. |
+| 5038586d924e600db0e928b642f48e8f3ee6dc53 | MWDN Linux Software Developer tailoring | Correct vacancy role selection | The historical task-status correction shares the same duplicated task item; retain its ownership with an exact SHA mapping. |
