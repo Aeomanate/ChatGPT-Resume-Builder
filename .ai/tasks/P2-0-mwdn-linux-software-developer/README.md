@@ -132,9 +132,9 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 ### Ordered subtasks
 
 - [x] Capture NDA-safe cover-letter reference request | Record the user's request, constraints and source dependency before implementation.
-- [x] Recover original cover-letter examples | Read the project attachment and identify the four distinct originals.
-- [x] Add sanitized cover-letter reference set | Preserve voice and remove confidential identifiers, tags and links.
-- [x] Require cover-letter references during tailoring | Update the canonical resume-generation workflow and source inventory.
+- [x] Recover cover-letter source | Read the project attachment and identify the four distinct originals.
+- [x] Add sanitized cover-letter reference examples | Preserve voice and remove confidential identifiers, tags and links.
+- [x] Require canonical cover-letter references | Update the canonical resume-generation workflow and source inventory.
 - [x] Reconcile vacancy-specific role selection | Omit unrelated MWDN teaching roles and update the tailoring report.
 - [ ] Complete Harness continuation source gate | Extend the existing instruction-loading task/PR only where a concrete gap exists.
 - [x] Rebuild and inspect MWDN deliverables | Verify resume and cover PDFs, factual accuracy and every rendered page.
@@ -164,6 +164,8 @@ The project attachment `My-cover-letters.txt` was reopened and read in full. It 
 
 - [x] Correct role-selection regression test | Align the test fixture with the vacancy-tailored three-role document while preserving the complete general baseline on the integration branch.
 - [x] Repair role-selection commit ownership mapping | Give the CI-rejected role-selection commit one unique exact-SHA task mapping.
+- [x] Restore baseline work history and summary | Preserve all five baseline roles and the career-summary wording before vacancy-specific role selection.
+- [x] Complete reference archive task record | Record the recovered source, confidentiality scope and canonical archive requirements.
 - [x] Compress resume content for page balance | Preserve all relevant facts while reducing line wraps and avoiding a sparse second page.
 - [x] Rebuild and inspect resume artifacts | Generate DOCX/PDF from the corrected semantic source and inspect all rendered pages.
 - [ ] Complete exact-head CI and QA | Resolve commit metadata and all applicable checks before handoff.
@@ -175,3 +177,8 @@ The project attachment `My-cover-letters.txt` was reopened and read in full. It 
 | 5f0ea932b9f6ce051512d71bc6eb6b0f79a2a8f2 | MWDN Linux Software Developer tailoring | Correct vacancy role selection | The historical commit subject uses this exact subtask label; the duplicate later checklist label is renamed to preserve one canonical owner. |
 | 626afa2c541387896b847515e2aeaed2f1d5d998 | MWDN Linux Software Developer tailoring | Correct vacancy role selection | The historical commit shares this exact subject label and task tree; retain its ownership with an exact SHA mapping. |
 | 5038586d924e600db0e928b642f48e8f3ee6dc53 | MWDN Linux Software Developer tailoring | Correct vacancy role selection | The historical task-status correction shares the same duplicated task item; retain its ownership with an exact SHA mapping. |
+| 7d3a123b609b0e0175e7a0ac0f7819d1e5780c0b | MWDN Linux Software Developer tailoring | Restore baseline work history and summary | The historical commit records the five-role baseline and summary requirement before vacancy-specific role selection. |
+| 6d315b3d2a59e0f4fdf44b8dcbc1e45505918b54 | MWDN Linux Software Developer tailoring | Recover cover-letter source | The historical commit records recovery of the original project attachment and confidentiality handling. |
+| f38e5bc736ced048fa42aa5935ba6008576034da | MWDN Linux Software Developer tailoring | Require canonical cover-letter references | The historical commit makes the sanitized canonical examples a required drafting input. |
+| 4a66d7310035dfa4168c335ee473b8b9a6172dc6 | MWDN Linux Software Developer tailoring | Complete reference archive task record | The historical commit records the sanitized examples and confidentiality scope in the task record. |
+| 1977fc4ddf1bfb28dc8a395f5855ba9e96e8221d | MWDN Linux Software Developer tailoring | Add sanitized cover-letter reference examples | The historical commit adds the canonical reference archive; explicit SHA ownership resolves the late task history. |
