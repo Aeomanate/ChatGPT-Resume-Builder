@@ -158,3 +158,14 @@ The project attachment `My-cover-letters.txt` was reopened and read in full. It 
 - [x] Scan published examples for excluded platform-brand references | No excluded platform-brand reference is present in the sanitized reference file.
 - [x] Review tags and metadata | The reference file contains no external tags, client-specific links or product identifiers.
 - [ ] Review complete PR content and metadata | Confirm the PR body, changed paths and all new commit messages contain no confidential client or product identifiers.
+
+
+### Validation correction
+
+- [ ] Correct role-selection regression test | Align the test fixture with the vacancy-tailored three-role document while preserving the complete general baseline on the integration branch.
+- [ ] Rebuild and inspect resume artifacts | Generate DOCX/PDF from the corrected semantic source and inspect all rendered pages.
+- [ ] Complete exact-head CI and QA | Resolve commit metadata and all applicable checks before handoff.
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| 5f0ea932b9f6ce051512d71bc6eb6b0f79a2a8f2 | MWDN Linux Software Developer tailoring | Correct vacancy role selection | The authored commit removes the two teaching roles from the vacancy-tailored semantic document under the canonical relevance policy. |
