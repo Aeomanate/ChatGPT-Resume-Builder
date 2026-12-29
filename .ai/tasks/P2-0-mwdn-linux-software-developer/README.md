@@ -32,7 +32,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - No Docker or Podman experience. Do not list container technologies as candidate skills.
 - No cloud-native or Linux-kernel development experience is established. Do not claim either.
 - Preserve the distinction between commercial experience and personal/independent work. Preserve proficiency qualifiers.
-- Preserve all five baseline work-history roles and their original bullet counts. Compress wording and order evidence for relevance while retaining every role and factual contribution.
+- Select work-history roles by vacancy relevance under `.ai/standards/resume-content.md`. Omit teaching roles because this vacancy has no teaching, mentoring, coaching or directly relevant people-development responsibilities. Preserve all relevant evidence and factual claims in retained roles.
 - Keep client identity, client product names and client-specific identifiers confidential.
 - Do not change the general resume baseline or formatting definitions. Use this branch for this vacancy only.
 - The user requested PDF deliverables. Generate DOCX internally for builder source and QA; deliver only the resume PDF and cover-letter PDF.
@@ -44,7 +44,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - The complete vacancy is mapped to direct, partial, unsupported or unknown candidate evidence using the canonical weights.
 - The Linux experience gap is represented accurately in the tailoring report and is not inflated in candidate-facing content.
 - The tailored resume emphasizes supported C++ systems, event-driven architecture, networking fundamentals, Python, CI/CD, debugging and security-adjacent evidence.
-- Complete work history is preserved across SoftServe (9 bullets), Beetroot Academy (3), GoITeens (3), Python Bot (7) and Gameloft (8). Relevant C++ systems, anti-cheat and memory-optimization evidence receives stronger emphasis.
+- Work-history selection follows vacancy relevance: retain SoftServe, Python Bot and Gameloft evidence that strengthens this application; omit Beetroot Academy and GoITeens teaching roles. Retain relevant facts and claims without enforcing baseline bullet counts.
 - The cover letter is tailored, factual and avoids claims of professional Linux development, container experience or endpoint-security product ownership.
 - The builder produces valid DOCX/PDF outputs without changes to formatting definitions.
 - Both resume formats pass factual/editorial, package, link and rendered-page QA. The cover letter PDF is checked for default formatting and letter-body-only structure.
@@ -66,11 +66,12 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Align reusable workflow with stable pin | Verify the consumer CI caller uses the same exact Harness dev SHA.
 - [x] Record stale Harness pin finding | Record the freshness failure and same-PR correction in the tailoring report.
 - [x] Repair commit task mappings | Map assistant-authored commits to their exact task items without rewriting history.
-- [x] Restore baseline work history and summary | Restore all five roles and original bullet counts, and retain the required career-path summary wording.
+- [x] Restore baseline summary direction | Retain the required career-path summary wording.
+- [ ] Correct vacancy role selection | Omit unrelated teaching roles under the canonical relevance policy.
 - [x] Draft cover letter | Produce a factual letter using the requested default Word formatting.
 - [ ] Generate resume and cover PDFs | Run the mandatory repository builder and Linux CI conversion.
 - [ ] Inspect generated artifacts | Verify content, links, default letter formatting and every rendered PDF page.
-- [ ] Record final tailoring and QA report | Capture weighted score, gaps, validation and both PDF deliverables.
+- [ ] Record final tailoring and QA report | Capture weighted score, gaps, role decisions, validation and both PDF deliverables.
 
 ## Pull-request allocation
 
@@ -96,3 +97,45 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 | 9a3cd4a52ae780a95a0a41987ab31f157a6b1810 | MWDN Linux Software Developer tailoring | Refresh latest Harness pin | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
 | 249fcaab72df9c4b730786a4d5e0c51e98f4cc8d | MWDN Linux Software Developer tailoring | Refresh latest Harness pin | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
 | 04b24b51d18f93e61c729c1312ff7c25e51faa43 | MWDN Linux Software Developer tailoring | Refine vacancy coverage | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+
+
+## User-approved follow-up — NDA-safe cover-letter references and MWDN role selection
+
+### Original request
+
+> Prepare corrections for this repo and if needed for the harness. Then we'll try again. You must do great one-shot result based only on repo instructions. Prev session summary shouldn't be used as a source of truth - make to the harness repo such change to rules, using existing pr.
+
+> Continue. Don't forget to include my cover letters examples to the repo. And remove from them any logi/GitHub/Options+ references and tags - it must be under NDA.
+
+### Scope and constraints
+
+- Add the user's original cover-letter examples to the resume repository as versioned source material, preserving their wording and voice.
+- Required examples: Epic Games; C++/Windows service or low-level ETW role; Mobilunity; Farom Studio.
+- Remove Logi/Logitech, GitHub, Options+ and related confidential references, tags, links, project names and identifiers from the published reference examples. Replace necessary context with generic descriptions that preserve the candidate's truthful contribution.
+- Keep confidential client/product identity and client-specific identifiers out of all authored repository content, generated artifacts, examples, metadata, tests, commit messages and PR text.
+- The exact original letter texts have not been recovered from the repository, conversation files or personal context. Do not reconstruct them. Obtain the originals from the user before creating the reference archive.
+- Keep the archive in a canonical source location and make it a required input in the resume-generation workflow. Report which examples were consulted for each new letter.
+- Correct MWDN role selection according to the existing vacancy-relevance standard: omit Beetroot Academy and GoITeens because this vacancy has no teaching, mentoring, coaching or directly relevant people-development responsibilities. Preserve the complete general baseline unchanged.
+- Reuse this MWDN PR and the existing Harness instruction-loading PR where their owning scope applies; do not create duplicate PRs.
+
+### Acceptance criteria
+
+- All four original examples are present in the repository after user-supplied source recovery.
+- Every example passes a confidentiality scan for the prohibited brand/product identifiers, tags, links and client-specific references.
+- The sanitized examples preserve the original voice and truthful technical content.
+- The resume-generation workflow requires the canonical reference set before drafting and defines behavior when it is unavailable.
+- The MWDN task, tailored semantic content and report agree with the vacancy-relevance standard; teaching roles are omitted with explicit reasons.
+- Harness summary continuation rules direct the agent to complete target-workflow source-material reads and report missing required inputs before proceeding.
+- Existing owning PRs contain the changes; no duplicate PR is created.
+- Exact-head checks pass and all deliverables pass rendered-document QA before delivery.
+
+### Ordered subtasks
+
+- [x] Capture NDA-safe cover-letter reference request | Record the user's request, constraints and source dependency before implementation.
+- [ ] Recover original cover-letter examples | Obtain the four complete originals from the user; do not reconstruct.
+- [ ] Add sanitized cover-letter reference set | Preserve voice and remove confidential identifiers, tags and links.
+- [ ] Require cover-letter references during tailoring | Update the canonical resume-generation workflow and source inventory.
+- [ ] Correct vacancy role selection | Omit unrelated MWDN teaching roles and update the tailoring report.
+- [ ] Complete Harness continuation source gate | Extend the existing instruction-loading task/PR only where a concrete gap exists.
+- [ ] Rebuild and inspect MWDN deliverables | Verify resume and cover PDFs, factual accuracy and every rendered page.
+- [ ] Validate exact PR heads | Run all available checks, fix defects and prepare PRs for review.
