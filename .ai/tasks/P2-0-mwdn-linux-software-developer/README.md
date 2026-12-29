@@ -113,7 +113,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - Required examples: Epic Games; C++/Windows service or low-level ETW role; Mobilunity; Farom Studio.
 - Remove Logi/Logitech, GitHub, Options+ and related confidential references, tags, links, project names and identifiers from the published reference examples. Replace necessary context with generic descriptions that preserve the candidate's truthful contribution.
 - Keep confidential client/product identity and client-specific identifiers out of all authored repository content, generated artifacts, examples, metadata, tests, commit messages and PR text.
-- The exact original letter texts have not been recovered from the repository, conversation files or personal context. Do not reconstruct them. Obtain the originals from the user before creating the reference archive.
+- The exact original letter texts were recovered from the user's project attachment `My-cover-letters.txt` (four distinct examples; one low-level example appears twice verbatim). Use that source as the authority. Preserve the original voice and factual meaning while removing confidential client/product identities, platform-brand references and associated tags from the repository copy.
 - Keep the archive in a canonical source location and make it a required input in the resume-generation workflow. Report which examples were consulted for each new letter.
 - Correct MWDN role selection according to the existing vacancy-relevance standard: omit Beetroot Academy and GoITeens because this vacancy has no teaching, mentoring, coaching or directly relevant people-development responsibilities. Preserve the complete general baseline unchanged.
 - Reuse this MWDN PR and the existing Harness instruction-loading PR where their owning scope applies; do not create duplicate PRs.
@@ -132,10 +132,21 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 ### Ordered subtasks
 
 - [x] Capture NDA-safe cover-letter reference request | Record the user's request, constraints and source dependency before implementation.
-- [ ] Recover original cover-letter examples | Obtain the four complete originals from the user; do not reconstruct.
+- [x] Recover original cover-letter examples | Read the project attachment and identify the four distinct originals.
 - [ ] Add sanitized cover-letter reference set | Preserve voice and remove confidential identifiers, tags and links.
 - [ ] Require cover-letter references during tailoring | Update the canonical resume-generation workflow and source inventory.
-- [ ] Correct vacancy role selection | Omit unrelated MWDN teaching roles and update the tailoring report.
+- [x] Correct vacancy role selection | Omit unrelated MWDN teaching roles and update the tailoring report.
 - [ ] Complete Harness continuation source gate | Extend the existing instruction-loading task/PR only where a concrete gap exists.
 - [ ] Rebuild and inspect MWDN deliverables | Verify resume and cover PDFs, factual accuracy and every rendered page.
 - [ ] Validate exact PR heads | Run all available checks, fix defects and prepare PRs for review.
+
+
+## Source recovery record — cover-letter examples
+
+The project attachment `My-cover-letters.txt` was reopened and read in full. It contains four distinct examples: a low-level C++/Windows service application (duplicated verbatim in the source), Epic Games, Mobilunity and Farom Studio. The duplicate is represented once in the repository reference set. The separate `My-additional-knowledge-out-of-resume.txt` source was also reopened and read in full.
+
+- [x] Read original source attachment | Confirm all four distinct examples and the duplicate.
+- [x] Confirm NDA transformation scope | Remove client identity, client product names and confidential identifiers; remove platform-brand references requested by the user from the published examples and tags.
+- [ ] Publish sanitized reference examples | Add the four examples under the canonical resume source-material directory.
+- [ ] Make the sanitized examples mandatory for letter drafting | Update the canonical resume-generation workflow and source inventory.
+- [ ] Run confidentiality scan | Search all authored files, task metadata, PR text and example tags for prohibited identifiers and related client-specific details.
