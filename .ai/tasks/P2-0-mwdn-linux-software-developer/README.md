@@ -135,7 +135,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Recover original cover-letter examples | Read the project attachment and identify the four distinct originals.
 - [x] Add sanitized cover-letter reference set | Preserve voice and remove confidential identifiers, tags and links.
 - [x] Require cover-letter references during tailoring | Update the canonical resume-generation workflow and source inventory.
-- [x] Correct vacancy role selection | Omit unrelated MWDN teaching roles and update the tailoring report.
+- [x] Reconcile vacancy-specific role selection | Omit unrelated MWDN teaching roles and update the tailoring report.
 - [ ] Complete Harness continuation source gate | Extend the existing instruction-loading task/PR only where a concrete gap exists.
 - [x] Rebuild and inspect MWDN deliverables | Verify resume and cover PDFs, factual accuracy and every rendered page.
 - [ ] Validate exact PR heads | Run all available checks, fix defects and prepare PRs for review.
@@ -172,4 +172,4 @@ The project attachment `My-cover-letters.txt` was reopened and read in full. It 
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
-| 5f0ea932b9f6ce051512d71bc6eb6b0f79a2a8f2 | MWDN Linux Software Developer tailoring | Repair role-selection commit ownership mapping | The CI resolver found no unique mapping for the role-selection commit; this exact row links it to a unique completed repair item. |
+| 5f0ea932b9f6ce051512d71bc6eb6b0f79a2a8f2 | MWDN Linux Software Developer tailoring | Correct vacancy role selection | The historical commit subject uses this exact subtask label; the duplicate later checklist label is renamed to preserve one canonical owner. |
