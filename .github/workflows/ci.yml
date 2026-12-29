@@ -1,90 +1,72 @@
-name: Harness consumer CI
+name: Repository CI
 
 on:
   push:
     branches: ["**"]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+  schedule:
+    - cron: "17 3 * * *"
 
 permissions:
   contents: read
-  pull-requests: write
+  pull-requests: read
+  checks: write
+  issues: write
+
+concurrency:
+  group: repository-ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref_name }}
+  cancel-in-progress: true
 
 jobs:
-  harness-pin:
-    name: Check Harness pin freshness
+  harness-pin-freshness:
+    name: Harness pin freshness
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pull-requests: read
     steps:
-      - name: Route duplicate branch pushes
-        id: route
+      - name: Checkout exact target revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha || github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Resolve current Harness dev
+        id: harness_dev
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           github-token: ${{ github.token }}
           script: |
-            if (context.eventName !== 'push') {
-              core.setOutput('run', 'true');
-              return;
-            }
-            const branch = context.ref.replace(/^refs\/heads\//, '');
-            const owner = context.repo.owner;
-            const repository = owner + '/' + context.repo.repo;
-            const { data: pullRequests } = await github.rest.pulls.list({
-              owner, repo: context.repo.repo, state: 'open',
-              head: owner + ':' + branch, per_page: 100,
+            const current = await github.rest.repos.getBranch({
+              owner: 'Aeomanate',
+              repo: 'Harness-for-free-ChatGPT',
+              branch: 'dev',
             });
-            const associated = pullRequests.some(pr =>
-              pr.head.ref === branch && pr.head.repo && pr.head.repo.full_name === repository
-            );
-            core.setOutput('run', associated ? 'false' : 'true');
-            if (associated) core.info('[harness-pin] skip duplicate push check; pull-request event owns validation');
+            core.setOutput('sha', current.data.commit.sha);
 
-      - name: Checkout target revision and pinned Harness submodule
-        if: steps.route.outputs.run == 'true'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.sha }}
-          submodules: true
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Require the latest immutable Harness release pin
-        if: steps.route.outputs.run == 'true'
+      - name: Require exact current Harness dev pin
         shell: bash
+        env:
+          HARNESS_DEV_SHA: ${{ steps.harness_dev.outputs.sha }}
         run: |
           set -Eeuo pipefail
-          pinned_sha="$(git ls-tree "$GITHUB_SHA" .harness | awk '$1 == "160000" { print $3 }')"
-          if [[ -z "$pinned_sha" ]]; then
-            echo "[harness-pin] ERROR: .harness is missing or is not a direct submodule gitlink" >&2
-            exit 1
-          fi
-          git -C .harness fetch --tags origin
-          latest_tag="$(git -C .harness tag --list | grep -E '^[0-9]+(\.[0-9]+){1,2}$' | sort -V | tail -n 1)"
-          if [[ -z "$latest_tag" ]]; then
-            echo "[harness-pin] ERROR: no numeric stable release tag with two or three components found" >&2
-            exit 1
-          fi
-          latest_sha="$(git -C .harness rev-parse "$latest_tag^{commit}")"
-          printf '[harness-pin] pinned=%s latest=%s (%s)\n' "$pinned_sha" "$latest_tag" "$latest_sha"
-          if [[ "$pinned_sha" != "$latest_sha" ]]; then
-            echo "::error::Harness pin is stale. Update .harness to $latest_tag ($latest_sha) on this same PR branch; do not create a separate bump PR."
-            exit 1
-          fi
-          echo "[harness-pin] latest release pin verified"
+          node .github/scripts/check-harness-pin.js "$HARNESS_DEV_SHA" --root "$GITHUB_WORKSPACE"
 
   harness:
+    needs: harness-pin-freshness
+    if: ${{ needs.harness-pin-freshness.result == 'success' || (github.event_name == 'push' && github.ref == 'refs/heads/dev') || github.event_name == 'schedule' }}
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
+      pull-requests: read
       checks: write
       issues: write
-      actions: write
-    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@99437a13ec6046c48aa43e0e3ce3cb8d016bca62
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@9e2c2e8c4b70c44e03951afa6e7aa8435ef8c871
     with:
       harness-dir: .harness
-      auto-update-pin: false
+      commit-check-mode: auto
+      synchronization-head-ref: main
+      synchronization-base-ref: dev
       target-container-image: ghcr.io/aeomanate/chatgpt-resume-builder-ci@sha256:bb9c30878f56c09b8a66547de2d3affead3a6d7f4b514470eb801ae3b2655c08
       target-artifact-paths: |
         AeoCurResumeBuilder/output/resume.docx
@@ -92,7 +74,10 @@ jobs:
 
   repository-utility-tests:
     name: Repository utility regression tests
+    if: ${{ github.event_name != 'schedule' && (github.event_name != 'push' || github.ref != 'refs/heads/dev') }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout exact revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -100,4 +85,4 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Run repository utility regression tests
-        run: node --test .github/scripts/cleanup-integrated-branches.test.js .github/scripts/linux-only-ci.test.js .github/scripts/check-release-table-prs.test.js
+        run: node --test .github/scripts/cleanup-integrated-branches.test.js .github/scripts/linux-only-ci.test.js .github/scripts/check-release-table-prs.test.js .github/scripts/check-harness-pin.test.js

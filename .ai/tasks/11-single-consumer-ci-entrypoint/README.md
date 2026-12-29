@@ -171,3 +171,19 @@ Substantial
 - PR #72 exact-head full CI [run 51802812738](https://github.com/Aeomanate/ChatGPT-Resume-Builder/actions/runs/51802812738) passed all three jobs.
 - Linux Harness validation completed the full repetition inventory, isolated target checks and target artifact preservation; no Windows job exists in the updated workflow.
 - Artifact `target-build-ed81fa5f764565017d53d6843ca552a774311678` contains the generated DOCX/PDF outputs.
+
+
+## Follow-up — exact Harness dev freshness contract (2026-12-28)
+
+The current Harness integration requires one explicit local freshness gate before the single reusable CI caller. This section governs the current caller contract; earlier stable-tag and automatic-updater proposals are not current behavior.
+
+- Pin the `.harness` gitlink and the reusable `consumer-ci.yml` caller to the same exact current Harness `dev` commit SHA.
+- Before invoking reusable CI, compare the gitlink and every Harness reusable-workflow caller in `.github/workflows/` against the live Harness `dev` SHA.
+- Run the local check on push, PR and scheduled events. The reusable workflow owns duplicate push routing and skips expensive duplicate validation when an open PR owns the branch.
+- Keep a daily scheduled scan and a consumer `dev` push scan. If the local gate fails on either event, still invoke the reusable workflow in scan-only mode so open feature PRs receive explicit Harness freshness failures.
+- Keep `.github/workflows/ci.yml` as the sole consumer CI entrypoint. Preserve Linux-only target checks, the pinned isolated target image and DOCX/PDF artifact handoff.
+- Do not use mutable `@stable`, `@main`, branch refs, automatic pin-update PRs, `auto-update-pin`, `workflow_dispatch` or manual Actions triggering.
+- The reusable workflow caller uses the exact current Harness dev SHA; the target's local check owns early pin rejection and the reusable workflow owns work-context evidence and Harness freshness.
+- The consumer ruleset must require `Harness freshness` for PRs targeting `dev`. The repository owner configures this required check.
+
+Implementation and validation are tracked in [Refresh consumer Harness dev context](../P1-0-refresh-consumer-harness-dev-context/README.md).
