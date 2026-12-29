@@ -343,7 +343,7 @@
       "style": "experience_heading",
       "runs": [
         {
-          "text": " C++, Python, Protobuf, IPC, ETW, Windows services, GitLab CI/CD, AI orchestration",
+          "text": "C++ Middle Software Engineer — ",
           "style": "body_bold"
         },
         {
@@ -366,7 +366,7 @@
           "style": "body_bold"
         },
         {
-          "text": " C++, Python, Protobuf, IPC, ETW, Windows services, GitLab CI/CD, AI-assisted engineering",
+          "text": " C++, Python, Protobuf, IPC, ETW, Windows services, GitLab CI/CD, AI orchestration",
           "style": "body"
         }
       ]
