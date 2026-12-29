@@ -21,7 +21,7 @@
 - Open one `dev`-to-`main` PR only when the accumulated integration branch is ready for a release. That PR is the sole release boundary; do not merge individual feature PRs into `main`.
 - The first Markdown table in the `dev`-to-`main` PR body is the release-note source. Keep it as the first table, use the established `Severity | Original tasks` structure, and list every accumulated user-visible change.
 - The general-resume publishing workflow runs only on pushes to `main`. It reads the first table from the merged `dev`-to-`main` PR; pushes and PR merges into `dev` must not publish releases.
-- Follow [Task 06's same-PR Harness pin rule](../tasks/06-development-release-batching/README.md#follow-up-requirements); never create a standalone Harness bump branch or PR.
+- Follow the [Task 06 dev-first Harness refresh policy](../tasks/06-development-release-batching/README.md): update consumer dev in a focused reviewed PR, wait for each feature PR's post-merge Harness freshness failure, then refresh that feature branch's gitlink and every reusable workflow caller to the exact current Harness dev SHA.
 - `.github/workflows/ci.yml` is the sole consumer CI entrypoint. It calls Harness reusable CI once: fast target checks run on branch pushes and draft PRs; full Linux target checks run through the Harness adapter on non-draft PRs. No Windows build job or Windows runner is part of consumer CI. The caller passes the generated DOCX/PDF paths to the selected Harness reusable workflow for artifact handoff.
 
 ## CI ownership
