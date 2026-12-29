@@ -105,13 +105,13 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 
 > Prepare corrections for this repo and if needed for the harness. Then we'll try again. You must do great one-shot result based only on repo instructions. Prev session summary shouldn't be used as a source of truth - make to the harness repo such change to rules, using existing pr.
 
-> Continue. Don't forget to include my cover letters examples to the repo. And remove from them any logi/GitHub/Options+ references and tags - it must be under NDA.
+> Continue. Include the cover-letter examples in the repository and remove confidential client, product and platform identifiers and associated tags so the published material complies with the confidentiality requirement.
 
 ### Scope and constraints
 
 - Add the user's original cover-letter examples to the resume repository as versioned source material, preserving their wording and voice.
 - Required examples: Epic Games; C++/Windows service or low-level ETW role; Mobilunity; Farom Studio.
-- Remove Logi/Logitech, GitHub, Options+ and related confidential references, tags, links, project names and identifiers from the published reference examples. Replace necessary context with generic descriptions that preserve the candidate's truthful contribution.
+- Remove confidential client, product and platform identifiers, associated tags, links, project names and client-specific details from the published reference examples. Replace necessary context with generic descriptions that preserve the candidate's truthful contribution.
 - Keep confidential client/product identity and client-specific identifiers out of all authored repository content, generated artifacts, examples, metadata, tests, commit messages and PR text.
 - The exact original letter texts were recovered from the user's project attachment `My-cover-letters.txt` (four distinct examples; one low-level example appears twice verbatim). Use that source as the authority. Preserve the original voice and factual meaning while removing confidential client/product identities, platform-brand references and associated tags from the repository copy.
 - Keep the archive in a canonical source location and make it a required input in the resume-generation workflow. Report which examples were consulted for each new letter.
@@ -133,8 +133,8 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 
 - [x] Capture NDA-safe cover-letter reference request | Record the user's request, constraints and source dependency before implementation.
 - [x] Recover original cover-letter examples | Read the project attachment and identify the four distinct originals.
-- [ ] Add sanitized cover-letter reference set | Preserve voice and remove confidential identifiers, tags and links.
-- [ ] Require cover-letter references during tailoring | Update the canonical resume-generation workflow and source inventory.
+- [x] Add sanitized cover-letter reference set | Preserve voice and remove confidential identifiers, tags and links.
+- [x] Require cover-letter references during tailoring | Update the canonical resume-generation workflow and source inventory.
 - [x] Correct vacancy role selection | Omit unrelated MWDN teaching roles and update the tailoring report.
 - [ ] Complete Harness continuation source gate | Extend the existing instruction-loading task/PR only where a concrete gap exists.
 - [ ] Rebuild and inspect MWDN deliverables | Verify resume and cover PDFs, factual accuracy and every rendered page.
@@ -147,6 +147,14 @@ The project attachment `My-cover-letters.txt` was reopened and read in full. It 
 
 - [x] Read original source attachment | Confirm all four distinct examples and the duplicate.
 - [x] Confirm NDA transformation scope | Remove client identity, client product names and confidential identifiers; remove platform-brand references requested by the user from the published examples and tags.
-- [ ] Publish sanitized reference examples | Add the four examples under the canonical resume source-material directory.
-- [ ] Make the sanitized examples mandatory for letter drafting | Update the canonical resume-generation workflow and source inventory.
+- [x] Publish sanitized reference examples | Add the four examples under the canonical resume source-material directory.
+- [x] Make the sanitized examples mandatory for letter drafting | Update the canonical resume-generation workflow and source inventory.
 - [ ] Run confidentiality scan | Search all authored files, task metadata, PR text and example tags for prohibited identifiers and related client-specific details.
+
+
+## Confidentiality review of reference set
+
+- [x] Scan published examples for excluded client and product identities | No prohibited client or product identity is present in the sanitized reference file.
+- [x] Scan published examples for excluded platform-brand references | No excluded platform-brand reference is present in the sanitized reference file.
+- [x] Review tags and metadata | The reference file contains no external tags, client-specific links or product identifiers.
+- [ ] Review complete PR content and metadata | Confirm the PR body, changed paths and all new commit messages contain no confidential client or product identifiers.
