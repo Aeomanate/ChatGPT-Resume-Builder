@@ -28,7 +28,8 @@ The percentage is weighted vacancy-keyword coverage, not an ATS score, suitabili
 | Strong Linux user-space knowledge | Must-have | 2.0 | 0.5 | Basic personal use of Ubuntu, Mint and Debian; Bash, terminal/Vim, system-parameter tuning and SSH. |
 | Strong C++ development | Must-have | 2.0 | 1.0 | Commercial C++ development at Gameloft and SoftServe; systems architecture, services and product features. |
 | Python experience | Must-have | 2.0 | 1.0 | Commercial Python automation and bot development, plus Python engineering work. |
-| Networking fundamentals and TCP/IP | Must-have | 2.0 | 0.5 | Basic WinSock2 TCP/UDP connections, RAII wrappers, custom binary message format, NAT/port-forwarding/firewall troubleshooting. |\n| Security protocols and cryptography (TLS/mTLS, SSH, authentication, certificate management/PKI) | Must-have | 2.0 | 0.5 | Personal SSH use only; no TLS/mTLS implementation, authentication engineering, PKI/certificate management or cryptography work. |
+| Networking fundamentals and TCP/IP | Must-have | 2.0 | 0.5 | Basic WinSock2 TCP/UDP connections, RAII wrappers, custom binary message format, NAT/port-forwarding/firewall troubleshooting. |
+| Security protocols and cryptography (TLS/mTLS, SSH, authentication, certificate management/PKI) | Must-have | 2.0 | 0.5 | Personal SSH use only; no TLS/mTLS implementation, authentication engineering, PKI/certificate management or cryptography work. |
 | Troubleshooting and problem solving | Must-have | 2.0 | 1.0 | Diagnosed race conditions, deadlocks, concurrency defects and event-delivery failures; built automated CLI verification. |
 | Linux endpoint-security feature / security-product development | Core | 1.5 | 0.5 | Adjacent evidence: Windows service access control (restricted virtual account, DACL/ACE) and memory-level anti-cheat in a commercial game. No Linux endpoint-security product development. |
 | Design, test and maintain software across multiple Linux distributions | Core | 1.5 | 0.0 | Personal use of three distributions does not establish software development or product support across them. |
@@ -60,6 +61,10 @@ The percentage is weighted vacancy-keyword coverage, not an ATS score, suitabili
 ## Cover-letter positioning
 
 The letter focuses on commercial C++/Python systems work, event-driven architecture, concurrency debugging, CI/CD, networking fundamentals and security-adjacent work. It describes Linux as basic personal experience and does not imply five years of Linux development, endpoint-security product ownership, Docker, kernel or cloud experience.
+
+## Employment-context question
+
+The candidate requires remote-only work. The vacancy identifies Ukraine/Lviv and an Israel-based project; the employer must confirm whether the role supports a fully remote arrangement.
 
 ## Build and artifact QA
 
