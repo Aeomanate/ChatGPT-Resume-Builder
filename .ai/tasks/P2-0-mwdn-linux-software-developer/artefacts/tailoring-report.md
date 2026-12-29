@@ -13,12 +13,12 @@ Direct = 1.0; partial/adjacent = 0.5; unsupported or unknown = 0.0. Weights: mus
 
 | Category | Earned | Possible | Coverage |
 |---|---:|---:|---:|
-| Must-have qualifications | 8.00 | 12.00 | 67% |
+| Must-have qualifications | 9.00 | 14.00 | 64% |
 | Core responsibilities | 5.25 | 9.00 | 58% |
 | Preferred qualifications | 1.50 | 5.00 | 30% |
-| **Total** | **14.75** | **26.00** | **57%** |
+| **Total** | **15.75** | **28.00** | **56%** |
 
-The percentage is weighted vacancy-keyword coverage, not an ATS score, suitability rating or hiring probability. Duplicate criteria are grouped: security-product experience with endpoint-security feature development; multi-distribution development/support in one criterion; AI-assisted tools in one criterion.
+The percentage is weighted vacancy-keyword coverage, not an ATS score, suitability rating or hiring probability. Duplicate criteria are grouped: security-product experience with endpoint-security feature development; multi-distribution development/support in one criterion; AI-assisted tools in one criterion. Security protocols and cryptography are scored as a separate must-have: SSH is limited to personal use, with no established TLS/mTLS implementation, authentication engineering, PKI, certificate management or cryptography work.
 
 ## Criterion-to-evidence mapping
 
@@ -28,7 +28,7 @@ The percentage is weighted vacancy-keyword coverage, not an ATS score, suitabili
 | Strong Linux user-space knowledge | Must-have | 2.0 | 0.5 | Basic personal use of Ubuntu, Mint and Debian; Bash, terminal/Vim, system-parameter tuning and SSH. |
 | Strong C++ development | Must-have | 2.0 | 1.0 | Commercial C++ development at Gameloft and SoftServe; systems architecture, services and product features. |
 | Python experience | Must-have | 2.0 | 1.0 | Commercial Python automation and bot development, plus Python engineering work. |
-| Networking fundamentals and TCP/IP | Must-have | 2.0 | 0.5 | Basic WinSock2 TCP/UDP connections, RAII wrappers, custom binary message format, NAT/port-forwarding/firewall troubleshooting. |
+| Networking fundamentals and TCP/IP | Must-have | 2.0 | 0.5 | Basic WinSock2 TCP/UDP connections, RAII wrappers, custom binary message format, NAT/port-forwarding/firewall troubleshooting. |\n| Security protocols and cryptography (TLS/mTLS, SSH, authentication, certificate management/PKI) | Must-have | 2.0 | 0.5 | Personal SSH use only; no TLS/mTLS implementation, authentication engineering, PKI/certificate management or cryptography work. |
 | Troubleshooting and problem solving | Must-have | 2.0 | 1.0 | Diagnosed race conditions, deadlocks, concurrency defects and event-delivery failures; built automated CLI verification. |
 | Linux endpoint-security feature / security-product development | Core | 1.5 | 0.5 | Adjacent evidence: Windows service access control (restricted virtual account, DACL/ACE) and memory-level anti-cheat in a commercial game. No Linux endpoint-security product development. |
 | Design, test and maintain software across multiple Linux distributions | Core | 1.5 | 0.0 | Personal use of three distributions does not establish software development or product support across them. |

@@ -23,7 +23,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 
 - Start from the complete general baseline on `dev`; do not use another vacancy branch as the source.
 - The approved domain is `systems`; it covers systems software, infrastructure, low-level programming and developer tooling. The vacancy's endpoint-security product is a systems-software role.
-- The vacancy is a Senior Linux Software Developer role for endpoint security. Its material criteria include 5+ years of Linux development, Linux user-space knowledge, C++, Python, TCP/IP, troubleshooting, multi-distribution development, security technologies, and AI-assisted development. Kernel, Docker/containers, CI/CD, cloud, multi-distribution support and performance work are listed as advantages.
+- The vacancy is a Senior Linux Software Developer role for endpoint security. Its material criteria include 5+ years of Linux development, Linux user-space knowledge, C++, Python, TCP/IP, security protocols and cryptography, troubleshooting, multi-distribution development, and AI-assisted development. Kernel, Docker/containers, CI/CD, cloud, multi-distribution support and performance work are listed as advantages.
 - Candidate has 4+ years of commercial software experience. Do not claim 5+ years of Linux development or professional Linux development.
 - Linux evidence is basic personal use: Ubuntu, Linux Mint and Debian; Bash scripting; system-parameter tuning; terminal/Vim work; SSH-enabled Kindle firmware reinstallation and file synchronization. This is not Linux software development or multi-distribution product support.
 - Networking evidence is basic personal WinSock2 use: TCP/UDP connections, RAII wrappers, a custom binary message format (headers, parsing and serialization), and troubleshooting NAT, port forwarding and firewall exclusions.
@@ -61,9 +61,9 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Preserve experience heading semantics | Retain bold dates, stack labels and explicit line breaks.
 - [x] Record resume tailoring progress | Append exact implementation labels and completed semantic-edit status.
 - [x] Record cover letter draft | Save the complete letter source for default-format PDF generation.
-- [ ] Refresh latest Harness pin | Update the gitlink to the stable release detected by the blocking freshness check.
-- [ ] Align reusable workflow with stable pin | Point consumer CI to the same immutable Harness release commit.
-- [ ] Record stale Harness pin finding | Preserve the exact CI finding and the same-PR correction plan.
+- [x] Refresh latest Harness pin | Set the gitlink to the exact current Harness dev SHA after the required freshness failure.
+- [x] Align reusable workflow with stable pin | Verify the consumer CI caller uses the same exact Harness dev SHA.
+- [x] Record stale Harness pin finding | Record the freshness failure and same-PR correction in the tailoring report.
 - [x] Draft cover letter | Produce a factual letter using the requested default Word formatting.
 - [ ] Generate resume and cover PDFs | Run the mandatory repository builder and Linux CI conversion.
 - [ ] Inspect generated artifacts | Verify content, links, default letter formatting and every rendered PDF page.
