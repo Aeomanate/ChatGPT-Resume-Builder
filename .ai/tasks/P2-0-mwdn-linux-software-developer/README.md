@@ -67,7 +67,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Record stale Harness pin finding | Record the freshness failure and same-PR correction in the tailoring report.
 - [x] Repair commit task mappings | Map assistant-authored commits to their exact task items without rewriting history.
 - [x] Restore baseline summary direction | Retain the required career-path summary wording.
-- [ ] Correct vacancy role selection | Omit unrelated teaching roles under the canonical relevance policy.
+- [x] Correct vacancy role selection | Omit unrelated teaching roles under the canonical relevance policy.
 - [x] Draft cover letter | Produce a factual letter using the requested default Word formatting.
 - [ ] Generate resume and cover PDFs | Run the mandatory repository builder and Linux CI conversion.
 - [ ] Inspect generated artifacts | Verify content, links, default letter formatting and every rendered PDF page.
