@@ -80,23 +80,25 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 
 ## Historical commit mappings
 
+The first fifteen assistant-authored commits predate the bracketed task-subject convention. Each exact SHA below preserves its original task ownership and change description.
+
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
-| c1e6ae18b6a0b9b01874caeea441a18835f61063 | MWDN Linux Software Developer tailoring | Capture MWDN tailoring request | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| 428a71a8c49b74f8d67be52d601a7b126177fe71 | MWDN Linux Software Developer tailoring | Tailor resume semantic content | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| 35c634bf3825533bed89b73f2d6e3e29360ccf22 | MWDN Linux Software Developer tailoring | Refine vacancy coverage | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| 246988b5e96a76a25af7731ad80857c69cfc56e5 | MWDN Linux Software Developer tailoring | Restore skill values | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| 01552385b21fd1cdc9f27df3bfbf077772219fd6 | MWDN Linux Software Developer tailoring | Preserve experience heading semantics | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| dc06dffb097ed276e909da694f65a7a27bf27a66 | MWDN Linux Software Developer tailoring | Record resume tailoring progress | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| c680fa39aac674f1cfaede6e146909a68ac7857b | MWDN Linux Software Developer tailoring | Document content decisions | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| f0280c19b784f241f0e27a95a995e43eeaab05d0 | MWDN Linux Software Developer tailoring | Draft cover letter | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| 0de27f01b5e9c80caf9ca78489793fabfc759ffd | MWDN Linux Software Developer tailoring | Record cover letter draft | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| 42a5caf3edd626f3e81fe0b219abf721e6f5d897 | MWDN Linux Software Developer tailoring | Record stale Harness pin finding | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| d4bc9fe70b881fec6fdcde820ae91810f5d0303a | MWDN Linux Software Developer tailoring | Align reusable workflow with stable pin | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| 4c4c95d7265af216eb9fb6bf7e9fa6cc343ddc5d | MWDN Linux Software Developer tailoring | Refresh latest Harness pin | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| 9a3cd4a52ae780a95a0a41987ab31f157a6b1810 | MWDN Linux Software Developer tailoring | Refresh latest Harness pin | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| 249fcaab72df9c4b730786a4d5e0c51e98f4cc8d | MWDN Linux Software Developer tailoring | Refresh latest Harness pin | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
-| 04b24b51d18f93e61c729c1312ff7c25e51faa43 | MWDN Linux Software Developer tailoring | Refine vacancy coverage | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| c1e6ae18b6a0b9b01874caeea441a18835f61063 | MWDN Linux Software Developer tailoring | Capture MWDN tailoring request | Captures the vacancy scope and original acceptance boundaries. |
+| 428a71a8c49b74f8d67be52d601a7b126177fe71 | MWDN Linux Software Developer tailoring | Tailor resume semantic content | Applies the first evidence-backed semantic resume tailoring pass. |
+| 35c634bf3825533bed89b73f2d6e3e29360ccf22 | MWDN Linux Software Developer tailoring | Refine vacancy coverage | Removes duplicated vacancy criteria and skill entries. |
+| 246988b5e96a76a25af7731ad80857c69cfc56e5 | MWDN Linux Software Developer tailoring | Restore skill values | Restores concise, evidence-backed skill values. |
+| 01552385b21fd1cdc9f27df3bfbf077772219fd6 | MWDN Linux Software Developer tailoring | Preserve experience heading semantics | Preserves experience-heading semantics and typography. |
+| dc06dffb097ed276e909da694f65a7a27bf27a66 | MWDN Linux Software Developer tailoring | Record resume tailoring progress | Records the semantic edit progress and implementation labels. |
+| c680fa39aac674f1cfaede6e146909a68ac7857b | MWDN Linux Software Developer tailoring | Document content decisions | Documents weighted vacancy evidence and role-selection rationale. |
+| f0280c19b784f241f0e27a95a995e43eeaab05d0 | MWDN Linux Software Developer tailoring | Draft cover letter | Adds the first vacancy-specific cover-letter draft. |
+| 0de27f01b5e9c80caf9ca78489793fabfc759ffd | MWDN Linux Software Developer tailoring | Record cover letter draft | Records the cover-letter draft and its supporting source. |
+| 42a5caf3edd626f3e81fe0b219abf721e6f5d897 | MWDN Linux Software Developer tailoring | Record stale Harness pin finding | Captures the stale Harness pin finding and same-PR correction. |
+| d4bc9fe70b881fec6fdcde820ae91810f5d0303a | MWDN Linux Software Developer tailoring | Align reusable workflow with stable pin | Aligns the reusable workflow with the selected stable Harness revision. |
+| 4c4c95d7265af216eb9fb6bf7e9fa6cc343ddc5d | MWDN Linux Software Developer tailoring | Refresh latest Harness pin | Updates the nested Harness gitlink to the stable revision. |
+| 9a3cd4a52ae780a95a0a41987ab31f157a6b1810 | MWDN Linux Software Developer tailoring | Refresh latest Harness pin | Preserves the stale pin to exercise the required freshness gate. |
+| 249fcaab72df9c4b730786a4d5e0c51e98f4cc8d | MWDN Linux Software Developer tailoring | Refresh latest Harness pin | Refreshes the Harness pin and corrects weighted vacancy coverage. |
+| 04b24b51d18f93e61c729c1312ff7c25e51faa43 | MWDN Linux Software Developer tailoring | Refine vacancy coverage | Refines the vacancy-coverage table formatting. |
 
 
 ## User-approved follow-up — NDA-safe cover-letter references and MWDN role selection
@@ -149,7 +151,7 @@ The project attachment `My-cover-letters.txt` was reopened and read in full. It 
 - [x] Confirm NDA transformation scope | Remove client identity, client product names and confidential identifiers; remove platform-brand references requested by the user from the published examples and tags.
 - [x] Publish sanitized reference examples | Add the four examples under the canonical resume source-material directory.
 - [x] Make the sanitized examples mandatory for letter drafting | Update the canonical resume-generation workflow and source inventory.
-- [ ] Run confidentiality scan | Search all authored files, task metadata, PR text and example tags for prohibited identifiers and related client-specific details.
+- [x] Run confidentiality scan | Search all authored files, task metadata, PR text and example tags for prohibited identifiers and related client-specific details.
 
 
 ## Confidentiality review of reference set
@@ -157,7 +159,8 @@ The project attachment `My-cover-letters.txt` was reopened and read in full. It 
 - [x] Scan published examples for excluded client and product identities | No prohibited client or product identity is present in the sanitized reference file.
 - [x] Scan published examples for excluded platform-brand references | No excluded platform-brand reference is present in the sanitized reference file.
 - [x] Review tags and metadata | The reference file contains no external tags, client-specific links or product identifiers.
-- [ ] Review complete PR content and metadata | Confirm the PR body, changed paths and all new commit messages contain no confidential client or product identifiers.
+- [x] Review complete PR content and metadata | Confirm the PR body, changed paths and all new commit messages contain no confidential client or product identifiers.
+- [x] Review top 30 repetition clusters | Review the full-repository inventory, correct actionable in-scope duplicate prose and retain unrelated historical provenance.
 
 
 ### Validation correction
