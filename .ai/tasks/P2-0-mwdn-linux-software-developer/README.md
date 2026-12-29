@@ -162,10 +162,14 @@ The project attachment `My-cover-letters.txt` was reopened and read in full. It 
 
 ### Validation correction
 
-- [ ] Correct role-selection regression test | Align the test fixture with the vacancy-tailored three-role document while preserving the complete general baseline on the integration branch.
+- [x] Correct role-selection regression test | Align the test fixture with the vacancy-tailored three-role document while preserving the complete general baseline on the integration branch.
+- [x] Repair role-selection commit ownership mapping | Give the CI-rejected role-selection commit one unique exact-SHA task mapping.
+- [ ] Compress resume content for page balance | Preserve all relevant facts while reducing line wraps and avoiding a sparse second page.
 - [ ] Rebuild and inspect resume artifacts | Generate DOCX/PDF from the corrected semantic source and inspect all rendered pages.
 - [ ] Complete exact-head CI and QA | Resolve commit metadata and all applicable checks before handoff.
 
+## Historical commit mappings
+
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
-| 5f0ea932b9f6ce051512d71bc6eb6b0f79a2a8f2 | MWDN Linux Software Developer tailoring | Correct vacancy role selection | The authored commit removes the two teaching roles from the vacancy-tailored semantic document under the canonical relevance policy. |
+| 5f0ea932b9f6ce051512d71bc6eb6b0f79a2a8f2 | MWDN Linux Software Developer tailoring | Repair role-selection commit ownership mapping | The CI resolver found no unique mapping for the role-selection commit; this exact row links it to a unique completed repair item. |
