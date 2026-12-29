@@ -64,6 +64,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Refresh latest Harness pin | Set the gitlink to the exact current Harness dev SHA after the required freshness failure.
 - [x] Align reusable workflow with stable pin | Verify the consumer CI caller uses the same exact Harness dev SHA.
 - [x] Record stale Harness pin finding | Record the freshness failure and same-PR correction in the tailoring report.
+- [x] Repair commit task mappings | Map assistant-authored commits to their exact task items without rewriting history.
 - [x] Draft cover letter | Produce a factual letter using the requested default Word formatting.
 - [ ] Generate resume and cover PDFs | Run the mandatory repository builder and Linux CI conversion.
 - [ ] Inspect generated artifacts | Verify content, links, default letter formatting and every rendered PDF page.
@@ -72,3 +73,24 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 ## Pull-request allocation
 
 - This task: MWDN vacancy-specific resume and cover-letter content on the persistent vacancy branch.
+
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| c1e6ae18b6a0b9b01874caeea441a18835f61063 | MWDN Linux Software Developer tailoring | Capture MWDN tailoring request | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| 428a71a8c49b74f8d67be52d601a7b126177fe71 | MWDN Linux Software Developer tailoring | Tailor resume semantic content | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| 35c634bf3825533bed89b73f2d6e3e29360ccf22 | MWDN Linux Software Developer tailoring | Refine vacancy coverage | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| 246988b5e96a76a25af7731ad80857c69cfc56e5 | MWDN Linux Software Developer tailoring | Restore skill values | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| 01552385b21fd1cdc9f27df3bfbf077772219fd6 | MWDN Linux Software Developer tailoring | Preserve experience heading semantics | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| dc06dffb097ed276e909da694f65a7a27bf27a66 | MWDN Linux Software Developer tailoring | Record resume tailoring progress | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| c680fa39aac674f1cfaede6e146909a68ac7857b | MWDN Linux Software Developer tailoring | Document content decisions | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| f0280c19b784f241f0e27a95a995e43eeaab05d0 | MWDN Linux Software Developer tailoring | Draft cover letter | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| 0de27f01b5e9c80caf9ca78489793fabfc759ffd | MWDN Linux Software Developer tailoring | Record cover letter draft | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| 42a5caf3edd626f3e81fe0b219abf721e6f5d897 | MWDN Linux Software Developer tailoring | Record stale Harness pin finding | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| d4bc9fe70b881fec6fdcde820ae91810f5d0303a | MWDN Linux Software Developer tailoring | Align reusable workflow with stable pin | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| 4c4c95d7265af216eb9fb6bf7e9fa6cc343ddc5d | MWDN Linux Software Developer tailoring | Refresh latest Harness pin | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| 9a3cd4a52ae780a95a0a41987ab31f157a6b1810 | MWDN Linux Software Developer tailoring | Refresh latest Harness pin | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| 249fcaab72df9c4b730786a4d5e0c51e98f4cc8d | MWDN Linux Software Developer tailoring | Refresh latest Harness pin | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
+| 04b24b51d18f93e61c729c1312ff7c25e51faa43 | MWDN Linux Software Developer tailoring | Refine vacancy coverage | Assistant-authored commit subject predates the required bracketed task format; preserve its original change. |
