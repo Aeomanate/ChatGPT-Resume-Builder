@@ -32,6 +32,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - No Docker or Podman experience. Do not list container technologies as candidate skills.
 - No cloud-native or Linux-kernel development experience is established. Do not claim either.
 - Preserve the distinction between commercial experience and personal/independent work. Preserve proficiency qualifiers.
+- Preserve all five baseline work-history roles and their original bullet counts. Compress wording and order evidence for relevance while retaining every role and factual contribution.
 - Keep client identity, client product names and client-specific identifiers confidential.
 - Do not change the general resume baseline or formatting definitions. Use this branch for this vacancy only.
 - The user requested PDF deliverables. Generate DOCX internally for builder source and QA; deliver only the resume PDF and cover-letter PDF.
@@ -43,7 +44,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - The complete vacancy is mapped to direct, partial, unsupported or unknown candidate evidence using the canonical weights.
 - The Linux experience gap is represented accurately in the tailoring report and is not inflated in candidate-facing content.
 - The tailored resume emphasizes supported C++ systems, event-driven architecture, networking fundamentals, Python, CI/CD, debugging and security-adjacent evidence.
-- Irrelevant game-development and teaching details are compressed or omitted with documented reasons; relevant anti-cheat and memory-optimization evidence is retained.
+- Complete work history is preserved across SoftServe (9 bullets), Beetroot Academy (3), GoITeens (3), Python Bot (7) and Gameloft (8). Relevant C++ systems, anti-cheat and memory-optimization evidence receives stronger emphasis.
 - The cover letter is tailored, factual and avoids claims of professional Linux development, container experience or endpoint-security product ownership.
 - The builder produces valid DOCX/PDF outputs without changes to formatting definitions.
 - Both resume formats pass factual/editorial, package, link and rendered-page QA. The cover letter PDF is checked for default formatting and letter-body-only structure.
@@ -65,6 +66,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Align reusable workflow with stable pin | Verify the consumer CI caller uses the same exact Harness dev SHA.
 - [x] Record stale Harness pin finding | Record the freshness failure and same-PR correction in the tailoring report.
 - [x] Repair commit task mappings | Map assistant-authored commits to their exact task items without rewriting history.
+- [x] Restore baseline work history and summary | Restore all five roles and original bullet counts, and retain the required career-path summary wording.
 - [x] Draft cover letter | Produce a factual letter using the requested default Word formatting.
 - [ ] Generate resume and cover PDFs | Run the mandatory repository builder and Linux CI conversion.
 - [ ] Inspect generated artifacts | Verify content, links, default letter formatting and every rendered PDF page.

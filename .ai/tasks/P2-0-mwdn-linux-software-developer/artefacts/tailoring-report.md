@@ -50,15 +50,15 @@ The percentage is weighted vacancy-keyword coverage, not an ATS score, suitabili
 | General headline | Retained and targeted as C++ Systems Software Engineer | Signals C++ systems focus without implying professional Linux specialization. |
 | Three-paragraph summary | Retained and rewritten | Connects career path, concrete systems contributions and long-term Tech Lead/Architect direction. |
 | SoftServe experience | Expanded emphasis | Most relevant evidence: Windows services, ETW, IPC, concurrency, security configuration, automated verification, GitLab CI/CD and AI-assisted workflows. Client-specific identifiers removed. |
-| Python automation role | Retained and compressed | Supports Python, automation, tests, deployment and measurable process improvement. |
-| Gameloft role | Compressed to three bullets | Retains commercial C++ feature ownership, anti-cheat and memory optimization; removes game-specific feature detail. |
-| Teaching roles | Omitted | No teaching, mentoring or people-development requirement in the vacancy. |
+| Python automation role | Retained all seven baseline bullets | Preserves model calculations, bot previews, client throughput, file search, automation, deployment and measurable process improvement. |
+| Gameloft role | Retained all eight baseline bullets | Preserves C++ feature ownership, customization, weather, metagame, telemetry, inventory, anti-cheat and memory optimization. |
+| Teaching roles | Retained both roles with all three bullets each | Preserves the complete career history and evidence of teaching, lesson design, pair programming and mentoring. |
 | Game-development skills and unrelated tools | Omitted | Low relevance to Linux endpoint-security development. |
 | Linux and networking skills | Included with explicit basic qualifier | Preserves personal experience without implying professional Linux development or advanced network engineering. |
 | Security skills | Included as adjacent Windows/game evidence | Shows relevant exposure while preserving the platform and scope boundaries. |
 | Docker, kernel and cloud skills | Omitted | Unsupported or explicitly absent. |
 
-## Cover-letter positioning
+The full baseline work history remains intact: SoftServe 9 bullets, Beetroot Academy 3, GoITeens 3, Python Bot 7 and Gameloft 8. Tailoring changes emphasis and wording while retaining every role and factual contribution.\n\n## Cover-letter positioning
 
 The letter focuses on commercial C++/Python systems work, event-driven architecture, concurrency debugging, CI/CD, networking fundamentals and security-adjacent work. It describes Linux as basic personal experience and does not imply five years of Linux development, endpoint-security product ownership, Docker, kernel or cloud experience.
 
@@ -68,4 +68,4 @@ The candidate requires remote-only work. The vacancy identifies Ukraine/Lviv and
 
 ## Build and artifact QA
 
-Pending generation and rendered-document inspection. Do not mark the task complete or deliver files until the DOCX/PDF outputs have been inspected, including every PDF page.
+The first full CI build produced a valid DOCX/PDF with embedded Nunito Sans. Generator tests exposed two content regressions: missing work-history roles/bullets and missing career-path wording in summary paragraph one. The rendered PDF also placed Education alone on page two. The source now restores all five roles and original bullet counts; rerun and rendered-page QA are pending.
