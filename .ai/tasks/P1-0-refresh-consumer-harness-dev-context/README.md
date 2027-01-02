@@ -95,7 +95,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 | c162cbd256c95e9a8b44d67f9f8d45b5f8059bfb | Refresh consumer Harness dev context | Record schedule activation boundary | Documented when the daily schedule becomes active. |
 | 2a812a6d74c211ac1661a8a3efae8d9b9cfb667e | Refresh consumer Harness dev context | Record fast validation evidence | Captured the fast-check outcome and exact pins. |
 | 5480d8a375523758039a4fa25fba02f668c5ed81 | Refresh consumer Harness dev context | Record the latest Harness dev advance | The request-capture commit omitted the required colon-separated subtask/detail boundary; preserve its exact authored history and map it to the unique request-capture item. |
-| 6e93b860c8944b60f164649c58ce187677224a21 | Refresh consumer Harness dev context | Align current Harness references | The implementation reused a duplicate legacy label; this unique follow-up item identifies the current gitlink and caller refresh. |
+| 6e93b860c8944b60f164649c58ce187677224a21 | Refresh consumer Harness dev context | Refresh consumer dev references | The implementation commit's task tree repeats this legacy label; the current record preserves one canonical item and maps the exact commit to it. |
 
 
 ## Evidence
@@ -199,8 +199,9 @@ The final PR review found that newly added utility tests asserted literal source
 ### Subtasks
 
 - [x] Record the latest Harness dev advance | Capture the current consumer and Harness revisions and dependent PR sequence.
-- [x] Refresh consumer dev references | Align the gitlink and both reusable callers to the current Harness dev SHA.
-- [x] Align current Harness references | Pin the gitlink and both callers to the observed latest dev revision.
+This follow-up reuses the existing completed `Refresh consumer dev references` subtask above; no duplicate checklist label is introduced.
+
+
 - [ ] Obtain exact-head CI work context | Verify artifact name, run association, manifest revisions and package integrity.
 - [x] Run paired preflight | Read the exact target/Harness package and active task with fresh receipts.
 - [ ] Validate and merge consumer refresh | Pass exact-head full CI and integrate through the protected dev PR.
