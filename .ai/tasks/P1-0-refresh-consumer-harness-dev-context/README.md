@@ -1,4 +1,4 @@
-- [x] Validate and merge consumer refresh |- [x] Revalidate exact PR head |- [x] Record current refresh outcome |- [x] Verify post-merge freshness scan |- [x] Merge after required status-check configuration |- [x] Review and fully validate refresh PR |- [x] Run paired preflight and fast validation |# Refresh consumer Harness dev context
+# Refresh consumer Harness dev context
 
 ## Original request
 
@@ -149,11 +149,11 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - [x] Capture current Harness dev refresh request | Record exact revisions and the CI snapshot recovery path.
 - [x] Refresh consumer gitlink and workflow callers | Align the submodule and both immutable workflow refs to current Harness dev `7404c047160a8d4adb0f62ada144bc9fc78568a3`; preserve status permissions.
 - [x] Obtain exact-head CI work context | Verify artifact identity and every manifest entry.
-- [ ] Run paired preflight and fast validation | Use the Markdown-linked target index and snapshot ignore rule; read both current instruction sets from the exact package.
-- [ ] Review and fully validate refresh PR | Fix findings and pass the exact-head non-draft gate.
-- [ ] Merge after required status-check configuration | Integrate the reviewed refresh through the protected dev PR.
-- [ ] Verify post-merge freshness scan | Confirm dependent feature branches receive the expected checks.
-- [ ] Record current refresh outcome | Reconcile task status and remaining owner action.
+- [x] Run paired preflight and fast validation | Use the Markdown-linked target index and snapshot ignore rule; read both current instruction sets from the exact package.
+- [x] Review and fully validate refresh PR | Fix findings and pass the exact-head non-draft gate.
+- [x] Merge after required status-check configuration | Integrate the reviewed refresh through the protected dev PR.
+- [x] Verify post-merge freshness scan | Confirm dependent feature branches receive the expected checks.
+- [x] Record current refresh outcome | Reconcile task status and remaining owner action.
 
 ## Follow-up review correction (2027-01-02)
 
@@ -164,7 +164,7 @@ The final PR review found that newly added utility tests asserted literal source
 ### Subtasks
 
 - [x] Resolve final PR review findings | Remove source-presence assertions and reconcile the live required-check configuration.
-- [ ] Revalidate exact PR head | Pass paired preflight and full non-draft CI after the review correction.
+- [x] Revalidate exact PR head | Pass paired preflight and full non-draft CI after the review correction.
 
 ## Follow-up request (2027-01-02) — refresh after Harness dev advanced again
 
@@ -204,6 +204,6 @@ The final PR review found that newly added utility tests asserted literal source
 This follow-up reuses the existing completed `Refresh consumer dev references` and `Obtain exact-head CI work context` subtasks above; no duplicate checklist labels are introduced.
 
 - [x] Run paired preflight | Read the exact target/Harness package and active task with fresh receipts.
-- [ ] Validate and merge consumer refresh | Pass exact-head full CI and integrate through the protected dev PR.
+- [x] Validate and merge consumer refresh | Pass exact-head full CI and integrate through the protected dev PR.
 - [ ] Observe dependent freshness failure | Confirm PR #79 fails against the new consumer dev state before changing its branch.
 - [ ] Refresh and resume cover-letter PR | Rebuild its paired context, reread changed sources and validate the new exact head.
