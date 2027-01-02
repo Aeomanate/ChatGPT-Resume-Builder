@@ -199,10 +199,7 @@ The final PR review found that newly added utility tests asserted literal source
 ### Subtasks
 
 - [x] Record the latest Harness dev advance | Capture the current consumer and Harness revisions and dependent PR sequence.
-This follow-up reuses the existing completed `Refresh consumer dev references` subtask above; no duplicate checklist label is introduced.
-
-
-This follow-up reuses the existing completed `Obtain exact-head CI work context` subtask above; no duplicate checklist label is introduced.
+This follow-up reuses the existing completed `Refresh consumer dev references` and `Obtain exact-head CI work context` subtasks above; no duplicate checklist labels are introduced.
 
 - [x] Run paired preflight | Read the exact target/Harness package and active task with fresh receipts.
 - [ ] Validate and merge consumer refresh | Pass exact-head full CI and integrate through the protected dev PR.
