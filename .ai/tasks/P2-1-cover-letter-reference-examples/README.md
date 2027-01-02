@@ -35,6 +35,6 @@ P2 — A reusable writing reference that should be available independently of an
 
 ## Subtasks
 
-- [ ] Publish canonical cover-letter references | Add the sanitized examples and require them for drafting.
-- [ ] Verify reference confidentiality | Check all examples, metadata and PR text for excluded identifiers and tags.
+- [x] Publish canonical cover-letter references | Add the sanitized examples and require them for drafting.
+- [x] Verify reference confidentiality | Check all examples, metadata and PR text for excluded identifiers and tags.
 - [ ] Validate and merge reference PR | Pass exact-head CI and review overlap.
