@@ -94,6 +94,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 | 6d8d4c0039ebf982056254a569c299da86ae8599 | Refresh consumer Harness dev context | Update PR review instructions | Aligned target review guidance with the dev-first policy. |
 | c162cbd256c95e9a8b44d67f9f8d45b5f8059bfb | Refresh consumer Harness dev context | Record schedule activation boundary | Documented when the daily schedule becomes active. |
 | 2a812a6d74c211ac1661a8a3efae8d9b9cfb667e | Refresh consumer Harness dev context | Record fast validation evidence | Captured the fast-check outcome and exact pins. |
+| 5480d8a375523758039a4fa25fba02f668c5ed81 | Refresh consumer Harness dev context | Record the latest Harness dev advance | The request-capture commit omitted the required colon-separated subtask/detail boundary; preserve its exact authored history and map it to the unique request-capture item. |
 
 
 ## Evidence
