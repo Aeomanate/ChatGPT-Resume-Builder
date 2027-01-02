@@ -160,3 +160,46 @@ The final PR review found that newly added utility tests asserted literal source
 
 - [x] Resolve final PR review findings | Remove source-presence assertions and reconcile the live required-check configuration.
 - [ ] Revalidate exact PR head | Pass paired preflight and full non-draft CI after the review correction.
+
+## Follow-up request (2027-01-02) — refresh after Harness dev advanced again
+
+**User request:** “Continue.”
+
+**Scope:** Continue the current target-repository work. Harness `dev` advanced after consumer PR #77 merged, so refresh consumer `dev` through another focused PR before resuming the dependent cover-letter PR. Use the existing CI work-context artifact path to obtain the full exact-head paired snapshot.
+
+**Observed starting state:**
+
+- Consumer `dev` is `af5fab5f93114632696ae7bc5aabd1c1aad26c12` and pins Harness `7404c047160a8d4adb0f62ada144bc9fc78568a3` in `.harness/`, `ci.yml` and `merge-deleter.yml`.
+- Current Harness `dev` is `fe04db497dd33819ac42229d2f5b7f5306dddf47`.
+- Stable Harness release remains `1.23.0`; the consumer integration contract is dev-first, so use the live dev SHA rather than the stable tag.
+- Cover-letter PR #79 has an exact-head freshness failure because its current Harness pin is stale. Do not refresh that feature branch until this consumer-dev refresh is integrated and the post-merge freshness failure is observed.
+
+### Constraints
+
+- Work only in this consumer repository and its declared Harness submodule dependency.
+- Update consumer `dev` through a focused reviewed PR. Never push directly to `dev`.
+- Align `.harness`, the `consumer-ci.yml` caller and the `merge-deleter-reusable.yml` caller to the exact same live Harness `dev` SHA.
+- Preserve the single consumer CI entrypoint, daily and dev-push stale scans, Linux-only target checks, isolated target image and DOCX/PDF artifact handoff.
+- Keep cover-letter references and GoITeens general-resume changes in separate PRs.
+- Do not refresh PR #79 before its post-merge Harness freshness failure is observed.
+- Use the existing CI workflow to obtain the exact-head work-context artifact; no manual workflow dispatch or no-op/evidence-only commits.
+- The user has authorized progressing the requested PRs through validation and merge; follow the consumer's reviewed PR lifecycle and verify the exact merge result.
+
+### Acceptance criteria
+
+- The consumer gitlink and both reusable workflow callers match the exact current Harness `dev` SHA.
+- A meaningful task-branch push produces a work-context package for the exact target and Harness revisions.
+- Verify artifact identity and manifest, then run paired preflight for both repositories and the active task.
+- Freshness, fast checks, full exact-head PR validation, task/commit mapping and review checks pass.
+- Merge the focused refresh PR to `dev`, verify its merge and resulting dev head, and confirm the stale-feature scan reports PR #79 before refreshing it.
+- Rebuild PR #79's work context at its exact updated head and current Harness revision, reread changed shared sources, then resume its validation.
+
+### Subtasks
+
+- [ ] Record the latest Harness dev advance | Capture the current consumer and Harness revisions and dependent PR sequence.
+- [ ] Refresh consumer dev references | Align the gitlink and both reusable callers to the current Harness dev SHA.
+- [ ] Obtain exact-head CI work context | Verify artifact name, run association, manifest revisions and package integrity.
+- [ ] Run paired preflight | Read the exact target/Harness package and active task with fresh receipts.
+- [ ] Validate and merge consumer refresh | Pass exact-head full CI and integrate through the protected dev PR.
+- [ ] Observe dependent freshness failure | Confirm PR #79 fails against the new consumer dev state before changing its branch.
+- [ ] Refresh and resume cover-letter PR | Rebuild its paired context, reread changed sources and validate the new exact head.
