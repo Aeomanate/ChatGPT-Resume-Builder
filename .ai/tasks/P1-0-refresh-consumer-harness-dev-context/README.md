@@ -133,6 +133,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 **Acceptance criteria:**
 
 - The gitlink and every reusable Harness workflow caller match the exact current Harness `dev` SHA.
+- The consumer caller grants `statuses: write` at workflow and Harness-job scope, matching the current reusable workflow's freshness-status publication contract.
 - The task branch push produces a CI work-context artifact whose manifest matches the exact target commit, selected Harness workflow commit and committed gitlink.
 - The generated package index and manifest are verified first; the paired preflight completes against the exact artifact.
 - Focused checks and full non-draft PR validation pass, with no actionable in-scope review findings.
@@ -142,7 +143,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 **Ordered subtasks:**
 
 - [x] Capture current Harness dev refresh request | Record exact revisions and the CI snapshot recovery path.
-- [x] Refresh consumer gitlink and workflow callers | Align every immutable reference to current Harness dev.
+- [x] Refresh consumer gitlink and workflow callers | Align every immutable reference and required status permission to current Harness dev.
 - [ ] Obtain exact-head CI work context | Verify artifact identity and every manifest entry.
 - [ ] Run paired preflight and fast validation | Read both current instruction sets from the exact package.
 - [ ] Review and fully validate refresh PR | Fix findings and pass the exact-head non-draft gate.

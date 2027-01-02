@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
   pull-requests: read
-  checks: write
+  statuses: write
   issues: write
 
 concurrency:
@@ -59,7 +59,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-      checks: write
+      statuses: write
       issues: write
     uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@58c6e4261216af39f80368bd719dca6f0bd6184b
     with:
