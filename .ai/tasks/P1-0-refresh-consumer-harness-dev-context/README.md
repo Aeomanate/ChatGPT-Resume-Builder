@@ -185,7 +185,6 @@ The final PR review found that newly added utility tests asserted literal source
 - Keep cover-letter references and GoITeens general-resume changes in separate PRs.
 - Do not refresh PR #79 before its post-merge Harness freshness failure is observed.
 - Use the existing CI workflow to obtain the exact-head work-context artifact; no manual workflow dispatch or no-op/evidence-only commits.
-- The user has authorized progressing the requested PRs through validation and merge; follow the consumer's reviewed PR lifecycle and verify the exact merge result.
 
 ### Acceptance criteria
 
@@ -202,7 +201,7 @@ The final PR review found that newly added utility tests asserted literal source
 This follow-up reuses the existing completed `Refresh consumer dev references` subtask above; no duplicate checklist label is introduced.
 
 
-- [ ] Obtain exact-head CI work context | Verify artifact name, run association, manifest revisions and package integrity.
+- [x] Obtain exact-head CI work context | Verify artifact name, run association, manifest revisions and package integrity.
 - [x] Run paired preflight | Read the exact target/Harness package and active task with fresh receipts.
 - [ ] Validate and merge consumer refresh | Pass exact-head full CI and integrate through the protected dev PR.
 - [ ] Observe dependent freshness failure | Confirm PR #79 fails against the new consumer dev state before changing its branch.
