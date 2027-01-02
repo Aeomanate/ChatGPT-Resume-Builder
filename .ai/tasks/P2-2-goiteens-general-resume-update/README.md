@@ -40,6 +40,6 @@ P2 — Improves the accuracy and specificity of the existing GoITeens experience
 
 ## Subtasks
 
-- [ ] Add GoITeens facts to the existing general-resume role.
+- [x] Add GoITeens facts to the existing general-resume role.
 - [ ] Validate semantic content and generated resume artifacts.
 - [ ] Review exact-head CI, repetition and PR scope; merge the focused PR.
