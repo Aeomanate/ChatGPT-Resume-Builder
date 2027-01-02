@@ -56,6 +56,7 @@ Substantial
 - Branch shape: `resume-tailoring/<company-domain>/<company-name>/<vacancy-name>`.
 - Before branch creation, follow the [domain catalogue's selection and approval process](../../resume-tailoring/domains.md#selection-and-approval); propose any new tag for user approval before adding it.
 - Closing a vacancy PR must not delete its tailoring branch. Only ordinary feature branches are eligible for cleanup; never delete `main`, `dev` or any `resume-tailoring/*` branch.
+- Keep each `resume-tailoring/*` PR limited to that vacancy's tailored resume and requested vacancy-specific deliverables; its task record, tailoring report and QA artefacts are allowed. Keep shared/general/project changes in separate `task/<slug>` PRs to `dev`, following the canonical scope boundary in the [PR-review workflow](../../workflows/pull-request-review.md#branch-and-release-flow).
 - After the user reviews the delivered PDF and supplies corrections, apply them through the correction checkpoint in `resume-generation.md`. Only when the user explicitly starts the next cycle, close the previous vacancy PR without merging, preserve its branch, review current `dev`, and create the next variant from the updated general baseline.
 - Changes intended for `dev` always go through focused feature PRs; never push directly to `dev`. Accumulate accepted feature PRs in `dev`, then update the existing `dev → main` release PR.
 - Check active and archived task records before creating a task; prefer adding a subtask to this branch/release workflow task when scope matches.
@@ -533,5 +534,5 @@ The focused implementation and evidence are tracked in [Refresh consumer Harness
 
 ### Subtasks
 
-- [ ] Enforce vacancy-branch scope isolation | Define allowed vacancy content and route every shared/general change to a separate dev PR.
+- [x] Enforce vacancy-branch scope isolation | Define allowed vacancy content and route every shared/general change to a separate dev PR.
 - [ ] Validate branch-scope guidance | Review canonical links, PR scope and exact-head CI.
