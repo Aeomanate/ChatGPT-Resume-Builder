@@ -145,7 +145,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 
 - [x] Capture current Harness dev refresh request | Record exact revisions and the CI snapshot recovery path.
 - [x] Refresh consumer gitlink and workflow callers | Align the submodule and both immutable workflow refs to current Harness dev `7404c047160a8d4adb0f62ada144bc9fc78568a3`; preserve status permissions.
-- [ ] Obtain exact-head CI work context | Verify artifact identity and every manifest entry.
+- [x] Obtain exact-head CI work context | Verify artifact identity and every manifest entry.
 - [ ] Run paired preflight and fast validation | Use the Markdown-linked target index and snapshot ignore rule; read both current instruction sets from the exact package.
 - [ ] Review and fully validate refresh PR | Fix findings and pass the exact-head non-draft gate.
 - [ ] Merge after required status-check configuration | Integrate the reviewed refresh through the protected dev PR.
@@ -196,10 +196,10 @@ The final PR review found that newly added utility tests asserted literal source
 
 ### Subtasks
 
-- [ ] Record the latest Harness dev advance | Capture the current consumer and Harness revisions and dependent PR sequence.
+- [x] Record the latest Harness dev advance | Capture the current consumer and Harness revisions and dependent PR sequence.
 - [x] Refresh consumer dev references | Align the gitlink and both reusable callers to the current Harness dev SHA.
 - [ ] Obtain exact-head CI work context | Verify artifact name, run association, manifest revisions and package integrity.
-- [ ] Run paired preflight | Read the exact target/Harness package and active task with fresh receipts.
+- [x] Run paired preflight | Read the exact target/Harness package and active task with fresh receipts.
 - [ ] Validate and merge consumer refresh | Pass exact-head full CI and integrate through the protected dev PR.
 - [ ] Observe dependent freshness failure | Confirm PR #79 fails against the new consumer dev state before changing its branch.
 - [ ] Refresh and resume cover-letter PR | Rebuild its paired context, reread changed sources and validate the new exact head.
