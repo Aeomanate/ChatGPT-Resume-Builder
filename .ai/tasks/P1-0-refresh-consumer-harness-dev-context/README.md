@@ -197,7 +197,7 @@ The final PR review found that newly added utility tests asserted literal source
 ### Subtasks
 
 - [ ] Record the latest Harness dev advance | Capture the current consumer and Harness revisions and dependent PR sequence.
-- [ ] Refresh consumer dev references | Align the gitlink and both reusable callers to the current Harness dev SHA.
+- [x] Refresh consumer dev references | Align the gitlink and both reusable callers to the current Harness dev SHA.
 - [ ] Obtain exact-head CI work context | Verify artifact name, run association, manifest revisions and package integrity.
 - [ ] Run paired preflight | Read the exact target/Harness package and active task with fresh receipts.
 - [ ] Validate and merge consumer refresh | Pass exact-head full CI and integrate through the protected dev PR.
