@@ -96,6 +96,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 | 2a812a6d74c211ac1661a8a3efae8d9b9cfb667e | Refresh consumer Harness dev context | Record fast validation evidence | Captured the fast-check outcome and exact pins. |
 | 5480d8a375523758039a4fa25fba02f668c5ed81 | Refresh consumer Harness dev context | Record the latest Harness dev advance | The request-capture commit omitted the required colon-separated subtask/detail boundary; preserve its exact authored history and map it to the unique request-capture item. |
 | 6e93b860c8944b60f164649c58ce187677224a21 | Refresh consumer Harness dev context | Refresh consumer dev references | The implementation commit's task tree repeats this legacy label; the current record preserves one canonical item and maps the exact commit to it. |
+| f20305455b075d4f7f2cf7a1fcd2179706558167 | Refresh consumer Harness dev context | Obtain exact-head CI work context | The progress commit reuses a prior task label; the current follow-up reuses the existing unique context-verification item. |
 
 
 ## Evidence
@@ -201,7 +202,8 @@ The final PR review found that newly added utility tests asserted literal source
 This follow-up reuses the existing completed `Refresh consumer dev references` subtask above; no duplicate checklist label is introduced.
 
 
-- [x] Obtain exact-head CI work context | Verify artifact name, run association, manifest revisions and package integrity.
+This follow-up reuses the existing completed `Obtain exact-head CI work context` subtask above; no duplicate checklist label is introduced.
+
 - [x] Run paired preflight | Read the exact target/Harness package and active task with fresh receipts.
 - [ ] Validate and merge consumer refresh | Pass exact-head full CI and integrate through the protected dev PR.
 - [ ] Observe dependent freshness failure | Confirm PR #79 fails against the new consumer dev state before changing its branch.
