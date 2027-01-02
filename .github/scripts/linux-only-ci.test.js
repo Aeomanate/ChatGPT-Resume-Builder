@@ -20,6 +20,6 @@ test('consumer CI contains no Windows runner or Windows build path', function ()
 
 test('consumer CI grants the current Harness workflow status publication permission', function () {
   const workflow = fs.readFileSync(path.join(__dirname, '../workflows/ci.yml'), 'utf8');
-  assert.equal((workflow.match(/^\\s+statuses:\\s+write$/gm) || []).length, 2);
-  assert.doesNotMatch(workflow, /^\\s+checks:\\s+write$/m);
+  assert.equal((workflow.match(/^\s+statuses:\s+write$/gm) || []).length, 2);
+  assert.doesNotMatch(workflow, /^\s+checks:\s+write$/m);
 });
