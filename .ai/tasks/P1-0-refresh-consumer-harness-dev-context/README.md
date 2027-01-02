@@ -158,5 +158,5 @@ The final PR review found that newly added utility tests asserted literal source
 
 ### Subtasks
 
-- [ ] Resolve final PR review findings | Remove source-presence assertions and reconcile the live required-check configuration.
+- [x] Resolve final PR review findings | Remove source-presence assertions and reconcile the live required-check configuration.
 - [ ] Revalidate exact PR head | Pass paired preflight and full non-draft CI after the review correction.
