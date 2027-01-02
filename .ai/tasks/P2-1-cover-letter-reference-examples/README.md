@@ -37,4 +37,5 @@ P2 — A reusable writing reference that should be available independently of an
 
 - [x] Publish canonical cover-letter references | Add the sanitized examples and require them for drafting.
 - [x] Verify reference confidentiality | Check all examples, metadata and PR text for excluded identifiers and tags.
-- [ ] Validate and merge reference PR | Pass exact-head CI and review overlap.
+- [x] Validate reference PR | Exact-head run #1404 passed all three required jobs; the paired snapshot verified 228 files and preflight opened 15 target and 18 Harness sources.
+- [ ] Merge reference PR | Confirm required checks and merge the reviewed three-file change.
