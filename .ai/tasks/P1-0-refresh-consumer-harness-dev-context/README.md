@@ -57,7 +57,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - [x] Add daily and dev-push freshness scans | Preserve stale-PR scanning after a failed local pin gate.
 - [x] Update PR review instructions | Replace same-PR pin guidance with the current dev-first refresh sequence.
 - [x] Record schedule activation boundary | Document default-main scheduling and the immediate dev-push scan.
-- [ ] Validate consumer refresh PR | Pass fast checks and full validation after the user's ready transition.
+- [x] Validate consumer refresh PR | Pass fast checks and full validation after the user's ready transition.
 - [x] Record fast validation evidence | Record the exact-head push run, 34 passing tests and both current-dev caller checks.
 - [x] Resolve PR validation findings | Repair the Task 06 link and map the original task-capture commit.
 - [x] Map legacy task commits | Add exact SHA mappings for the original commits with unbracketed subjects.
@@ -65,9 +65,9 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - [x] Polish task evidence and mappings | Keep validation evidence in the PR handoff and shorten mapping reasons.
 - [x] Reduce task-record repetition | Clarify scope and acceptance wording while retaining required commit mappings.
 - [ ] Configure required Harness freshness check | User-owned repository ruleset change; require the check for PRs targeting dev.
-- [ ] Observe stale feature PR failures | Verify #75 fails after the dev refresh merge before changing its branch.
-- [ ] Rebuild feature work context | Refresh #75 only after its failure and reread the changed shared instructions.
-- [ ] Record final refresh outcome | Link exact CI evidence and remaining user-owned settings action.
+- [x] Observe stale feature PR failures | Verify #75 fails after the dev refresh merge before changing its branch.
+- [x] Rebuild feature work context | Refresh #75 only after its failure and reread the changed shared instructions.
+- [x] Record final refresh outcome | Link exact CI evidence and remaining user-owned settings action.
 
 ## PR allocation
 
@@ -99,3 +99,53 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 ## Evidence
 
 - Exact-head validation runs, summaries and the immutable work-context artifact are linked from [PR #76's Handoff](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/76).
+
+
+## Previous refresh outcome — PR #76
+
+- Consumer refresh PR #76 merged into `dev`; its exact-head full validation and merge are recorded in [PR #76](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/76).
+- The post-merge `dev` scan published the required Harness freshness failure for MWDN PR #75. The subsequent refreshed MWDN head passed full CI and generated a complete work-context artifact; its exact revisions and evidence are recorded in [PR #75](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/75).
+- PR #75 was closed unmerged on 2027-01-01. Its vacancy branch remains preserved. No feature-branch refresh is pending for that closed PR.
+- The repository's active `MainProtect` ruleset still has no required status-check rule. The owner must add `Harness freshness` for PRs targeting `dev` before a consumer PR can be merged under the current integration contract.
+
+## Follow-up request (2027-01-02) — refresh after Harness dev advance
+
+**User request:** “Continue. You also could use ci to get the full repo snapshot.”
+
+**Scope:** Refresh the consumer's `dev` integration again because Harness `dev` advanced after PR #76. Obtain the current paired work-context package from a meaningful task-branch push through the existing CI workflow; do not use manual dispatch or an evidence-only commit.
+
+**Current state:**
+
+- Target `dev`: `666e3ead9f300e2c61945c476f10f1cffedf21ec`.
+- Harness `dev`: `58c6e4261216af39f80368bd719dca6f0bd6184b`.
+- The target gitlink and both reusable-workflow callers still reference the previously integrated Harness revision.
+- The earlier CI work-context package is complete and integrity-verified, but its Harness revision predates the current `dev` head. It is useful as target-tree evidence only, not as the current paired work context.
+
+**Constraints:**
+
+- Update the target `dev` branch through one focused, reviewed PR. Do not write directly to `dev`.
+- Set the `.harness` gitlink, the sole `consumer-ci.yml` caller and the `merge-deleter-reusable.yml` caller to the exact current Harness `dev` SHA.
+- Preserve the single consumer CI entrypoint, Linux-only target checks, isolated target image, DOCX/PDF artifact handoff and manual pin ownership.
+- Keep all unrelated resume, cover-letter, branch-policy and general-resume changes in separate PRs.
+- Do not refresh any vacancy branch before the consumer-`dev` refresh merges and a new freshness failure is observed.
+- The user has authorized progressing the requested PRs through validation and merge. The missing required `Harness freshness` status check remains a repository-owner configuration blocker.
+
+**Acceptance criteria:**
+
+- The gitlink and every reusable Harness workflow caller match the exact current Harness `dev` SHA.
+- The task branch push produces a CI work-context artifact whose manifest matches the exact target commit, selected Harness workflow commit and committed gitlink.
+- The generated package index and manifest are verified first; the paired preflight completes against the exact artifact.
+- Focused checks and full non-draft PR validation pass, with no actionable in-scope review findings.
+- The PR targets `dev`; merge waits for the required `Harness freshness` status check to be configured in the active ruleset.
+- After merge, verify the consumer `dev` head and stale-feature scan. Do not refresh a feature branch before its failure is observed.
+
+**Ordered subtasks:**
+
+- [ ] Capture current Harness dev refresh request | Record exact revisions and the CI snapshot recovery path.
+- [ ] Refresh consumer gitlink and workflow callers | Align every immutable reference to current Harness dev.
+- [ ] Obtain exact-head CI work context | Verify artifact identity and every manifest entry.
+- [ ] Run paired preflight and fast validation | Read both current instruction sets from the exact package.
+- [ ] Review and fully validate refresh PR | Fix findings and pass the exact-head non-draft gate.
+- [ ] Merge after required status-check configuration | Integrate the reviewed refresh through the protected dev PR.
+- [ ] Verify post-merge freshness scan | Confirm dependent feature branches receive the expected checks.
+- [ ] Record current refresh outcome | Reconcile task status and remaining owner action.
