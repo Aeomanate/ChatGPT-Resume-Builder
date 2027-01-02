@@ -521,7 +521,7 @@ The focused implementation and evidence are tracked in [Refresh consumer Harness
 - A vacancy branch starts from the current general-resume baseline on dev and owns only that vacancy's tailored resume content and deliverables.
 - The vacancy's own task record, tailoring report and QA artefacts may remain with the vacancy work because they document that specific application.
 - Shared reference examples, general-resume facts, domain catalogue changes, reusable documentation, standards/workflows, generator code, tests, tooling and CI changes are not vacancy-specific and must not be added to a resume-tailoring branch.
-- Each shared/general/project-wide outcome gets its own task record, ordinary task branch and focused PR targeting dev. General factual corrections follow the baseline-update checkpoint in resume-generation.md.
+- Each shared/general/project-wide outcome gets its own task record, ordinary task branch and focused PR targeting dev.
 - Preserve existing branch histories. This rule governs new work; do not rewrite closed or legacy vacancy branches as part of this policy change.
 
 ### Acceptance criteria
