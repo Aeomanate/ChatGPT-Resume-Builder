@@ -72,6 +72,7 @@ P2 — A vacancy-specific application deliverable; no shared-branch or release b
 - [x] Generate resume and cover PDFs | Run the mandatory repository builder and Linux CI conversion.
 - [x] Inspect generated artifacts | Verify content, links, default letter formatting and every rendered PDF page.
 - [x] Record final tailoring and QA report | Capture weighted score, gaps, role decisions, validation and both PDF deliverables.
+- [ ] Remove shared reference copy from vacancy branch | Keep the canonical cover-letter examples on dev, outside vacancy-tailoring branches.
 
 ## Pull-request allocation
 
