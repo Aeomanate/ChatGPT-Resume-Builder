@@ -27,7 +27,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - After the dev refresh merges, allow existing feature PRs to receive Harness freshness failures. Do not refresh feature branches before their post-merge failure is observed.
 - The MWDN vacancy PR #75 is intentionally draft. Its branch must be refreshed only after the consumer-dev update merges and the resulting Harness freshness failure is observed.
 - The unmerged branch `task/enable-harness-auto-refresh` has three unique commits and no associated PR. Its mutable `@stable` and automatic pin-update proposal conflicts with the user's explicit manual-refresh requirement; preserve it and do not reuse or merge it.
-- The repository ruleset currently protects `main` and `dev` but has no required status-check entries. The current Harness integration requires `Harness freshness` to be required for PRs targeting `dev`; the available GitHub connector cannot edit ruleset requirements, so record this as a user-owned settings action.
+- At task capture, the repository ruleset protected `main` and `dev` without required status-check entries. The current configuration is recorded in the 2027-01-02 review follow-up below.
 - The repository default branch is `main`. GitHub schedule events run from the default branch, so the daily scan becomes active after this CI entrypoint is promoted to `main`. The immediate post-refresh stale-PR scan is provided by the `dev` push trigger; release promotion remains user-controlled.
 - Do not merge PRs or change PRs from draft to ready without the user's explicit direction.
 
@@ -64,7 +64,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - [x] Normalize historical SHA mappings | Match the exact SHA table format consumed by the Harness checker.
 - [x] Polish task evidence and mappings | Keep validation evidence in the PR handoff and shorten mapping reasons.
 - [x] Reduce task-record repetition | Clarify scope and acceptance wording while retaining required commit mappings.
-- [ ] Configure required Harness freshness check | User-owned repository ruleset change; require the check for PRs targeting dev.
+- [x] Configure required Harness freshness check | Require the check for PRs targeting dev.
 - [x] Observe stale feature PR failures | Verify #75 fails after the dev refresh merge before changing its branch.
 - [x] Rebuild feature work context | Refresh #75 only after its failure and reread the changed shared instructions.
 - [x] Record final refresh outcome | Link exact CI evidence and remaining user-owned settings action.
@@ -106,7 +106,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - Consumer refresh PR #76 merged into `dev`; its exact-head full validation and merge are recorded in [PR #76](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/76).
 - The post-merge `dev` scan published the required Harness freshness failure for MWDN PR #75. The subsequent refreshed MWDN head passed full CI and generated a complete work-context artifact; its exact revisions and evidence are recorded in [PR #75](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/75).
 - PR #75 was closed unmerged on 2027-01-01. Its vacancy branch remains preserved. No feature-branch refresh is pending for that closed PR.
-- The repository's active `MainProtect` ruleset still has no required status-check rule. The owner must add `Harness freshness` for PRs targeting `dev` before a consumer PR can be merged under the current integration contract.
+- At the time PR #76 merged, `MainProtect` had no required status-check rule. The owner action remained pending at that time.
 
 ## Follow-up request (2027-01-02) — refresh after Harness dev advance
 
@@ -128,7 +128,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - Preserve the single consumer CI entrypoint, Linux-only target checks, isolated target image, DOCX/PDF artifact handoff and manual pin ownership.
 - Keep all unrelated resume, cover-letter, branch-policy and general-resume changes in separate PRs.
 - Do not refresh any vacancy branch before the consumer-`dev` refresh merges and a new freshness failure is observed.
-- The user has authorized progressing the requested PRs through validation and merge. The missing required `Harness freshness` status check remains a repository-owner configuration blocker.
+- The user has authorized progressing the requested PRs through validation and merge. The active `MainProtect` ruleset now requires both `Harness freshness` and `harness / Refresh Harness and validate target` for PRs targeting `dev`; both required contexts are successful on this PR head.
 
 **Acceptance criteria:**
 
@@ -151,3 +151,12 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - [ ] Merge after required status-check configuration | Integrate the reviewed refresh through the protected dev PR.
 - [ ] Verify post-merge freshness scan | Confirm dependent feature branches receive the expected checks.
 - [ ] Record current refresh outcome | Reconcile task status and remaining owner action.
+
+## Follow-up review correction (2027-01-02)
+
+The final PR review found that newly added utility tests asserted literal source text in INDEX.md and .gitignore. The Harness test standard requires observable behavior checks rather than source-presence assertions. The paired preflight and exact-head CI provide the appropriate verification for the mandatory-source links, receipt handling and reusable workflow permissions.
+
+### Subtasks
+
+- [ ] Resolve final PR review findings | Remove source-presence assertions and reconcile the live required-check configuration.
+- [ ] Revalidate exact PR head | Pass paired preflight and full non-draft CI after the review correction.
