@@ -46,3 +46,5 @@ P2 — A reusable writing reference that should be available independently of an
 |---|---|---|---|
 | 48fb7d4fe682089ee233ef8772120f4f82489d8b | Cover-letter reference examples | Record validation evidence | This commit records the completed exact-head validation and paired preflight for the cover-letter reference PR. |
 | 7e64d6e993b4279af90530e85bfa3fd5a81cdcff | Cover-letter reference examples | Record validation evidence | This task-record commit restores the canonical task record and adds the exact validation evidence mapping after the earlier incomplete update. |
+| c6969d0a107080cbbc24d417dc785b2b18728932 | Cover-letter reference examples | Record validation evidence | This commit repairs the task record by adding the exact mapping for the earlier validation-evidence update. |
+| 12320de610195067de291c129fa5f3e8eaf4ad19 | Cover-letter reference examples | Record validation evidence | This commit records the exact mapping for the task-record mapping-repair commit. |
