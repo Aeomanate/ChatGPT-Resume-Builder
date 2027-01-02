@@ -27,7 +27,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - After the dev refresh merges, allow existing feature PRs to receive Harness freshness failures. Do not refresh feature branches before their post-merge failure is observed.
 - The MWDN vacancy PR #75 is intentionally draft. Its branch must be refreshed only after the consumer-dev update merges and the resulting Harness freshness failure is observed.
 - The unmerged branch `task/enable-harness-auto-refresh` has three unique commits and no associated PR. Its mutable `@stable` and automatic pin-update proposal conflicts with the user's explicit manual-refresh requirement; preserve it and do not reuse or merge it.
-- The repository ruleset currently protects `main` and `dev` but has no required status-check entries. The current Harness integration requires `Harness freshness` to be required for PRs targeting `dev`; the available GitHub connector cannot edit ruleset requirements, so record this as a user-owned settings action.
+- At task capture, the repository ruleset protected `main` and `dev` without required status-check entries. The current configuration is recorded in the 2027-01-02 review follow-up below.
 - The repository default branch is `main`. GitHub schedule events run from the default branch, so the daily scan becomes active after this CI entrypoint is promoted to `main`. The immediate post-refresh stale-PR scan is provided by the `dev` push trigger; release promotion remains user-controlled.
 - Do not merge PRs or change PRs from draft to ready without the user's explicit direction.
 
@@ -57,17 +57,17 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - [x] Add daily and dev-push freshness scans | Preserve stale-PR scanning after a failed local pin gate.
 - [x] Update PR review instructions | Replace same-PR pin guidance with the current dev-first refresh sequence.
 - [x] Record schedule activation boundary | Document default-main scheduling and the immediate dev-push scan.
-- [ ] Validate consumer refresh PR | Pass fast checks and full validation after the user's ready transition.
+- [x] Validate consumer refresh PR | Pass fast checks and full validation after the user's ready transition.
 - [x] Record fast validation evidence | Record the exact-head push run, 34 passing tests and both current-dev caller checks.
 - [x] Resolve PR validation findings | Repair the Task 06 link and map the original task-capture commit.
 - [x] Map legacy task commits | Add exact SHA mappings for the original commits with unbracketed subjects.
 - [x] Normalize historical SHA mappings | Match the exact SHA table format consumed by the Harness checker.
 - [x] Polish task evidence and mappings | Keep validation evidence in the PR handoff and shorten mapping reasons.
 - [x] Reduce task-record repetition | Clarify scope and acceptance wording while retaining required commit mappings.
-- [ ] Configure required Harness freshness check | User-owned repository ruleset change; require the check for PRs targeting dev.
-- [ ] Observe stale feature PR failures | Verify #75 fails after the dev refresh merge before changing its branch.
-- [ ] Rebuild feature work context | Refresh #75 only after its failure and reread the changed shared instructions.
-- [ ] Record final refresh outcome | Link exact CI evidence and remaining user-owned settings action.
+- [x] Configure required Harness freshness check | Require the check for PRs targeting dev.
+- [x] Observe stale feature PR failures | Verify #75 fails after the dev refresh merge before changing its branch.
+- [x] Rebuild feature work context | Refresh #75 only after its failure and reread the changed shared instructions.
+- [x] Record final refresh outcome | Link exact CI evidence and remaining user-owned settings action.
 
 ## PR allocation
 
@@ -99,3 +99,64 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 ## Evidence
 
 - Exact-head validation runs, summaries and the immutable work-context artifact are linked from [PR #76's Handoff](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/76).
+
+
+## Previous refresh outcome — PR #76
+
+- Consumer refresh PR #76 merged into `dev`; its exact-head full validation and merge are recorded in [PR #76](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/76).
+- The post-merge `dev` scan published the required Harness freshness failure for MWDN PR #75. The subsequent refreshed MWDN head passed full CI and generated a complete work-context artifact; its exact revisions and evidence are recorded in [PR #75](https://github.com/Aeomanate/ChatGPT-Resume-Builder/pull/75).
+- PR #75 was closed unmerged on 2027-01-01. Its vacancy branch remains preserved. No feature-branch refresh is pending for that closed PR.
+- At the time PR #76 merged, `MainProtect` had no required status-check rule. The owner action remained pending at that time.
+
+## Follow-up request (2027-01-02) — refresh after Harness dev advance
+
+**User request:** “Continue. You also could use ci to get the full repo snapshot.”
+
+**Scope:** Refresh the consumer's `dev` integration again because Harness `dev` advanced after PR #76. Obtain the current paired work-context package from a meaningful task-branch push through the existing CI workflow; do not use manual dispatch or an evidence-only commit.
+
+**Current state:**
+
+- Target `dev`: `666e3ead9f300e2c61945c476f10f1cffedf21ec`.
+- Harness `dev`: `7404c047160a8d4adb0f62ada144bc9fc78568a3` (development release `1.23.25-dev`, published after Harness PR #230).
+- This branch refreshes the target gitlink and both reusable-workflow callers to exact current Harness `dev` `7404c047160a8d4adb0f62ada144bc9fc78568a3`.
+- The earlier CI work-context package is complete and integrity-verified, but its Harness revision predates the current `dev` head. This branch's next CI push must produce a new paired package before preflight evidence is accepted.
+
+**Constraints:**
+
+- Update the target `dev` branch through one focused, reviewed PR. Do not write directly to `dev`.
+- Set the `.harness` gitlink, the sole `consumer-ci.yml` caller and the `merge-deleter-reusable.yml` caller to the exact current Harness `dev` SHA.
+- Preserve the single consumer CI entrypoint, Linux-only target checks, isolated target image, DOCX/PDF artifact handoff and manual pin ownership.
+- Keep all unrelated resume, cover-letter, branch-policy and general-resume changes in separate PRs.
+- Do not refresh any vacancy branch before the consumer-`dev` refresh merges and a new freshness failure is observed.
+- The user has authorized progressing the requested PRs through validation and merge. The active `MainProtect` ruleset now requires both `Harness freshness` and `harness / Refresh Harness and validate target` for PRs targeting `dev`; both required contexts are successful on this PR head.
+
+**Acceptance criteria:**
+
+- The gitlink and every reusable Harness workflow caller match the exact current Harness `dev` SHA.
+- The consumer caller grants `statuses: write` at workflow and Harness-job scope, matching the current reusable workflow's freshness-status publication contract.
+- The task branch push produces a CI work-context artifact whose manifest matches the exact target commit, selected Harness workflow commit and committed gitlink.
+- The generated package index and manifest are verified first; the paired preflight completes against the exact artifact.
+- `INDEX.md` exposes mandatory sources as Markdown links, including paired `.harness/` links, and the root `.gitignore` excludes generated `/snapshot/` receipts.
+- Focused checks and full non-draft PR validation pass, with no actionable in-scope review findings.
+- The PR targets `dev`; merge waits for the required `Harness freshness` status check to be configured in the active ruleset.
+- After merge, verify the consumer `dev` head and stale-feature scan. Do not refresh a feature branch before its failure is observed.
+
+**Ordered subtasks:**
+
+- [x] Capture current Harness dev refresh request | Record exact revisions and the CI snapshot recovery path.
+- [x] Refresh consumer gitlink and workflow callers | Align the submodule and both immutable workflow refs to current Harness dev `7404c047160a8d4adb0f62ada144bc9fc78568a3`; preserve status permissions.
+- [ ] Obtain exact-head CI work context | Verify artifact identity and every manifest entry.
+- [ ] Run paired preflight and fast validation | Use the Markdown-linked target index and snapshot ignore rule; read both current instruction sets from the exact package.
+- [ ] Review and fully validate refresh PR | Fix findings and pass the exact-head non-draft gate.
+- [ ] Merge after required status-check configuration | Integrate the reviewed refresh through the protected dev PR.
+- [ ] Verify post-merge freshness scan | Confirm dependent feature branches receive the expected checks.
+- [ ] Record current refresh outcome | Reconcile task status and remaining owner action.
+
+## Follow-up review correction (2027-01-02)
+
+The final PR review found that newly added utility tests asserted literal source text in INDEX.md and .gitignore. The Harness test standard requires observable behavior checks rather than source-presence assertions. The paired preflight and exact-head CI provide the appropriate verification for the mandatory-source links, receipt handling and reusable workflow permissions.
+
+### Subtasks
+
+- [x] Resolve final PR review findings | Remove source-presence assertions and reconcile the live required-check configuration.
+- [ ] Revalidate exact PR head | Pass paired preflight and full non-draft CI after the review correction.
