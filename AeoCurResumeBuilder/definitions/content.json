@@ -677,6 +677,36 @@
       ]
     },
     {
+      "id": "p32a",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "goiteens",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Created 18 Roblox Studio maps for game-development lessons and revised every provided map before teaching; some supported progressive multi-lesson sequences with increasing difficulty.",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "id": "p32b",
+      "kind": "list_item",
+      "style": "list_item",
+      "list": {
+        "group": "goiteens",
+        "level": 0
+      },
+      "runs": [
+        {
+          "text": "Built lesson examples using practical Luau patterns, including OOP-style emulation, first-class functions passed as arguments, and static type annotations.",
+          "style": "body"
+        }
+      ]
+    },
+    {
       "id": "p33",
       "kind": "experience_heading",
       "style": "experience_heading_after",
