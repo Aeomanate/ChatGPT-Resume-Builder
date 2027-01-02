@@ -117,9 +117,9 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 **Current state:**
 
 - Target `dev`: `666e3ead9f300e2c61945c476f10f1cffedf21ec`.
-- Harness `dev`: `58c6e4261216af39f80368bd719dca6f0bd6184b`.
-- The target gitlink and both reusable-workflow callers still reference the previously integrated Harness revision.
-- The earlier CI work-context package is complete and integrity-verified, but its Harness revision predates the current `dev` head. It is useful as target-tree evidence only, not as the current paired work context.
+- Harness `dev`: `7404c047160a8d4adb0f62ada144bc9fc78568a3` (development release `1.23.25-dev`, published after Harness PR #230).
+- This branch refreshes the target gitlink and both reusable-workflow callers to exact current Harness `dev` `7404c047160a8d4adb0f62ada144bc9fc78568a3`.
+- The earlier CI work-context package is complete and integrity-verified, but its Harness revision predates the current `dev` head. This branch's next CI push must produce a new paired package before preflight evidence is accepted.
 
 **Constraints:**
 
@@ -136,6 +136,7 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 - The consumer caller grants `statuses: write` at workflow and Harness-job scope, matching the current reusable workflow's freshness-status publication contract.
 - The task branch push produces a CI work-context artifact whose manifest matches the exact target commit, selected Harness workflow commit and committed gitlink.
 - The generated package index and manifest are verified first; the paired preflight completes against the exact artifact.
+- `INDEX.md` exposes mandatory sources as Markdown links, including paired `.harness/` links, and the root `.gitignore` excludes generated `/snapshot/` receipts.
 - Focused checks and full non-draft PR validation pass, with no actionable in-scope review findings.
 - The PR targets `dev`; merge waits for the required `Harness freshness` status check to be configured in the active ruleset.
 - After merge, verify the consumer `dev` head and stale-feature scan. Do not refresh a feature branch before its failure is observed.
@@ -143,9 +144,9 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 **Ordered subtasks:**
 
 - [x] Capture current Harness dev refresh request | Record exact revisions and the CI snapshot recovery path.
-- [x] Refresh consumer gitlink and workflow callers | Align every immutable reference and required status permission to current Harness dev.
+- [x] Refresh consumer gitlink and workflow callers | Align the submodule and both immutable workflow refs to current Harness dev `7404c047160a8d4adb0f62ada144bc9fc78568a3`; preserve status permissions.
 - [ ] Obtain exact-head CI work context | Verify artifact identity and every manifest entry.
-- [ ] Run paired preflight and fast validation | Read both current instruction sets from the exact package.
+- [ ] Run paired preflight and fast validation | Use the Markdown-linked target index and snapshot ignore rule; read both current instruction sets from the exact package.
 - [ ] Review and fully validate refresh PR | Fix findings and pass the exact-head non-draft gate.
 - [ ] Merge after required status-check configuration | Integrate the reviewed refresh through the protected dev PR.
 - [ ] Verify post-merge freshness scan | Confirm dependent feature branches receive the expected checks.
