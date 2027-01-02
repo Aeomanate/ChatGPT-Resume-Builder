@@ -61,7 +61,7 @@ jobs:
       pull-requests: read
       checks: write
       issues: write
-    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@9e2c2e8c4b70c44e03951afa6e7aa8435ef8c871
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@58c6e4261216af39f80368bd719dca6f0bd6184b
     with:
       harness-dir: .harness
       commit-check-mode: auto

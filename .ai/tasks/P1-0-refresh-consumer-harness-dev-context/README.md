@@ -141,8 +141,8 @@ P1 — The consumer's Harness context is stale and blocks all current PR validat
 
 **Ordered subtasks:**
 
-- [ ] Capture current Harness dev refresh request | Record exact revisions and the CI snapshot recovery path.
-- [ ] Refresh consumer gitlink and workflow callers | Align every immutable reference to current Harness dev.
+- [x] Capture current Harness dev refresh request | Record exact revisions and the CI snapshot recovery path.
+- [x] Refresh consumer gitlink and workflow callers | Align every immutable reference to current Harness dev.
 - [ ] Obtain exact-head CI work context | Verify artifact identity and every manifest entry.
 - [ ] Run paired preflight and fast validation | Read both current instruction sets from the exact package.
 - [ ] Review and fully validate refresh PR | Fix findings and pass the exact-head non-draft gate.
