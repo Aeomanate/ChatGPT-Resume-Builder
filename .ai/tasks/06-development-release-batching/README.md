@@ -510,3 +510,28 @@ The Harness stable release advanced to 1.16.0 while PR #69 was under validation.
 - [ ] Rebuild and reread feature work contexts | Verify exact revisions and apply changed shared instructions before resuming.
 
 The focused implementation and evidence are tracked in [Refresh consumer Harness dev context](../P1-0-refresh-consumer-harness-dev-context/README.md). The separate unmerged `task/enable-harness-auto-refresh` branch proposes mutable `@stable` and automated pin updates; it remains preserved and is excluded from this manual dev-first implementation.
+
+## Follow-up request (2027-01-02) — isolate vacancy-tailoring branch scope
+
+**User request (reconstructed from the current conversation):** Restrict resume-tailoring branches to vacancy-specific tailoring derived from the general resume. Move shared cover-letter examples out of the MWDN tailoring branch into a separate PR, and put every other shared, general or project-wide addition/change in its own PR targeting dev.
+
+### Scope and constraints
+
+- A vacancy branch starts from the current general-resume baseline on dev and owns only that vacancy's tailored resume content and deliverables.
+- The vacancy's own task record, tailoring report and QA artefacts may remain with the vacancy work because they document that specific application.
+- Shared reference examples, general-resume facts, domain catalogue changes, reusable documentation, standards/workflows, generator code, tests, tooling and CI changes are not vacancy-specific and must not be added to a resume-tailoring branch.
+- Each shared/general/project-wide outcome gets its own task record, ordinary task branch and focused PR targeting dev. General factual corrections follow the baseline-update checkpoint in resume-generation.md.
+- Preserve existing branch histories. This rule governs new work; do not rewrite closed or legacy vacancy branches as part of this policy change.
+
+### Acceptance criteria
+
+- The canonical PR-review workflow explicitly defines the permitted content of resume-tailoring branches and PRs.
+- Shared/general/project changes are required to use separate task branches and focused PRs targeting dev.
+- Vacancy-specific resume content, requested vacancy-specific cover letters, tailoring reports, QA artefacts and the vacancy task record remain allowed.
+- The rule is linked to the existing resume-generation correction checkpoint and does not duplicate or weaken it.
+- Existing branches and closed PR histories remain unchanged.
+
+### Subtasks
+
+- [ ] Enforce vacancy-branch scope isolation | Define allowed vacancy content and route every shared/general change to a separate dev PR.
+- [ ] Validate branch-scope guidance | Review canonical links, PR scope and exact-head CI.
