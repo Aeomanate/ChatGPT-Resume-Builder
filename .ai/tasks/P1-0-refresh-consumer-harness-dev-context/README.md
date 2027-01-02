@@ -205,5 +205,51 @@ This follow-up reuses the existing completed `Refresh consumer dev references` a
 
 - [x] Run paired preflight | Read the exact target/Harness package and active task with fresh receipts.
 - [x] Validate and merge consumer refresh | Pass exact-head full CI and integrate through the protected dev PR.
-- [ ] Observe dependent freshness failure | Confirm PR #79 fails against the new consumer dev state before changing its branch.
-- [ ] Refresh and resume cover-letter PR | Rebuild its paired context, reread changed sources and validate the new exact head.
+- [x] Observe dependent freshness failure | PR #79 received the expected failure after PR #80 merged and before its branch refresh.
+- [x] Refresh and resume cover-letter PR | PR #79 was refreshed, passed exact-head validation and merged into dev.
+
+## Follow-up request (2027-01-02) — refresh after Harness stable-policy implementation advanced dev
+
+**User request:** “Continue.”
+
+**Scope:** Refresh this consumer's existing legacy development-channel pin because Harness `dev` advanced after the stable-release policy implementation merged. Keep the refresh in this repository, through a separate reviewed PR to `dev`, then resume the open GoITeens general-resume PR only after its post-refresh freshness failure is observed.
+
+**Verified starting state:**
+
+- Consumer `dev`: `115fcd7dc2562559be8395e5c52b12ef75ad5484`.
+- Consumer `.harness` gitlink: `fe04db497dd33819ac42229d2f5b7f5306dddf47`.
+- Both reusable workflow callers currently use `fe04db497dd33819ac42229d2f5b7f5306dddf47`.
+- Current Harness `dev`: `230b0845a4bf0d0a24a67fe2ec9662ed2cc067b4`.
+- Latest stable Harness release: `1.23.0` at `bebbe6cc6cafc7ce20c0856790eca2e029eba093`; its consumer policy marker is absent. The current policy therefore keeps existing consumers on the legacy `dev` baseline until the first policy-bearing stable release.
+- Open PR #81 is the GoITeens general-resume update. Its freshness check failed because the selected Harness `dev` revision advanced beyond the consumer pin. Do not refresh PR #81 until the consumer-dev refresh merges and the post-merge scan publishes its freshness failure.
+- The active `MainProtect` ruleset requires both `Harness freshness` and `harness / Refresh Harness and validate target` for PRs targeting `dev`.
+
+**Constraints:**
+
+- Update the consumer gitlink, `.github/workflows/ci.yml` reusable-workflow caller and `.github/workflows/merge-deleter.yml` caller to the exact same current Harness `dev` SHA.
+- Preserve the single consumer CI entrypoint, daily and dev-push stale scans, Linux-only target checks, isolated target image and DOCX/PDF artifact handoff.
+- Keep the GoITeens general-resume changes and any feature-branch refresh separate from this integration refresh.
+- Do not change Harness or any other repository; use the current Harness revision only as the declared submodule dependency.
+- Obtain the exact-head paired work-context artifact through the existing CI push workflow; do not use manual dispatch or evidence-only commits.
+- Merge only after exact-head full validation and the configured required checks pass.
+
+**Acceptance criteria:**
+
+- The target gitlink and both reusable callers match `230b0845a4bf0d0a24a67fe2ec9662ed2cc067b4`.
+- The meaningful task-branch push produces a CI work-context package for the exact target and Harness revisions.
+- Verify every manifest entry, read the package index/manifest first and complete paired target/Harness preflight.
+- Fast and full non-draft PR validation, repetition review, task mapping and PR-scope review pass.
+- Merge the focused refresh PR into `dev`; verify the merge and resulting target head.
+- Confirm the post-merge stale-PR scan publishes the expected failure for PR #81 before refreshing that feature branch.
+- Refresh PR #81 from the current `dev` base and active Harness baseline, rebuild its exact work context, reread changed sources and rerun validation.
+
+**Ordered subtasks:**
+
+- [ ] Capture third Harness dev refresh request | Record the current target/Harness revisions and legacy baseline.
+- [ ] Align third consumer pin set | Update the gitlink and both reusable workflow callers to current Harness dev.
+- [ ] Obtain third exact-head work context | Verify the artifact and every manifest-listed file.
+- [ ] Complete third paired preflight and validation | Read both current instruction sets and pass exact-head full CI.
+- [ ] Merge third consumer refresh PR | Integrate the focused pin refresh through protected dev.
+- [ ] Observe PR #81 freshness failure | Confirm the post-merge dev scan before refreshing its branch.
+- [ ] Refresh and resume PR #81 | Merge current dev into the feature branch, rebuild context and validate the exact head.
+
