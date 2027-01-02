@@ -40,6 +40,20 @@ P2 — Improves the accuracy and specificity of the existing GoITeens experience
 
 ## Subtasks
 
-- [x] Add GoITeens facts to the existing general-resume role.
-- [ ] Validate semantic content and generated resume artifacts.
+- [x] Capture task record and acceptance criteria | Record the request before implementation.
+- [x] Add GoITeens facts to the existing general-resume role | Update the existing GoITeens entry without adding a separate section.
+- [x] Preserve role bullet structure and page flow | Keep the existing three-bullet count and avoid splitting the GoITeens role across pages.
+- [x] Record implementation progress | Maintain the task status and exact commit mappings.
+- [ ] Validate semantic content and generated resume artifacts | Run repository validation, generator tests and DOCX/PDF QA.
 - [ ] Review exact-head CI, repetition and PR scope; merge the focused PR.
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| 3685753001a7e2abc034885e0c9d4043e261dc05 | GoITeens Roblox/Luau experience in the general resume | Capture task record and acceptance criteria | This is the required first commit capturing the user's request and acceptance criteria before implementation. |
+| 425cd2db074c19f2f3bef9c299b1c8c17d702076 | GoITeens Roblox/Luau experience in the general resume | Add GoITeens facts to the existing general-resume role | This commit introduced the requested GoITeens map and Luau details in the existing general-resume entry. |
+| 66564aa1362c743b46824538d3ecd4569ece9e8d | GoITeens Roblox/Luau experience in the general resume | Record implementation progress | This commit recorded implementation progress in the task checklist. |
+| 3688b49d8a479b5a6631757e590c376cc24a3267 | GoITeens Roblox/Luau experience in the general resume | Preserve role bullet structure and page flow | This commit adjusted the new content to preserve the generator's existing role-bullet-count contract. |
+| 40536d898505fc7f4314ac74ecc5774b798d06ca | GoITeens Roblox/Luau experience in the general resume | Preserve role bullet structure and page flow | This commit condensed the content to prevent the GoITeens role from splitting across pages. |
+| ec27bc44a7262601353ba9d72ef1f8be88f7a17a | GoITeens Roblox/Luau experience in the general resume | Preserve role bullet structure and page flow | This commit clarifies that the 18 maps were created in Roblox Studio. |
