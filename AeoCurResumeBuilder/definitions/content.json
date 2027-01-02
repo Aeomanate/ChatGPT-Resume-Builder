@@ -641,7 +641,7 @@
       },
       "runs": [
         {
-          "text": "Taught children in the Junior and Kids programmes and provided detailed reviews of their homework.",
+          "text": "Taught children in the Junior and Kids programmes, reviewed their homework, and used practical Luau patterns in lesson examples, including OOP-style emulation, first-class functions passed as arguments, and static type annotations.",
           "style": "body"
         }
       ]
@@ -656,7 +656,7 @@
       },
       "runs": [
         {
-          "text": "Rebuilt 52 lessons with distinct topic plans, teaching methods, engagement activities and assessment criteria.",
+          "text": "Rebuilt 52 lessons with distinct topic plans, teaching methods, engagement activities and assessment criteria; created 18 Roblox Studio maps, revising every provided map and designing some for progressively harder multi-lesson sequences.",
           "style": "body"
         }
       ]
@@ -672,36 +672,6 @@
       "runs": [
         {
           "text": "Received positive feedback from students and parents, including requests for individual mentoring.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p32a",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "goiteens",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Created 18 Roblox Studio maps for game-development lessons and revised every provided map before teaching; some supported progressive multi-lesson sequences with increasing difficulty.",
-          "style": "body"
-        }
-      ]
-    },
-    {
-      "id": "p32b",
-      "kind": "list_item",
-      "style": "list_item",
-      "list": {
-        "group": "goiteens",
-        "level": 0
-      },
-      "runs": [
-        {
-          "text": "Built lesson examples using practical Luau patterns, including OOP-style emulation, first-class functions passed as arguments, and static type annotations.",
           "style": "body"
         }
       ]
